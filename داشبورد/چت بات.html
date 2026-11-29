@@ -572,7 +572,35 @@ body.exam-preview-fullscreen #examPreviewResize{display:none}
 .advisor-record-choice small{display:block;color:var(--mu);font-size:9px;line-height:1.6}
 .advisor-record-choice:hover{border-color:var(--ac)}
 .advisor-record-choice.active{border-color:var(--ac);background:var(--hv);box-shadow:inset 0 0 0 1px var(--ac)}
-.advisor-record-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 10px}
+.advisor-record-panel{width:min(100%,620px);padding:10px 13px 20px}
+.advisor-record-head{margin-bottom:5px}.advisor-record-progress{margin-bottom:6px}.advisor-record-question{margin-bottom:6px}
+.advisor-record-choices{gap:6px}.advisor-record-choice{min-height:43px;padding:6px 8px}
+.advisor-record-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px 9px}
+.advisor-record-panel label{font-size:9px;margin-bottom:2px}
+.advisor-record-panel input,.advisor-record-panel select,.advisor-record-panel textarea,.advisor-date-trigger{height:29px;min-height:29px;padding:4px 7px;font-size:10px}
+.advisor-record-panel textarea{height:30px;min-height:30px}.advisor-record-actions{margin-top:7px}
+.advisor-record-actions button{min-height:27px;padding:4px 10px}
+.advisor-date-trigger{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;border:1px solid var(--ln);border-radius:7px;background:var(--sb);color:var(--tx);font:inherit;cursor:pointer}
+.advisor-date-trigger:hover{border-color:var(--ac);background:var(--hv)}.advisor-date-trigger svg{width:14px;height:14px;color:var(--mu)}
+#advisorDateModal{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:16px;background:rgba(8,14,28,.28);backdrop-filter:blur(3px);opacity:0;visibility:hidden;transition:opacity .18s ease,visibility .18s}
+#advisorDateModal.show{opacity:1;visibility:visible}
+.advisor-date-dialog{width:min(320px,calc(100vw - 32px));padding:14px;border:1px solid var(--ln);border-radius:14px;background:var(--sf);color:var(--tx);box-shadow:0 18px 55px rgba(0,0,0,.22);transform:translateY(9px) scale(.97);transition:transform .24s cubic-bezier(.2,.8,.2,1)}
+#advisorDateModal.show .advisor-date-dialog{transform:translateY(0) scale(1)}
+.advisor-date-title{display:flex;align-items:center;justify-content:space-between;margin-bottom:11px;font-size:12px;font-weight:700}
+.advisor-date-title button{width:25px;height:25px;border-radius:7px;color:var(--mu);font-size:19px}
+.advisor-date-selects{display:grid;grid-template-columns:1fr 1fr .8fr;gap:7px}
+.advisor-date-selects select{width:100%;height:36px;padding:4px 7px;border:1px solid var(--ln);border-radius:8px;background:var(--sb);color:var(--tx);font:inherit;font-size:11px;outline:none;color-scheme:light}
+:root.dark .advisor-date-selects select{color-scheme:dark}
+.advisor-date-footer{display:flex;justify-content:flex-end;gap:7px;margin-top:12px}
+.advisor-date-footer button{height:31px;padding:0 12px;border:1px solid var(--ln);border-radius:8px;font-size:11px}
+.advisor-date-footer .confirm{background:var(--pr);border-color:var(--pr);color:#fff}
+#advisorRecordStepOne,#advisorRecordStepTwo{transform-origin:top center}
+#advisorRecordPanel.step-moving{overflow:hidden}
+#advisorRecordStepOne.step-leave,#advisorRecordStepTwo.step-leave{animation:advisorStepOut .18s ease both;pointer-events:none}
+#advisorRecordStepOne.step-enter,#advisorRecordStepTwo.step-enter{animation:advisorStepIn .34s cubic-bezier(.2,.8,.2,1) both}
+@keyframes advisorStepOut{to{opacity:0;transform:translateY(-8px) scale(.985);filter:blur(2px)}}
+@keyframes advisorStepIn{from{opacity:0;transform:translateY(12px) scale(.985);filter:blur(2px)}to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
+
 .advisor-record-field{min-width:0}
 .advisor-record-panel label{display:block;font-size:10px;margin:0 0 4px;color:var(--mu)}
 .advisor-record-panel input,.advisor-record-panel select,.advisor-record-panel textarea{display:block;width:100%;height:32px;min-height:32px;border:1px solid var(--ln);border-radius:7px;background:var(--sb);color:var(--tx);padding:5px 8px;font:inherit;font-size:11px;line-height:1.4;box-sizing:border-box;color-scheme:light dark;outline:none}
@@ -587,8 +615,8 @@ body.exam-preview-fullscreen #examPreviewResize{display:none}
 .advisor-record-actions button:hover{border-color:var(--ac)}
 .advisor-record-actions .save,.advisor-record-actions .next{background:var(--pr);color:#fff;border-color:var(--pr)}
 .advisor-record-actions button:disabled{opacity:.55;cursor:wait}
-@media(max-width:650px){.advisor-record-choices{grid-template-columns:repeat(2,minmax(0,1fr))}.advisor-record-panel{padding:10px}.advisor-record-choice{min-height:48px}}
-@media(max-width:390px){.advisor-record-fields{grid-template-columns:1fr}.advisor-record-field.full{grid-column:auto}.advisor-record-choice{padding:7px}}
+@media(max-width:650px){.advisor-record-choices{grid-template-columns:repeat(2,minmax(0,1fr))}.advisor-record-panel{padding:9px 10px 18px}.advisor-record-fields{grid-template-columns:repeat(2,minmax(0,1fr))}.advisor-record-choice{min-height:42px}}
+@media(max-width:390px){.advisor-record-fields{grid-template-columns:repeat(2,minmax(0,1fr))}.advisor-record-field.full{grid-column:1/-1}.advisor-record-choice{padding:7px}}
 </style>
 </head>
 <body>
@@ -694,6 +722,13 @@ body.exam-preview-fullscreen #examPreviewResize{display:none}
       <div id="advisorRecordStepTwo" hidden>
         <p id="advisorRecordStepTitle" class="advisor-record-question">جزئیات گزارش</p>
         <div id="advisorRecordFields" class="advisor-record-fields"></div>
+      </div>
+      <div id="advisorDateModal" aria-hidden="true" onclick="if(event.target===this)closeAdvisorDatePicker()">
+        <div class="advisor-date-dialog" role="dialog" aria-modal="true" aria-label="انتخاب تاریخ شمسی">
+          <div class="advisor-date-title"><span>انتخاب تاریخ شمسی</span><button type="button" onclick="closeAdvisorDatePicker()" aria-label="بستن">×</button></div>
+          <div class="advisor-date-selects"><select id="advisorDateYear" aria-label="سال" onchange="refreshAdvisorDateDays()"></select><select id="advisorDateMonth" aria-label="ماه" onchange="refreshAdvisorDateDays()"></select><select id="advisorDateDay" aria-label="روز"></select></div>
+          <div class="advisor-date-footer"><button type="button" onclick="closeAdvisorDatePicker()">انصراف</button><button type="button" class="confirm" onclick="confirmAdvisorDate()">تأیید تاریخ</button></div>
+        </div>
       </div>
       <div class="advisor-record-actions">
         <button type="button" onclick="closeAdvisorRecordForm()">انصراف</button>
@@ -1768,8 +1803,59 @@ function resetChat(){
 }
 let advisorRecordTypeValue='video';
 function advisorField(label,name,type='text',required=true,placeholder='',full=false){
+ if(type==='date'){
+  return '<div class="advisor-record-field advisor-date-field'+(full?' full':'')+'"><label>'+label+'</label><input type="hidden" name="'+name+'" '+(required?'data-required-date="true"':'')+'><button type="button" class="advisor-date-trigger" onclick="openAdvisorDatePicker(this)" data-date-name="'+name+'"><span>انتخاب تاریخ</span><svg class="i"><use href="#calendar"/></svg></button></div>';
+ }
  const req=required?'required':'';
  return '<div class="advisor-record-field'+(full?' full':'')+'"><label>'+label+'</label><input name="'+name+'" type="'+type+'" '+req+' '+(type==='number'?'step="any" min="0"':'')+' '+(placeholder?'placeholder="'+placeholder+'"':'')+'></div>';
+}
+const advisorJalaliMonths=['فروردین','اردیبهشت','خرداد','تیر','مرداد','شهریور','مهر','آبان','آذر','دی','بهمن','اسفند'];
+function advisorLocalISO(date){return date.getFullYear()+'-'+String(date.getMonth()+1).padStart(2,'0')+'-'+String(date.getDate()).padStart(2,'0')}
+function advisorJalaliParts(date){
+ const parts=new Intl.DateTimeFormat('en-u-ca-persian',{year:'numeric',month:'numeric',day:'numeric'}).formatToParts(date);
+ const get=k=>Number(parts.find(p=>p.type===k)?.value||0);
+ return {year:get('year'),month:get('month'),day:get('day')};
+}
+function advisorJalaliToGregorian(year,month,day){
+ const start=new Date(year+621,2,19),end=new Date(year+622,3,5);
+ for(let d=new Date(start);d<=end;d.setDate(d.getDate()+1)){
+  const p=advisorJalaliParts(d);
+  if(p.year===year&&p.month===month&&p.day===day)return new Date(d);
+ }
+ return null;
+}
+function advisorGregorianToJalali(iso){
+ if(!iso)return null;const a=iso.split('-').map(Number);
+ return advisorJalaliParts(new Date(a[0],a[1]-1,a[2]));
+}
+let advisorDateTarget=null;
+function updateAdvisorDateLabel(input){
+ const button=input.parentElement.querySelector('.advisor-date-trigger span');if(!button)return;
+ const p=advisorGregorianToJalali(input.value);
+ button.textContent=p?(p.day+' '+advisorJalaliMonths[p.month-1]+' '+p.year):'انتخاب تاریخ';
+}
+function openAdvisorDatePicker(button){
+ advisorDateTarget=button.parentElement.querySelector('input[type="hidden"]');
+ const current=advisorGregorianToJalali(advisorDateTarget.value)||advisorJalaliParts(new Date());
+ const year=$('advisorDateYear'),month=$('advisorDateMonth'),day=$('advisorDateDay');
+ const min=Math.max(1300,current.year-8),max=current.year+3;
+ year.innerHTML=Array.from({length:max-min+1},(_,i)=>{const y=min+i;return '<option value="'+y+'">'+y+'</option>'}).join('');
+ month.innerHTML=advisorJalaliMonths.map((m,i)=>'<option value="'+(i+1)+'">'+m+'</option>').join('');
+ year.value=current.year;month.value=current.month;day.value=current.day;refreshAdvisorDateDays();
+ $('advisorDateModal').classList.add('show');$('advisorDateModal').setAttribute('aria-hidden','false');
+}
+function refreshAdvisorDateDays(){
+ const y=Number($('advisorDateYear').value),m=Number($('advisorDateMonth').value),day=$('advisorDateDay');
+ const previous=Number(day.value)||1;let count=0;
+ for(let d=1;d<=31;d++)if(advisorJalaliToGregorian(y,m,d))count=d;
+ day.innerHTML=Array.from({length:count},(_,i)=>'<option value="'+(i+1)+'">'+(i+1)+'</option>').join('');
+ day.value=String(Math.min(previous,count));
+}
+function closeAdvisorDatePicker(){const modal=$('advisorDateModal');modal.classList.remove('show');modal.setAttribute('aria-hidden','true')}
+function confirmAdvisorDate(){
+ const date=advisorJalaliToGregorian(Number($('advisorDateYear').value),Number($('advisorDateMonth').value),Number($('advisorDateDay').value));
+ if(!date){toast('تاریخ انتخاب‌شده معتبر نیست.');return}
+ advisorDateTarget.value=advisorLocalISO(date);updateAdvisorDateLabel(advisorDateTarget);closeAdvisorDatePicker();
 }
 function advisorSelectField(label,name,options,full=false){
  return '<div class="advisor-record-field'+(full?' full':'')+'"><label>'+label+'</label><select name="'+name+'">'+options.map(([value,text])=>'<option value="'+value+'">'+text+'</option>').join('')+'</select></div>';
@@ -1797,7 +1883,9 @@ function renderAdvisorRecordFields(type){
  fields+='<div class="advisor-record-field full"><label>یادداشت (اختیاری)</label><textarea name="note" rows="1" maxlength="1000" placeholder="نکته‌ای برای پیگیری مشاور…"></textarea></div>';
  $('advisorRecordFields').innerHTML=fields;
  const dateInput=$('advisorRecordFields').querySelector('[name="date"]');
- if(dateInput)dateInput.value=new Date().toISOString().slice(0,10);
+ if(dateInput){dateInput.value=advisorLocalISO(new Date());updateAdvisorDateLabel(dateInput)}
+ const dueInput=$('advisorRecordFields').querySelector('[name="dueDate"]');
+ if(dueInput)updateAdvisorDateLabel(dueInput);
  $('advisorRecordStepTitle').textContent=title;
 }
 function openAdvisorRecordForm(){
@@ -1837,31 +1925,37 @@ function closeAdvisorRecordForm(){
  });
  setTimeout(()=>{if(!panel.hidden&&stack.classList.contains('is-closing'))finish()},700);
 }
+function animateAdvisorStep(from,to,after){
+ const panel=$('advisorRecordPanel');
+ if(panel.classList.contains('step-moving'))return;
+ panel.classList.add('step-moving');from.classList.add('step-leave');
+ setTimeout(()=>{
+  from.hidden=true;from.classList.remove('step-leave');to.hidden=false;to.classList.add('step-enter');
+  requestAnimationFrame(()=>requestAnimationFrame(()=>to.classList.remove('step-enter')));
+  panel.classList.remove('step-moving');if(after)after();
+ },190);
+}
 function nextAdvisorRecordStep(){
  if(!advisorRecordTypeValue){toast('ابتدا نوع گزارش را انتخاب کن.');return}
  renderAdvisorRecordFields(advisorRecordTypeValue);
- $('advisorRecordStepOne').hidden=true;
- $('advisorRecordStepTwo').hidden=false;
- $('advisorRecordProgress').dataset.step='2';
- $('advisorRecordProgress').querySelector('span').textContent='مرحله ۲ از ۲';
- $('advisorRecordBack').hidden=false;
- $('advisorRecordNext').hidden=true;
- $('advisorRecordSave').hidden=false;
+ animateAdvisorStep($('advisorRecordStepOne'),$('advisorRecordStepTwo'),()=>{
+  $('advisorRecordProgress').dataset.step='2';$('advisorRecordProgress').querySelector('span').textContent='مرحله ۲ از ۲';
+  $('advisorRecordBack').hidden=false;$('advisorRecordNext').hidden=true;$('advisorRecordSave').hidden=false;
+ });
 }
 function backAdvisorRecordStep(){
- $('advisorRecordStepTwo').hidden=true;
- $('advisorRecordStepOne').hidden=false;
- $('advisorRecordProgress').dataset.step='1';
- $('advisorRecordProgress').querySelector('span').textContent='مرحله ۱ از ۲';
- $('advisorRecordBack').hidden=true;
- $('advisorRecordNext').hidden=false;
- $('advisorRecordSave').hidden=true;
+ animateAdvisorStep($('advisorRecordStepTwo'),$('advisorRecordStepOne'),()=>{
+  $('advisorRecordProgress').dataset.step='1';$('advisorRecordProgress').querySelector('span').textContent='مرحله ۱ از ۲';
+  $('advisorRecordBack').hidden=true;$('advisorRecordNext').hidden=false;$('advisorRecordSave').hidden=true;
+ });
 }
 async function submitAdvisorRecord(){
  const panel=$('advisorRecordPanel'),type=advisorRecordTypeValue,save=$('advisorRecordSave');
  const formValues={};panel.querySelectorAll('#advisorRecordFields [name]').forEach(input=>{formValues[input.name]=input.value});
  const numeric=['totalMinutes','watchedMinutes','score','outOf','totalScore','regionScore'];
  numeric.forEach(key=>{if(Object.prototype.hasOwnProperty.call(formValues,key))formValues[key]=formValues[key]===''?null:Number(formValues[key])});
+ const requiredDates=panel.querySelectorAll('[data-required-date="true"]');
+ for(const field of requiredDates){if(!field.value){toast('تاریخ گزارش را انتخاب کن.');return}}
  const payload={type,...formValues};
  if(type==='video')payload.provider='maz';
  if(type==='video'&&(!Number.isFinite(payload.totalMinutes)||!Number.isFinite(payload.watchedMinutes))){toast('مدت کل و مدت مشاهده را وارد کن.');return}
