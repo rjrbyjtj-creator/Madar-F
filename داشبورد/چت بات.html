@@ -723,13 +723,6 @@ body.exam-preview-fullscreen #examPreviewResize{display:none}
         <p id="advisorRecordStepTitle" class="advisor-record-question">جزئیات گزارش</p>
         <div id="advisorRecordFields" class="advisor-record-fields"></div>
       </div>
-      <div id="advisorDateModal" aria-hidden="true" onclick="if(event.target===this)closeAdvisorDatePicker()">
-        <div class="advisor-date-dialog" role="dialog" aria-modal="true" aria-label="انتخاب تاریخ شمسی">
-          <div class="advisor-date-title"><span>انتخاب تاریخ شمسی</span><button type="button" onclick="closeAdvisorDatePicker()" aria-label="بستن">×</button></div>
-          <div class="advisor-date-selects"><select id="advisorDateYear" aria-label="سال" onchange="refreshAdvisorDateDays()"></select><select id="advisorDateMonth" aria-label="ماه" onchange="refreshAdvisorDateDays()"></select><select id="advisorDateDay" aria-label="روز"></select></div>
-          <div class="advisor-date-footer"><button type="button" onclick="closeAdvisorDatePicker()">انصراف</button><button type="button" class="confirm" onclick="confirmAdvisorDate()">تأیید تاریخ</button></div>
-        </div>
-      </div>
       <div class="advisor-record-actions">
         <button type="button" onclick="closeAdvisorRecordForm()">انصراف</button>
         <div class="right">
@@ -739,6 +732,13 @@ body.exam-preview-fullscreen #examPreviewResize{display:none}
         </div>
       </div>
     </div>
+      <div id="advisorDateModal" aria-hidden="true" onclick="if(event.target===this)closeAdvisorDatePicker()">
+        <div class="advisor-date-dialog" role="dialog" aria-modal="true" aria-label="انتخاب تاریخ شمسی">
+          <div class="advisor-date-title"><span>انتخاب تاریخ شمسی</span><button type="button" onclick="closeAdvisorDatePicker()" aria-label="بستن">×</button></div>
+          <div class="advisor-date-selects"><select id="advisorDateYear" aria-label="سال" onchange="refreshAdvisorDateDays()"></select><select id="advisorDateMonth" aria-label="ماه" onchange="refreshAdvisorDateDays()"></select><select id="advisorDateDay" aria-label="روز"></select></div>
+          <div class="advisor-date-footer"><button type="button" onclick="closeAdvisorDatePicker()">انصراف</button><button type="button" class="confirm" onclick="confirmAdvisorDate()">تأیید تاریخ</button></div>
+        </div>
+      </div>
     <button id="advisorRecordButton" class="advisor-record-launch" type="button" hidden onclick="openAdvisorRecordForm()">＋ ثبت گزارش تحصیلی</button>
     <div id="slotD"></div></div><div id="voiceStatusBar" aria-live="polite"></div><small>روبو ممکن است اشتباه کند؛ نکات کلیدی را با دبیر خود نیز بررسی کنید.</small></div></div>
 </main>
@@ -1804,7 +1804,7 @@ function resetChat(){
 let advisorRecordTypeValue='video';
 function advisorField(label,name,type='text',required=true,placeholder='',full=false){
  if(type==='date'){
-  return '<div class="advisor-record-field advisor-date-field'+(full?' full':'')+'"><label>'+label+'</label><input type="hidden" name="'+name+'" '+(required?'data-required-date="true"':'')+'><button type="button" class="advisor-date-trigger" onclick="openAdvisorDatePicker(this)" data-date-name="'+name+'"><span>انتخاب تاریخ</span><svg class="i"><use href="#calendar"/></svg></button></div>';
+  return '<div class="advisor-record-field advisor-date-field'+(full?' full':'')+'"><label>'+label+'</label><input type="hidden" name="'+name+'" '+(required?'data-required-date="true"':'')+'><button type="button" class="advisor-date-trigger" onclick="openAdvisorDatePicker(this)" data-date-name="'+name+'"><span>انتخاب تاریخ</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg></button></div>';
  }
  const req=required?'required':'';
  return '<div class="advisor-record-field'+(full?' full':'')+'"><label>'+label+'</label><input name="'+name+'" type="'+type+'" '+req+' '+(type==='number'?'step="any" min="0"':'')+' '+(placeholder?'placeholder="'+placeholder+'"':'')+'></div>';
