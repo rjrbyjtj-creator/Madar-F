@@ -581,6 +581,7 @@ body.exam-preview-fullscreen #examPreviewResize{display:none}
   </div>
   <nav class="nav">
     <button class="primary" onclick="resetChat()"><span class="pi"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="28" height="28" fill="none" stroke="currentColor" stroke-width="0.77" stroke-linecap="round" stroke-linejoin="round"><path d="M7.33 1.34H6C2.67 1.34 1.33 2.67 1.33 6v4c0 3.33 1.34 4.67 4.67 4.67h4c3.33 0 4.67-1.34 4.67-4.67V8.67"/><path d="M10.69 2.01 5.44 7.26c-.2.2-.4.6-.44.89l-.29 2c-.1.73.4 1.23 1.14 1.13l2-.28c.28-.04.67-.24.88-.44l5.25-5.26c.9-.9 1.34-1.95 0-3.29-1.33-1.33-2.38-.9-3.28 0Z"/><path d="M9.94 2.77c.45 1.59 1.7 2.84 3.3 3.29"/></svg></span>گفتگوی جدید</button>
+    <button class="advisor-nav" onclick="openAdvisorChat()"><svg class="i"><use href="#us"/></svg>مشاور تحصیلی من</button>
     <button onclick="quick('plan')"><svg class="i"><use href="#cl"/></svg>برنامه‌ریزی درسی</button>
     <button onclick="quick('exam')"><svg class="i"><use href="#ck"/></svg>آمادگی آزمون</button>
     <button onclick="quick('quad')"><svg class="i"><use href="#dc"/></svg>حل تمرین</button>
@@ -1690,6 +1691,22 @@ function resetChat(){
  if(innerWidth<900)document.body.classList.remove('m-open');
  $('inp').focus();
 }
+async function openAdvisorChat(){
+ if(chatBusy){toast('ابتدا پاسخ فعلی روبو را تمام کن.');return}
+ try{
+  const response=await fetch(API_BASE_URL+'/ai/advisor/conversation',{headers:Auth.headers(),cache:'no-store'});
+  const data=await response.json().catch(()=>({}));
+  if(!response.ok||!data.conversation?._id)throw new Error(data.message||'گفتگوی مشاور در دسترس نیست.');
+  const c=data.conversation;
+  const item={_id:c._id,title:'مشاور تحصیلی من',isPinned:true,isAdvisor:true,updatedAt:c.updatedAt};
+  const index=chats.findIndex(x=>x._id===c._id);
+  if(index>=0)Object.assign(chats[index],item);else chats.unshift(item);
+  renderHist($('q').value);
+  await loadChat(c._id);
+  $('ttl').textContent='مشاور تحصیلی من';
+  if(innerWidth<900)document.body.classList.remove('m-open');
+ }catch(error){toast(error.message||'بازکردن مشاور ناموفق بود.')}
+}
 async function loadConversations(){
  if(!Auth.get())return;
  try{
@@ -1714,13 +1731,14 @@ async function loadChat(id){
 }
 function renderHist(f=''){
  $('hist').innerHTML='';
- chats.filter(c=>(c.title||'').toLowerCase().includes(f.trim().toLowerCase()))
+ chats.filter(c=>c.isAdvisor||(c.title||'').toLowerCase().includes(f.trim().toLowerCase()))
   .sort((a,b)=>Number(!!b.isPinned)-Number(!!a.isPinned))
   .forEach(c=>{
-   const row=document.createElement('div');row.className='hist-item'+(c._id===active?' active':'');
+   const row=document.createElement('div');row.className='hist-item'+(c._id===active?' active':'')+(c.isAdvisor?' advisor-history-item':'');
    const open=document.createElement('button');open.type='button';open.className='hist-open';
-   open.innerHTML=(c.isPinned?'<svg class="pin-mark i"><use href="#pin"/></svg>':'')+'<span>'+esc(c.title||'گفتگوی جدید')+'</span>';
-   open.title=c.title||'گفتگوی جدید';open.onclick=()=>loadChat(c._id);
+   open.innerHTML=(c.isPinned?'<svg class="pin-mark i"><use href="#pin"/></svg>':'')+'<span>'+esc(c.isAdvisor?'مشاور تحصیلی من':(c.title||'گفتگوی جدید'))+'</span>';
+   open.title=c.isAdvisor?'مشاور تحصیلی من':(c.title||'گفتگوی جدید');open.onclick=()=>loadChat(c._id);
+   if(c.isAdvisor){row.append(open);$('hist').appendChild(row);return;}
    const trigger=document.createElement('button');trigger.type='button';trigger.className='hist-menu-trigger';trigger.setAttribute('aria-label','گزینه‌های گفتگو');trigger.setAttribute('aria-expanded','false');
    trigger.innerHTML='<svg class="i"><use href="#more"/></svg>';trigger.onclick=e=>toggleChatMenu(e,c._id);
    const menu=document.createElement('div');menu.className='hist-actions';menu.id='chat-menu-'+c._id;
