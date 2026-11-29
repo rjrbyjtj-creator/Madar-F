@@ -1841,7 +1841,7 @@ function openAdvisorDatePicker(button){
  const min=Math.max(1300,current.year-8),max=current.year+3;
  year.innerHTML=Array.from({length:max-min+1},(_,i)=>{const y=min+i;return '<option value="'+y+'">'+y+'</option>'}).join('');
  month.innerHTML=advisorJalaliMonths.map((m,i)=>'<option value="'+(i+1)+'">'+m+'</option>').join('');
- year.value=current.year;month.value=current.month;day.value=current.day;refreshAdvisorDateDays();
+ year.value=current.year;month.value=current.month;refreshAdvisorDateDays();day.value=String(current.day);
  $('advisorDateModal').classList.add('show');$('advisorDateModal').setAttribute('aria-hidden','false');
 }
 function refreshAdvisorDateDays(){
