@@ -541,6 +541,20 @@ body.exam-preview-fullscreen #examPreviewResize{display:none}
 #sb.send.on:hover{background:transparent!important;box-shadow:none!important;transform:none}
 #sb.send:active{transform:scale(.94)}
 #sb.send svg{width:20px;height:20px}
+ 
+.advisor-record-launch{display:none;margin:0 0 10px auto;border:1px solid var(--line,#d9dee8);background:var(--surface,#fff);color:var(--text,#202633);border-radius:10px;padding:8px 13px;font:inherit;font-size:13px;cursor:pointer}
+.advisor-record-launch:not([hidden]){display:block}
+.advisor-record-panel{margin:0 0 12px;padding:14px;border:1px solid var(--line,#d9dee8);border-radius:14px;background:var(--surface,#fff);color:var(--text,#202633);max-height:42vh;overflow:auto}
+.advisor-record-panel[hidden]{display:none}
+.advisor-record-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.advisor-record-head button{border:0;background:transparent;font-size:22px;cursor:pointer;color:inherit}
+.advisor-record-panel label{display:block;font-size:12px;margin:8px 0 5px;color:var(--muted,#687386)}
+.advisor-record-panel input,.advisor-record-panel select,.advisor-record-panel textarea{width:100%;min-height:38px;border:1px solid var(--line,#d9dee8);border-radius:8px;background:var(--input-bg,#fff);color:inherit;padding:8px 10px;font:inherit;font-size:13px;box-sizing:border-box}
+.advisor-record-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 10px}
+.advisor-record-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:12px}
+.advisor-record-actions button{border:1px solid var(--line,#d9dee8);border-radius:8px;padding:8px 13px;background:transparent;color:inherit;font:inherit;cursor:pointer}
+.advisor-record-actions .save{background:var(--primary,#234b91);color:#fff;border-color:transparent}
+@media(max-width:600px){.advisor-record-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -630,7 +644,19 @@ body.exam-preview-fullscreen #examPreviewResize{display:none}
     </div></div>
     <div id="chat" class="col"></div>
   </div>
-  <div id="dock"><div class="col"><div id="slotD"></div><div id="voiceStatusBar" aria-live="polite"></div><small>روبو ممکن است اشتباه کند؛ نکات کلیدی را با دبیر خود نیز بررسی کنید.</small></div></div>
+  <div id="dock"><div class="col">
+    <div id="advisorRecordPanel" class="advisor-record-panel" hidden>
+      <div class="advisor-record-head"><b>ثبت گزارش برای مشاور</b><button type="button" onclick="closeAdvisorRecordForm()" aria-label="بستن">×</button></div>
+      <label for="advisorRecordType">نوع گزارش</label>
+      <select id="advisorRecordType" onchange="renderAdvisorRecordFields(this.value)">
+        <option value="video">ویدئوی آموزشی ماز</option><option value="task">تکلیف و فعالیت</option>
+        <option value="grade">نمره امتحان</option><option value="mock">آزمون آزمایشی و تراز</option>
+      </select>
+      <div id="advisorRecordFields"></div>
+      <div class="advisor-record-actions"><button type="button" onclick="closeAdvisorRecordForm()">انصراف</button><button type="button" class="save" id="advisorRecordSave" onclick="submitAdvisorRecord()">ثبت در حافظه روبو</button></div>
+    </div>
+    <button id="advisorRecordButton" class="advisor-record-launch" type="button" hidden onclick="openAdvisorRecordForm()">＋ ثبت گزارش تحصیلی</button>
+    <div id="slotD"></div><div id="voiceStatusBar" aria-live="polite"></div><small>روبو ممکن است اشتباه کند؛ نکات کلیدی را با دبیر خود نیز بررسی کنید.</small></div></div>
 </main>
 
 <aside id="examPreview" aria-label="پیش‌نمایش PDF آزمون">
@@ -1685,11 +1711,61 @@ function resetChat(){
  if(liveCallActive)stopLiveCall();
  clearAtt();
  $('box').classList.remove('compact');
- active=null;conversationId=null;conversation=[];pendingPlanProposal=null;pendingPlanDeletionProposal=null;renderHist($('q').value);
+ active=null;conversationId=null;$("advisorRecordButton").hidden=true;closeAdvisorRecordForm();conversation=[];pendingPlanProposal=null;pendingPlanDeletionProposal=null;renderHist($('q').value);
  $('chat').innerHTML='';$('chat').style.display='none';$('dock').style.display='none';
  $('welcome').style.display='';$('slotW').appendChild($('box'));$('ttl').textContent='روبو';
  if(innerWidth<900)document.body.classList.remove('m-open');
  $('inp').focus();
+}
+function advisorField(label,name,type='text',required=true,placeholder=''){
+ return '<label>'+label+'</label><input name="'+name+'" type="'+type+'" '+(required?'required':'')+' '+(placeholder?'placeholder="'+placeholder+'"':'')+'>';
+}
+function renderAdvisorRecordFields(type){
+ const dateField=advisorField('تاریخ ثبت','date','date',true);
+ let fields='';
+ if(type==='video'){
+  fields='<div class="advisor-record-grid">'+advisorField('درس','subject')+advisorField('عنوان ویدئو','title')+advisorField('مبحث','topic','text',false)+advisorField('مدت کل (دقیقه)','totalMinutes','number')+advisorField('مدت مشاهده‌شده (دقیقه)','watchedMinutes','number')+dateField+'</div><label>وضعیت مشاهده</label><select name="status"><option value="in_progress">در حال مشاهده</option><option value="completed">کامل مشاهده شد</option></select>';
+ }else if(type==='task'){
+  fields='<div class="advisor-record-grid">'+advisorField('درس','subject')+advisorField('عنوان تکلیف','title')+advisorField('مهلت انجام','dueDate','date',false)+dateField+'</div><label>وضعیت</label><select name="status"><option value="pending">انجام‌نشده</option><option value="in_progress">در حال انجام</option><option value="completed">انجام‌شده</option></select>';
+ }else if(type==='grade'){
+  fields='<div class="advisor-record-grid">'+advisorField('درس','subject')+advisorField('نمره کسب‌شده','score','number')+advisorField('نمره کل','outOf','number')+dateField+'</div><label>منبع نمره</label><select name="provider"><option value="school">مدرسه</option><option value="maz">ماز</option><option value="ghalamchi">قلم‌چی</option></select>';
+ }else{
+  fields='<div class="advisor-record-grid">'+advisorField('عنوان آزمون','title')+advisorField('تراز کل','totalScore','number',false)+advisorField('تراز ناحیه','regionScore','number',false)+dateField+'</div><label>برگزارکننده</label><select name="provider"><option value="maz">ماز</option><option value="ghalamchi">قلم‌چی</option><option value="other">سایر</option></select>';
+ }
+ fields+='<label>یادداشت (اختیاری)</label><textarea name="note" rows="2" maxlength="1000" placeholder="مثلاً بخش‌هایی که دشوار بود یا نکته‌ای که باید پیگیری شود"></textarea>';
+ $('advisorRecordFields').innerHTML=fields;
+ const dateInput=$('advisorRecordFields').querySelector('[name="date"]');
+ if(dateInput)dateInput.value=new Date().toISOString().slice(0,10);
+}
+function openAdvisorRecordForm(){
+ if(!active||!chats.some(item=>item._id===active&&item.isAdvisor)){toast('ابتدا گفتگوی مشاور تحصیلی را باز کن.');return}
+ $('advisorRecordPanel').hidden=false;
+ renderAdvisorRecordFields($('advisorRecordType').value);
+ scrollDown();
+}
+function closeAdvisorRecordForm(){$('advisorRecordPanel').hidden=true}
+async function submitAdvisorRecord(){
+ const panel=$('advisorRecordPanel'),type=$('advisorRecordType').value,save=$('advisorRecordSave');
+ const formValues={};panel.querySelectorAll('#advisorRecordFields [name]').forEach(input=>{formValues[input.name]=input.value});
+ const numeric=['totalMinutes','watchedMinutes','score','outOf','totalScore','regionScore'];
+ numeric.forEach(key=>{if(Object.prototype.hasOwnProperty.call(formValues,key))formValues[key]=formValues[key]===''?null:Number(formValues[key])});
+ const payload={type,...formValues};
+ if(type==='video')payload.provider='maz';
+ if(type==='video'&&(!Number.isFinite(payload.totalMinutes)||!Number.isFinite(payload.watchedMinutes))){toast('مدت کل و مدت مشاهده را وارد کن.');return}
+ if(type==='grade'&&(!Number.isFinite(payload.score)||!Number.isFinite(payload.outOf))){toast('نمره و نمره کل را وارد کن.');return}
+ if(type==='mock'){payload.totalScore=payload.totalScore??null;payload.regionScore=payload.regionScore??null}
+ save.disabled=true;save.textContent='در حال ثبت…';
+ try{
+  const response=await fetch(API_BASE_URL+'/ai/advisor/records',{method:'POST',headers:{'Content-Type':'application/json',...Auth.headers()},body:JSON.stringify(payload)});
+  const data=await response.json().catch(()=>({}));
+  if(!response.ok||!data.ok)throw new Error(data.message||'ثبت گزارش ناموفق بود.');
+  closeAdvisorRecordForm();
+  const labels={video:'گزارش ویدئوی ماز',task:'گزارش تکلیف',grade:'نمره امتحان',mock:'نتیجه آزمون آزمایشی'};
+  $('inp').value=labels[type]+' در حافظه پایدار من ثبت شد. لطفاً این داده را در تحلیل روند تحصیلی و پیشنهادهای بعدی لحاظ کن.';
+  sync();send();
+  toast('گزارش در حافظه مشاور ثبت شد.');
+ }catch(error){toast(error.message||'ثبت گزارش انجام نشد.')}
+ finally{save.disabled=false;save.textContent='ثبت در حافظه روبو'}
 }
 async function openAdvisorChat(){
  if(chatBusy){toast('ابتدا پاسخ فعلی روبو را تمام کن.');return}
@@ -1723,7 +1799,7 @@ async function loadChat(id){
   const response=await fetch(`${API_BASE_URL}/ai/conversations/${encodeURIComponent(id)}`,{headers:Auth.headers()});
   const data=await response.json().catch(()=>({}));
   if(!response.ok)throw new Error(data.message||'بارگذاری گفتگو انجام نشد.');
-  const c=data.conversation;active=id;conversationId=id;conversation=(c.messages||[]).map(m=>({role:m.role,content:m.content}));
+  const c=data.conversation;active=id;conversationId=id;$("advisorRecordButton").hidden=!c.isAdvisor;conversation=(c.messages||[]).map(m=>({role:m.role,content:m.content}));
   renderHist($('q').value);layoutChat();$('chat').innerHTML='';$('ttl').textContent=c.title||'گفتگو';
   (c.messages||[]).forEach(m=>{if(m.role==='user')addUser(m.content,m.attachment);else addAI(m.content,false,null,null,m.examPaper,m.answerKeyPaper)});
   if(innerWidth<900)document.body.classList.remove('m-open');
