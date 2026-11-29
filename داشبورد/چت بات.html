@@ -542,19 +542,40 @@ body.exam-preview-fullscreen #examPreviewResize{display:none}
 #sb.send:active{transform:scale(.94)}
 #sb.send svg{width:20px;height:20px}
  
-.advisor-record-launch{display:none;margin:0 0 10px auto;border:1px solid var(--line,#d9dee8);background:var(--surface,#fff);color:var(--text,#202633);border-radius:10px;padding:8px 13px;font:inherit;font-size:13px;cursor:pointer}
+.advisor-record-launch{display:none;margin:0 0 8px auto;border:1px solid var(--ln);background:var(--sf);color:var(--tx);border-radius:8px;padding:7px 11px;font:inherit;font-size:12px;cursor:pointer;transition:.16s}
 .advisor-record-launch:not([hidden]){display:block}
-.advisor-record-panel{margin:0 0 12px;padding:14px;border:1px solid var(--line,#d9dee8);border-radius:14px;background:var(--surface,#fff);color:var(--text,#202633);max-height:42vh;overflow:auto}
+.advisor-record-launch:hover{border-color:var(--ac);background:var(--hv)}
+.advisor-record-panel{width:min(100%,680px);margin:0 auto 9px;padding:12px 14px;border:1px solid var(--ln);border-radius:12px;background:var(--sf);color:var(--tx);box-sizing:border-box;box-shadow:var(--sh)}
 .advisor-record-panel[hidden]{display:none}
-.advisor-record-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
-.advisor-record-head button{border:0;background:transparent;font-size:22px;cursor:pointer;color:inherit}
-.advisor-record-panel label{display:block;font-size:12px;margin:8px 0 5px;color:var(--muted,#687386)}
-.advisor-record-panel input,.advisor-record-panel select,.advisor-record-panel textarea{width:100%;min-height:38px;border:1px solid var(--line,#d9dee8);border-radius:8px;background:var(--input-bg,#fff);color:inherit;padding:8px 10px;font:inherit;font-size:13px;box-sizing:border-box}
-.advisor-record-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 10px}
-.advisor-record-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:12px}
-.advisor-record-actions button{border:1px solid var(--line,#d9dee8);border-radius:8px;padding:8px 13px;background:transparent;color:inherit;font:inherit;cursor:pointer}
-.advisor-record-actions .save{background:var(--primary,#234b91);color:#fff;border-color:transparent}
-@media(max-width:600px){.advisor-record-grid{grid-template-columns:1fr}}
+.advisor-record-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:9px}
+.advisor-record-head b{font-size:13px;font-weight:700}
+.advisor-record-head button{width:27px;height:27px;border:0;border-radius:7px;background:transparent;font-size:20px;cursor:pointer;color:var(--mu)}
+.advisor-record-head button:hover{background:var(--hv);color:var(--tx)}
+.advisor-record-progress{display:flex;align-items:center;gap:8px;margin:0 0 10px;color:var(--mu);font-size:10px}
+.advisor-record-progress:before{content:"";height:3px;flex:1;border-radius:4px;background:var(--ln)}
+.advisor-record-progress[data-step="2"]:before{background:linear-gradient(to left,var(--ac) 50%,var(--ln) 50%)}
+.advisor-record-question{font-size:12px;font-weight:650;margin:0 0 9px}
+.advisor-record-choices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.advisor-record-choice{min-width:0;min-height:52px;text-align:right;padding:8px 9px;border:1px solid var(--ln);border-radius:9px;background:var(--sb);color:var(--tx);font:inherit;cursor:pointer;transition:border-color .15s,background .15s}
+.advisor-record-choice b{display:block;font-size:11px;font-weight:650;line-height:1.7}
+.advisor-record-choice small{display:block;color:var(--mu);font-size:9px;line-height:1.6}
+.advisor-record-choice:hover{border-color:var(--ac)}
+.advisor-record-choice.active{border-color:var(--ac);background:var(--hv);box-shadow:inset 0 0 0 1px var(--ac)}
+.advisor-record-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 10px}
+.advisor-record-field{min-width:0}
+.advisor-record-panel label{display:block;font-size:10px;margin:0 0 4px;color:var(--mu)}
+.advisor-record-panel input,.advisor-record-panel select,.advisor-record-panel textarea{display:block;width:100%;height:32px;min-height:32px;border:1px solid var(--ln);border-radius:7px;background:var(--sb);color:var(--tx);padding:5px 8px;font:inherit;font-size:11px;line-height:1.4;box-sizing:border-box;color-scheme:light dark;outline:none}
+.advisor-record-panel textarea{height:34px;min-height:34px;resize:none}
+.advisor-record-panel input:focus,.advisor-record-panel select:focus,.advisor-record-panel textarea:focus{border-color:var(--ac);box-shadow:0 0 0 2px color-mix(in srgb,var(--ac) 15%,transparent)}
+.advisor-record-field.full{grid-column:1/-1}
+.advisor-record-actions{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px}
+.advisor-record-actions .right{display:flex;gap:7px;margin-right:auto}
+.advisor-record-actions button{min-height:30px;border:1px solid var(--ln);border-radius:7px;padding:5px 11px;background:var(--sb);color:var(--tx);font:inherit;font-size:11px;cursor:pointer}
+.advisor-record-actions button:hover{border-color:var(--ac)}
+.advisor-record-actions .save,.advisor-record-actions .next{background:var(--pr);color:#fff;border-color:var(--pr)}
+.advisor-record-actions button:disabled{opacity:.55;cursor:wait}
+@media(max-width:650px){.advisor-record-choices{grid-template-columns:repeat(2,minmax(0,1fr))}.advisor-record-panel{padding:10px}.advisor-record-choice{min-height:48px}}
+@media(max-width:390px){.advisor-record-fields{grid-template-columns:1fr}.advisor-record-field.full{grid-column:auto}.advisor-record-choice{padding:7px}}
 </style>
 </head>
 <body>
@@ -646,14 +667,29 @@ body.exam-preview-fullscreen #examPreviewResize{display:none}
   </div>
   <div id="dock"><div class="col">
     <div id="advisorRecordPanel" class="advisor-record-panel" hidden>
-      <div class="advisor-record-head"><b>ثبت گزارش برای مشاور</b><button type="button" onclick="closeAdvisorRecordForm()" aria-label="بستن">×</button></div>
-      <label for="advisorRecordType">نوع گزارش</label>
-      <select id="advisorRecordType" onchange="renderAdvisorRecordFields(this.value)">
-        <option value="video">ویدئوی آموزشی ماز</option><option value="task">تکلیف و فعالیت</option>
-        <option value="grade">نمره امتحان</option><option value="mock">آزمون آزمایشی و تراز</option>
-      </select>
-      <div id="advisorRecordFields"></div>
-      <div class="advisor-record-actions"><button type="button" onclick="closeAdvisorRecordForm()">انصراف</button><button type="button" class="save" id="advisorRecordSave" onclick="submitAdvisorRecord()">ثبت در حافظه روبو</button></div>
+      <div class="advisor-record-head"><b>ثبت گزارش تحصیلی</b><button type="button" onclick="closeAdvisorRecordForm()" aria-label="بستن">×</button></div>
+      <div id="advisorRecordProgress" class="advisor-record-progress" data-step="1"><span>مرحله ۱ از ۲</span></div>
+      <div id="advisorRecordStepOne">
+        <p class="advisor-record-question">چه چیزی می‌خواهی ثبت کنی؟</p>
+        <div class="advisor-record-choices">
+          <button type="button" class="advisor-record-choice" data-type="video" onclick="selectAdvisorRecordType('video')"><b>ویدئوی آموزشی</b><small>گزارش مشاهده ماز</small></button>
+          <button type="button" class="advisor-record-choice" data-type="grade" onclick="selectAdvisorRecordType('grade')"><b>نمره امتحان</b><small>نمره مدرسه یا آزمون</small></button>
+          <button type="button" class="advisor-record-choice" data-type="mock" onclick="selectAdvisorRecordType('mock')"><b>تراز آزمون</b><small>ماز و آزمون آزمایشی</small></button>
+          <button type="button" class="advisor-record-choice" data-type="task" onclick="selectAdvisorRecordType('task')"><b>فعالیت و برنامه</b><small>تکلیف و کارهای انجام‌شده</small></button>
+        </div>
+      </div>
+      <div id="advisorRecordStepTwo" hidden>
+        <p id="advisorRecordStepTitle" class="advisor-record-question">جزئیات گزارش</p>
+        <div id="advisorRecordFields" class="advisor-record-fields"></div>
+      </div>
+      <div class="advisor-record-actions">
+        <button type="button" onclick="closeAdvisorRecordForm()">انصراف</button>
+        <div class="right">
+          <button type="button" id="advisorRecordBack" onclick="backAdvisorRecordStep()" hidden>بازگشت</button>
+          <button type="button" class="next" id="advisorRecordNext" onclick="nextAdvisorRecordStep()">ادامه</button>
+          <button type="button" class="save" id="advisorRecordSave" onclick="submitAdvisorRecord()" hidden>ثبت گزارش</button>
+        </div>
+      </div>
     </div>
     <button id="advisorRecordButton" class="advisor-record-launch" type="button" hidden onclick="openAdvisorRecordForm()">＋ ثبت گزارش تحصیلی</button>
     <div id="slotD"></div><div id="voiceStatusBar" aria-live="polite"></div><small>روبو ممکن است اشتباه کند؛ نکات کلیدی را با دبیر خود نیز بررسی کنید.</small></div></div>
@@ -1717,42 +1753,86 @@ function resetChat(){
  if(innerWidth<900)document.body.classList.remove('m-open');
  $('inp').focus();
 }
-function advisorField(label,name,type='text',required=true,placeholder=''){
- return '<label>'+label+'</label><input name="'+name+'" type="'+type+'" '+(required?'required':'')+' '+(placeholder?'placeholder="'+placeholder+'"':'')+'>';
+let advisorRecordTypeValue='video';
+function advisorField(label,name,type='text',required=true,placeholder='',full=false){
+ const req=required?'required':'';
+ return '<div class="advisor-record-field'+(full?' full':'')+'"><label>'+label+'</label><input name="'+name+'" type="'+type+'" '+req+' '+(type==='number'?'step="any" min="0"':'')+' '+(placeholder?'placeholder="'+placeholder+'"':'')+'></div>';
+}
+function advisorSelectField(label,name,options,full=false){
+ return '<div class="advisor-record-field'+(full?' full':'')+'"><label>'+label+'</label><select name="'+name+'">'+options.map(([value,text])=>'<option value="'+value+'">'+text+'</option>').join('')+'</select></div>';
+}
+function selectAdvisorRecordType(type){
+ advisorRecordTypeValue=type;
+ document.querySelectorAll('.advisor-record-choice').forEach(button=>button.classList.toggle('active',button.dataset.type===type));
 }
 function renderAdvisorRecordFields(type){
- const dateField=advisorField('تاریخ ثبت','date','date',true);
- let fields='';
+ const dateField=advisorField('تاریخ','date','date',true);
+ let fields='',title='';
  if(type==='video'){
-  fields='<div class="advisor-record-grid">'+advisorField('درس','subject')+advisorField('عنوان ویدئو','title')+advisorField('مبحث','topic','text',false)+advisorField('مدت کل (دقیقه)','totalMinutes','number')+advisorField('مدت مشاهده‌شده (دقیقه)','watchedMinutes','number')+dateField+'</div><label>وضعیت مشاهده</label><select name="status"><option value="in_progress">در حال مشاهده</option><option value="completed">کامل مشاهده شد</option></select>';
+  title='گزارش ویدئوی آموزشی ماز';
+  fields=advisorField('درس','subject')+advisorField('عنوان ویدئو','title')+advisorField('مبحث (اختیاری)','topic','text',false)+advisorField('مدت کل (دقیقه)','totalMinutes','number')+advisorField('مدت مشاهده (دقیقه)','watchedMinutes','number')+dateField+advisorSelectField('وضعیت مشاهده','status',[['in_progress','در حال مشاهده'],['completed','کامل مشاهده شد']]);
  }else if(type==='task'){
-  fields='<div class="advisor-record-grid">'+advisorField('درس','subject')+advisorField('عنوان تکلیف','title')+advisorField('مهلت انجام','dueDate','date',false)+dateField+'</div><label>وضعیت</label><select name="status"><option value="pending">انجام‌نشده</option><option value="in_progress">در حال انجام</option><option value="completed">انجام‌شده</option></select>';
+  title='ثبت فعالیت یا برنامه انجام‌شده';
+  fields=advisorField('درس یا موضوع','subject')+advisorField('عنوان فعالیت','title')+advisorField('تاریخ انجام / ثبت','date','date')+advisorField('مهلت انجام (اختیاری)','dueDate','date',false)+advisorSelectField('وضعیت','status',[['completed','انجام‌شده'],['in_progress','در حال انجام'],['pending','انجام‌نشده']]);
  }else if(type==='grade'){
-  fields='<div class="advisor-record-grid">'+advisorField('درس','subject')+advisorField('نمره کسب‌شده','score','number')+advisorField('نمره کل','outOf','number')+dateField+'</div><label>منبع نمره</label><select name="provider"><option value="school">مدرسه</option><option value="maz">ماز</option><option value="ghalamchi">قلم‌چی</option></select>';
+  title='ثبت نمره امتحان';
+  fields=advisorField('درس','subject')+advisorField('نمره کسب‌شده','score','number')+advisorField('نمره کل','outOf','number')+dateField+advisorSelectField('منبع نمره','provider',[['school','مدرسه'],['maz','ماز'],['ghalamchi','قلم‌چی']]);
  }else{
-  fields='<div class="advisor-record-grid">'+advisorField('عنوان آزمون','title')+advisorField('تراز کل','totalScore','number',false)+advisorField('تراز ناحیه','regionScore','number',false)+dateField+'</div><label>برگزارکننده</label><select name="provider"><option value="maz">ماز</option><option value="ghalamchi">قلم‌چی</option><option value="other">سایر</option></select>';
+  title='ثبت تراز آزمون آزمایشی';
+  fields=advisorField('عنوان آزمون','title')+advisorField('تراز کل (اختیاری)','totalScore','number',false)+advisorField('تراز ناحیه (اختیاری)','regionScore','number',false)+dateField+advisorSelectField('برگزارکننده','provider',[['maz','ماز'],['ghalamchi','قلم‌چی'],['other','سایر']]);
  }
- fields+='<label>یادداشت (اختیاری)</label><textarea name="note" rows="2" maxlength="1000" placeholder="مثلاً بخش‌هایی که دشوار بود یا نکته‌ای که باید پیگیری شود"></textarea>';
+ fields+='<div class="advisor-record-field full"><label>یادداشت (اختیاری)</label><textarea name="note" rows="1" maxlength="1000" placeholder="نکته‌ای برای پیگیری مشاور…"></textarea></div>';
  $('advisorRecordFields').innerHTML=fields;
  const dateInput=$('advisorRecordFields').querySelector('[name="date"]');
  if(dateInput)dateInput.value=new Date().toISOString().slice(0,10);
+ $('advisorRecordStepTitle').textContent=title;
 }
 function openAdvisorRecordForm(){
  if(!active||!chats.some(item=>item._id===active&&item.isAdvisor)){toast('ابتدا گفتگوی مشاور تحصیلی را باز کن.');return}
+ advisorRecordTypeValue='video';
  $('advisorRecordPanel').hidden=false;
- renderAdvisorRecordFields($('advisorRecordType').value);
- scrollDown();
+ $('advisorRecordStepOne').hidden=false;
+ $('advisorRecordStepTwo').hidden=true;
+ $('advisorRecordProgress').dataset.step='1';
+ $('advisorRecordProgress').querySelector('span').textContent='مرحله ۱ از ۲';
+ $('advisorRecordBack').hidden=true;
+ $('advisorRecordNext').hidden=false;
+ $('advisorRecordSave').hidden=true;
+ document.querySelectorAll('.advisor-record-choice').forEach(button=>button.classList.remove('active'));
+ selectAdvisorRecordType('video');
 }
 function closeAdvisorRecordForm(){$('advisorRecordPanel').hidden=true}
+function nextAdvisorRecordStep(){
+ if(!advisorRecordTypeValue){toast('ابتدا نوع گزارش را انتخاب کن.');return}
+ renderAdvisorRecordFields(advisorRecordTypeValue);
+ $('advisorRecordStepOne').hidden=true;
+ $('advisorRecordStepTwo').hidden=false;
+ $('advisorRecordProgress').dataset.step='2';
+ $('advisorRecordProgress').querySelector('span').textContent='مرحله ۲ از ۲';
+ $('advisorRecordBack').hidden=false;
+ $('advisorRecordNext').hidden=true;
+ $('advisorRecordSave').hidden=false;
+}
+function backAdvisorRecordStep(){
+ $('advisorRecordStepTwo').hidden=true;
+ $('advisorRecordStepOne').hidden=false;
+ $('advisorRecordProgress').dataset.step='1';
+ $('advisorRecordProgress').querySelector('span').textContent='مرحله ۱ از ۲';
+ $('advisorRecordBack').hidden=true;
+ $('advisorRecordNext').hidden=false;
+ $('advisorRecordSave').hidden=true;
+}
 async function submitAdvisorRecord(){
- const panel=$('advisorRecordPanel'),type=$('advisorRecordType').value,save=$('advisorRecordSave');
+ const panel=$('advisorRecordPanel'),type=advisorRecordTypeValue,save=$('advisorRecordSave');
  const formValues={};panel.querySelectorAll('#advisorRecordFields [name]').forEach(input=>{formValues[input.name]=input.value});
  const numeric=['totalMinutes','watchedMinutes','score','outOf','totalScore','regionScore'];
  numeric.forEach(key=>{if(Object.prototype.hasOwnProperty.call(formValues,key))formValues[key]=formValues[key]===''?null:Number(formValues[key])});
  const payload={type,...formValues};
  if(type==='video')payload.provider='maz';
  if(type==='video'&&(!Number.isFinite(payload.totalMinutes)||!Number.isFinite(payload.watchedMinutes))){toast('مدت کل و مدت مشاهده را وارد کن.');return}
+ if(type==='video'&&payload.watchedMinutes>payload.totalMinutes){toast('مدت مشاهده نمی‌تواند بیشتر از مدت کل باشد.');return}
  if(type==='grade'&&(!Number.isFinite(payload.score)||!Number.isFinite(payload.outOf))){toast('نمره و نمره کل را وارد کن.');return}
+ if(type==='grade'&&payload.score>payload.outOf){toast('نمره کسب‌شده نمی‌تواند از نمره کل بیشتر باشد.');return}
  if(type==='mock'){payload.totalScore=payload.totalScore??null;payload.regionScore=payload.regionScore??null}
  save.disabled=true;save.textContent='در حال ثبت…';
  try{
@@ -1760,12 +1840,12 @@ async function submitAdvisorRecord(){
   const data=await response.json().catch(()=>({}));
   if(!response.ok||!data.ok)throw new Error(data.message||'ثبت گزارش ناموفق بود.');
   closeAdvisorRecordForm();
-  const labels={video:'گزارش ویدئوی ماز',task:'گزارش تکلیف',grade:'نمره امتحان',mock:'نتیجه آزمون آزمایشی'};
+  const labels={video:'گزارش ویدئوی ماز',task:'گزارش فعالیت تحصیلی',grade:'نمره امتحان',mock:'تراز آزمون آزمایشی'};
   $('inp').value=labels[type]+' در حافظه پایدار من ثبت شد. لطفاً این داده را در تحلیل روند تحصیلی و پیشنهادهای بعدی لحاظ کن.';
   sync();send();
   toast('گزارش در حافظه مشاور ثبت شد.');
  }catch(error){toast(error.message||'ثبت گزارش انجام نشد.')}
- finally{save.disabled=false;save.textContent='ثبت در حافظه روبو'}
+ finally{save.disabled=false;save.textContent='ثبت گزارش'}
 }
 async function openAdvisorChat(){
  if(chatBusy){toast('ابتدا پاسخ فعلی روبو را تمام کن.');return}
