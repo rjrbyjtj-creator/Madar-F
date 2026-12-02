@@ -65,6 +65,11 @@ body.closed #sidebar{width:0;border-left-color:transparent}
 
 /* Main */
 main{flex:1;display:flex;flex-direction:column;min-width:0;height:100%}
+#testRoomView{display:none;flex:1;min-height:0;overflow:hidden;background:var(--bg)}
+#testRoomFrame{display:block;width:100%;height:100%;min-height:0;border:0;background:var(--bg)}
+body.test-room-open #scroll,body.test-room-open #dock,body.test-room-open #screenSharePreview,body.test-room-open #examPreview{display:none!important}
+body.test-room-open #testRoomView{display:flex}
+.nav button.test-room-nav.active{background:var(--hv);font-weight:600;border-right:2px solid var(--ac)}
 header{height:56px;display:flex;align-items:center;gap:4px;padding:0 14px;flex-shrink:0}
 header .t{margin-right:8px;font-size:13px;color:var(--mu)}
 #openBtn,#newTop{display:none}
@@ -658,6 +663,7 @@ body.exam-preview-fullscreen #examPreviewResize{display:none}
   <nav class="nav">
     <button class="primary" onclick="resetChat()"><span class="pi"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="28" height="28" fill="none" stroke="currentColor" stroke-width="0.77" stroke-linecap="round" stroke-linejoin="round"><path d="M7.33 1.34H6C2.67 1.34 1.33 2.67 1.33 6v4c0 3.33 1.34 4.67 4.67 4.67h4c3.33 0 4.67-1.34 4.67-4.67V8.67"/><path d="M10.69 2.01 5.44 7.26c-.2.2-.4.6-.44.89l-.29 2c-.1.73.4 1.23 1.14 1.13l2-.28c.28-.04.67-.24.88-.44l5.25-5.26c.9-.9 1.34-1.95 0-3.29-1.33-1.33-2.38-.9-3.28 0Z"/><path d="M9.94 2.77c.45 1.59 1.7 2.84 3.3 3.29"/></svg></span>گفتگوی جدید</button>
     <button class="advisor-nav" onclick="openAdvisorChat()"><svg class="i"><use href="#us"/></svg>مشاور تحصیلی من</button>
+    <button class="test-room-nav" type="button" onclick="openTestRoom()"><svg class="i"><use href="#cl"/></svg>اتاق تست</button>
     <button onclick="quick('plan')"><svg class="i"><use href="#cl"/></svg>برنامه‌ریزی درسی</button>
     <button onclick="quick('exam')"><svg class="i"><use href="#ck"/></svg>آمادگی آزمون</button>
     <button onclick="quick('quad')"><svg class="i"><use href="#dc"/></svg>حل تمرین</button>
@@ -689,6 +695,7 @@ body.exam-preview-fullscreen #examPreviewResize{display:none}
     <video id="screenShareVideo" autoplay muted playsinline></video>
     <div class="screen-share-info"><b>اشتراک‌گذاری صفحه فعاله</b><small>تصویر صفحه همراه پیام‌ها برای روبو ارسال می‌شود.</small></div>
   </div>
+  <div id="testRoomView" aria-label="اتاق تست"><iframe id="testRoomFrame" src="./2.html?embedded=1" title="اتاق تست و پاسخ‌نامه" loading="lazy"></iframe></div>
   <div id="scroll">
     <div id="welcome" class="col"><div class="wrap">
       <div class="mark"><!-- ▼▼ جای لوگوی ۲ (صفحهٔ خوش‌آمدگویی): خط پایین را از حالت کامنت دربیاور و آدرس عکس را بنویس ▼▼ -->
@@ -1789,9 +1796,10 @@ async function send(text){
   }
  }finally{clearTimeout(timeoutId);clearInterval(thinkingTimer);d.remove();chatBusy=false;activeChatController=null;userRequestedStop=false;setSendButtonBusy(false);sync()}
 }
-function quick(k){send(Q[k])}
+function quick(k){showChatWorkspace();send(Q[k])}
 updateModelMenu();
 function resetChat(){
+ showChatWorkspace();
  if(liveCallActive)stopLiveCall();
  clearAtt();
  $('box').classList.remove('compact');
@@ -1976,7 +1984,19 @@ async function submitAdvisorRecord(){
  }catch(error){toast(error.message||'ثبت گزارش انجام نشد.')}
  finally{save.disabled=false;save.textContent='ثبت گزارش'}
 }
+function showChatWorkspace(){
+ document.body.classList.remove("test-room-open");
+ const button=document.querySelector(".test-room-nav");if(button)button.classList.remove("active");
+}
+function openTestRoom(){
+ if(liveCallActive)stopLiveCall();
+ document.body.classList.add("test-room-open");
+ const button=document.querySelector(".test-room-nav");if(button)button.classList.add("active");
+ $("ttl").textContent="اتاق تست";
+ if(innerWidth<900)document.body.classList.remove("m-open");
+}
 async function openAdvisorChat(){
+ showChatWorkspace();
  if(chatBusy){toast('ابتدا پاسخ فعلی روبو را تمام کن.');return}
  try{
   const response=await fetch(API_BASE_URL+'/ai/advisor/conversation',{headers:Auth.headers(),cache:'no-store'});
@@ -2001,6 +2021,7 @@ async function loadConversations(){
  }catch(error){console.warn('Conversation history could not be loaded.')}
 }
 async function loadChat(id){
+ showChatWorkspace();
  if(liveCallActive)stopLiveCall();
  clearAtt();
  if(chatBusy)return;
