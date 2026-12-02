@@ -166,6 +166,34 @@ svg.i{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.9;stro
  .pdf-action{height:32px;min-width:32px}
 }
 
+
+/* Detached page header and inset PDF title bar */
+.top{
+  top:calc(env(safe-area-inset-top,0px) + 10px);
+  width:calc(100% - 28px);
+  margin:10px 14px 0;
+  border:1px solid var(--border);
+  border-radius:12px;
+  box-shadow:0 8px 24px var(--sh);
+  overflow:hidden;
+}
+.in{padding:10px 16px}
+.pdf-bar{
+  margin:8px 8px 0;
+  width:auto;
+  border:1px solid var(--border);
+  border-radius:9px;
+  background:var(--hdr);
+  box-shadow:0 2px 8px var(--sh);
+}
+.pdf-window.minimized .pdf-bar{margin:8px 8px 0}
+@media(max-width:700px){
+  .top{width:calc(100% - 16px);margin:8px 8px 0;top:calc(env(safe-area-inset-top,0px) + 8px)}
+  .in{padding:9px 11px}
+  .pdf-bar{margin:7px 7px 0;border-radius:9px}
+  .pdf-window.minimized .pdf-bar{margin:7px 7px 0}
+}
+
 </style>
 </head>
 <body>
