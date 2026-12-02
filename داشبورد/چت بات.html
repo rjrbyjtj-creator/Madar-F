@@ -65,11 +65,7 @@ body.closed #sidebar{width:0;border-left-color:transparent}
 
 /* Main */
 main{flex:1;display:flex;flex-direction:column;min-width:0;height:100%}
-#testRoomView{display:none;flex:1;min-height:0;overflow:hidden;background:var(--bg)}
-#testRoomFrame{display:block;width:100%;height:100%;min-height:0;border:0;background:var(--bg)}
-body.test-room-open #scroll,body.test-room-open #dock,body.test-room-open #screenSharePreview,body.test-room-open #examPreview{display:none!important}
-body.test-room-open #testRoomView{display:flex}
-.nav button.test-room-nav.active{background:var(--hv);font-weight:600;border-right:2px solid var(--ac)}
+
 header{height:56px;display:flex;align-items:center;gap:4px;padding:0 14px;flex-shrink:0}
 header .t{margin-right:8px;font-size:13px;color:var(--mu)}
 #openBtn,#newTop{display:none}
@@ -695,7 +691,6 @@ body.exam-preview-fullscreen #examPreviewResize{display:none}
     <video id="screenShareVideo" autoplay muted playsinline></video>
     <div class="screen-share-info"><b>اشتراک‌گذاری صفحه فعاله</b><small>تصویر صفحه همراه پیام‌ها برای روبو ارسال می‌شود.</small></div>
   </div>
-  <div id="testRoomView" aria-label="اتاق تست"><iframe id="testRoomFrame" src="./2.html?embedded=1" title="اتاق تست و پاسخ‌نامه" loading="lazy"></iframe></div>
   <div id="scroll">
     <div id="welcome" class="col"><div class="wrap">
       <div class="mark"><!-- ▼▼ جای لوگوی ۲ (صفحهٔ خوش‌آمدگویی): خط پایین را از حالت کامنت دربیاور و آدرس عکس را بنویس ▼▼ -->
@@ -1984,17 +1979,9 @@ async function submitAdvisorRecord(){
  }catch(error){toast(error.message||'ثبت گزارش انجام نشد.')}
  finally{save.disabled=false;save.textContent='ثبت گزارش'}
 }
-function showChatWorkspace(){
- document.body.classList.remove("test-room-open");
- const button=document.querySelector(".test-room-nav");if(button)button.classList.remove("active");
- $("ttl").textContent="روبو";
-}
 function openTestRoom(){
  if(liveCallActive)stopLiveCall();
- document.body.classList.add("test-room-open");
- const button=document.querySelector(".test-room-nav");if(button)button.classList.add("active");
- $("ttl").textContent="اتاق تست";
- if(innerWidth<900)document.body.classList.remove("m-open");
+ window.location.href="./2.html";
 }
 async function openAdvisorChat(){
  showChatWorkspace();
