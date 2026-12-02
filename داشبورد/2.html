@@ -74,23 +74,42 @@ svg.i{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.9;stro
 /* Floating PDF workspace */
 .pdf-launcher{position:fixed;right:18px;bottom:18px;z-index:70;height:42px;padding:0 15px;border:1px solid var(--border);border-radius:8px;background:var(--panel);color:var(--text);font:inherit;font-weight:700;box-shadow:0 8px 28px var(--sh);cursor:pointer;display:flex;align-items:center;gap:8px}
 .pdf-launcher:hover{border-color:var(--acc)}
-.pdf-window{position:fixed;z-index:80;top:86px;right:24px;width:min(780px,calc(100vw - 32px));height:min(620px,calc(100vh - 112px));min-width:300px;min-height:220px;display:none;flex-direction:column;resize:both;overflow:hidden;background:var(--panel);border:1px solid var(--border);border-radius:10px;box-shadow:0 18px 55px rgba(0,0,0,.34)}
+.pdf-window{position:fixed;z-index:80;top:86px;right:24px;width:min(780px,calc(100vw - 32px));height:min(620px,calc(100vh - 112px));min-width:320px;min-height:240px;display:none;flex-direction:column;overflow:visible;background:var(--panel);border:1px solid color-mix(in srgb,var(--muted) 32%,var(--border));border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,.32),0 2px 8px rgba(0,0,0,.12);isolation:isolate}
 .pdf-window.open{display:flex}
-.pdf-window.maximized{top:12px!important;right:12px!important;width:calc(100vw - 24px)!important;height:calc(100vh - 24px)!important;resize:none}
-.pdf-bar{height:46px;min-height:46px;display:flex;align-items:center;gap:8px;padding:0 10px;background:var(--hdr);border-bottom:1px solid var(--border);cursor:move;user-select:none;touch-action:none}
-.pdf-title{font-weight:700;font-size:13px;margin-inline-end:auto}
-.pdf-file-name{max-width:28%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted);font-size:11px}
-.pdf-action{height:29px;min-width:30px;padding:0 8px;border:1px solid var(--border);border-radius:6px;background:transparent;color:var(--text);font:inherit;font-size:11px;cursor:pointer}
-.pdf-action:hover{border-color:var(--acc);color:var(--acc)}
-.pdf-view{flex:1;min-height:0;background:var(--field)}
+.pdf-window.maximized{top:12px!important;right:12px!important;left:12px!important;width:auto!important;height:calc(100vh - 24px)!important;min-width:0;min-height:0}
+.pdf-bar{height:54px;min-height:54px;display:flex;align-items:center;gap:8px;padding:0 12px;background:var(--hdr);border-bottom:1px solid var(--border);border-radius:11px 11px 0 0;cursor:grab;user-select:none;touch-action:none}
+.pdf-bar:active{cursor:grabbing}
+.pdf-title-wrap{display:flex;align-items:center;gap:9px;min-width:118px}
+.pdf-title-icon{width:30px;height:30px;display:grid;place-items:center;border:1px solid color-mix(in srgb,var(--acc) 38%,var(--border));border-radius:8px;color:var(--acc);background:color-mix(in srgb,var(--acc) 9%,transparent)}
+.pdf-title-icon .i{width:17px;height:17px}
+.pdf-title{font-weight:800;font-size:12.5px;white-space:nowrap}
+.pdf-file-name{max-width:18%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted);font-size:10.5px}
+.pdf-action{height:32px;min-width:32px;padding:0 9px;border:1px solid var(--border);border-radius:7px;background:var(--field);color:var(--muted);font:inherit;font-size:11px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:5px;transition:background .18s,border-color .18s,color .18s,transform .18s}
+.pdf-action:hover{border-color:var(--acc);color:var(--acc);background:color-mix(in srgb,var(--acc) 8%,var(--field))}
+.pdf-action:active{transform:scale(.96)}
+.pdf-action .i{width:15px;height:15px}
+.pdf-action.pdf-close{background:color-mix(in srgb,var(--bad) 9%,var(--field));color:var(--bad);border-color:color-mix(in srgb,var(--bad) 30%,var(--border))}
+.pdf-action.pdf-close:hover{background:color-mix(in srgb,var(--bad) 18%,var(--field));border-color:var(--bad)}
+.pdf-view{flex:1;min-height:0;overflow:hidden;background:var(--field);border-radius:0 0 11px 11px}
 .pdf-view iframe{display:block;width:100%;height:100%;border:0;background:#fff}
-.pdf-empty{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:var(--muted);text-align:center;padding:20px}
+.pdf-empty{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:11px;color:var(--muted);text-align:center;padding:20px}
 .pdf-empty strong{color:var(--text);font-size:14px}
 .pdf-empty button{height:36px;padding:0 14px;border:1px solid var(--border);border-radius:7px;background:var(--panel);color:var(--text);font:inherit;cursor:pointer}
-.pdf-empty button:hover{border-color:var(--acc)}
-.pdf-window.minimized{height:46px!important;min-height:46px!important;resize:none}
-.pdf-window.minimized .pdf-view{display:none}
-@media(max-width:600px){.pdf-window{right:8px;top:70px;width:calc(100vw - 16px);height:calc(100vh - 150px);min-width:0}.pdf-file-name{display:none}.pdf-launcher{right:12px;bottom:12px}}
+.pdf-empty button:hover{border-color:var(--acc);color:var(--acc)}
+.pdf-window.minimized{height:54px!important;min-height:54px!important}
+.pdf-window.minimized .pdf-view,.pdf-window.minimized .pdf-resize{display:none}
+.pdf-resize{position:absolute;z-index:5;touch-action:none}
+.pdf-resize.n,.pdf-resize.s{left:12px;right:12px;height:7px;cursor:ns-resize}
+.pdf-resize.n{top:-3px}.pdf-resize.s{bottom:-3px}
+.pdf-resize.e,.pdf-resize.w{top:12px;bottom:12px;width:7px;cursor:ew-resize}
+.pdf-resize.e{right:-3px}.pdf-resize.w{left:-3px}
+.pdf-resize.ne,.pdf-resize.nw,.pdf-resize.se,.pdf-resize.sw{width:14px;height:14px;z-index:6}
+.pdf-resize.ne{top:-4px;right:-4px;cursor:nesw-resize}
+.pdf-resize.nw{top:-4px;left:-4px;cursor:nwse-resize}
+.pdf-resize.se{bottom:-4px;right:-4px;cursor:nwse-resize}
+.pdf-resize.sw{bottom:-4px;left:-4px;cursor:nesw-resize}
+.pdf-window.maximized .pdf-resize{display:none}
+@media(max-width:600px){.pdf-window{right:8px;top:70px;width:calc(100vw - 16px);height:calc(100vh - 150px);min-width:0;min-height:200px}.pdf-file-name{display:none}.pdf-title-wrap{min-width:auto}.pdf-url-tools{order:2;flex-basis:100%;max-width:none}.pdf-bar{height:auto;min-height:54px;flex-wrap:wrap;padding:8px}.pdf-window.minimized .pdf-bar{height:54px;min-height:54px;flex-wrap:nowrap}.pdf-window.minimized .pdf-url-tools{display:none}}
 
 
 /* Header PDF control and URL loader */
@@ -137,17 +156,21 @@ svg.i{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.9;stro
 
 <section class="pdf-window" id="pdfWindow" aria-label="پنجره نمایش PDF">
   <div class="pdf-bar" id="pdfDragBar">
-    <span class="pdf-title">نمایشگر PDF</span>
+    <div class="pdf-title-wrap"><span class="pdf-title-icon"><svg class="i" viewBox="0 0 24 24"><path d="M7 3.5h7l4 4V20a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 6 20V5A1.5 1.5 0 0 1 7.5 3.5Z"/><path d="M14 4v4h4M8.5 14h7M8.5 17h4"/></svg></span><span class="pdf-title">نمایشگر PDF</span></div>
     <span class="pdf-file-name" id="pdfFileName">فایلی انتخاب نشده</span>
     <div class="pdf-url-tools"><input id="pdfUrl" type="url" inputmode="url" placeholder="لینک مستقیم فایل PDF را وارد کن" aria-label="لینک PDF"><button class="pdf-action pdf-open-url" id="pdfOpenUrl" type="button" title="باز کردن لینک PDF"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg><span>باز کردن</span></button></div>
     <button class="pdf-action pdf-icon-action" id="pdfChoose" type="button" title="انتخاب فایل از دستگاه" aria-label="انتخاب فایل"><svg class="i" viewBox="0 0 24 24"><path d="M12 15V3m-4 4 4-4 4 4M4 14v5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/></svg></button>
     <button class="pdf-action pdf-icon-action" id="pdfMin" type="button" aria-label="کوچک کردن پنجره" title="کوچک کردن"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
     <button class="pdf-action pdf-icon-action" id="pdfMax" type="button" aria-label="بزرگ‌نمایی پنجره" title="بزرگ‌نمایی"><svg class="i" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/></svg></button>
-    <button class="pdf-action pdf-icon-action" id="pdfClose" type="button" aria-label="بستن پنجره" title="بستن"><svg class="i" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+    <button class="pdf-action pdf-icon-action" id="pdfClose" class="pdf-action pdf-icon-action pdf-close" type="button" aria-label="بستن پنجره" title="بستن"><svg class="i" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
   </div>
   <div class="pdf-view" id="pdfView">
     <div class="pdf-empty"><svg class="i" style="width:34px;height:34px;color:var(--acc)" viewBox="0 0 24 24"><path d="M7 3.8h7l4 4V20a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 6 20V5.3A1.5 1.5 0 0 1 7.5 3.8Z"/><path d="M14 4v4h4M8.5 14h7M8.5 17h5"/></svg><strong>فایل PDF را باز کن</strong><span>لینک مستقیم PDF را در کادر بالا وارد کن یا از دستگاهت انتخاب کن.</span><button id="pdfChooseEmpty" type="button">انتخاب فایل از دستگاه</button></div>
   </div>
+  <span class="pdf-resize n" data-edge="n"></span><span class="pdf-resize s" data-edge="s"></span>
+  <span class="pdf-resize e" data-edge="e"></span><span class="pdf-resize w" data-edge="w"></span>
+  <span class="pdf-resize ne" data-edge="ne"></span><span class="pdf-resize nw" data-edge="nw"></span>
+  <span class="pdf-resize se" data-edge="se"></span><span class="pdf-resize sw" data-edge="sw"></span>
 </section>
 <input id="pdfInput" type="file" accept="application/pdf,.pdf" hidden>
 
@@ -229,7 +252,7 @@ $("themeBtn").addEventListener("click",()=>{
 /* Floating PDF viewer: local file, draggable and resizable */
 (()=>{
   const $=id=>document.getElementById(id),win=$("pdfWindow"),bar=$("pdfDragBar"),view=$("pdfView"),input=$("pdfInput");
-  let objectUrl=null,drag=null,restore=null;
+  let objectUrl=null,drag=null,resizeState=null,restore=null;
   const open=()=>{win.classList.add("open");win.classList.remove("minimized");};
   const choose=()=>input.click();
   $("pdfLauncher").addEventListener("click",()=>{open();if(!objectUrl && !$("pdfUrl").value.trim())$("pdfUrl").focus();});
@@ -250,12 +273,67 @@ $("themeBtn").addEventListener("click",()=>{
   $("pdfMin").addEventListener("click",()=>{win.classList.toggle("minimized");});
   $("pdfMax").addEventListener("click",()=>{
     if(!win.classList.contains("maximized")){
-      restore={top:win.style.top,right:win.style.right,width:win.style.width,height:win.style.height};
+      const r=win.getBoundingClientRect();
+      restore={left:r.left,top:r.top,width:r.width,height:r.height};
       win.classList.remove("minimized");win.classList.add("maximized");
+      $("pdfMax").title="بازگشت به اندازه قبلی";
     }else{
       win.classList.remove("maximized");
-      if(restore){Object.assign(win.style,restore);restore=null;}
+      if(restore){
+        win.style.left=restore.left+"px";win.style.top=restore.top+"px";
+        win.style.right="auto";win.style.width=restore.width+"px";win.style.height=restore.height+"px";
+        restore=null;
+      }
+      $("pdfMax").title="بزرگ‌نمایی";
     }
+  });
+  const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
+  bar.addEventListener("pointerdown",e=>{
+    if(e.target.closest("button,input")||win.classList.contains("maximized")||win.classList.contains("minimized"))return;
+    const r=win.getBoundingClientRect();
+    drag={pointerId:e.pointerId,x:e.clientX,y:e.clientY,left:r.left,top:r.top,width:r.width,height:r.height};
+    bar.setPointerCapture(e.pointerId);
+  });
+  bar.addEventListener("pointermove",e=>{
+    if(!drag||e.pointerId!==drag.pointerId)return;
+    const left=clamp(drag.left+e.clientX-drag.x,0,window.innerWidth-drag.width);
+    const top=clamp(drag.top+e.clientY-drag.y,0,window.innerHeight-54);
+    win.style.left=left+"px";win.style.right="auto";win.style.top=top+"px";
+  });
+  const stopDrag=e=>{if(drag&&(!e||e.pointerId===drag.pointerId))drag=null;};
+  bar.addEventListener("pointerup",stopDrag);bar.addEventListener("pointercancel",stopDrag);
+  win.querySelectorAll(".pdf-resize").forEach(handle=>{
+    handle.addEventListener("pointerdown",e=>{
+      if(win.classList.contains("maximized")||win.classList.contains("minimized"))return;
+      e.preventDefault();e.stopPropagation();
+      const r=win.getBoundingClientRect();
+      resizeState={pointerId:e.pointerId,edge:handle.dataset.edge,x:e.clientX,y:e.clientY,left:r.left,top:r.top,width:r.width,height:r.height};
+      handle.setPointerCapture(e.pointerId);
+    });
+    handle.addEventListener("pointermove",e=>{
+      const s=resizeState;if(!s||e.pointerId!==s.pointerId)return;
+      const dx=e.clientX-s.x,dy=e.clientY-s.y;
+      let left=s.left,top=s.top,width=s.width,height=s.height;
+      if(s.edge.includes("e"))width=s.width+dx;
+      if(s.edge.includes("s"))height=s.height+dy;
+      if(s.edge.includes("w")){width=s.width-dx;left=s.left+dx;}
+      if(s.edge.includes("n")){height=s.height-dy;top=s.top+dy;}
+      const minW=320,minH=240,maxW=window.innerWidth,maxH=window.innerHeight;
+      if(width<minW){if(s.edge.includes("w"))left=s.left+s.width-minW;width=minW;}
+      if(height<minH){if(s.edge.includes("n"))top=s.top+s.height-minH;height=minH;}
+      if(width>maxW){width=maxW;if(s.edge.includes("w"))left=0;}
+      if(height>maxH){height=maxH;if(s.edge.includes("n"))top=0;}
+      left=clamp(left,0,window.innerWidth-width);top=clamp(top,0,window.innerHeight-height);
+      win.style.left=left+"px";win.style.top=top+"px";win.style.right="auto";
+      win.style.width=width+"px";win.style.height=height+"px";
+    });
+    const stopResize=e=>{if(resizeState&&(!e||e.pointerId===resizeState.pointerId))resizeState=null;};
+    handle.addEventListener("pointerup",stopResize);handle.addEventListener("pointercancel",stopResize);
+  });
+  window.addEventListener("resize",()=>{
+    if(win.classList.contains("maximized")||!win.classList.contains("open"))return;
+    const r=win.getBoundingClientRect(),left=clamp(r.left,0,Math.max(0,window.innerWidth-r.width)),top=clamp(r.top,0,Math.max(0,window.innerHeight-r.height));
+    win.style.left=left+"px";win.style.top=top+"px";win.style.right="auto";
   });
   input.addEventListener("change",()=>{
     const file=input.files&&input.files[0];if(!file)return;
