@@ -92,6 +92,22 @@ svg.i{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.9;stro
 .pdf-window.minimized .pdf-view{display:none}
 @media(max-width:600px){.pdf-window{right:8px;top:70px;width:calc(100vw - 16px);height:calc(100vh - 150px);min-width:0}.pdf-file-name{display:none}.pdf-launcher{right:12px;bottom:12px}}
 
+
+/* Header PDF control and URL loader */
+.pdf-head-btn{color:var(--acc);border-color:color-mix(in srgb,var(--acc) 48%,var(--border));background:color-mix(in srgb,var(--acc) 7%,transparent);font-weight:700}
+.pdf-head-btn:hover{color:var(--acc);border-color:var(--acc);background:color-mix(in srgb,var(--acc) 13%,transparent)}
+.pdf-head-btn .i{width:17px;height:17px}
+.pdf-launcher{display:none}
+.pdf-url-tools{display:flex;align-items:center;gap:5px;flex:1;max-width:420px;min-width:130px}
+.pdf-url-tools input{width:100%;min-width:0;height:30px;padding:0 9px;border:1px solid var(--border);border-radius:6px;background:var(--field);color:var(--text);font:inherit;font-size:11px;direction:ltr;text-align:left}
+.pdf-url-tools input::placeholder{direction:rtl;text-align:right;color:var(--muted)}
+.pdf-url-tools input:focus{outline:1px solid var(--acc);border-color:var(--acc)}
+.pdf-open-url{display:flex;align-items:center;gap:4px;white-space:nowrap;color:var(--acc);border-color:color-mix(in srgb,var(--acc) 50%,var(--border))}
+.pdf-open-url .i{width:14px;height:14px}
+.pdf-icon-action{width:31px;height:30px;min-width:31px;padding:0;display:grid;place-items:center}
+.pdf-icon-action .i{width:15px;height:15px}
+@media(max-width:700px){.pdf-url-tools{order:2;flex-basis:100%;max-width:none}.pdf-title{font-size:12px}.pdf-file-name{display:none}.pdf-bar{height:auto;min-height:46px;flex-wrap:wrap;padding:7px}.pdf-window.minimized .pdf-bar{height:46px;min-height:46px;flex-wrap:nowrap}.pdf-window.minimized .pdf-url-tools{display:none}}
+
 </style>
 </head>
 <body>
@@ -105,6 +121,9 @@ svg.i{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.9;stro
       <div><b id="vPct">۰٪</b><span>دقت</span></div>
     </div>
     <div class="tools">
+      <button class="btn pdf-head-btn" id="pdfLauncher" type="button" aria-controls="pdfWindow">
+        <svg class="i" viewBox="0 0 24 24"><path d="M7 3.8h7l4 4V20a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 6 20V5.3A1.5 1.5 0 0 1 7.5 3.8Z"/><path d="M14 4v4h4M8.5 14h7M8.5 17h5"/></svg><span>PDF</span>
+      </button>
       <button class="btn warn" id="reset" type="button"><svg class="i" viewBox="0 0 24 24"><path d="M3 12a9 9 0 109-9 9 9 0 00-6.4 2.6L3 8M3 3v5h5"/></svg><span>پاک کردن</span></button>
       <button class="btn icon" id="themeBtn" type="button" aria-label="تغییر تم روشن و تیره">
         <svg class="i moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg>
@@ -116,18 +135,18 @@ svg.i{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.9;stro
 </header>
 <div class="wrap"><main class="grid" id="grid"></main></div>
 
-<button class="pdf-launcher" id="pdfLauncher" type="button" aria-controls="pdfWindow"><span>▤</span> باز کردن PDF</button>
 <section class="pdf-window" id="pdfWindow" aria-label="پنجره نمایش PDF">
   <div class="pdf-bar" id="pdfDragBar">
     <span class="pdf-title">نمایشگر PDF</span>
     <span class="pdf-file-name" id="pdfFileName">فایلی انتخاب نشده</span>
-    <button class="pdf-action" id="pdfChoose" type="button">انتخاب فایل</button>
-    <button class="pdf-action" id="pdfMin" type="button" aria-label="کوچک کردن پنجره">—</button>
-    <button class="pdf-action" id="pdfMax" type="button" aria-label="بزرگ‌نمایی پنجره">□</button>
-    <button class="pdf-action" id="pdfClose" type="button" aria-label="بستن پنجره">×</button>
+    <div class="pdf-url-tools"><input id="pdfUrl" type="url" inputmode="url" placeholder="لینک مستقیم فایل PDF را وارد کن" aria-label="لینک PDF"><button class="pdf-action pdf-open-url" id="pdfOpenUrl" type="button" title="باز کردن لینک PDF"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg><span>باز کردن</span></button></div>
+    <button class="pdf-action pdf-icon-action" id="pdfChoose" type="button" title="انتخاب فایل از دستگاه" aria-label="انتخاب فایل"><svg class="i" viewBox="0 0 24 24"><path d="M12 15V3m-4 4 4-4 4 4M4 14v5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/></svg></button>
+    <button class="pdf-action pdf-icon-action" id="pdfMin" type="button" aria-label="کوچک کردن پنجره" title="کوچک کردن"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+    <button class="pdf-action pdf-icon-action" id="pdfMax" type="button" aria-label="بزرگ‌نمایی پنجره" title="بزرگ‌نمایی"><svg class="i" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/></svg></button>
+    <button class="pdf-action pdf-icon-action" id="pdfClose" type="button" aria-label="بستن پنجره" title="بستن"><svg class="i" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
   </div>
   <div class="pdf-view" id="pdfView">
-    <div class="pdf-empty"><strong>هنوز فایلی باز نشده</strong><span>یک فایل PDF از دستگاهت انتخاب کن تا همین‌جا نمایش داده شود.</span><button id="pdfChooseEmpty" type="button">انتخاب فایل PDF</button></div>
+    <div class="pdf-empty"><svg class="i" style="width:34px;height:34px;color:var(--acc)" viewBox="0 0 24 24"><path d="M7 3.8h7l4 4V20a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 6 20V5.3A1.5 1.5 0 0 1 7.5 3.8Z"/><path d="M14 4v4h4M8.5 14h7M8.5 17h5"/></svg><strong>فایل PDF را باز کن</strong><span>لینک مستقیم PDF را در کادر بالا وارد کن یا از دستگاهت انتخاب کن.</span><button id="pdfChooseEmpty" type="button">انتخاب فایل از دستگاه</button></div>
   </div>
 </section>
 <input id="pdfInput" type="file" accept="application/pdf,.pdf" hidden>
@@ -213,8 +232,20 @@ $("themeBtn").addEventListener("click",()=>{
   let objectUrl=null,drag=null,restore=null;
   const open=()=>{win.classList.add("open");win.classList.remove("minimized");};
   const choose=()=>input.click();
-  $("pdfLauncher").addEventListener("click",()=>{open();if(!objectUrl)choose();});
+  $("pdfLauncher").addEventListener("click",()=>{open();if(!objectUrl && !$("pdfUrl").value.trim())$("pdfUrl").focus();});
   $("pdfChoose").addEventListener("click",choose);$("pdfChooseEmpty").addEventListener("click",choose);
+  const loadPdfUrl=()=>{
+    const raw=$("pdfUrl").value.trim();if(!raw){$("pdfUrl").focus();return;}
+    let parsed;try{parsed=new URL(raw);}catch(e){alert("لطفاً یک لینک معتبر PDF وارد کن.");return;}
+    if(!["http:","https:"].includes(parsed.protocol)){alert("لینک PDF باید با http یا https شروع شود.");return;}
+    if(objectUrl){URL.revokeObjectURL(objectUrl);objectUrl=null;}
+    $("pdfFileName").textContent=parsed.hostname;$("pdfFileName").title=raw;
+    view.innerHTML="";
+    const frame=document.createElement("iframe");frame.title="محتوای فایل PDF";frame.src=parsed.href;
+    frame.referrerPolicy="no-referrer";view.appendChild(frame);open();
+  };
+  $("pdfOpenUrl").addEventListener("click",loadPdfUrl);
+  $("pdfUrl").addEventListener("keydown",e=>{if(e.key==="Enter")loadPdfUrl();});
   $("pdfClose").addEventListener("click",()=>{win.classList.remove("open","maximized","minimized");});
   $("pdfMin").addEventListener("click",()=>{win.classList.toggle("minimized");});
   $("pdfMax").addEventListener("click",()=>{
@@ -231,6 +262,7 @@ $("themeBtn").addEventListener("click",()=>{
     if(file.type!=="application/pdf"&&!file.name.toLowerCase().endsWith(".pdf")){alert("لطفاً یک فایل PDF انتخاب کن.");input.value="";return;}
     if(objectUrl)URL.revokeObjectURL(objectUrl);
     objectUrl=URL.createObjectURL(file);
+    $("pdfUrl").value="";
     $("pdfFileName").textContent=file.name;$("pdfFileName").title=file.name;
     view.innerHTML="";
     const frame=document.createElement("iframe");frame.title="محتوای فایل PDF";frame.src=objectUrl;
