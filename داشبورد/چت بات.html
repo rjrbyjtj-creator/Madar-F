@@ -1987,6 +1987,7 @@ async function submitAdvisorRecord(){
 function showChatWorkspace(){
  document.body.classList.remove("test-room-open");
  const button=document.querySelector(".test-room-nav");if(button)button.classList.remove("active");
+ $("ttl").textContent="روبو";
 }
 function openTestRoom(){
  if(liveCallActive)stopLiveCall();
