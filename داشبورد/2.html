@@ -127,6 +127,45 @@ svg.i{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.9;stro
 .pdf-icon-action .i{width:15px;height:15px}
 @media(max-width:700px){.pdf-url-tools{order:2;flex-basis:100%;max-width:none}.pdf-title{font-size:12px}.pdf-file-name{display:none}.pdf-bar{height:auto;min-height:46px;flex-wrap:wrap;padding:7px}.pdf-window.minimized .pdf-bar{height:46px;min-height:46px;flex-wrap:nowrap}.pdf-window.minimized .pdf-url-tools{display:none}}
 
+
+/* Refined PDF window surface and desktop-like resize affordances */
+.pdf-window{border:1px solid color-mix(in srgb,var(--acc) 22%,var(--border));border-radius:13px;background:var(--panel);box-shadow:0 26px 70px rgba(0,0,0,.38),0 5px 18px rgba(0,0,0,.16);overflow:visible;transition:border-color .18s,box-shadow .18s}
+.pdf-window.open{animation:pdf-window-in .2s ease-out}
+@keyframes pdf-window-in{from{opacity:0;transform:translateY(7px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+.pdf-window:focus-within{border-color:color-mix(in srgb,var(--acc) 42%,var(--border))}
+.pdf-bar{height:58px;min-height:58px;padding:0 13px;gap:9px;background:linear-gradient(180deg,color-mix(in srgb,var(--hdr) 94%,var(--acc) 6%),var(--hdr));border-radius:12px 12px 0 0}
+.pdf-title-icon{width:34px;height:34px;border-radius:10px;background:color-mix(in srgb,var(--acc) 11%,var(--field));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--acc) 12%,transparent)}
+.pdf-title-icon .i{width:18px;height:18px}
+.pdf-title{font-size:13px;letter-spacing:-.15px}
+.pdf-file-name{max-width:20%;padding:5px 9px;border-radius:6px;background:color-mix(in srgb,var(--field) 80%,transparent)}
+.pdf-action{height:34px;min-width:34px;border-radius:8px;background:color-mix(in srgb,var(--field) 88%,transparent);border-color:color-mix(in srgb,var(--border) 85%,transparent);color:var(--muted)}
+.pdf-action:hover{transform:translateY(-1px);box-shadow:0 3px 10px var(--sh)}
+.pdf-action.pdf-open-url{padding:0 11px;background:color-mix(in srgb,var(--acc) 10%,var(--field));border-color:color-mix(in srgb,var(--acc) 35%,var(--border));color:var(--acc)}
+.pdf-icon-action{width:34px;height:34px;min-width:34px}
+.pdf-action.pdf-close{margin-inline-start:2px;background:color-mix(in srgb,var(--bad) 8%,var(--field));border-color:color-mix(in srgb,var(--bad) 26%,var(--border))}
+.pdf-view{border-radius:0 0 12px 12px;background:var(--field)}
+.pdf-empty svg{width:42px!important;height:42px!important;padding:9px;border:1px solid color-mix(in srgb,var(--acc) 30%,var(--border));border-radius:12px;background:color-mix(in srgb,var(--acc) 8%,var(--field))}
+.pdf-empty strong{font-size:14px;letter-spacing:-.2px}
+.pdf-empty button{display:inline-flex;align-items:center;gap:8px;padding:0 16px;border-radius:8px;background:color-mix(in srgb,var(--acc) 9%,var(--panel));border-color:color-mix(in srgb,var(--acc) 38%,var(--border));color:var(--acc);font-weight:600}
+.pdf-resize{display:block;z-index:9;touch-action:none}
+.pdf-resize.n,.pdf-resize.s{left:12px;right:12px;height:10px}
+.pdf-resize.e,.pdf-resize.w{top:12px;bottom:12px;width:10px}
+.pdf-resize.ne,.pdf-resize.nw,.pdf-resize.se,.pdf-resize.sw{width:18px;height:18px}
+.pdf-resize.n:hover,.pdf-resize.s:hover{background:color-mix(in srgb,var(--acc) 28%,transparent)}
+.pdf-resize.e:hover,.pdf-resize.w:hover{background:color-mix(in srgb,var(--acc) 28%,transparent)}
+.pdf-resize.ne:hover,.pdf-resize.nw:hover,.pdf-resize.se:hover,.pdf-resize.sw:hover{background:color-mix(in srgb,var(--acc) 22%,transparent);border-radius:5px}
+.pdf-resize.se:after{content:"";position:absolute;width:8px;height:8px;right:3px;bottom:3px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);opacity:.8}
+.pdf-window.maximized{border-radius:12px}
+.pdf-window.maximized .pdf-bar{border-radius:11px 11px 0 0}
+.pdf-window.minimized{height:58px!important;min-height:58px!important;overflow:hidden}
+.pdf-window.minimized .pdf-view,.pdf-window.minimized .pdf-resize{display:none}
+@media(max-width:600px){
+ .pdf-bar{height:auto;min-height:58px;gap:6px}
+ .pdf-window.minimized .pdf-bar{height:58px;min-height:58px;flex-wrap:nowrap}
+ .pdf-url-tools{min-width:100px}
+ .pdf-action{height:32px;min-width:32px}
+}
+
 </style>
 </head>
 <body>
@@ -249,123 +288,151 @@ $("themeBtn").addEventListener("click",()=>{
   else {root.dataset.theme=t;try{["madar-theme","theme","answer-sheet-theme"].forEach(k=>localStorage.setItem(k,t))}catch(e){}}
 });
 
-/* Floating PDF viewer: local file, draggable and resizable */
+/* Floating PDF window: unified drag, eight-direction resize and window controls */
 (()=>{
-  const $=id=>document.getElementById(id),win=$("pdfWindow"),bar=$("pdfDragBar"),view=$("pdfView"),input=$("pdfInput");
+  const $=id=>document.getElementById(id);
+  const win=$("pdfWindow"),bar=$("pdfDragBar"),view=$("pdfView"),input=$("pdfInput");
   let objectUrl=null,drag=null,resizeState=null,restore=null;
+  const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
+  const bounds=()=>({w:window.innerWidth,h:window.innerHeight});
   const open=()=>{win.classList.add("open");win.classList.remove("minimized");};
   const choose=()=>input.click();
-  $("pdfLauncher").addEventListener("click",()=>{open();if(!objectUrl && !$("pdfUrl").value.trim())$("pdfUrl").focus();});
-  $("pdfChoose").addEventListener("click",choose);$("pdfChooseEmpty").addEventListener("click",choose);
+
+  $("pdfLauncher").addEventListener("click",()=>{
+    open();
+    if(!objectUrl&&!$("pdfUrl").value.trim())$("pdfUrl").focus();
+  });
+  $("pdfChoose").addEventListener("click",choose);
+  $("pdfChooseEmpty").addEventListener("click",choose);
+
   const loadPdfUrl=()=>{
-    const raw=$("pdfUrl").value.trim();if(!raw){$("pdfUrl").focus();return;}
-    let parsed;try{parsed=new URL(raw);}catch(e){alert("لطفاً یک لینک معتبر PDF وارد کن.");return;}
+    const raw=$("pdfUrl").value.trim();
+    if(!raw){$("pdfUrl").focus();return;}
+    let parsed;
+    try{parsed=new URL(raw);}catch(e){alert("لطفاً یک لینک معتبر PDF وارد کن.");return;}
     if(!["http:","https:"].includes(parsed.protocol)){alert("لینک PDF باید با http یا https شروع شود.");return;}
     if(objectUrl){URL.revokeObjectURL(objectUrl);objectUrl=null;}
-    $("pdfFileName").textContent=parsed.hostname;$("pdfFileName").title=raw;
+    $("pdfFileName").textContent=parsed.hostname;
+    $("pdfFileName").title=raw;
     view.innerHTML="";
-    const frame=document.createElement("iframe");frame.title="محتوای فایل PDF";frame.src=parsed.href;
-    frame.referrerPolicy="no-referrer";view.appendChild(frame);open();
+    const frame=document.createElement("iframe");
+    frame.title="محتوای فایل PDF";frame.src=parsed.href;frame.referrerPolicy="no-referrer";
+    view.appendChild(frame);open();
   };
   $("pdfOpenUrl").addEventListener("click",loadPdfUrl);
   $("pdfUrl").addEventListener("keydown",e=>{if(e.key==="Enter")loadPdfUrl();});
-  $("pdfClose").addEventListener("click",()=>{win.classList.remove("open","maximized","minimized");});
-  $("pdfMin").addEventListener("click",()=>{win.classList.toggle("minimized");});
-  $("pdfMax").addEventListener("click",()=>{
+
+  $("pdfClose").addEventListener("click",()=>{
+    win.classList.remove("open","maximized","minimized");
+    drag=null;resizeState=null;
+  });
+  $("pdfMin").addEventListener("click",()=>{
+    win.classList.toggle("minimized");
+    if(win.classList.contains("minimized")){drag=null;resizeState=null;}
+  });
+  const maxButton=$("pdfMax");
+  const syncMaxIcon=maxed=>{
+    maxButton.title=maxed?"بازگشت به اندازه قبلی":"بزرگ‌نمایی";
+    maxButton.setAttribute("aria-label",maxButton.title);
+    maxButton.innerHTML=maxed
+      ?'<svg class="i" viewBox="0 0 24 24"><path d="M8 8h11v11H8z"/><path d="M5 16V5h11"/></svg>'
+      :'<svg class="i" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="1.8"/></svg>';
+  };
+  maxButton.addEventListener("click",()=>{
     if(!win.classList.contains("maximized")){
       const r=win.getBoundingClientRect();
       restore={left:r.left,top:r.top,width:r.width,height:r.height};
       win.classList.remove("minimized");win.classList.add("maximized");
-      $("pdfMax").title="بازگشت به اندازه قبلی";
+      syncMaxIcon(true);
     }else{
       win.classList.remove("maximized");
       if(restore){
-        win.style.left=restore.left+"px";win.style.top=restore.top+"px";
-        win.style.right="auto";win.style.width=restore.width+"px";win.style.height=restore.height+"px";
-        restore=null;
+        const b=bounds(),w=Math.min(restore.width,b.w),h=Math.min(restore.height,b.h);
+        const left=clamp(restore.left,0,b.w-w),top=clamp(restore.top,0,b.h-h);
+        Object.assign(win.style,{left:left+"px",top:top+"px",right:"auto",width:w+"px",height:h+"px"});
       }
-      $("pdfMax").title="بزرگ‌نمایی";
+      restore=null;syncMaxIcon(false);
     }
   });
-  const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
+
+  /* Drag the window from its title bar only. */
   bar.addEventListener("pointerdown",e=>{
     if(e.target.closest("button,input")||win.classList.contains("maximized")||win.classList.contains("minimized"))return;
     const r=win.getBoundingClientRect();
-    drag={pointerId:e.pointerId,x:e.clientX,y:e.clientY,left:r.left,top:r.top,width:r.width,height:r.height};
+    drag={id:e.pointerId,x:e.clientX,y:e.clientY,left:r.left,top:r.top,width:r.width,height:r.height};
     bar.setPointerCapture(e.pointerId);
   });
   bar.addEventListener("pointermove",e=>{
-    if(!drag||e.pointerId!==drag.pointerId)return;
-    const left=clamp(drag.left+e.clientX-drag.x,0,window.innerWidth-drag.width);
-    const top=clamp(drag.top+e.clientY-drag.y,0,window.innerHeight-54);
-    win.style.left=left+"px";win.style.right="auto";win.style.top=top+"px";
+    if(!drag||e.pointerId!==drag.id)return;
+    const b=bounds();
+    const left=clamp(drag.left+e.clientX-drag.x,0,Math.max(0,b.w-drag.width));
+    const top=clamp(drag.top+e.clientY-drag.y,0,Math.max(0,b.h-54));
+    win.style.left=left+"px";win.style.top=top+"px";win.style.right="auto";
   });
-  const stopDrag=e=>{if(drag&&(!e||e.pointerId===drag.pointerId))drag=null;};
-  bar.addEventListener("pointerup",stopDrag);bar.addEventListener("pointercancel",stopDrag);
+  const finishDrag=e=>{if(drag&&(!e||e.pointerId===drag.id))drag=null;};
+  bar.addEventListener("pointerup",finishDrag);
+  bar.addEventListener("pointercancel",finishDrag);
+  bar.addEventListener("lostpointercapture",finishDrag);
+
+  /* Eight independent resize zones, just like a desktop window. */
   win.querySelectorAll(".pdf-resize").forEach(handle=>{
     handle.addEventListener("pointerdown",e=>{
       if(win.classList.contains("maximized")||win.classList.contains("minimized"))return;
       e.preventDefault();e.stopPropagation();
       const r=win.getBoundingClientRect();
-      resizeState={pointerId:e.pointerId,edge:handle.dataset.edge,x:e.clientX,y:e.clientY,left:r.left,top:r.top,width:r.width,height:r.height};
+      resizeState={id:e.pointerId,edge:handle.dataset.edge,x:e.clientX,y:e.clientY,
+        left:r.left,top:r.top,width:r.width,height:r.height};
       handle.setPointerCapture(e.pointerId);
     });
     handle.addEventListener("pointermove",e=>{
-      const s=resizeState;if(!s||e.pointerId!==s.pointerId)return;
-      const dx=e.clientX-s.x,dy=e.clientY-s.y;
+      const s=resizeState;
+      if(!s||e.pointerId!==s.id)return;
+      const b=bounds(),dx=e.clientX-s.x,dy=e.clientY-s.y;
+      const minW=Math.min(320,b.w),minH=Math.min(240,b.h);
       let left=s.left,top=s.top,width=s.width,height=s.height;
       if(s.edge.includes("e"))width=s.width+dx;
       if(s.edge.includes("s"))height=s.height+dy;
       if(s.edge.includes("w")){width=s.width-dx;left=s.left+dx;}
       if(s.edge.includes("n")){height=s.height-dy;top=s.top+dy;}
-      const minW=320,minH=240,maxW=window.innerWidth,maxH=window.innerHeight;
       if(width<minW){if(s.edge.includes("w"))left=s.left+s.width-minW;width=minW;}
       if(height<minH){if(s.edge.includes("n"))top=s.top+s.height-minH;height=minH;}
-      if(width>maxW){width=maxW;if(s.edge.includes("w"))left=0;}
-      if(height>maxH){height=maxH;if(s.edge.includes("n"))top=0;}
-      left=clamp(left,0,window.innerWidth-width);top=clamp(top,0,window.innerHeight-height);
+      width=Math.min(width,b.w);height=Math.min(height,b.h);
+      left=clamp(left,0,Math.max(0,b.w-width));
+      top=clamp(top,0,Math.max(0,b.h-height));
       win.style.left=left+"px";win.style.top=top+"px";win.style.right="auto";
       win.style.width=width+"px";win.style.height=height+"px";
     });
-    const stopResize=e=>{if(resizeState&&(!e||e.pointerId===resizeState.pointerId))resizeState=null;};
-    handle.addEventListener("pointerup",stopResize);handle.addEventListener("pointercancel",stopResize);
+    const finishResize=e=>{if(resizeState&&(!e||e.pointerId===resizeState.id))resizeState=null;};
+    handle.addEventListener("pointerup",finishResize);
+    handle.addEventListener("pointercancel",finishResize);
+    handle.addEventListener("lostpointercapture",finishResize);
   });
+
   window.addEventListener("resize",()=>{
-    if(win.classList.contains("maximized")||!win.classList.contains("open"))return;
-    const r=win.getBoundingClientRect(),left=clamp(r.left,0,Math.max(0,window.innerWidth-r.width)),top=clamp(r.top,0,Math.max(0,window.innerHeight-r.height));
-    win.style.left=left+"px";win.style.top=top+"px";win.style.right="auto";
+    if(!win.classList.contains("open")||win.classList.contains("maximized"))return;
+    const b=bounds(),r=win.getBoundingClientRect();
+    const width=Math.min(r.width,b.w),height=Math.min(r.height,b.h);
+    Object.assign(win.style,{
+      left:clamp(r.left,0,b.w-width)+"px",
+      top:clamp(r.top,0,b.h-height)+"px",
+      right:"auto",width:width+"px",height:height+"px"
+    });
   });
+
   input.addEventListener("change",()=>{
     const file=input.files&&input.files[0];if(!file)return;
-    if(file.type!=="application/pdf"&&!file.name.toLowerCase().endsWith(".pdf")){alert("لطفاً یک فایل PDF انتخاب کن.");input.value="";return;}
+    if(file.type!=="application/pdf"&&!file.name.toLowerCase().endsWith(".pdf")){
+      alert("لطفاً یک فایل PDF انتخاب کن.");input.value="";return;
+    }
     if(objectUrl)URL.revokeObjectURL(objectUrl);
-    objectUrl=URL.createObjectURL(file);
-    $("pdfUrl").value="";
+    objectUrl=URL.createObjectURL(file);$("pdfUrl").value="";
     $("pdfFileName").textContent=file.name;$("pdfFileName").title=file.name;
     view.innerHTML="";
     const frame=document.createElement("iframe");frame.title="محتوای فایل PDF";frame.src=objectUrl;
     view.appendChild(frame);open();input.value="";
   });
-  bar.addEventListener("pointerdown",e=>{
-    if(e.target.closest("button")||win.classList.contains("maximized"))return;
-    const r=win.getBoundingClientRect();drag={x:e.clientX,y:e.clientY,left:r.left,top:r.top};
-    bar.setPointerCapture(e.pointerId);
-  });
-  bar.addEventListener("pointermove",e=>{
-    if(!drag)return;
-    const left=Math.max(0,Math.min(window.innerWidth-win.offsetWidth,drag.left+e.clientX-drag.x));
-    const top=Math.max(0,Math.min(window.innerHeight-46,drag.top+e.clientY-drag.y));
-    win.style.left=left+"px";win.style.right="auto";win.style.top=top+"px";
-  });
-  const stop=()=>{drag=null;};bar.addEventListener("pointerup",stop);bar.addEventListener("pointercancel",stop);
-  window.addEventListener("resize",()=>{
-    if(win.classList.contains("maximized"))return;
-    const r=win.getBoundingClientRect();
-    if(r.right>window.innerWidth)win.style.left=Math.max(0,window.innerWidth-r.width)+"px";
-    if(r.bottom>window.innerHeight)win.style.top=Math.max(0,window.innerHeight-r.height)+"px";
-  });
   window.addEventListener("beforeunload",()=>{if(objectUrl)URL.revokeObjectURL(objectUrl);});
-})();
+})();;
 
 </script>
 </body>
