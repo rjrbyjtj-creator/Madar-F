@@ -1636,6 +1636,9 @@ async function playSpeech(text,button){
  finally{button.disabled=false;button.textContent=old}
 }
 
+// Compatibility bridge: quick actions and resetChat still call this name.
+function showChatWorkspace(){layoutChat();}
+
 function layoutChat(){
  if($('welcome').style.display!=='none'){
   $('welcome').style.display='none';$('chat').style.display='flex';$('dock').style.display='block';
