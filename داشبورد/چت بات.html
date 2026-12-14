@@ -8,14 +8,14 @@
 <script src="../js/page-loader.js"></script>
 <script src="../js/madar-connect.js?v=connect-20261114"></script>
 <script defer src="../js/theme.js?v=claude-neutral-final-20261120"></script>
-<title>روبو | دستیار آموزشی مدار</title>
+<title>LUNO | دستیار هوشمند</title>
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
 @font-face{font-family:'IranSansDN';src:url('../iransansdn.ttf') format('truetype');font-style:normal;font-weight:100 900;font-display:swap}
-:root{--loader-color:#3987ff;--bg:#F6F7F9;--sf:#fff;--sb:#FBFBFC;--ln:#E3E6EC;--tx:#1B2233;--mu:#6B7488;--pr:#14264F;--pr2:#1D3670;--ac:#B8892D;--hv:#EDEFF4;--sh:0 1px 2px rgba(20,38,79,.05),0 8px 24px -12px rgba(20,38,79,.14)}
-:root.dark{--loader-color:#D9AE55;--bg:#0C1222;--sf:#131C32;--sb:#0F1729;--ln:#243049;--tx:#E6EAF3;--mu:#8D98B0;--pr:#2B4C98;--pr2:#3558AE;--ac:#D9AE55;--hv:#1A2440;--sh:0 8px 28px -12px rgba(0,0,0,.6)}
-:root.gray-theme{--loader-color:#648C83;--bg:#E9EAEB;--sf:#F8F8F7;--sb:#F0F1F0;--ln:#D4D7D6;--tx:#282D2C;--mu:#737B78;--pr:#555E5B;--pr2:#414A47;--ac:#668C82;--hv:#E1E5E3;--sh:0 2px 5px rgba(34,42,39,.04),0 10px 28px -16px rgba(34,42,39,.18)}
-:root.gray-theme.dark{--loader-color:#91B5AA;--bg:#202423;--sf:#292F2D;--sb:#242A28;--ln:#3A4340;--tx:#E8ECE9;--mu:#A0AAA5;--pr:#82928B;--pr2:#9BB0A6;--ac:#91B5AA;--hv:#343C38;--sh:0 8px 28px -12px rgba(0,0,0,.38)}
+:root{--loader-color:#ef7d22;--bg:#fdf5ec;--sf:#fffaf5;--sb:#f8eee4;--ln:#ead8c8;--tx:#302629;--mu:#796b63;--pr:#2b2523;--pr2:#51433c;--ac:#ef7d22;--hv:#f3e6d8;--sh:0 2px 5px rgba(43,37,35,.035),0 12px 32px -18px rgba(91,59,39,.2)}
+:root.dark{--loader-color:#f2a36a;--bg:#211c1a;--sf:#2c2522;--sb:#261f1c;--ln:#493a33;--tx:#f6eee8;--mu:#b9a79b;--pr:#f2a36a;--pr2:#ffc08f;--ac:#f2a36a;--hv:#3a2e29;--sh:0 10px 32px -16px rgba(0,0,0,.55)}
+:root.gray-theme{--loader-color:#648C83;--bg:#E9EAEB;--sf:#F8F8F7;--sb:#F0F1F0;--ln:#D4D7D6;--tx:#282D2C;--mu:#737B78;--pr:#555E5B;--pr2:#414A47;--ac:#c96a2b;--hv:#E1E5E3;--sh:0 2px 5px rgba(34,42,39,.04),0 10px 28px -16px rgba(34,42,39,.18)}
+:root.gray-theme.dark{--loader-color:#91B5AA;--bg:#202423;--sf:#292F2D;--sb:#242A28;--ln:#3A4340;--tx:#E8ECE9;--mu:#A0AAA5;--pr:#82928B;--pr2:#9BB0A6;--ac:#f2a36a;--hv:#343C38;--sh:0 8px 28px -12px rgba(0,0,0,.38)}
 
 *{box-sizing:border-box;margin:0;font-family:var(--chat-font,'Vazirmatn'),sans-serif}
 body{height:100vh;display:flex;background:var(--bg);color:var(--tx);overflow:hidden;transition:background .25s}
@@ -619,104 +619,33 @@ body.exam-preview-fullscreen #examPreviewResize{display:none}
 @media(max-width:650px){.advisor-record-choices{grid-template-columns:repeat(2,minmax(0,1fr))}.advisor-record-panel{padding:9px 10px 18px}.advisor-record-fields{grid-template-columns:repeat(2,minmax(0,1fr))}.advisor-record-choice{min-height:42px}}
 @media(max-width:390px){.advisor-record-fields{grid-template-columns:repeat(2,minmax(0,1fr))}.advisor-record-field.full{grid-column:1/-1}.advisor-record-choice{padding:7px}}
 
-/* LUNO / new Madar visual identity — visual-only overrides; chat logic is untouched */
-:root:not(.dark):not(.gray-theme){
-  --loader-color:#f47b2a;
-  --bg:#fdf5ec;
-  --sf:#fffaf5;
-  --sb:#f8eee4;
-  --ln:#ead8c8;
-  --tx:#302629;
-  --mu:#796b63;
-  --pr:#2b2523;
-  --pr2:#51433c;
-  --ac:#f47b2a;
-  --hv:#f3e6d8;
-  --sh:0 2px 5px rgba(43,37,35,.035),0 12px 32px -18px rgba(91,59,39,.2);
-}
-:root.dark:not(.gray-theme){
-  --loader-color:#f2a36a;
-  --bg:#211c1a;
-  --sf:#2c2522;
-  --sb:#261f1c;
-  --ln:#493a33;
-  --tx:#f6eee8;
-  --mu:#b9a79b;
-  --pr:#f2a36a;
-  --pr2:#ffc08f;
-  --ac:#f2a36a;
-  --hv:#3a2e29;
-  --sh:0 10px 32px -16px rgba(0,0,0,.55);
-}
-:root:not(.dark) .mark img{filter:none}
-.brand .mark{
-  background:transparent;
-  border-radius:0;
-  overflow:visible;
-}
-.brand .mark img{
-  width:100%;
-  height:100%;
-  object-fit:contain;
-  transform:scale(1.08);
-}
-.nav .primary,.newchat{
-  background:#2b2523;
-  color:#fffaf5;
-  border:1px solid rgba(43,37,35,.08);
-}
-.nav .primary:hover,.newchat:hover{background:#51433c}
-:root.dark .nav .primary,:root.dark .newchat{
-  background:#f2a36a;
-  color:#2b2523;
-}
-:root.dark .nav .primary:hover,:root.dark .newchat:hover{background:#ffc08f}
-main>header{
-  background:rgba(253,245,236,.72);
-  border-bottom:1px solid rgba(234,216,200,.72);
-  backdrop-filter:blur(14px);
-}
-:root.dark main>header{
-  background:rgba(33,28,26,.78);
-  border-bottom-color:rgba(73,58,51,.8);
-}
-#welcome .mark{
-  width:76px;
-  height:76px;
-  border-radius:18px;
-  background:transparent;
-  overflow:visible;
-  margin:0 auto 22px;
-}
-#welcome .mark img{
-  width:100%;
-  height:100%;
-  object-fit:contain;
-  transform:scale(1.08);
-  filter:none;
-}
+
+/* LUNO identity — visual layer only */
+.brand .mark,#welcome .mark,.a .mark{background:transparent;border-radius:0;overflow:visible}
+.brand .mark{width:38px;height:38px}
+.brand .mark img,#welcome .mark img{display:block;width:100%;height:100%;object-fit:contain;filter:none}
+.brand b{font-size:17px;letter-spacing:.2px}
+#welcome .mark{width:72px;height:72px;border-radius:0;margin:0 auto 20px}
 #welcome h1{color:var(--tx);font-weight:700}
 #welcome p{color:var(--mu)}
-.chips button{
-  border-radius:12px;
-  border-color:var(--ln);
-  background:rgba(255,250,245,.82);
-  color:var(--tx);
-}
-.chips button:hover{
-  background:#f3e6d8;
-  border-color:#e8b18a;
-  color:#9f480e;
-}
-:root.dark .chips button{background:var(--sf)}
-:root.dark .chips button:hover{background:var(--hv);color:var(--tx)}
-.box{
-  border-color:var(--ln);
-  background:var(--sf);
-  box-shadow:var(--sh);
-}
-.box:focus-within{border-color:var(--ac)}
-
+main>header{background:var(--bg);border-bottom:1px solid var(--ln)}
+.nav .primary,.newchat{background:var(--pr);color:#fffaf5;border:1px solid transparent}
+.nav .primary:hover,.newchat:hover{background:var(--pr2)}
+:root.dark .nav .primary,:root.dark .newchat{color:#2b2523}
+.search input{background:var(--sf);border-color:var(--ln);color:var(--tx)}
+.search input:focus{border-color:var(--ac)}
+.chips button{border-radius:12px;background:var(--sf);border-color:var(--ln);color:var(--tx)}
+.chips button:hover{background:var(--hv);border-color:var(--ac);color:var(--tx)}
+.ib:hover,.nav button:hover,.hist button:hover,.pop button:hover,.pop a:hover{background:var(--hv)}
+.foot,.pop,.exam-file-card,.md-table-wrap{border-color:var(--ln);background:var(--sf)}
+.exam-file-preview,.exam-file-download-html,.t2 .source-list a{color:var(--pr2)}
+.exam-file-download{color:var(--ac)}
+.exam-file-download-html:hover{border-color:var(--ac);background:var(--hv)}
+.t2 .source-list{border-color:var(--ln);background:var(--hv)}
+.t2 .md-table th{background:var(--hv);color:var(--tx)}
+.t2 .md-table th,.t2 .md-table td{border-color:var(--ln)}
+.t2 .md-table-wrap{background:var(--sf)}
+:focus-visible{outline-color:var(--ac)}
 </style>
 </head>
 <body>
@@ -751,8 +680,8 @@ main>header{
 <aside id="sidebar"><div class="in">
   <div class="brand">
     <a onclick="resetChat()"><span class="mark"><!-- ▼▼ جای لوگوی ۱ (سایدبار): خط پایین را از حالت کامنت دربیاور و آدرس عکس را بنویس ▼▼ -->
-      <img src="../عکس ها/لوگو سایت جدید صفحه چت بات.png" alt="مدار">
-    </span><b>مدار</b></a>
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrBZuq1042H43tKW1DSZutwAeYI8_kTD6XV8RetA5kmZ8llq3VcpP1ZUxQCglTsxaEQ3_jMwiqCHymC-SSPn_h87RpX7YR9RzQjQwdv4ASLSpixGw9gXGEXnu-0SD8AoHxX1kZPyVfzGFsewjXyLMwNp4LYY2CGsln9m1ZGSuhVf6PWeRSSoa8Dw-u4gAlbiVgeOZ3b5H6fs4g6wv56xgJFOsqWC6hjVsS55xMKAkPZorIMsOFB_dvQzAafA" alt="LUNO">
+    </span><b>LUNO</b></a>
     <button class="ib sm" onclick="toggleSidebar()" title="بستن منو" aria-label="بستن منو"><svg class="i pn"><use href="#pn"/></svg></button>
   </div>
   <nav class="nav">
