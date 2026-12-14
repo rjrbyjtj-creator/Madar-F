@@ -1,0 +1,918 @@
+<!DOCTYPE html><html lang="fa" dir="rtl"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LUNO — پک آیکون‌های اختصاصی رابط کاربری</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800&amp;display=swap" rel="stylesheet">
+<style data-stitch-css-vh="43ebb13b3bb58a00===
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--s:1}
+@media(min-width:801px) and (max-width:1100px){:root{--s:.85}}
+html{font-size:10px}
+body{position:relative;min-height:100vh;overflow-x:hidden;display:flex;flex-direction:column;align-items:center;color:#302629;font-family:Vazirmatn,Tahoma,sans-serif;
+background:radial-gradient(65rem 50rem at 15% 28%,#fde3cb 0,transparent 70%),radial-gradient(50rem 40rem at 92% 8%,#fee8d4 0,transparent 70%),linear-gradient(180deg,#fdf5ec 0%,#faf0e6 55%,#fdf5ec 100%)}
+a,button{color:inherit;text-decoration:none;cursor:pointer;font-family:inherit}
+button{border:0;background:none}
+.page{position:relative;flex:none;width:100%;max-width:1440px;height:auto;min-height:100rem;padding-bottom:10rem;zoom:var(--s)}
+.box{position:absolute;display:flex;align-items:center}
+.card{background:rgba(253,248,242,.85);backdrop-filter:blur(12px);border:1px solid rgba(239,227,214,.95);box-shadow:0 1rem 3rem rgba(43,37,35,.07)}
+/* هدر و زیرمنو یکپارچه لونو */
+.nav{left:8rem;right:8rem;width:auto;top:2.1rem;height:7.4rem;border-radius:1.8rem;z-index:10;padding:0 2rem 0 2.4rem;gap:3.2rem}
+.nav&gt;*{flex:none}
+.logo{width:12rem;height:5rem;margin-left:auto;border-radius:1.2rem;display:flex;align-items:center;justify-content:center;gap:.8rem;direction:ltr}
+.link{position:relative;font-size:1.5rem;font-weight:700;white-space:nowrap;display:flex;align-items:center;gap:.6rem}
+.active{color:#b84c00}
+.active::after{content:&#34;&#34;;position:absolute;bottom:-.7rem;right:0;left:0;height:.3rem;border-radius:1rem;background:#f46e12}
+.search{margin-right:auto;direction:ltr;width:22rem;height:4.3rem;border-radius:1rem;background:#f3e6d8;display:flex;align-items:center;gap:1rem;padding:0 1.2rem}
+.search input{flex:1;min-width:0;border:0;background:none;outline:0;direction:rtl;font:500 1.45rem Vazirmatn,Tahoma}
+.login{margin-right:-1.4rem;width:14.2rem;height:4.3rem;border-radius:.9rem;background:#2b2523;color:#fff;display:flex;align-items:center;justify-content:center;gap:.8rem;font-size:1.35rem;font-weight:700}
+.sub{left:22rem;right:22rem;width:auto;top:9.5rem;height:5rem;border-radius:0 0 1.8rem 1.8rem;z-index:9;justify-content:space-around;font-size:1.45rem;font-weight:500}
+.sub a{display:flex;align-items:center;gap:.8rem}
+.sep{width:1px;height:2.4rem;background:#e5d3c5}
+.deco{position:absolute;inset:0;overflow:hidden;z-index:-1;pointer-events:none}
+.deco&gt;*{position:absolute}
+.waves{top:0;left:0;width:100%;height:78rem}
+
+/* قاب کلی یکپارچه محصول (بدون باکس‌های تودرتو) */
+.prod-main{margin-top:17.2rem;padding:0 4.8rem;display:flex;flex-direction:column;gap:3.2rem}
+.breadcrumb{display:flex;align-items:center;gap:.8rem;font-size:1.35rem;color:#6e635c;flex-wrap:wrap}
+.breadcrumb a:hover{color:#b84c00}
+.breadcrumb strong{color:#2b2523;font-weight:700}
+
+.product-sheet{width:100vw;margin-inline:calc(50% - 50vw);background:#fdf8f2;border-top:1px solid #e5d2c0;border-bottom:1px solid #e5d2c0;box-shadow:0 2rem 5rem rgba(43,37,35,.06);display:grid;grid-template-columns:1.28fr .72fr;overflow:visible}
+
+/* ستون راست داخل قاب: نمایشگر + جزئیات غنی با جداکننده خطی */
+.sheet-content{padding:3.4rem 4.8rem;display:flex;flex-direction:column;gap:3.2rem;min-width:0}
+
+.showcase-stage{height:31rem;border-radius:2rem;background:radial-gradient(circle at 20% 20%,rgba(251,154,80,.18),transparent 55%),linear-gradient(145deg,#fff8f1 0%,#f4dec9 100%);border:1px solid #e8d3bf;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;overflow:hidden;padding:2.4rem;transition:background .25s,color .25s}
+.showcase-stage.dark-preview{background:radial-gradient(circle at 20% 20%,rgba(251,154,80,.22),transparent 55%),linear-gradient(145deg,#2b2523 0%,#1d1816 100%);border-color:#3f3532;color:#fff}
+.showcase-badge{position:absolute;top:1.8rem;right:1.8rem;background:#8f3700;color:#fff;font-size:1.25rem;font-weight:800;padding:.45rem 1.3rem;border-radius:99px}
+.showcase-meta{position:absolute;top:1.8rem;left:1.8rem;font-size:1.3rem;font-weight:700;color:#4a3f3a}
+.showcase-stage.dark-preview .showcase-meta{color:#e6d5c8}
+.showcase-icons{display:grid;grid-template-columns:repeat(4,1fr);gap:2.6rem 3.4rem;padding:1rem}
+.showcase-ic{width:6rem;height:6rem;display:flex;align-items:center;justify-content:center;transition:transform .2s}
+.showcase-ic:hover{transform:translateY(-.5rem)}
+.stage-modes{position:absolute;bottom:1.6rem;left:1.8rem;display:flex;align-items:center;gap:.7rem}
+.mode-dot{padding:.45rem 1.1rem;border-radius:99px;background:rgba(255,255,255,.82);color:#2b2523;font-size:1.2rem;font-weight:700;border:1px solid rgba(43,37,35,.12)}
+.mode-dot.is-active{background:#2b2523;color:#fff}
+.showcase-stage.dark-preview .mode-dot{background:rgba(255,255,255,.12);color:#fdf8f2;border-color:rgba(255,255,255,.18)}
+.showcase-stage.dark-preview .mode-dot.is-active{background:#fb9a50;color:#2b2523}
+
+.view-tabs{display:flex;align-items:center;flex-wrap:wrap;gap:1rem 2.6rem;border-bottom:1px solid #e5d2c0;margin-top:1.4rem}
+.view-tab{padding:.9rem .2rem;font-size:1.4rem;font-weight:700;color:#5c504a;position:relative;white-space:nowrap;transition:color .15s}
+.view-tab.is-active{color:#2b2523}
+.view-tab.is-active::after{content:&#34;&#34;;position:absolute;bottom:-1px;right:0;left:0;height:.3rem;border-radius:99px;background:#f46e12}
+
+/* نوار مشخصات فنی سریع (بدون باکس) */
+.tech-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:1.6rem;padding:2rem 0;border-bottom:1px solid #ead8c7}
+.tech-cell{display:flex;flex-direction:column;gap:.35rem}
+.tech-cell small{font-size:1.2rem;color:#6e635c;font-weight:500}
+.tech-cell strong{font-size:1.5rem;font-weight:800;color:#2b2523}
+
+/* بخش‌های جزئیات باز داخل قاب */
+.sheet-sec{display:flex;flex-direction:column;gap:2rem;padding-top:3rem;border-top:1px solid #ead8c7}
+.sheet-sec:first-of-type{border-top:0;padding-top:0}
+.sec-heading{display:flex;align-items:baseline;justify-content:space-between;gap:1.2rem;flex-wrap:wrap}
+.sec-heading h2{font-size:2.05rem;font-weight:800;color:#2b2523}
+.sec-heading span{font-size:1.3rem;color:#8f3700;font-weight:700}
+
+.features-open{display:grid;grid-template-columns:1fr 1fr;gap:2.4rem 3.2rem}
+.feat-item{display:flex;flex-direction:column;gap:.55rem}
+.feat-item h3{font-size:1.55rem;font-weight:800;color:#2b2523;display:flex;align-items:center;gap:.8rem}
+.feat-dot{width:.8rem;height:.8rem;border-radius:99px;background:#f46e12;flex:none}
+.feat-item p{font-size:1.38rem;color:#5c504a;line-height:2.25rem;text-wrap:balance;padding-right:1.6rem}
+
+.files-list{display:flex;flex-direction:column}
+.file-row{display:grid;grid-template-columns:1.2fr 1.8fr auto auto;align-items:center;gap:1.4rem;padding:1.4rem 0;border-bottom:1px solid #ead8c7}
+.file-row:last-child{border-bottom:0}
+.file-name{font-size:1.42rem;font-weight:800;color:#2b2523;direction:ltr;text-align:left}
+.file-desc{font-size:1.35rem;color:#5c504a}
+.file-count{font-size:1.25rem;font-weight:700;color:#4a3f3a;white-space:nowrap}
+.file-size{font-size:1.25rem;font-weight:700;color:#8f3700;white-space:nowrap}
+
+/* بخش جدید: گفت‌وگو با لونو درباره این محصول */
+.ai-product-sec{padding-top:3rem;border-top:1px solid #ead8c7;display:flex;flex-direction:column;gap:1.8rem}
+.ai-head{display:flex;align-items:center;justify-content:space-between;gap:1.2rem;flex-wrap:wrap}
+.ai-title-wrap{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+.ai-badge{background:#2b2523;color:#fb9a50;font-size:1.2rem;font-weight:800;padding:.4rem 1.1rem;border-radius:99px;white-space:nowrap}
+.ai-head h2{font-size:2.05rem;font-weight:800;color:#2b2523}
+.ai-full-link{font-size:1.35rem;font-weight:700;color:#8f3700;display:inline-flex;align-items:center;gap:.5rem}
+
+.ai-prompts{display:flex;flex-wrap:wrap;gap:.8rem}
+.ai-prompt-btn{padding:.7rem 1.35rem;border-radius:99px;background:#faf0e6;border:1px solid #e5d2c0;font-size:1.28rem;font-weight:700;color:#2b2523;transition:border-color .15s,background .15s}
+.ai-prompt-btn:hover{border-color:#f46e12;background:#fff4ea}
+
+.ai-thread{display:flex;flex-direction:column;gap:1.2rem;padding:1.8rem 2rem;border-radius:1.6rem;background:#faf0e6;border:1px solid #ead8c7}
+.ai-msg{display:flex;flex-direction:column;gap:.4rem;font-size:1.38rem;line-height:2.2rem}
+.ai-msg.user{align-items:flex-start}
+.ai-msg.user span{background:#fff;border:1px solid #e5d2c0;padding:.8rem 1.4rem;border-radius:1.3rem 1.3rem .4rem 1.3rem;color:#2b2523;font-weight:700}
+.ai-msg.bot{padding-right:1.4rem;border-right:2.5px solid #f46e12;color:#4a3f3a}
+.ai-msg.bot strong{color:#8f3700;font-size:1.25rem}
+
+.ai-input-row{display:flex;align-items:center;gap:1rem}
+.ai-input{flex:1;padding:1.15rem 1.5rem;border-radius:1.2rem;border:1px solid #e5d2c0;background:#fff;font-size:1.38rem;font-family:inherit;color:#2b2523;outline:0}
+.ai-input:focus{border-color:#f46e12}
+.ai-send{padding:1.15rem 2rem;border-radius:1.2rem;background:#2b2523;color:#fff;font-size:1.38rem;font-weight:700;white-space:nowrap}
+
+/* دیدگاه خریداران */
+.reviews-open{display:grid;grid-template-columns:1fr 1fr;gap:2.6rem}
+.rev-item{display:flex;flex-direction:column;gap:.75rem;padding-right:1.6rem;border-right:2.5px solid #fb9a50}
+.rev-top{display:flex;align-items:center;justify-content:space-between;font-size:1.35rem;font-weight:800;color:#2b2523}
+.rev-meta{font-size:1.2rem;color:#6e635c;font-weight:500}
+.rev-item p{font-size:1.38rem;color:#5c504a;line-height:2.3rem;text-wrap:balance}
+
+/* ستون چپ یکپارچه داخل قاب: ستون خرید چسبان */
+.sheet-buy{border-right:1px solid #ead8c7;background:rgba(250,240,230,.45);padding:3.6rem 3.2rem;display:flex;flex-direction:column}
+.buy-sticky{position:sticky;top:2.8rem;display:flex;flex-direction:column;gap:2.2rem}
+.buy-top{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.cat-tag{font-size:1.3rem;font-weight:800;color:#8f3700}
+.rating-txt{font-size:1.35rem;font-weight:700;color:#2b2523}
+.rating-txt span{color:#5c504a;font-weight:500}
+
+.buy-sticky h1{font-size:2.6rem;font-weight:800;line-height:3.8rem;color:#2b2523;text-wrap:balance}
+.buy-desc{font-size:1.45rem;color:#5c504a;line-height:2.45rem;text-wrap:balance}
+
+.lic-group{display:flex;flex-direction:column;gap:1rem;padding-top:1.6rem;border-top:1px solid #ead8c7}
+.lic-title{font-size:1.35rem;font-weight:800;color:#2b2523}
+.lic-seg{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;padding:.5rem;border-radius:1.3rem;background:#f3e6d8}
+.lic-btn{padding:1.05rem 1.2rem;border-radius:1rem;font-size:1.35rem;font-weight:700;color:#4a3f3a;text-align:center;transition:all .15s}
+.lic-btn.is-active{background:#2b2523;color:#fff}
+.lic-note{font-size:1.25rem;color:#5c504a;line-height:2rem}
+
+.price-row{display:flex;align-items:baseline;justify-content:space-between;gap:1.2rem;padding-top:1.2rem;border-top:1px solid #ead8c7}
+.price-now{font-size:2.8rem;font-weight:800;color:#2b2523;font-variant-numeric:tabular-nums}
+.price-old{font-size:1.4rem;color:#6e635c;text-decoration:line-through;font-variant-numeric:tabular-nums}
+
+.cta-stack{display:flex;flex-direction:column;gap:1rem}
+.btn-buy{width:100%;padding:1.4rem 2.2rem;border-radius:1.3rem;background:linear-gradient(#fb9a50,#f77f27);color:#2b2523;font-size:1.55rem;font-weight:800;box-shadow:0 .8rem 2rem rgba(245,120,30,.28);display:flex;align-items:center;justify-content:center;gap:.8rem}
+.btn-cart{width:100%;padding:1.25rem 2rem;border-radius:1.3rem;border:1.5px solid #2b2523;color:#2b2523;font-size:1.45rem;font-weight:700;text-align:center}
+
+.trust-list{display:flex;flex-direction:column;gap:.85rem;padding-top:1.4rem;border-top:1px solid #ead8c7;font-size:1.3rem;font-weight:700;color:#4a3f3a}
+.trust-item{display:flex;align-items:center;gap:.8rem}
+.trust-item b{color:#8f3700}
+
+/* محصولات مرتبط */
+.rel-sec{display:flex;flex-direction:column;gap:2.2rem;padding-top:1.2rem}
+.sec-head{display:flex;align-items:center;justify-content:space-between}
+.sec-title{font-size:2.3rem;font-weight:800;color:#2b2523}
+.more-link{display:inline-flex;align-items:center;gap:.6rem;font-size:1.45rem;font-weight:700;color:#8f3700}
+.rel-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.8rem}
+.prod-card{display:flex;flex-direction:column;padding:1.6rem;background:#fdf8f2;border:1px solid #eddccc;border-radius:1.8rem;transition:transform .2s}
+.prod-card:hover{transform:translateY(-.4rem)}
+.prod-thumb{height:13rem;border-radius:1.2rem;background:linear-gradient(145deg,#faf0e6,#f3e3d3);display:flex;align-items:center;justify-content:center;margin-bottom:1.2rem}
+.prod-cat{font-size:1.2rem;font-weight:700;color:#8f3700;margin-bottom:.4rem}
+.prod-name{font-size:1.5rem;font-weight:800;color:#2b2523;line-height:2.3rem;margin-bottom:1rem;flex:1}
+.prod-foot{display:flex;align-items:center;justify-content:space-between;padding-top:1rem;border-top:1px solid #eddccc}
+.prod-now{font-size:1.45rem;font-weight:800;color:#2b2523;font-variant-numeric:tabular-nums}
+.prod-btn{padding:.65rem 1.2rem;border-radius:.9rem;background:#f3e6d8;color:#2b2523;font-size:1.25rem;font-weight:700}
+
+.toast{position:fixed;bottom:2.4rem;left:50%;transform:translate(-50%,2rem);opacity:0;pointer-events:none;background:#2b2523;color:#fff;font-size:1.35rem;font-weight:700;padding:1.1rem 2.2rem;border-radius:99px;box-shadow:0 1rem 2.4rem rgba(0,0,0,.22);transition:all .22s;z-index:50}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* فوتر تمام‌عرض مدرن */
+.site-footer{width:100%;margin-top:auto;background:radial-gradient(58rem 26rem at 86% 0%,rgba(244,110,18,.16),transparent 70%),radial-gradient(46rem 24rem at 12% 100%,rgba(251,154,80,.1),transparent 70%),#221c19;border-top:2px solid rgba(251,154,80,.28);color:#f5ebe0}
+.foot-inner{max-width:1440px;margin:0 auto;padding:4.6rem 4.8rem 2.8rem;display:flex;flex-direction:column;gap:3.2rem}
+.foot-cta{display:flex;align-items:center;justify-content:space-between;gap:2.4rem;padding:2.4rem 2.8rem;border-radius:1.8rem;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1)}
+.foot-cta h3{font-size:2.1rem;font-weight:800;color:#fff;margin-bottom:.4rem}
+.foot-cta p{font-size:1.35rem;color:#d4c4b5}
+.foot-cta-btns{display:flex;align-items:center;gap:1.2rem;flex:none}
+.foot-btn-pri{padding:1.1rem 2.2rem;border-radius:1.1rem;background:linear-gradient(#fb9a50,#f77f27);color:#221c19;font-size:1.38rem;font-weight:800}
+.foot-btn-sec{padding:1.1rem 2rem;border-radius:1.1rem;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);color:#fff;font-size:1.38rem;font-weight:700}
+.foot-top{display:grid;grid-template-columns:1.7fr 1fr 1fr 1fr;gap:3.2rem}
+.foot-brand-head{display:flex;align-items:center;gap:1rem;direction:ltr;justify-content:flex-end}
+.foot-brand p{font-size:1.32rem;color:#d4c4b5;line-height:2.3rem;margin-top:1.2rem;max-width:34rem}
+.foot-badges{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.6rem}
+.foot-badge{padding:.55rem 1.2rem;border-radius:99px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);font-size:1.2rem;font-weight:600;color:#f5ebe0}
+.foot-col h4{font-size:1.5rem;font-weight:800;color:#fff;margin-bottom:1.3rem}
+.foot-col ul{list-style:none;display:flex;flex-direction:column;gap:.9rem;font-size:1.32rem;color:#d4c4b5}
+.foot-col a:hover{color:#ffb070}
+.foot-bot{padding-top:2rem;border-top:1px solid rgba(255,255,255,.1);display:flex;align-items:center;justify-content:space-between;font-size:1.28rem;color:#c7b7a8;gap:1.6rem}
+.foot-bot-links{display:flex;align-items:center;gap:2rem}
+
+@media(max-width:800px){
+html{font-size:2.3vw}
+body{display:block}
+.page{zoom:1;width:100%;height:auto;min-height:auto;padding:2rem 2rem 3.2rem}
+.box{position:static;width:auto;height:auto}
+.nav{padding:1.2rem;justify-content:space-between;gap:1rem;margin-bottom:1.2rem}
+.nav .link,.nav .search{display:none}
+.login{margin:0}
+.sub{flex-wrap:wrap;gap:1.4rem;padding:1.4rem;border-radius:1.8rem}
+.sep{display:none}
+.prod-main{margin-top:2.4rem;padding:0;gap:2.8rem}
+.product-sheet,.features-open,.reviews-open,.foot-top{grid-template-columns:1fr}
+.sheet-content,.sheet-buy{padding:2.2rem 1.8rem}
+.sheet-buy{border-right:0;border-top:1px solid #ead8c7}
+.buy-sticky{position:static}
+.tech-strip{grid-template-columns:1fr 1fr}
+.file-row{grid-template-columns:1fr;gap:.4rem}
+.ai-input-row{flex-direction:column;align-items:stretch}
+.rel-grid{grid-template-columns:1fr 1fr}
+.foot-inner{padding:3.2rem 2rem 2.4rem}
+.foot-cta{flex-direction:column;align-items:flex-start}
+.foot-bot{flex-direction:column;gap:1rem;text-align:center}
+}
+
+/* دکمه شناور کوچک (فقط آیکون) و پنل چت سریع لونو */
+.luno-float-root{position:fixed;top:0;left:0;width:0;height:0;overflow:visible;z-index:90}
+.luno-fab{position:fixed;bottom:20px;left:20px;z-index:90;width:48px;height:48px;padding:0;border-radius:999px;background:#2b2523;color:#fb9a50;border:1.5px solid rgba(251,154,80,.55);box-shadow:0 10px 24px rgba(43,37,35,.26);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:transform .18s,background .18s}
+.luno-fab:hover{transform:translateY(-2px);background:#3a312e}
+.luno-chat-pop{position:fixed;bottom:78px;left:20px;z-index:95;width:368px;max-width:calc(100vw - 32px);background:#fdf8f2;border:1.5px solid #e5d2c0;border-radius:20px;box-shadow:0 24px 56px rgba(43,37,35,.24);display:none;flex-direction:column;overflow:hidden;font-family:Vazirmatn,Tahoma,sans-serif;direction:rtl}
+.luno-chat-pop.open{display:flex}
+.luno-pop-head{background:#2b2523;color:#fff;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.luno-pop-brand{display:flex;align-items:center;gap:10px;min-width:0}
+.luno-pop-av{width:34px;height:34px;border-radius:10px;background:#fb9a50;color:#2b2523;display:flex;align-items:center;justify-content:center;flex:none}
+.luno-pop-title{display:flex;flex-direction:column;gap:2px}
+.luno-pop-title strong{font-size:14px;font-weight:800;color:#fff}
+.luno-pop-title small{font-size:11px;color:#e5d2c0}
+.luno-pop-actions{display:flex;align-items:center;gap:6px;flex:none}
+.luno-pop-full{padding:6px 10px;border-radius:8px;background:rgba(255,255,255,.12);color:#fb9a50;font-size:11.5px;font-weight:700;text-decoration:none;white-space:nowrap}
+.luno-pop-full:hover{background:rgba(255,255,255,.2)}
+.luno-pop-close{width:28px;height:28px;border-radius:8px;background:rgba(255,255,255,.1);color:#fff;font-size:16px;display:flex;align-items:center;justify-content:center;cursor:pointer;border:0}
+.luno-pop-body{padding:14px;display:flex;flex-direction:column;gap:10px;max-height:260px;overflow-y:auto;background:#faf0e6}
+.luno-pop-msg{padding:10px 12px;border-radius:13px;font-size:12.8px;line-height:1.85;max-width:90%}
+.luno-pop-msg.bot{background:#fff;border:1px solid #ead8c7;color:#2b2523;align-self:flex-start;border-top-right-radius:4px}
+.luno-pop-msg.user{background:#2b2523;color:#fff;align-self:flex-end;border-top-left-radius:4px}
+.luno-pop-chips{padding:10px 14px 4px;display:flex;flex-wrap:wrap;gap:6px;background:#fdf8f2;border-top:1px solid #ead8c7}
+.luno-pop-chip{padding:5px 10px;border-radius:999px;background:#faf0e6;border:1px solid #e5d2c0;color:#4a3f3a;font-size:11.5px;font-weight:700;cursor:pointer}
+.luno-pop-chip:hover{border-color:#f46e12;color:#8f3700}
+.luno-pop-form{padding:10px 14px;display:flex;align-items:center;gap:8px;background:#fdf8f2}
+.luno-pop-input{flex:1;min-width:0;padding:9px 12px;border-radius:10px;border:1px solid #e5d2c0;background:#fff;color:#2b2523;font-family:inherit;font-size:12.8px;outline:0}
+.luno-pop-input:focus{border-color:#f46e12}
+.luno-pop-send{padding:9px 14px;border-radius:10px;background:#fb9a50;color:#2b2523;font-size:12.5px;font-weight:800;border:0;cursor:pointer;white-space:nowrap}
+.luno-pop-foot{padding:10px 14px;background:#f3e6d8;border-top:1px solid #e5d2c0;display:flex;align-items:center;justify-content:space-between}
+.luno-pop-foot a{width:100%;display:flex;align-items:center;justify-content:center;gap:6px;padding:8px 12px;border-radius:10px;background:#2b2523;color:#fff;font-size:12.5px;font-weight:700;text-decoration:none}
+.luno-pop-foot a:hover{background:#8f3700}
+@media(max-width:800px){
+  .luno-fab{bottom:16px;left:16px;width:44px;height:44px}
+  .luno-chat-pop{bottom:68px;left:16px;width:calc(100vw - 32px)}
+}
+">
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--s:1}
+@media(min-width:801px) and (max-width:1100px){:root{--s:.85}}
+html{font-size:10px}
+body{position:relative;min-height:1024px;overflow-x:hidden;display:flex;flex-direction:column;align-items:center;color:#302629;font-family:Vazirmatn,Tahoma,sans-serif;
+background:radial-gradient(65rem 50rem at 15% 28%,#fde3cb 0,transparent 70%),radial-gradient(50rem 40rem at 92% 8%,#fee8d4 0,transparent 70%),linear-gradient(180deg,#fdf5ec 0%,#faf0e6 55%,#fdf5ec 100%)}
+a,button{color:inherit;text-decoration:none;cursor:pointer;font-family:inherit}
+button{border:0;background:none}
+.page{position:relative;flex:none;width:100%;max-width:1440px;height:auto;min-height:100rem;padding-bottom:10rem;zoom:var(--s)}
+.box{position:absolute;display:flex;align-items:center}
+.card{background:rgba(253,248,242,.85);backdrop-filter:blur(12px);border:1px solid rgba(239,227,214,.95);box-shadow:0 1rem 3rem rgba(43,37,35,.07)}
+/* هدر و زیرمنو یکپارچه لونو */
+.nav{left:8rem;right:8rem;width:auto;top:2.1rem;height:7.4rem;border-radius:1.8rem;z-index:10;padding:0 2rem 0 2.4rem;gap:3.2rem}
+.nav>*{flex:none}
+.logo{width:12rem;height:5rem;margin-left:auto;border-radius:1.2rem;display:flex;align-items:center;justify-content:center;gap:.8rem;direction:ltr}
+.link{position:relative;font-size:1.5rem;font-weight:700;white-space:nowrap;display:flex;align-items:center;gap:.6rem}
+.active{color:#b84c00}
+.active::after{content:"";position:absolute;bottom:-.7rem;right:0;left:0;height:.3rem;border-radius:1rem;background:#f46e12}
+.search{margin-right:auto;direction:ltr;width:22rem;height:4.3rem;border-radius:1rem;background:#f3e6d8;display:flex;align-items:center;gap:1rem;padding:0 1.2rem}
+.search input{flex:1;min-width:0;border:0;background:none;outline:0;direction:rtl;font:500 1.45rem Vazirmatn,Tahoma}
+.login{margin-right:-1.4rem;width:14.2rem;height:4.3rem;border-radius:.9rem;background:#2b2523;color:#fff;display:flex;align-items:center;justify-content:center;gap:.8rem;font-size:1.35rem;font-weight:700}
+.sub{left:22rem;right:22rem;width:auto;top:9.5rem;height:5rem;border-radius:0 0 1.8rem 1.8rem;z-index:9;justify-content:space-around;font-size:1.45rem;font-weight:500}
+.sub a{display:flex;align-items:center;gap:.8rem}
+.sep{width:1px;height:2.4rem;background:#e5d3c5}
+.deco{position:absolute;inset:0;overflow:hidden;z-index:-1;pointer-events:none}
+.deco>*{position:absolute}
+.waves{top:0;left:0;width:100%;height:78rem}
+
+/* قاب کلی یکپارچه محصول (بدون باکس‌های تودرتو) */
+.prod-main{margin-top:17.2rem;padding:0 4.8rem;display:flex;flex-direction:column;gap:3.2rem}
+.breadcrumb{display:flex;align-items:center;gap:.8rem;font-size:1.35rem;color:#6e635c;flex-wrap:wrap}
+.breadcrumb a:hover{color:#b84c00}
+.breadcrumb strong{color:#2b2523;font-weight:700}
+
+.product-sheet{width:100vw;margin-inline:calc(50% - 50vw);background:#fdf8f2;border-top:1px solid #e5d2c0;border-bottom:1px solid #e5d2c0;box-shadow:0 2rem 5rem rgba(43,37,35,.06);display:grid;grid-template-columns:1.28fr .72fr;overflow:visible}
+
+/* ستون راست داخل قاب: نمایشگر + جزئیات غنی با جداکننده خطی */
+.sheet-content{padding:3.4rem 4.8rem;display:flex;flex-direction:column;gap:3.2rem;min-width:0}
+
+.showcase-stage{height:31rem;border-radius:2rem;background:radial-gradient(circle at 20% 20%,rgba(251,154,80,.18),transparent 55%),linear-gradient(145deg,#fff8f1 0%,#f4dec9 100%);border:1px solid #e8d3bf;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;overflow:hidden;padding:2.4rem;transition:background .25s,color .25s}
+.showcase-stage.dark-preview{background:radial-gradient(circle at 20% 20%,rgba(251,154,80,.22),transparent 55%),linear-gradient(145deg,#2b2523 0%,#1d1816 100%);border-color:#3f3532;color:#fff}
+.showcase-badge{position:absolute;top:1.8rem;right:1.8rem;background:#8f3700;color:#fff;font-size:1.25rem;font-weight:800;padding:.45rem 1.3rem;border-radius:99px}
+.showcase-meta{position:absolute;top:1.8rem;left:1.8rem;font-size:1.3rem;font-weight:700;color:#4a3f3a}
+.showcase-stage.dark-preview .showcase-meta{color:#e6d5c8}
+.showcase-icons{display:grid;grid-template-columns:repeat(4,1fr);gap:2.6rem 3.4rem;padding:1rem}
+.showcase-ic{width:6rem;height:6rem;display:flex;align-items:center;justify-content:center;transition:transform .2s}
+.showcase-ic:hover{transform:translateY(-.5rem)}
+.stage-modes{position:absolute;bottom:1.6rem;left:1.8rem;display:flex;align-items:center;gap:.7rem}
+.mode-dot{padding:.45rem 1.1rem;border-radius:99px;background:rgba(255,255,255,.82);color:#2b2523;font-size:1.2rem;font-weight:700;border:1px solid rgba(43,37,35,.12)}
+.mode-dot.is-active{background:#2b2523;color:#fff}
+.showcase-stage.dark-preview .mode-dot{background:rgba(255,255,255,.12);color:#fdf8f2;border-color:rgba(255,255,255,.18)}
+.showcase-stage.dark-preview .mode-dot.is-active{background:#fb9a50;color:#2b2523}
+
+.view-tabs{display:flex;align-items:center;flex-wrap:wrap;gap:1rem 2.6rem;border-bottom:1px solid #e5d2c0;margin-top:1.4rem}
+.view-tab{padding:.9rem .2rem;font-size:1.4rem;font-weight:700;color:#5c504a;position:relative;white-space:nowrap;transition:color .15s}
+.view-tab.is-active{color:#2b2523}
+.view-tab.is-active::after{content:"";position:absolute;bottom:-1px;right:0;left:0;height:.3rem;border-radius:99px;background:#f46e12}
+
+/* نوار مشخصات فنی سریع (بدون باکس) */
+.tech-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:1.6rem;padding:2rem 0;border-bottom:1px solid #ead8c7}
+.tech-cell{display:flex;flex-direction:column;gap:.35rem}
+.tech-cell small{font-size:1.2rem;color:#6e635c;font-weight:500}
+.tech-cell strong{font-size:1.5rem;font-weight:800;color:#2b2523}
+
+/* بخش‌های جزئیات باز داخل قاب */
+.sheet-sec{display:flex;flex-direction:column;gap:2rem;padding-top:3rem;border-top:1px solid #ead8c7}
+.sheet-sec:first-of-type{border-top:0;padding-top:0}
+.sec-heading{display:flex;align-items:baseline;justify-content:space-between;gap:1.2rem;flex-wrap:wrap}
+.sec-heading h2{font-size:2.05rem;font-weight:800;color:#2b2523}
+.sec-heading span{font-size:1.3rem;color:#8f3700;font-weight:700}
+
+.features-open{display:grid;grid-template-columns:1fr 1fr;gap:2.4rem 3.2rem}
+.feat-item{display:flex;flex-direction:column;gap:.55rem}
+.feat-item h3{font-size:1.55rem;font-weight:800;color:#2b2523;display:flex;align-items:center;gap:.8rem}
+.feat-dot{width:.8rem;height:.8rem;border-radius:99px;background:#f46e12;flex:none}
+.feat-item p{font-size:1.38rem;color:#5c504a;line-height:2.25rem;text-wrap:balance;padding-right:1.6rem}
+
+.files-list{display:flex;flex-direction:column}
+.file-row{display:grid;grid-template-columns:1.2fr 1.8fr auto auto;align-items:center;gap:1.4rem;padding:1.4rem 0;border-bottom:1px solid #ead8c7}
+.file-row:last-child{border-bottom:0}
+.file-name{font-size:1.42rem;font-weight:800;color:#2b2523;direction:ltr;text-align:left}
+.file-desc{font-size:1.35rem;color:#5c504a}
+.file-count{font-size:1.25rem;font-weight:700;color:#4a3f3a;white-space:nowrap}
+.file-size{font-size:1.25rem;font-weight:700;color:#8f3700;white-space:nowrap}
+
+/* بخش جدید: گفت‌وگو با لونو درباره این محصول */
+.ai-product-sec{padding-top:3rem;border-top:1px solid #ead8c7;display:flex;flex-direction:column;gap:1.8rem}
+.ai-head{display:flex;align-items:center;justify-content:space-between;gap:1.2rem;flex-wrap:wrap}
+.ai-title-wrap{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+.ai-badge{background:#2b2523;color:#fb9a50;font-size:1.2rem;font-weight:800;padding:.4rem 1.1rem;border-radius:99px;white-space:nowrap}
+.ai-head h2{font-size:2.05rem;font-weight:800;color:#2b2523}
+.ai-full-link{font-size:1.35rem;font-weight:700;color:#8f3700;display:inline-flex;align-items:center;gap:.5rem}
+
+.ai-prompts{display:flex;flex-wrap:wrap;gap:.8rem}
+.ai-prompt-btn{padding:.7rem 1.35rem;border-radius:99px;background:#faf0e6;border:1px solid #e5d2c0;font-size:1.28rem;font-weight:700;color:#2b2523;transition:border-color .15s,background .15s}
+.ai-prompt-btn:hover{border-color:#f46e12;background:#fff4ea}
+
+.ai-thread{display:flex;flex-direction:column;gap:1.2rem;padding:1.8rem 2rem;border-radius:1.6rem;background:#faf0e6;border:1px solid #ead8c7}
+.ai-msg{display:flex;flex-direction:column;gap:.4rem;font-size:1.38rem;line-height:2.2rem}
+.ai-msg.user{align-items:flex-start}
+.ai-msg.user span{background:#fff;border:1px solid #e5d2c0;padding:.8rem 1.4rem;border-radius:1.3rem 1.3rem .4rem 1.3rem;color:#2b2523;font-weight:700}
+.ai-msg.bot{padding-right:1.4rem;border-right:2.5px solid #f46e12;color:#4a3f3a}
+.ai-msg.bot strong{color:#8f3700;font-size:1.25rem}
+
+.ai-input-row{display:flex;align-items:center;gap:1rem}
+.ai-input{flex:1;padding:1.15rem 1.5rem;border-radius:1.2rem;border:1px solid #e5d2c0;background:#fff;font-size:1.38rem;font-family:inherit;color:#2b2523;outline:0}
+.ai-input:focus{border-color:#f46e12}
+.ai-send{padding:1.15rem 2rem;border-radius:1.2rem;background:#2b2523;color:#fff;font-size:1.38rem;font-weight:700;white-space:nowrap}
+
+/* دیدگاه خریداران */
+.reviews-open{display:grid;grid-template-columns:1fr 1fr;gap:2.6rem}
+.rev-item{display:flex;flex-direction:column;gap:.75rem;padding-right:1.6rem;border-right:2.5px solid #fb9a50}
+.rev-top{display:flex;align-items:center;justify-content:space-between;font-size:1.35rem;font-weight:800;color:#2b2523}
+.rev-meta{font-size:1.2rem;color:#6e635c;font-weight:500}
+.rev-item p{font-size:1.38rem;color:#5c504a;line-height:2.3rem;text-wrap:balance}
+
+/* ستون چپ یکپارچه داخل قاب: ستون خرید چسبان */
+.sheet-buy{border-right:1px solid #ead8c7;background:rgba(250,240,230,.45);padding:3.6rem 3.2rem;display:flex;flex-direction:column}
+.buy-sticky{position:sticky;top:2.8rem;display:flex;flex-direction:column;gap:2.2rem}
+.buy-top{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.cat-tag{font-size:1.3rem;font-weight:800;color:#8f3700}
+.rating-txt{font-size:1.35rem;font-weight:700;color:#2b2523}
+.rating-txt span{color:#5c504a;font-weight:500}
+
+.buy-sticky h1{font-size:2.6rem;font-weight:800;line-height:3.8rem;color:#2b2523;text-wrap:balance}
+.buy-desc{font-size:1.45rem;color:#5c504a;line-height:2.45rem;text-wrap:balance}
+
+.lic-group{display:flex;flex-direction:column;gap:1rem;padding-top:1.6rem;border-top:1px solid #ead8c7}
+.lic-title{font-size:1.35rem;font-weight:800;color:#2b2523}
+.lic-seg{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;padding:.5rem;border-radius:1.3rem;background:#f3e6d8}
+.lic-btn{padding:1.05rem 1.2rem;border-radius:1rem;font-size:1.35rem;font-weight:700;color:#4a3f3a;text-align:center;transition:all .15s}
+.lic-btn.is-active{background:#2b2523;color:#fff}
+.lic-note{font-size:1.25rem;color:#5c504a;line-height:2rem}
+
+.price-row{display:flex;align-items:baseline;justify-content:space-between;gap:1.2rem;padding-top:1.2rem;border-top:1px solid #ead8c7}
+.price-now{font-size:2.8rem;font-weight:800;color:#2b2523;font-variant-numeric:tabular-nums}
+.price-old{font-size:1.4rem;color:#6e635c;text-decoration:line-through;font-variant-numeric:tabular-nums}
+
+.cta-stack{display:flex;flex-direction:column;gap:1rem}
+.btn-buy{width:100%;padding:1.4rem 2.2rem;border-radius:1.3rem;background:linear-gradient(#fb9a50,#f77f27);color:#2b2523;font-size:1.55rem;font-weight:800;box-shadow:0 .8rem 2rem rgba(245,120,30,.28);display:flex;align-items:center;justify-content:center;gap:.8rem}
+.btn-cart{width:100%;padding:1.25rem 2rem;border-radius:1.3rem;border:1.5px solid #2b2523;color:#2b2523;font-size:1.45rem;font-weight:700;text-align:center}
+
+.trust-list{display:flex;flex-direction:column;gap:.85rem;padding-top:1.4rem;border-top:1px solid #ead8c7;font-size:1.3rem;font-weight:700;color:#4a3f3a}
+.trust-item{display:flex;align-items:center;gap:.8rem}
+.trust-item b{color:#8f3700}
+
+/* محصولات مرتبط */
+.rel-sec{display:flex;flex-direction:column;gap:2.2rem;padding-top:1.2rem}
+.sec-head{display:flex;align-items:center;justify-content:space-between}
+.sec-title{font-size:2.3rem;font-weight:800;color:#2b2523}
+.more-link{display:inline-flex;align-items:center;gap:.6rem;font-size:1.45rem;font-weight:700;color:#8f3700}
+.rel-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.8rem}
+.prod-card{display:flex;flex-direction:column;padding:1.6rem;background:#fdf8f2;border:1px solid #eddccc;border-radius:1.8rem;transition:transform .2s}
+.prod-card:hover{transform:translateY(-.4rem)}
+.prod-thumb{height:13rem;border-radius:1.2rem;background:linear-gradient(145deg,#faf0e6,#f3e3d3);display:flex;align-items:center;justify-content:center;margin-bottom:1.2rem}
+.prod-cat{font-size:1.2rem;font-weight:700;color:#8f3700;margin-bottom:.4rem}
+.prod-name{font-size:1.5rem;font-weight:800;color:#2b2523;line-height:2.3rem;margin-bottom:1rem;flex:1}
+.prod-foot{display:flex;align-items:center;justify-content:space-between;padding-top:1rem;border-top:1px solid #eddccc}
+.prod-now{font-size:1.45rem;font-weight:800;color:#2b2523;font-variant-numeric:tabular-nums}
+.prod-btn{padding:.65rem 1.2rem;border-radius:.9rem;background:#f3e6d8;color:#2b2523;font-size:1.25rem;font-weight:700}
+
+.toast{position:fixed;bottom:2.4rem;left:50%;transform:translate(-50%,2rem);opacity:0;pointer-events:none;background:#2b2523;color:#fff;font-size:1.35rem;font-weight:700;padding:1.1rem 2.2rem;border-radius:99px;box-shadow:0 1rem 2.4rem rgba(0,0,0,.22);transition:all .22s;z-index:50}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* فوتر تمام‌عرض مدرن */
+.site-footer{width:100%;margin-top:auto;background:radial-gradient(58rem 26rem at 86% 0%,rgba(244,110,18,.16),transparent 70%),radial-gradient(46rem 24rem at 12% 100%,rgba(251,154,80,.1),transparent 70%),#221c19;border-top:2px solid rgba(251,154,80,.28);color:#f5ebe0}
+.foot-inner{max-width:1440px;margin:0 auto;padding:4.6rem 4.8rem 2.8rem;display:flex;flex-direction:column;gap:3.2rem}
+.foot-cta{display:flex;align-items:center;justify-content:space-between;gap:2.4rem;padding:2.4rem 2.8rem;border-radius:1.8rem;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1)}
+.foot-cta h3{font-size:2.1rem;font-weight:800;color:#fff;margin-bottom:.4rem}
+.foot-cta p{font-size:1.35rem;color:#d4c4b5}
+.foot-cta-btns{display:flex;align-items:center;gap:1.2rem;flex:none}
+.foot-btn-pri{padding:1.1rem 2.2rem;border-radius:1.1rem;background:linear-gradient(#fb9a50,#f77f27);color:#221c19;font-size:1.38rem;font-weight:800}
+.foot-btn-sec{padding:1.1rem 2rem;border-radius:1.1rem;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);color:#fff;font-size:1.38rem;font-weight:700}
+.foot-top{display:grid;grid-template-columns:1.7fr 1fr 1fr 1fr;gap:3.2rem}
+.foot-brand-head{display:flex;align-items:center;gap:1rem;direction:ltr;justify-content:flex-end}
+.foot-brand p{font-size:1.32rem;color:#d4c4b5;line-height:2.3rem;margin-top:1.2rem;max-width:34rem}
+.foot-badges{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.6rem}
+.foot-badge{padding:.55rem 1.2rem;border-radius:99px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);font-size:1.2rem;font-weight:600;color:#f5ebe0}
+.foot-col h4{font-size:1.5rem;font-weight:800;color:#fff;margin-bottom:1.3rem}
+.foot-col ul{list-style:none;display:flex;flex-direction:column;gap:.9rem;font-size:1.32rem;color:#d4c4b5}
+.foot-col a:hover{color:#ffb070}
+.foot-bot{padding-top:2rem;border-top:1px solid rgba(255,255,255,.1);display:flex;align-items:center;justify-content:space-between;font-size:1.28rem;color:#c7b7a8;gap:1.6rem}
+.foot-bot-links{display:flex;align-items:center;gap:2rem}
+
+@media(max-width:800px){
+html{font-size:2.3vw}
+body{display:block}
+.page{zoom:1;width:100%;height:auto;min-height:auto;padding:2rem 2rem 3.2rem}
+.box{position:static;width:auto;height:auto}
+.nav{padding:1.2rem;justify-content:space-between;gap:1rem;margin-bottom:1.2rem}
+.nav .link,.nav .search{display:none}
+.login{margin:0}
+.sub{flex-wrap:wrap;gap:1.4rem;padding:1.4rem;border-radius:1.8rem}
+.sep{display:none}
+.prod-main{margin-top:2.4rem;padding:0;gap:2.8rem}
+.product-sheet,.features-open,.reviews-open,.foot-top{grid-template-columns:1fr}
+.sheet-content,.sheet-buy{padding:2.2rem 1.8rem}
+.sheet-buy{border-right:0;border-top:1px solid #ead8c7}
+.buy-sticky{position:static}
+.tech-strip{grid-template-columns:1fr 1fr}
+.file-row{grid-template-columns:1fr;gap:.4rem}
+.ai-input-row{flex-direction:column;align-items:stretch}
+.rel-grid{grid-template-columns:1fr 1fr}
+.foot-inner{padding:3.2rem 2rem 2.4rem}
+.foot-cta{flex-direction:column;align-items:flex-start}
+.foot-bot{flex-direction:column;gap:1rem;text-align:center}
+}
+
+/* دکمه شناور کوچک (فقط آیکون) و پنل چت سریع لونو */
+.luno-float-root{position:fixed;top:0;left:0;width:0;height:0;overflow:visible;z-index:90}
+.luno-fab{position:fixed;bottom:20px;left:20px;z-index:90;width:48px;height:48px;padding:0;border-radius:999px;background:#2b2523;color:#fb9a50;border:1.5px solid rgba(251,154,80,.55);box-shadow:0 10px 24px rgba(43,37,35,.26);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:transform .18s,background .18s}
+.luno-fab:hover{transform:translateY(-2px);background:#3a312e}
+.luno-chat-pop{position:fixed;bottom:78px;left:20px;z-index:95;width:368px;max-width:calc(100vw - 32px);background:#fdf8f2;border:1.5px solid #e5d2c0;border-radius:20px;box-shadow:0 24px 56px rgba(43,37,35,.24);display:none;flex-direction:column;overflow:hidden;font-family:Vazirmatn,Tahoma,sans-serif;direction:rtl}
+.luno-chat-pop.open{display:flex}
+.luno-pop-head{background:#2b2523;color:#fff;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.luno-pop-brand{display:flex;align-items:center;gap:10px;min-width:0}
+.luno-pop-av{width:34px;height:34px;border-radius:10px;background:#fb9a50;color:#2b2523;display:flex;align-items:center;justify-content:center;flex:none}
+.luno-pop-title{display:flex;flex-direction:column;gap:2px}
+.luno-pop-title strong{font-size:14px;font-weight:800;color:#fff}
+.luno-pop-title small{font-size:11px;color:#e5d2c0}
+.luno-pop-actions{display:flex;align-items:center;gap:6px;flex:none}
+.luno-pop-full{padding:6px 10px;border-radius:8px;background:rgba(255,255,255,.12);color:#fb9a50;font-size:11.5px;font-weight:700;text-decoration:none;white-space:nowrap}
+.luno-pop-full:hover{background:rgba(255,255,255,.2)}
+.luno-pop-close{width:28px;height:28px;border-radius:8px;background:rgba(255,255,255,.1);color:#fff;font-size:16px;display:flex;align-items:center;justify-content:center;cursor:pointer;border:0}
+.luno-pop-body{padding:14px;display:flex;flex-direction:column;gap:10px;max-height:260px;overflow-y:auto;background:#faf0e6}
+.luno-pop-msg{padding:10px 12px;border-radius:13px;font-size:12.8px;line-height:1.85;max-width:90%}
+.luno-pop-msg.bot{background:#fff;border:1px solid #ead8c7;color:#2b2523;align-self:flex-start;border-top-right-radius:4px}
+.luno-pop-msg.user{background:#2b2523;color:#fff;align-self:flex-end;border-top-left-radius:4px}
+.luno-pop-chips{padding:10px 14px 4px;display:flex;flex-wrap:wrap;gap:6px;background:#fdf8f2;border-top:1px solid #ead8c7}
+.luno-pop-chip{padding:5px 10px;border-radius:999px;background:#faf0e6;border:1px solid #e5d2c0;color:#4a3f3a;font-size:11.5px;font-weight:700;cursor:pointer}
+.luno-pop-chip:hover{border-color:#f46e12;color:#8f3700}
+.luno-pop-form{padding:10px 14px;display:flex;align-items:center;gap:8px;background:#fdf8f2}
+.luno-pop-input{flex:1;min-width:0;padding:9px 12px;border-radius:10px;border:1px solid #e5d2c0;background:#fff;color:#2b2523;font-family:inherit;font-size:12.8px;outline:0}
+.luno-pop-input:focus{border-color:#f46e12}
+.luno-pop-send{padding:9px 14px;border-radius:10px;background:#fb9a50;color:#2b2523;font-size:12.5px;font-weight:800;border:0;cursor:pointer;white-space:nowrap}
+.luno-pop-foot{padding:10px 14px;background:#f3e6d8;border-top:1px solid #e5d2c0;display:flex;align-items:center;justify-content:space-between}
+.luno-pop-foot a{width:100%;display:flex;align-items:center;justify-content:center;gap:6px;padding:8px 12px;border-radius:10px;background:#2b2523;color:#fff;font-size:12.5px;font-weight:700;text-decoration:none}
+.luno-pop-foot a:hover{background:#8f3700}
+@media(max-width:800px){
+  .luno-fab{bottom:16px;left:16px;width:44px;height:44px}
+  .luno-chat-pop{bottom:68px;left:16px;width:calc(100vw - 32px)}
+}
+</style>
+<link rel="canonical" href="https://rjrbyjtj-creator.github.io/Madar-F/product.html">
+<link rel="icon" type="image/png" href="./عکس ها/لوگو - تب گوگل - جدید.png?v=20261119">
+</head>
+<body>
+<div class="deco" aria-hidden="true">
+<svg class="waves" viewBox="0 0 1440 780" preserveAspectRatio="none">
+<defs><linearGradient id="w1" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f7dfc9" stop-opacity=".65"></stop><stop offset="1" stop-color="#fdf5ec" stop-opacity=".2"></stop></linearGradient></defs>
+<path fill="url(#w1)" d="M0 160C220 90 420 220 680 260C960 300 1200 180 1440 120V540C1220 500 1000 480 760 560C480 650 220 530 0 570Z"></path>
+</svg>
+</div>
+
+<main class="page">
+<header class="box card nav">
+  <a class="logo" href="./home.html" aria-label="صفحه اصلی لونو">
+    <img src="https://lh3.googleusercontent.com/aida/ALJJyrCI34wMVMtD07MvjhTzcUmm0lZLWyIhA0fD6jAwqXWfx5A11JLIM_ey2WFx5NOtVZ7w3s1tWHoskij9onMywiRdEJYW0Lv8aRFlEXon_VX6FuytYUeZ1UI94o3BQz_WSZ64zXG8k4-RoNloZNjqUUEWz-_yQPPoRfifw4s8ptdtV0kQ7mxwc-VkkJ5BoT1vBaZiKsw5ZRlQBNByYeH2AL161FN1iRVzK0FdTSdMx9sTS5RAZsxbf5zVWfWl" alt="LUNO" style="height:2.8rem;width:auto;object-fit:contain;mix-blend-mode:multiply" data-stitch-original-src="fbb499c6e43d64b0===../../uploads/image-5b503f.png">
+  </a>
+  <a class="link" href="./home.html">خانه</a>
+  <a class="link" href="./داشبورد/داشبورد آموزشی جدید.html">آموزش</a>
+  <a class="link active" href="./store.html">فروشگاه</a>
+  <a class="link" href="./about.html">درباره ما</a>
+  <label class="search"><svg viewBox="0 0 48 48" style="width:2.2rem;height:2.2rem;flex:none" aria-hidden="true" color="#241a1d"><circle cx="20.5" cy="20.8" r="15.6" fill="none" stroke="currentColor" stroke-width="4.5"></circle><path d="M32 32.3L43 42.8" fill="none" stroke="currentColor" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"></path></svg><input placeholder="جستجو در محصولات..." aria-label="جستجو در محصولات"></label>
+  <a class="login" href="./لاگین و ثبت نام/لاگین.html">ورود / ثبت‌نام</a>
+</header>
+
+<nav class="box card sub">
+  <a href="./داشبورد/چت بات.html">دستیار هوشمند</a><i class="sep"></i>
+  <a href="./plans.html">پلن‌های اشتراک</a><i class="sep"></i>
+  <a href="./داشبورد/داشبورد آموزشی جدید.html">حل تمرین و آزمون</a><i class="sep"></i>
+  <a href="./about.html#contact">پشتیبانی</a>
+</nav>
+
+<div class="prod-main">
+  <nav class="breadcrumb" aria-label="مسیر صفحه">
+    <a href="./home.html">خانه</a><span>‹</span>
+    <a href="./store.html">فروشگاه دیجیتال</a><span>‹</span>
+    <a href="./store.html#best-sellers">آیکون و عناصر گرافیکی</a><span>‹</span>
+    <strong>پک ۲۴۰ آیکون دو‌رنگ رابط کاربری</strong>
+  </nav>
+
+  <!-- قاب کلی یکپارچه محصول -->
+  <div class="product-sheet">
+    <!-- ستون راست: نمایشگر، مشخصات، جزئیات، گفت‌وگو با لونو، دیدگاه‌ها -->
+    <div class="sheet-content">
+      <div>
+        <div class="showcase-stage" id="showcase-stage">
+          <span class="showcase-badge">۲۵٪ تخفیف ویژه</span>
+          <span class="showcase-meta" id="stage-label">پیش‌نمایش ۲۴۰ آیکون دو‌رنگ</span>
+          <div class="showcase-icons">
+            <div class="showcase-ic"><svg width="46" height="46" viewBox="0 0 48 48" fill="none"><rect x="6" y="6" width="15" height="15" rx="4" fill="#fb9a50" stroke="#2b2523" stroke-width="3"></rect><rect x="27" y="6" width="15" height="15" rx="4" fill="#fcd8bd" stroke="#2b2523" stroke-width="3"></rect><rect x="6" y="27" width="15" height="15" rx="4" fill="#fcd8bd" stroke="#2b2523" stroke-width="3"></rect><rect x="27" y="27" width="15" height="15" rx="4" fill="#fb9a50" stroke="#2b2523" stroke-width="3"></rect></svg></div>
+            <div class="showcase-ic"><svg width="46" height="46" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="15" fill="#fcd8bd" stroke="#2b2523" stroke-width="3"></circle><path d="M24 14L27 21L34 24L27 27L24 34L21 27L14 24L21 21Z" fill="#f46e12"></path></svg></div>
+            <div class="showcase-ic"><svg width="46" height="46" viewBox="0 0 48 48" fill="none"><rect x="8" y="10" width="32" height="28" rx="6" fill="#fff6ef" stroke="#2b2523" stroke-width="3"></rect><path d="M8 19H40" stroke="#2b2523" stroke-width="3"></path><rect x="14" y="24" width="12" height="8" rx="2" fill="#fb9a50"></rect></svg></div>
+            <div class="showcase-ic"><svg width="46" height="46" viewBox="0 0 48 48" fill="none"><path d="M8 12Q17 8 24 14V38Q17 33 8 35Z" fill="#fb9540" stroke="#2b2523" stroke-width="3"></path><path d="M24 14Q31 8 40 12V35Q31 33 24 38Z" fill="#fcd8bd" stroke="#2b2523" stroke-width="3"></path></svg></div>
+            <div class="showcase-ic"><svg width="46" height="46" viewBox="0 0 48 48" fill="none"><rect x="10" y="14" width="28" height="24" rx="7" fill="#fbcba5" stroke="#2b2523" stroke-width="3"></rect><circle cx="19" cy="25" r="3" fill="#2b2523"></circle><circle cx="29" cy="25" r="3" fill="#2b2523"></circle></svg></div>
+            <div class="showcase-ic"><svg width="46" height="46" viewBox="0 0 48 48" fill="none"><path d="M24 6L29 17L41 18L32 26L34 38L24 32L14 38L16 26L7 18L19 17Z" fill="#f46e12" stroke="#2b2523" stroke-width="2.5"></path></svg></div>
+            <div class="showcase-ic"><svg width="46" height="46" viewBox="0 0 48 48" fill="none"><rect x="10" y="8" width="28" height="32" rx="6" fill="#fcd8bd" stroke="#2b2523" stroke-width="3"></rect><path d="M16 24L22 30L33 18" stroke="#f46e12" stroke-width="3.5" stroke-linecap="round"></path></svg></div>
+            <div class="showcase-ic"><svg width="46" height="46" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="14" fill="#fb9a50" stroke="#2b2523" stroke-width="3"></circle><path d="M24 16V24L30 28" stroke="#2b2523" stroke-width="3" stroke-linecap="round"></path></svg></div>
+          </div>
+          <div class="stage-modes">
+            <button class="mode-dot is-active" onclick="setStageTheme(this, false)">تم روشن</button>
+            <button class="mode-dot" onclick="setStageTheme(this, true)">تم تیره</button>
+          </div>
+        </div>
+
+        <div class="view-tabs" role="tablist">
+          <button class="view-tab is-active" onclick="selectView(this, &#39;پیش‌نمایش ۲۴۰ آیکون دو‌رنگ&#39;)">نمای کلی پک</button>
+          <button class="view-tab" onclick="selectView(this, &#39;ساختار کامپوننت‌ها در Figma&#39;)">فایل Figma</button>
+          <button class="view-tab" onclick="selectView(this, &#39;کد تمیز کامپوننت React / SVG&#39;)">کامپوننت React</button>
+          <button class="view-tab" onclick="selectView(this, &#39;متغیرهای رنگی دو‌تونه&#39;)">راهنمای رنگ</button>
+        </div>
+
+        <div class="tech-strip">
+          <div class="tech-cell"><small>تعداد آیکون‌ها</small><strong>۲۴۰ آیکون دو‌رنگ</strong></div>
+          <div class="tech-cell"><small>شبکه و ضخامت</small><strong>24×24px • 2px</strong></div>
+          <div class="tech-cell"><small>فرمت‌های خروجی</small><strong>Figma, SVG, React</strong></div>
+          <div class="tech-cell"><small>آخرین به‌روزرسانی</small><strong>نسخه ۲.۴ • آذر ۱۴۰۵</strong></div>
+        </div>
+      </div>
+
+      <!-- بخش گفت‌وگو با لونو درباره این محصول (در دید اول صفحه) -->
+      <section class="ai-product-sec" aria-label="گفت‌وگو با لونو درباره این محصول">
+        <div class="ai-head">
+          <div class="ai-title-wrap">
+            <span class="ai-badge">LUNO AI</span>
+            <h2>گفت‌وگو با لونو درباره این محصول</h2>
+          </div>
+          <a href="./داشبورد/چت بات.html" class="ai-full-link">باز کردن محیط کامل دستیار ←</a>
+        </div>
+
+        <div class="ai-prompts">
+          <button class="ai-prompt-btn" onclick="askProductAI(&#39;این آیکون‌ها با React و Tailwind کار می‌کنند؟&#39;, &#39;بله! تمام ۲۴۰ آیکون هم به‌صورت کامپوننت‌های آماده React (TSX/JSX) و هم به‌صورت SVG بهینه ارائه می‌شوند و با کلاس‌های رنگی و سایز Tailwind کاملاً سازگارند.&#39;)">این آیکون‌ها با React کار می‌کنند؟</button>
+          <button class="ai-prompt-btn" onclick="askProductAI(&#39;تفاوت لایسنس شخصی و تجاری چیه؟&#39;, &#39;در لایسنس شخصی می‌توانید از پک در پروژه‌های فردی و نمونه‌کار استفاده کنید. لایسنس تجاری امکان استفاده نامحدود در پروژه‌های مشتریان، استارتاپ‌ها و تیم را به شما می‌دهد.&#39;)">تفاوت لایسنس شخصی و تجاری چیه؟</button>
+          <button class="ai-prompt-btn" onclick="askProductAI(&#39;رنگ‌ها در فیگما چطور تغییر می‌کنند؟&#39;, &#39;در فایل فیگما دو متغیر اصلی Primary و Accent تعریف شده است؛ با تغییر این دو رنگ در پنل Variables، تمام ۲۴۰ آیکون به‌صورت خودکار به‌روزرسانی می‌شوند.&#39;)">رنگ‌ها در فیگما چطور تغییر می‌کنند؟</button>
+        </div>
+
+        <div class="ai-thread" id="ai-thread">
+          <div class="ai-msg user"><span>آیا این پک برای داشبوردهای فارسی و راست‌چین مناسب است؟</span></div>
+          <div class="ai-msg bot">
+            <strong>پاسخ دستیار هوشمند لونو</strong>
+            <p>بله؛ تمام آیکون‌های جهت‌دار، منوها و نشانگرهای این مجموعه با در نظر گرفتن چیدمان راست‌چین طراحی شده‌اند و با پالت‌های گرم و روشن هماهنگی کامل دارند.</p>
+          </div>
+        </div>
+
+        <form class="ai-input-row" onsubmit="handleCustomAI(event)">
+          <input id="ai-q-input" class="ai-input" placeholder="سؤال خود را درباره این محصول از لونو بپرسید..." aria-label="سؤال درباره محصول">
+          <button type="submit" class="ai-send">پرسش از لونو ←</button>
+        </form>
+      </section>
+
+      <section class="sheet-sec" aria-label="ویژگی‌های محصول">
+        <div class="sec-heading">
+          <h2>ویژگی‌ها و استاندارد طراحی</h2>
+          <span>مناسب پروژه‌های فارسی و راست‌چین</span>
+        </div>
+        <div class="features-open">
+          <div class="feat-item">
+            <h3><span class="feat-dot"></span>طراحی شده روی گرید ۲۴×۲۴ با حاشیه امن</h3>
+            <p>تمام آیکون‌ها با ضخامت خط یکسان ۲px و گوشه‌های نرم طراحی شده‌اند تا در سایزهای ۱۶ تا ۶۴ پیکسل شفاف بمانند.</p>
+          </div>
+          <div class="feat-item">
+            <h3><span class="feat-dot"></span>تغییر رنگ آنی با Figma Variables</h3>
+            <p>با متغیرهای رنگی فیگما می‌توانید رنگ اصلی و مکمل تمام ۲۴۰ آیکون را هم‌زمان با پالت برند خود هماهنگ کنید.</p>
+          </div>
+          <div class="feat-item">
+            <h3><span class="feat-dot"></span>خروجی بهینه SVG و کامپوننت React</h3>
+            <p>کدهای SVG تمیز و فشرده‌شده بدون لایه‌های اضافه همراه با کامپوننت‌های تایپ‌شده JSX/TSX آماده استفاده در وب.</p>
+          </div>
+          <div class="feat-item">
+            <h3><span class="feat-dot"></span>۱۲ دسته‌بندی کامل موضوعی</h3>
+            <p>شامل بخش‌های آموزش، فروشگاه، داشبورد مدیریتی، مالی، هوش مصنوعی، ناوبری، پروفایل و فایل‌های کاربردی.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="sheet-sec" aria-label="فایل‌های داخل بسته">
+        <div class="sec-heading">
+          <h2>محتویات بسته دانلودی</h2>
+          <span>حجم کل بسته: ۲۴.۶ مگابایت</span>
+        </div>
+        <div class="files-list">
+          <div class="file-row"><span class="file-name">Luno-Icons-v2.4.fig</span><span class="file-desc">فایل اصلی فیگما با ۲۴۰ کامپوننت، Variants و متغیرهای رنگی</span><span class="file-count">۲۴۰ کامپوننت</span><span class="file-size">۱۸ مگابایت</span></div>
+          <div class="file-row"><span class="file-name">SVG-Optimized/</span><span class="file-desc">فایل‌های SVG مجزا در دو نسخه دو‌رنگ و خطی تک‌رنگ</span><span class="file-count">۴۸۰ فایل</span><span class="file-size">۴.۲ مگابایت</span></div>
+          <div class="file-row"><span class="file-name">React-Components/</span><span class="file-desc">کامپوننت‌های آماده با پشتیبانی از size، color و Tree-shaking</span><span class="file-count">۲۴۰ فایل TSX</span><span class="file-size">۱.۸ مگابایت</span></div>
+          <div class="file-row"><span class="file-name">License-Guide.pdf</span><span class="file-desc">راهنمای نصب، شخصی‌سازی رنگ و شرایط استفاده تجاری</span><span class="file-count">۱ فایل PDF</span><span class="file-size">۶۵۰ کیلوبایت</span></div>
+        </div>
+      </section>
+
+      <section class="sheet-sec" aria-label="دیدگاه خریداران">
+        <div class="sec-heading">
+          <h2>دیدگاه خریداران</h2>
+          <span>امتیاز ۴.۹ از ۵ • بر اساس ۴۸ دیدگاه تأییدشده</span>
+        </div>
+        <div class="reviews-open">
+          <div class="rev-item">
+            <div class="rev-top"><span>سارا محمدی • طراح محصول</span><span class="rev-meta">خریدار تأییدشده</span></div>
+            <p>هماهنگی فوق‌العاده‌ای با پالت‌های گرم و رابط‌های فارسی دارد. فایل فیگما با Variables بسیار منظم و تمیز است.</p>
+          </div>
+          <div class="rev-item">
+            <div class="rev-top"><span>امیرحسین کریمی • توسعه‌دهنده وب</span><span class="rev-meta">خریدار تأییدشده</span></div>
+            <p>کدهای SVG خیلی سبک و تمیز هستند و کامپوننت‌های React را مستقیماً در پروژه داشبورد استفاده کردیم.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ستون چپ یکپارچه داخل قاب: خرید -->
+    <aside class="sheet-buy" aria-label="خرید محصول">
+      <div class="buy-sticky">
+        <div class="buy-top">
+          <span class="cat-tag">آیکون و عناصر گرافیکی</span>
+          <span class="rating-txt">★ ۴.۹ <span>(۴۸ دیدگاه)</span></span>
+        </div>
+        <h1>پک ۲۴۰ آیکون دو‌رنگ رابط کاربری LUNO</h1>
+        <p class="buy-desc">مجموعه‌ای یکدست برای داشبوردهای مدیریتی، اپلیکیشن‌های آموزشی و وب‌سایت‌های راست‌چین.</p>
+
+        <div class="lic-group">
+          <span class="lic-title">انتخاب نوع لایسنس:</span>
+          <div class="lic-seg">
+            <button class="lic-btn is-active" onclick="selectLicense(this, &#39;۲۷۰,۰۰۰ تومان&#39;, &#39;۳۶۰,۰۰۰&#39;, &#39;استفاده در پروژه‌های شخصی و نمونه‌کار&#39;)">لایسنس شخصی</button>
+            <button class="lic-btn" onclick="selectLicense(this, &#39;۵۴۰,۰۰۰ تومان&#39;, &#39;۷۲۰,۰۰۰&#39;, &#39;استفاده نامحدود در پروژه‌های مشتریان و تیم&#39;)">لایسنس تجاری</button>
+          </div>
+          <span class="lic-note" id="lic-note">استفاده در پروژه‌های شخصی و نمونه‌کار</span>
+        </div>
+
+        <div class="price-row">
+          <span class="price-now" id="prod-now-price">۲۷۰,۰۰۰ تومان</span>
+          <span class="price-old" id="prod-old-price">۳۶۰,۰۰۰</span>
+        </div>
+
+        <div class="cta-stack">
+          <a href="#" onclick="addProductToCart();return false;" class="btn-buy">خرید و دانلود آنی ←</a>
+          <button class="btn-cart" onclick="addProductToCart()">افزودن به سبد خرید</button>
+        </div>
+
+        <div class="trust-list">
+          <div class="trust-item"><b>✓</b><span>دانلود آنی بلافاصله پس از پرداخت</span></div>
+          <div class="trust-item"><b>↻</b><span>دریافت رایگان تمام آپدیت‌های بعدی</span></div>
+          <div class="trust-item"><b>★</b><span>پشتیبانی فنی اختصاصی تیم لونو</span></div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <section class="rel-sec" aria-label="محصولات مرتبط">
+    <div class="sec-head">
+      <h2 class="sec-title">محصولات مرتبط</h2>
+      <a href="./store.html" class="more-link"><span>بازگشت به فروشگاه</span><span>‹</span></a>
+    </div>
+    <div class="rel-grid">
+      <article class="prod-card">
+        <div class="prod-thumb"><svg width="44" height="44" viewBox="0 0 48 48" fill="none"><rect x="5" y="9" width="38" height="30" rx="5" fill="#fff6ef" stroke="#2b2523" stroke-width="2.8"></rect><path d="M5 18H43" stroke="#2b2523" stroke-width="2.8"></path><rect x="11" y="23" width="14" height="10" rx="2.5" fill="#fb9a50"></rect></svg></div>
+        <span class="prod-cat">قالب سایت</span>
+        <h3 class="prod-name">قالب داشبورد مدیریتی راست‌چین</h3>
+        <div class="prod-foot"><span class="prod-now">۳۹۵,۰۰۰ تومان</span><a href="./store.html" class="prod-btn">مشاهده</a></div>
+      </article>
+      <article class="prod-card">
+        <div class="prod-thumb"><svg width="44" height="44" viewBox="0 0 48 48" fill="none"><path d="M16 10C10 10 6 14 6 20V36H16V10Z" fill="#f77f27"></path><path d="M6 36C6 29 11 24 18 24H30C34 24 38 28 38 32V36H6Z" fill="#ffb880"></path></svg></div>
+        <span class="prod-cat">طراحی و گرافیک</span>
+        <h3 class="prod-name">کیت کامل هویت بصری استارتاپ</h3>
+        <div class="prod-foot"><span class="prod-now">۴۷۵,۰۰۰ تومان</span><a href="./store.html" class="prod-btn">مشاهده</a></div>
+      </article>
+      <article class="prod-card">
+        <div class="prod-thumb"><svg width="44" height="44" viewBox="0 0 48 48" fill="none"><path d="M8 10Q17 7 24 13V38Q17 33 8 35Z" fill="#fb9540" stroke="#2b2523" stroke-width="2.8"></path><path d="M24 13Q31 7 40 10V35Q31 33 24 38Z" fill="#fcd8bd" stroke="#2b2523" stroke-width="2.8"></path></svg></div>
+        <span class="prod-cat">محصولات آموزشی</span>
+        <h3 class="prod-name">جزوه کامل طراحی رابط کاربری</h3>
+        <div class="prod-foot"><span class="prod-now">۱۸۰,۰۰۰ تومان</span><a href="./store.html" class="prod-btn">مشاهده</a></div>
+      </article>
+      <article class="prod-card">
+        <div class="prod-thumb"><svg width="44" height="44" viewBox="0 0 48 48" fill="none"><rect x="10" y="14" width="28" height="24" rx="7" fill="#fbcba5" stroke="#2b2523" stroke-width="2.8"></rect><circle cx="19" cy="25" r="3" fill="#2b2523"></circle><circle cx="29" cy="25" r="3" fill="#2b2523"></circle></svg></div>
+        <span class="prod-cat">پرامپت AI</span>
+        <h3 class="prod-name">مجموعه ۱۲۰ پرامپت حرفه‌ای AI</h3>
+        <div class="prod-foot"><span class="prod-now">۲۰۰,۰۰۰ تومان</span><a href="./store.html" class="prod-btn">مشاهده</a></div>
+      </article>
+    </div>
+  </section>
+</div>
+</main>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<footer class="site-footer">
+  <div class="foot-inner">
+
+    <div class="foot-top">
+      <div class="foot-brand">
+        <div class="foot-brand-head">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCI34wMVMtD07MvjhTzcUmm0lZLWyIhA0fD6jAwqXWfx5A11JLIM_ey2WFx5NOtVZ7w3s1tWHoskij9onMywiRdEJYW0Lv8aRFlEXon_VX6FuytYUeZ1UI94o3BQz_WSZ64zXG8k4-RoNloZNjqUUEWz-_yQPPoRfifw4s8ptdtV0kQ7mxwc-VkkJ5BoT1vBaZiKsw5ZRlQBNByYeH2AL161FN1iRVzK0FdTSdMx9sTS5RAZsxbf5zVWfWl" alt="LUNO" style="height:2.8rem;width:auto;object-fit:contain;filter:invert(1);mix-blend-mode:screen" data-stitch-original-src="fbb499c6e43d64b0===../../uploads/image-5b503f.png">
+        </div>
+        <p>یک دنیای دیجیتال برای یادگیری، خلاقیت و پیشرفت. همه ابزارها، آموزش‌ها، محصولات دیجیتال و دستیار هوشمند در یک جا.</p>
+        <div class="foot-badges">
+          <a class="foot-badge" href="./about.html#contact">پشتیبانی ۲۴/۷</a>
+          <a class="foot-badge" href="./home.html">تلگرام</a>
+          <a class="foot-badge" href="./home.html">اینستاگرام</a>
+          <a class="foot-badge" href="./home.html">گیت‌هاب</a>
+        </div>
+      </div>
+      <div class="foot-col">
+        <h4>فروشگاه و محصولات</h4>
+        <ul>
+          <li><a href="./store.html">آیکون و عناصر گرافیکی</a></li>
+          <li><a href="./store.html">لوگو و هویت بصری</a></li>
+          <li><a href="./store.html">قالب‌ها و طراحی سایت</a></li>
+          <li><a href="./store.html">پرامپت‌ها و فایل‌های آماده</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>آموزش و هوش مصنوعی</h4>
+        <ul>
+          <li><a href="./داشبورد/چت بات.html">دستیار هوشمند LUNO</a></li>
+          <li><a href="./داشبورد/داشبورد آموزشی جدید.html">پنل اختصاصی آموزشی</a></li>
+          <li><a href="./articles/index.html">مقالات و راهنماها</a></li>
+          <li><a href="./داشبورد/داشبورد آموزشی جدید.html">آزمون‌های زمان‌دار</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>حساب کاربری و پشتیبانی</h4>
+        <ul>
+          <li><a href="./داشبورد/پنل دسکتاپ.html">داشبورد کاربری</a></li>
+          <li><a href="./plans.html">پلن‌های اشتراک</a></li>
+          <li><a href="./لاگین و ثبت نام/لاگین.html">ورود و ثبت‌نام</a></li>
+          <li><a href="./about.html#faq">سؤالات متداول و راهنما</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="foot-bot">
+      <span>© ۲۰۲۶ تمامی حقوق برای پلتفرم دیجیتال LUNO محفوظ است.</span>
+      <div class="foot-bot-links">
+        <a href="./about.html#faq">قوانین و مقررات</a>
+        <a href="./about.html#faq">حریم خصوصی</a>
+        <a href="./about.html#contact">تماس با ما</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+function setStageTheme(btn, isDark){
+  document.querySelectorAll('.mode-dot').forEach(b=>b.classList.remove('is-active'));
+  btn.classList.add('is-active');
+  document.getElementById('showcase-stage').classList.toggle('dark-preview', isDark);
+}
+function selectView(btn, label){
+  document.querySelectorAll('.view-tab').forEach(b=>b.classList.remove('is-active'));
+  btn.classList.add('is-active');
+  document.getElementById('stage-label').textContent = label;
+}
+let selectedProductLicense = 'personal';
+let selectedProductPrice = 270000;
+function selectLicense(btn, nowPrice, oldPrice, note){
+  document.querySelectorAll('.lic-btn').forEach(b=>b.classList.remove('is-active'));
+  btn.classList.add('is-active');
+  document.getElementById('prod-now-price').textContent = nowPrice;
+  document.getElementById('prod-old-price').textContent = oldPrice;
+  document.getElementById('lic-note').textContent = note;
+  selectedProductLicense = btn.textContent.includes('تجاری') ? 'commercial' : 'personal';
+  selectedProductPrice = selectedProductLicense === 'commercial' ? 540000 : 270000;
+}
+function addProductToCart(){
+  const key = 'luno-cart-v1';
+  let items = [];
+  try { items = JSON.parse(localStorage.getItem(key) || '[]'); if(!Array.isArray(items)) items=[]; } catch(e) { items=[]; }
+  const item = {id:'icon-pack-240',kind:'product',title:'پک ۲۴۰ آیکون دو‌رنگ رابط کاربری',category:'آیکون و عناصر گرافیکی',price:selectedProductPrice,personal:270000,commercial:540000,license:selectedProductLicense};
+  const old = items.findIndex(x=>x.id===item.id);
+  if(old>=0) items[old]=item; else items.push(item);
+  localStorage.setItem(key,JSON.stringify(items));
+  showToast('محصول به سبد خرید اضافه شد؛ در حال انتقال…');
+  location.href='./cart.html';
+}
+function askProductAI(q, a){
+  const thread = document.getElementById('ai-thread');
+  thread.innerHTML = '<div class="ai-msg user"><span>'+q+'</span></div>' +
+    '<div class="ai-msg bot"><strong>پاسخ دستیار هوشمند لونو</strong><p>'+a+'</p></div>';
+}
+function handleCustomAI(e){
+  e.preventDefault();
+  const inp = document.getElementById('ai-q-input');
+  const q = inp.value.trim();
+  if(!q) return;
+  askProductAI(q, 'این پک شامل ۲۴۰ آیکون دو‌رنگ با فرمت Figma، SVG و React است و بلافاصله پس از خرید همراه با آپدیت‌های رایگان قابل دانلود خواهد بود.');
+  inp.value = '';
+}
+let toastTimer;
+function showToast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>t.classList.remove('show'), 2600);
+}
+</script>
+
+<!-- دکمه شناور و پنل چت سریع لونو -->
+<div class="luno-float-root">
+<button type="button" class="luno-fab" id="lunoFab" aria-label="گفت‌وگو با دستیار هوشمند لونو" title="گفت‌وگو با لونو" onclick="toggleLunoChat()">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3L12 3Z"></path></svg>
+</button>
+
+<section class="luno-chat-pop" id="lunoChatPop" aria-label="پنل گفت‌وگوی سریع لونو">
+  <div class="luno-pop-head">
+    <div class="luno-pop-brand">
+      <div class="luno-pop-av" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3L12 3Z"></path></svg>
+      </div>
+      <div class="luno-pop-title">
+        <strong>دستیار هوشمند LUNO</strong>
+        <small>پاسخگوی آنی درباره آموزش و محصولات</small>
+      </div>
+    </div>
+    <div class="luno-pop-actions">
+      <a class="luno-pop-full" href="./داشبورد/چت بات.html">چت کامل ↗</a>
+      <button type="button" class="luno-pop-close" aria-label="بستن پنل چت" onclick="toggleLunoChat()">×</button>
+    </div>
+  </div>
+  <div class="luno-pop-body" id="lunoPopBody">
+    <div class="luno-pop-msg bot">سلام! من دستیار هوشمند لونو هستم. چطور می‌توانم در انتخاب محصول، یادگیری یا راهنمای سایت کمکتان کنم؟</div>
+  </div>
+  <div class="luno-pop-chips">
+    <button type="button" class="luno-pop-chip" onclick="sendLunoQuick(&#39;راهنمای خرید و لایسنس چطور است؟&#39;)">راهنمای خرید و لایسنس</button>
+    <button type="button" class="luno-pop-chip" onclick="sendLunoQuick(&#39;کدام پلن اشتراک برای من بهتر است؟&#39;)">پیشنهاد پلن اشتراک</button>
+  </div>
+  <form class="luno-pop-form" onsubmit="sendLunoPop(event)">
+    <input type="text" class="luno-pop-input" id="lunoPopInput" placeholder="پیام خود را بنویسید..." aria-label="پیام به لونو">
+    <button type="submit" class="luno-pop-send">ارسال</button>
+  </form>
+  <div class="luno-pop-foot">
+    <a href="./داشبورد/چت بات.html">
+      <span>ورود به صفحه کامل چت‌بات LUNO AI</span>
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg>
+    </a>
+  </div>
+</section>
+</div>
+
+<script>
+function toggleLunoChat(){
+  var pop = document.getElementById('lunoChatPop');
+  if(pop) pop.classList.toggle('open');
+}
+function appendLunoMsg(text, cls){
+  var body = document.getElementById('lunoPopBody');
+  if(!body) return;
+  var div = document.createElement('div');
+  div.className = 'luno-pop-msg ' + cls;
+  div.textContent = text;
+  body.appendChild(div);
+  body.scrollTop = body.scrollHeight;
+}
+function sendLunoQuick(q){
+  appendLunoMsg(q, 'user');
+  setTimeout(function(){
+    appendLunoMsg('برای پاسخ دقیق‌تر و استفاده از ابزارهای کامل حل تمرین، می‌توانید همین موضوع را در صفحه کامل چت‌بات LUNO AI دنبال کنید.', 'bot');
+  }, 350);
+}
+function sendLunoPop(e){
+  e.preventDefault();
+  var inp = document.getElementById('lunoPopInput');
+  if(!inp || !inp.value.trim()) return;
+  var q = inp.value.trim();
+  inp.value = '';
+  sendLunoQuick(q);
+}
+</script>
+
+
+
+</body></html>
