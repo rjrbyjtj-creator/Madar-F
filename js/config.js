@@ -13,6 +13,8 @@ const API = Object.freeze({
   sendCode: `${AUTH_API_BASE_URL}/auth/register/send-code`,
   verify: `${AUTH_API_BASE_URL}/auth/register/verify`,
   login: `${API_BASE_URL}/auth/login`,
+  loginCodeSend: `${AUTH_API_BASE_URL}/auth/login/send-code`,
+  loginCodeVerify: `${AUTH_API_BASE_URL}/auth/login/verify-code`,
 
   // Password recovery
   forgotPassword: `${AUTH_API_BASE_URL}/auth/forgot-password/send-code`,
