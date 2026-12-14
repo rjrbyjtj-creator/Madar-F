@@ -106,6 +106,18 @@
   </form>
 
 
+  <form class="form otp-login-form" id="otpLoginForm" data-step="1" novalidate>
+    <div class="forgot-head"><button type="button" class="forgot-back" id="otpLoginBack" aria-label="بازگشت به ورود">←</button><div><strong>ورود با کد یک‌بارمصرف</strong><small>بدون نیاز به رمز عبور</small></div></div>
+    <p class="sub">کد ورود را از طریق ربات تلگرام یا ایمیل دریافت کن.</p>
+    <label class="f"><span>شماره موبایل، ایمیل یا آیدی تلگرام حساب</span><div class="in"><input id="otpLoginIdentifier" class="ltr" autocomplete="username" placeholder="شماره، ایمیل یا @username" required></div><div class="err">شناسه حساب را وارد کن.</div></label>
+    <div class="f otp-login-channel"><span>روش دریافت کد</span><div class="seg" id="otpLoginChannel" data-channel="telegram"><button type="button" class="on" data-channel="telegram">ربات تلگرام</button><button type="button" data-channel="email">ایمیل</button></div></div>
+    <div class="msg" id="otpLoginMsg1" role="status"></div><button type="button" class="submit" id="otpLoginSend"><span class="sp"></span><span>ارسال کد ورود</span></button>
+    <section id="otpLoginVerifyPane" hidden><p class="sub otp-login-sent">کد برای <b id="otpLoginDestination">نشانی ثبت‌شده</b> ارسال شد.</p>
+      <div class="otp" id="otpLoginOtp" dir="ltr"><input inputmode="numeric" maxlength="1" aria-label="رقم ۱" autocomplete="one-time-code"><input inputmode="numeric" maxlength="1" aria-label="رقم ۲"><input inputmode="numeric" maxlength="1" aria-label="رقم ۳"><input inputmode="numeric" maxlength="1" aria-label="رقم ۴"><input inputmode="numeric" maxlength="1" aria-label="رقم ۵"><input inputmode="numeric" maxlength="1" aria-label="رقم ۶"></div>
+      <div class="msg" id="otpLoginMsg2" role="status"></div><button type="button" class="submit" id="otpLoginVerify"><span class="sp"></span><span>تأیید کد و ورود</span></button>
+      <p class="resend"><span id="otpLoginCountdown"></span><button type="button" id="otpLoginResend" hidden>ارسال دوباره کد</button></p><button type="button" class="forgot-later" id="otpLoginEdit">ویرایش شناسه یا روش دریافت</button>
+    </section>
+  </form>
   <form class="form" id="forgotForm" data-step="1" novalidate>
     <div class="forgot-head">
       <button type="button" class="forgot-back" id="forgotBack" aria-label="بازگشت به ورود">←</button>
@@ -535,6 +547,7 @@ addEventListener('pageshow',e=>{if(e.persisted)applyTheme()});
 
 function mode(m){
   box.dataset.m=m;
+  if(m==="login")box.dataset.loginMode="password";
   $$('.tabs button').forEach(b=>{const on=b.dataset.go===m;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});
   document.title=(m==='signup'?'ثبت‌نام':'ورود')+' | LUNO';
   history.replaceState(null,'','#'+m);
@@ -546,11 +559,9 @@ fromHash();addEventListener('hashchange',fromHash);
 $('.eye').forEach(b=>b.onclick=()=>{const i=b.parentElement.querySelector('input');i.type=i.type==='password'?'text':'password'});
 const smsLoginButton=$('#smsLogin');
 if(smsLoginButton)smsLoginButton.addEventListener('click',()=>{
-  const phoneMode=seg.querySelector('[data-m="phone"]');
-  if(phoneMode)phoneMode.click();
-  lf.elements.user.focus();
-  const msg=lf.querySelector('.msg');
-  msg.textContent='شماره موبایل را وارد کن؛ ورود پیامکی هنوز به سرویس ارسال و تأیید کد متصل نشده است.';
+  box.dataset.loginMode='otp';
+  $('#otpLoginIdentifier').focus();
+  $('#otpLoginMsg1').textContent='';
 });
 const googleLoginButton=$('#googleLogin');
 if(googleLoginButton)googleLoginButton.addEventListener('click',()=>{
