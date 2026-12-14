@@ -156,7 +156,7 @@
   $('#forgotResend').addEventListener('click',async()=>{
     if(busy)return;
     setMessage(2,'در حال ارسال دوباره کد…');
-    try{await post(API.forgotPassword,requestData());setMessage(2,'کد جدید ارسال شد.');}
+    try{await post(currentChannel()==='email'?API.forgotPassword:API.forgotPasswordTelegram,requestData());setMessage(2,'کد جدید ارسال شد.');}
     catch(error){setMessage(2,error.message || 'ارسال دوباره انجام نشد.',true);}
   });
 
