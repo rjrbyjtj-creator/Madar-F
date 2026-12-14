@@ -50,9 +50,13 @@
   <a href="../index.html" class="btn" aria-label="برگشت"><svg class="i" viewBox="0 0 24 24"><use href="#bk"/></svg></a>
 </div>
 
-<main>
-<div class="side">
-<div class="card" id="box" data-m="login">
+<main class="auth-shell">
+  <section class="form-col" aria-label="ورود و ثبت‌نام">
+    <header class="form-top">
+      <a class="logo" href="../home.html" aria-label="صفحه اصلی LUNO"><img src="../assets/luno-logo.svg" alt="LUNO" style="height:36px;width:auto;object-fit:contain"></a>
+      <a class="back-btn" href="../home.html"><span>بازگشت به خانه</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"></path></svg></a>
+    </header>
+    <div class="form-center"><div class="card" id="box" data-m="login">
 
   <a href="../home.html" class="brand luno-brand" aria-label="LUNO — صفحه اصلی"><img src="../assets/luno-logo.svg" alt="LUNO" class="luno-wordmark-image"><span class="luno-brand-caption">اکوسیستم هوشمند</span></a>
 
@@ -227,20 +231,233 @@
     </div>
   </form>
 
-</div>
-</div>
+</div></div>
+    <footer class="form-foot">
+      <span>© ۲۰۲۶ LUNO</span>
+      <div class="form-foot-links"><a href="../terms.html">قوانین استفاده</a><a href="../about.html#contact">پشتیبانی</a></div>
+    </footer>
+  </section>
+    <aside class="showcase-col" aria-label="معرفی پلتفرم لونو">
+    <div class="showcase-grid-bg" aria-hidden="true"></div>
 
-<aside class="showcase-col" aria-label="معرفی پلتفرم LUNO">
-  <div class="showcase-grid-bg" aria-hidden="true"></div>
-  <div class="showcase-top"><span class="eco-pill"><i class="eco-dot"></i>اکوسیستم هوشمند لونو</span><span class="showcase-note">یک حساب برای تمام ابزارها</span></div>
-  <div class="hero-stage">
-    <img class="showcase-logo" src="../assets/luno-logo.svg" alt="LUNO">
-    <div class="hero-copy"><h2>یک دنیای دیجیتال برای <span>یادگیری، خلاقیت</span> و پیشرفت</h2><p>با یک ورود، به دستیار هوشمند آموزشی، فروشگاه فایل‌های طراحی و پنل آزمون‌ها دسترسی یکپارچه داشته باشید.</p></div>
-    <div class="feature-pills"><span class="f-pill">✦ دستیار هوشمند</span><span class="f-pill">▣ فروشگاه فایل و قالب</span><span class="f-pill">▤ جزوه و آزمون زمان‌دار</span></div>
-  </div>
-  <div class="showcase-stats"><div class="stat-box"><strong>+۱,۲۰۰</strong><span>فایل و ابزار آماده</span></div><div class="stat-box"><strong>۵۰ پیام</strong><span>رایگان ماهانه با AI</span></div><div class="stat-box"><strong>۱۰۰٪</strong><span>تجربه یکپارچه</span></div></div>
-</aside>
+    <div class="showcase-top">
+      <span class="eco-pill"><i class="eco-dot"></i>اکوسیستم هوشمند لونو</span>
+      <span class="showcase-note">یک حساب برای تمام ابزارها</span>
+    </div>
+
+    <div class="hero-stage">
+      <div id="luno-hero"><canvas role="img" aria-label="LUNO"></canvas></div>
+      <div class="hero-copy">
+        <h2>یک دنیای دیجیتال برای <span>یادگیری، خلاقیت</span> و پیشرفت</h2>
+        <p>با یک ورود، به دستیار هوشمند آموزشی، فروشگاه فایل‌های طراحی و پنل آزمون‌ها دسترسی یکپارچه داشته باشید.</p>
+      </div>
+      <div class="feature-pills">
+        <span class="f-pill">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3L12 3Z"></path></svg>
+          دستیار هوشمند ۲۴/۷
+        </span>
+        <span class="f-pill">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><path d="M3 6h18"></path></svg>
+          فروشگاه فایل و قالب
+        </span>
+        <span class="f-pill">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+          جزوه و آزمون زمان‌دار
+        </span>
+      </div>
+    </div>
+
+    <div class="showcase-stats">
+      <div class="stat-box"><strong>+۱,۲۰۰</strong><span>فایل و ابزار آماده</span></div>
+      <div class="stat-box"><strong>۵۰ پیام</strong><span>رایگان ماهانه با AI</span></div>
+      <div class="stat-box"><strong>۱۰۰٪</strong><span>پشتیبانی و آپدیت دائمی</span></div>
+    </div>
+  </aside>
 </main>
+<script>
+// انیمیشن هیرو LUNO هماهنگ با صفحه اصلی
+(() => {
+  const root = document.getElementById('luno-hero');
+  if (!root) return;
+  const cv = root.querySelector('canvas'), ctx = cv.getContext('2d');
+  const logo = new Path2D('M282 563C207 554 154 501 142 422C140 410 139 174 141 168C150 135 223 159 253 204C271 231 274 249 274 324C274 396 277 411 297 429C314 444 320 445 372 446C428 447 433 448 456 460C469 467 490 487 499 499C500 500 504 505 508 510C512 515 518 522 521 525C539 546 541 556 529 562C525 564 299 565 282 563ZM684 568C578 558 500 486 481 383C479 372 479 369 478 276L478 181L481 175C496 145 574 182 596 231C609 258 609 261 610 321C611 386 614 397 636 419C685 469 764 452 789 386C796 370 796 366 797 311C798 251 799 244 814 218C840 170 910 144 921 177C922 184 923 353 921 372C909 490 801 580 684 568ZM972 563C966 561 959 556 955 549C954 546 954 539 954 359L954 172L956 167C969 141 1026 151 1066 184C1071 188 1081 198 1090 205C1098 212 1108 221 1112 224C1115 227 1124 235 1132 242C1139 248 1148 256 1151 258C1154 260 1160 266 1165 270C1170 274 1177 280 1181 284C1184 287 1199 300 1213 313C1228 325 1244 339 1249 344C1267 360 1273 363 1280 355C1285 351 1285 347 1285 265C1285 184 1285 187 1293 174C1305 156 1314 153 1361 153C1399 154 1401 154 1405 165C1408 171 1408 539 1405 547C1398 571 1357 571 1316 546C1304 539 1299 535 1262 501C1225 468 1210 455 1195 442C1188 435 1179 428 1177 426C1175 423 1170 420 1167 417C1164 415 1159 410 1155 407C1152 404 1144 397 1138 392C1133 387 1125 380 1121 376C1095 352 1093 351 1085 351C1073 351 1073 349 1073 452C1073 556 1073 552 1059 560L1054 564L1014 564C993 564 974 564 972 563ZM1722 117a274 247 0 1 1 0 494a274 247 0 1 1 0-494ZM1722 230a142 134 0 1 1 0 268a142 134 0 1 1 0-268Z');
+  const off = document.createElement('canvas');
+  off.width = 2100; off.height = 700;
+  const o = off.getContext('2d', { willReadFrequently: true });
+  o.fill(logo, 'evenodd');
+  const px = o.getImageData(0, 0, 2100, 700).data;
+  const STEP = 15;
+  function slice(vertical) {
+    const list = [];
+    const from = vertical ? 142 : 119, to = vertical ? 2000 : 612, len = vertical ? 700 : 2100;
+    for (let a = (from + STEP / 2) | 0, n = 0; a < to; a += STEP, n++) {
+      let s = -1;
+      for (let b = 0; b <= len; b++) {
+        const x = vertical ? a : b, y = vertical ? b : a;
+        const ink = b < len && px[(y * 2100 + x) * 4 + 3] > 127;
+        if (ink && s < 0) s = b;
+        else if (!ink && s >= 0) { list.push({ a, s, e: b, n, r: Math.random() }); s = -1; }
+      }
+    }
+    return list;
+  }
+  const rows = slice(false), cols = slice(true);
+  const MODES = [
+    { set: rows, vert: false, D: 2600, delay: l => l.r * .6, dir: () => 1 },
+    { set: cols, vert: true, D: 1300, delay: l => (l.a - 142) / 1860 * .5 + l.r * .1, dir: l => l.n % 2 ? 1 : -1 },
+    { set: rows, vert: false, D: 2600, delay: l => l.n / 33 * .5 + l.r * .1, dir: l => l.n % 2 ? 1 : -1 }
+  ];
+  const clamp = x => x < 0 ? 0 : x > 1 ? 1 : x;
+  const smooth = x => { x = clamp(x); return x * x * (3 - 2 * x); };
+  const out5 = x => 1 - (1 - x) ** 5;
+  const mix = h => `rgb(${43 + 202 * h | 0},${33 + 97 * h | 0},${34 + 8 * h | 0})`;
+  const rnd = (a, b) => a + Math.random() * (b - a);
+  const streaks = Array.from({ length: 34 }, () => ({ x: rnd(-230, 2300), y: rnd(-250, 980), w: rnd(120, 540), sp: rnd(1400, 4000), h: rnd(3, 9), al: rnd(.1, .45) }));
+  const CYCLE = 5.3, EXIT = 4.35;
+  let v = 1;
+  function comet(vert, a, tail, head, width, heat) {
+    const pt = b => vert ? [a, b] : [b, a];
+    const line = (from, to, paint, w) => {
+      ctx.strokeStyle = paint; ctx.lineWidth = w;
+      ctx.beginPath(); ctx.moveTo(...pt(from)); ctx.lineTo(...pt(to)); ctx.stroke();
+    };
+    let paint = mix(heat);
+    if (heat > .02) {
+      paint = ctx.createLinearGradient(...pt(tail), ...pt(head));
+      paint.addColorStop(0, `rgba(245,130,42,${1 - heat})`);
+      paint.addColorStop(1, mix(heat));
+    }
+    line(tail, head, paint, width);
+    if (heat > .3) line(head - Math.sign(head - tail) * Math.min(45, Math.abs(head - tail)), head, `rgba(255,196,128,${heat})`, width * .65);
+  }
+  let tick = -1, fx;
+  function noise() {
+    const bands = Array.from({ length: 1 + Math.random() * 3 | 0 }, () => {
+      const from = rnd(0, 33) | 0;
+      return { from, to: from + rnd(1, 5), dx: rnd(-95, 95) };
+    });
+    return {
+      x: rnd(-8, 8), y: rnd(-5, 5), bands,
+      jit: Array.from({ length: 40 }, () => rnd(-13, 13)),
+      snow: Array.from({ length: 100 }, () => ({ x: rnd(60, 2080), y: rnd(70, 660), w: rnd(8, 65), o: Math.random() < .5 }))
+    };
+  }
+  function glitch(time, alpha) {
+    const n = Math.floor(time * 24);
+    if (n !== tick) { tick = n; fx = noise(); }
+    const roll = (time * 430) % 760 + 60;
+    for (const l of rows) {
+      const band = fx.bands.find(b => l.n >= b.from && l.n < b.to);
+      const wave = Math.abs(l.a - roll) < 55 ? 30 * Math.sin(l.a * .09 + time * 40) : 0;
+      const x = l.s + fx.x + fx.jit[l.n] + wave + (band ? band.dx : 0), y = l.a - 5 + fx.y, w = l.e - l.s;
+      ctx.globalAlpha = alpha * .8; ctx.fillStyle = '#f5822a';
+      ctx.fillRect(x + (band ? 36 : 12), y, w, 10);
+      ctx.globalAlpha = alpha * (wave ? .55 : 1); ctx.fillStyle = '#2b2122';
+      ctx.fillRect(x, y, w, 10);
+    }
+    for (const s of fx.snow) {
+      ctx.globalAlpha = alpha * .5; ctx.fillStyle = s.o ? '#f5822a' : '#2b2122';
+      ctx.fillRect(s.x, s.y, s.w, 4);
+    }
+    ctx.globalAlpha = 1;
+  }
+  function draw(time, dt) {
+    const cw = root.clientWidth || 480;
+    const w = Math.round(cw * Math.min(devicePixelRatio || 1, 2));
+    if (cv.width !== w) { cv.width = w; cv.height = Math.round(w / 2); }
+    const k = w / 2600;
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, cv.width, cv.height);
+    ctx.setTransform(k, 0, 0, k, 230 * k, 285 * k);
+    const t = time % CYCLE, m = MODES[Math.floor(time / CYCLE) % MODES.length];
+    v += ((t < 1.1 || t > EXIT - .1 ? 1 : .07) - v) * Math.min(1, dt * 5);
+    ctx.lineCap = 'round';
+    for (const s of streaks) {
+      s.x += s.sp * v * dt;
+      if (s.x > 2380) s.x = -800;
+      const len = s.w * (.12 + .88 * v);
+      const g = ctx.createLinearGradient(s.x, 0, s.x + len, 0);
+      g.addColorStop(0, 'rgba(245,130,42,0)');
+      g.addColorStop(1, `rgba(245,130,42,${s.al + .2})`);
+      ctx.strokeStyle = g; ctx.lineWidth = s.h;
+      ctx.beginPath(); ctx.moveTo(s.x, s.y); ctx.lineTo(s.x + len, s.y); ctx.stroke();
+    }
+    const zoom = 1 + .035 * smooth((t - 1.2) / 2.4);
+    ctx.translate(1070, 365); ctx.scale(zoom, zoom); ctx.translate(-1070, -365);
+    const fz = smooth((t - 1.25) / .25) * (1 - smooth((t - EXIT + .05) / .12));
+    if (fz < 1) {
+      ctx.globalAlpha = 1 - fz;
+      const thick = STEP * .66;
+      for (const l of m.set) {
+        const delay = m.delay(l), dir = m.dir(l);
+        let lead, trail, heat;
+        if (t < EXIT) {
+          const p = clamp(t - delay);
+          if (!p) continue;
+          lead = -dir * m.D * (1 - out5(p));
+          trail = -dir * m.D * (1 - out5(clamp((p - .1) / .9)));
+          heat = 1 - smooth((p - .45) / .45);
+        } else {
+          const q = clamp((t - EXIT - delay * .5) / .6);
+          lead = dir * m.D * q ** 4;
+          trail = dir * m.D * clamp((q - .12) / .88) ** 4;
+          heat = smooth(q / .3);
+        }
+        const lo = l.s + (dir > 0 ? trail : lead), hi = l.e + (dir > 0 ? lead : trail);
+        comet(m.vert, l.a, dir > 0 ? lo : hi, dir > 0 ? hi : lo, thick, heat);
+      }
+    }
+    ctx.globalAlpha = 1;
+    if (fz > 0) glitch(time, fz);
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.globalCompositeOperation = 'destination-in';
+    for (const [x, y] of [[cv.width, 0], [0, cv.height]]) {
+      const g = ctx.createLinearGradient(0, 0, x, y);
+      [[0, 0], [.13, 1], [.87, 1], [1, 0]].forEach(([q, a]) => g.addColorStop(q, `rgba(0,0,0,${a})`));
+      ctx.fillStyle = g; ctx.fillRect(0, 0, cv.width, cv.height);
+    }
+    ctx.globalCompositeOperation = 'source-over';
+  }
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    new ResizeObserver(() => draw(1.18, 0)).observe(root);
+    return;
+  }
+  let start = performance.now() - 1180, last = performance.now();
+  draw(1.18, 0.016);
+  requestAnimationFrame(function frame(now) {
+    draw((now - start) / 1000, Math.min(.05, (now - last) / 1000));
+    last = now;
+    requestAnimationFrame(frame);
+  });
+})();
+
+const tabs = document.querySelectorAll('.tab-btn');
+const loginPanel = document.getElementById('panel-login');
+const registerPanel = document.getElementById('panel-register');
+
+tabs.forEach(tab => {
+  tab.addEventListener('click', () => {
+    tabs.forEach(t => {
+      t.classList.remove('is-active');
+      t.setAttribute('aria-selected', 'false');
+    });
+    tab.classList.add('is-active');
+    tab.setAttribute('aria-selected', 'true');
+    const isLogin = tab.dataset.tab === 'login';
+    loginPanel.hidden = !isLogin;
+    registerPanel.hidden = isLogin;
+  });
+});
+
+document.querySelectorAll('.eye-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const input = document.getElementById(btn.dataset.toggle);
+    if (!input) return;
+    input.type = input.type === 'password' ? 'text' : 'password';
+  });
+});
+</script>
+
 
 
 <script src="../js/config.js?v=password-recovery-20261118"></script>
