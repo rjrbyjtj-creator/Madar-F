@@ -577,7 +577,7 @@ if(googleLoginButton)googleLoginButton.addEventListener('click',()=>{
   msg.textContent='ورود با گوگل هنوز به سرویس Google OAuth متصل نشده است.';
 });
 
-const otpLoginInputs=$('#otpLoginOtp input');
+const otpLoginInputs=Array.from(document.querySelectorAll('#otpLoginOtp input'));
 let otpLoginChannel='telegram',otpLoginTimer=null;
 const otpLoginMessage=(selector,message,isError=false)=>{
   const el=$(selector);el.style.color=isError?'var(--bad)':'';el.textContent=message;
