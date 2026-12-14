@@ -624,7 +624,7 @@ async function requestOtpLoginCode(){
   busy(button,true);
   otpLoginMessage('#otpLoginMsg1','');
   try{
-    const d=await apiPost(API.loginCodeSend,{identifier,channel:otpLoginChannel});
+    const d=await apiPost(otpLoginChannel==='email'?API.loginCodeSend:API.loginCodeSendTelegram,{identifier,channel:otpLoginChannel});
     $('#otpLoginDestination').textContent=d.destination||(otpLoginChannel==='email'?'ایمیل ثبت‌شده':'تلگرام متصل به حساب');
     $('#otpLoginVerifyPane').hidden=false;
     otpLoginInputs.forEach(i=>{i.value='';i.classList.remove('fill')});
@@ -668,7 +668,7 @@ $('#otpLoginVerify').addEventListener('click',async()=>{
   otpLoginMessage('#otpLoginMsg2','');
   try{
     const remember=!!lf.elements.remember.checked;
-    const d=await apiPost(API.loginCodeVerify,{
+    const d=await apiPost(otpLoginChannel==='email'?API.loginCodeVerify:API.loginCodeVerifyTelegram,{
       identifier:$('#otpLoginIdentifier').value.trim(),
       channel:otpLoginChannel,code,remember
     });
@@ -802,7 +802,7 @@ async function sendCode(){
     schoolName:su.elements.schoolName.value.trim(),officialSchoolName:su.elements.officialSchoolName.value.trim(),
     grade:su.elements.grade.value.trim(),fieldOfStudy:su.elements.fieldOfStudy.value.trim()};
   if(!API.sendCode)throw new Error('سرویس ثبت‌نام در دسترس نیست.');
-  const d=await apiPost(API.sendCode,payload);
+  const d=await apiPost(channel==='email'?API.sendCode:API.sendCodeTelegram,payload);
   if(d.resendAfter)resendSec=d.resendAfter;
   $('#chatShow').textContent=channel==='email'?payload.email:chat;
   countdown();
@@ -878,7 +878,7 @@ su.addEventListener('submit',async e=>{
     if(code.length<6)return bad('هر شش رقم رو وارد کن.');
     busy(b,true);m.textContent='';
     try{
-      const d=await apiPost(API.verify,{channel:$('#deliveryChoice').dataset.channel,phone:norm(su.elements.phone.value),email:su.elements.email.value.trim(),code});
+      const d=await apiPost($('#deliveryChoice').dataset.channel==='email'?API.verify:API.verifyTelegram,{channel:$('#deliveryChoice').dataset.channel,phone:norm(su.elements.phone.value),email:su.elements.email.value.trim(),code});
       token=d.token||'';
       if(token)Auth.save(token,true);
       bx.classList.remove('bad');bx.classList.add('good');
