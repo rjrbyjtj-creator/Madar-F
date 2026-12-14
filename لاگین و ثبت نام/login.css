@@ -650,3 +650,86 @@ body{display:block;min-height:100vh;background:#1a1412;color:#2b2523}
 @media(prefers-reduced-motion:reduce){
  .showcase-col *,.form-col *{animation:none!important;transition:none!important}
 }
+
+
+/* LUNO AUTH — reference composition lock 2026-12-14 */
+/* Final visual layer: follow the supplied reference, without changing auth behavior. */
+html,body{width:100%;height:100%;min-height:100%;overflow:hidden}
+body{min-height:100dvh;background:#17110f;color:#2b2523}
+.auth-shell{
+  width:100%;height:100dvh;min-height:560px;min-height:100svh;
+  grid-template-columns:minmax(0,59fr) minmax(0,41fr);
+  overflow:hidden;
+  background:
+    radial-gradient(ellipse 52% 48% at 7% 18%,rgba(174,91,31,.30),transparent 72%),
+    radial-gradient(ellipse 50% 44% at 88% 94%,rgba(110,55,29,.15),transparent 70%),
+    linear-gradient(145deg,#251b17 0%,#1a1311 58%,#130e0d 100%);
+}
+.form-col{
+  grid-column:1;grid-row:1;min-height:100%;height:100%;
+  padding:22px clamp(24px,3.2vw,48px);
+  gap:12px;background:#fffdfa;
+}
+.form-col::after{
+  display:block;top:-7%;bottom:-7%;left:-45px;width:90px;
+  border-radius:50%;background:#fffdfa;
+}
+.form-top .logo img{height:27px!important;width:auto}
+.form-top .back-btn{
+  padding:7px 12px;border-radius:9px;
+  background:#faf3ec;border-color:#eee1d4;font-size:11px
+}
+.form-center{max-width:340px;padding:10px 0}
+.form-center .tabs{margin-bottom:19px}
+.form-center .sub{font-size:12px;margin-bottom:13px}
+.form-center .grid{gap:11px}
+.form-center .seg{margin-bottom:12px}
+.form-center .in{height:43px;border-radius:10px}
+.form-center .row{margin-top:11px;font-size:11px}
+.form-center .submit{height:44px;margin-top:13px;border-radius:10px;font-size:12px}
+.form-center .legal{font-size:10px;margin-top:8px;padding-top:8px}
+.form-center .sw{font-size:11px;margin-top:7px}
+.form-foot{padding-top:10px;font-size:10px}
+.form-foot-links{gap:12px}
+.showcase-col{
+  grid-column:2;grid-row:1;min-height:100%;height:100%;
+  padding:25px clamp(28px,4.4vw,66px);
+  gap:18px;
+  background:
+    radial-gradient(ellipse 60% 52% at 12% 20%,rgba(185,91,30,.22),transparent 70%),
+    linear-gradient(145deg,#261c18 0%,#1b1412 57%,#130e0d 100%);
+}
+.showcase-col::before{
+  background:
+    radial-gradient(ellipse 34rem 26rem at 8% 18%,rgba(237,126,43,.10),transparent 72%),
+    radial-gradient(ellipse 38rem 30rem at 92% 92%,rgba(129,66,34,.10),transparent 74%);
+}
+.showcase-top{font-size:10px}
+.eco-pill{padding:5px 10px;font-size:10px;border-radius:8px}
+.showcase-note{font-size:10px}
+.hero-stage{max-width:560px;gap:17px}
+#luno-hero{max-width:530px;aspect-ratio:2.25/1}
+.hero-copy{max-width:470px;gap:7px}
+.hero-copy h2{font-size:24px;line-height:1.55}
+.hero-copy p{max-width:430px;font-size:11px;line-height:1.9}
+.feature-pills{gap:7px;margin-top:1px}
+.f-pill{padding:6px 10px;font-size:10px}
+.f-pill svg{width:14px;height:14px}
+.showcase-stats{max-width:540px;padding:12px 14px;border-radius:13px;gap:8px}
+.stat-box strong{font-size:17px}
+.stat-box span{font-size:9px}
+@media(max-width:1024px){
+  html,body{height:auto;min-height:100%;overflow-x:hidden;overflow-y:auto}
+  .auth-shell{height:auto;min-height:100svh;grid-template-columns:minmax(0,1fr);overflow:visible}
+  .form-col{grid-column:1;grid-row:1;height:auto;min-height:100svh;padding:20px 24px}
+  .form-col::after{display:none}
+  .showcase-col{grid-column:1;grid-row:2;height:auto;min-height:560px;padding:30px 24px}
+  .form-center{max-width:390px}
+}
+@media(max-width:600px){
+  .form-col{padding:16px 18px 20px}
+  .form-center{padding:8px 0}
+  .form-center .grid.two{grid-template-columns:1fr}
+  .showcase-col{min-height:520px;padding:25px 18px}
+}
+@media(prefers-reduced-motion:reduce){.auth-shell *{animation:none!important;transition:none!important}}
