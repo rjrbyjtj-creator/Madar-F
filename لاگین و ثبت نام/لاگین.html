@@ -480,45 +480,40 @@ document.querySelectorAll('.eye-btn').forEach(btn => {
 <script src="../js/auth.js?v=session-redirect-20261114"></script>
 <script src="../js/forgot-password.js?v=forgot-ui-20261118"></script>
 <script>
-/* اگر نشست قبلی معتبر است، بدون نمایش مجدد فرم ورود به مقصد مناسب برو. */
+/* نشست معتبر را حفظ کن؛ داشبورد مقصد اجباری نیست. */
 (async function restoreExistingSession(){
   if (!Auth.get()) return;
-  const form = document.getElementById("loginForm");
-  const submit = form && form.querySelector("button[type=submit]");
-  const message = form && form.querySelector(".msg");
-  if (submit) submit.disabled = true;
-  if (form) form.setAttribute("aria-busy", "true");
-  if (message) message.textContent = "در حال بررسی ورود قبلی…";
-
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 8000);
   try {
     const user = await Auth.me(controller.signal);
-    if (!user) return; // توکن نامعتبر است؛ Auth.me آن را پاک کرده و فرم ورود فعال می‌ماند.
+    if (!user) return;
     const params = new URLSearchParams(location.search);
     const requested = params.get("next");
+    let destination = null;
     if (requested) {
       try {
         const target = new URL(requested, location.origin);
-        if (target.origin === location.origin && target.pathname.endsWith("/cart.html")) {
-          location.replace(target.href);
-          return;
+        if (target.origin === location.origin &&
+            !target.pathname.includes("/لاگین و ثبت نام/لاگین.html")) {
+          destination = target.href;
         }
       } catch (e) {}
     }
-    const isDesktopApp = params.get("desktop") === "1";
-    const chatbotUrl = "https://rjrbyjtj-creator.github.io/Madar-F/داشبورد/چت%20بات.html";
-    const destination = user.role === "admin"
-      ? API.adminDashboard
-      : (isDesktopApp ? chatbotUrl : API.dashboard);
-    if (destination) location.replace(destination);
+    if (!destination && document.referrer) {
+      try {
+        const previous = new URL(document.referrer);
+        if (previous.origin === location.origin &&
+            !previous.pathname.includes("/لاگین و ثبت نام/لاگین.html")) {
+          destination = previous.href;
+        }
+      } catch (e) {}
+    }
+    location.replace(destination || new URL("../home.html", location.href).href);
   } catch (error) {
     console.warn("Madar saved-session check failed", error);
-    if (message) message.textContent = "بررسی ورود قبلی ممکن نشد؛ اتصال اینترنت را بررسی کن یا دوباره وارد شو.";
   } finally {
     clearTimeout(timeout);
-    if (submit) submit.disabled = false;
-    if (form) form.removeAttribute("aria-busy");
   }
 })();
 </script>
@@ -682,7 +677,7 @@ $('#otpLoginVerify').addEventListener('click',async()=>{
     });
     if(!d.token)throw new Error('پاسخ ورود معتبر نبود.');
     Auth.save(d.token,remember);
-    otpLoginMessage('#otpLoginMsg2','ورود موفق بود؛ در حال انتقال…');
+    otpLoginMessage('#otpLoginMsg2','ورود موفق بود؛ در حال بازگشت به صفحه قبلی…');
     clearInterval(otpLoginTimer);
     await wait(500);
     go(d.user||null);
@@ -752,28 +747,31 @@ async function apiPost(url,body,headers){
 }
 const why=(e,fb)=>e&&e.msg?e.msg:(e&&e.status?fb:'ارتباط با سرور برقرار نشد. دوباره تلاش کن.');
 
-/* رفتن به صفحه‌ی کاربری — ادمین به پنل مدیریت */
-const go=(user)=>{
+/* بازگشت به صفحه قبلی؛ در نبود صفحه قبلی، خانه */
+const go=()=>{
   const params=new URLSearchParams(location.search);
   const requested=params.get('next');
   if(requested){
     try{
       const target=new URL(requested,location.origin);
-      const allowed=target.origin===location.origin &&
-        target.pathname.endsWith('/cart.html');
-      if(allowed){location.replace(target.href);return;}
+      if(target.origin===location.origin &&
+         !target.pathname.includes('/لاگین و ثبت نام/لاگین.html')){
+        location.replace(target.href);
+        return;
+      }
     }catch(e){}
   }
-  if(user && user.role==='admin' && API.adminDashboard){
-    location.href=API.adminDashboard;
-    return;
+  if(document.referrer){
+    try{
+      const previous=new URL(document.referrer);
+      if(previous.origin===location.origin &&
+         !previous.pathname.includes('/لاگین و ثبت نام/لاگین.html')){
+        location.replace(previous.href);
+        return;
+      }
+    }catch(e){}
   }
-  const isDesktopApp = params.get('desktop') === '1';
-  if(isDesktopApp){
-    location.href='https://rjrbyjtj-creator.github.io/Madar-F/داشبورد/چت%20بات.html';
-    return;
-  }
-  if(API.dashboard) location.href=API.dashboard;
+  location.replace(new URL('../home.html',location.href).href);
 };
 
 lf.addEventListener('submit',async e=>{
@@ -791,7 +789,7 @@ lf.addEventListener('submit',async e=>{
       Auth.save(d.token,rem);
       loggedUser=d.user||null;
     }else await wait(1000);
-    msg.textContent='وارد شدی! در حال انتقال…';
+    msg.textContent='ورود موفق بود؛ در حال بازگشت به صفحه قبلی…';
     confetti(40);await wait(900);go(loggedUser);
   }catch(e){
     msg.style.color='var(--bad)';msg.textContent=why(e,'نام کاربری یا رمز اشتباه است.');shake(lf);
@@ -930,7 +928,7 @@ async function runSteps(){
     }
     rows[k].className='ok';
   }
-  msg.textContent='همه چیز آماده‌ست! در حال انتقال…';
+  msg.textContent='حساب آماده شد؛ در حال بازگشت به صفحه قبلی…';
   confetti(90);await wait(1300);go();
 }
 $('#retry').onclick=()=>{$('#retry').hidden=true;runSteps()};
