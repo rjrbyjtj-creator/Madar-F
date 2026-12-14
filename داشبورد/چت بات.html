@@ -7,12 +7,16 @@
 <link id="madar-page-loader-css" rel="stylesheet" href="../css/page-loader.css">
 <script src="../js/page-loader.js"></script>
 <script src="../js/madar-connect.js?v=connect-20261114"></script>
-<script defer src="../js/theme.js?v=claude-neutral-final-20261120"></script>
+<!-- LUNO chatbot uses its own fixed brand palette; global server theme is intentionally not loaded. -->
 <title>LUNO | دستیار هوشمند</title>
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
 @font-face{font-family:'IranSansDN';src:url('../iransansdn.ttf') format('truetype');font-style:normal;font-weight:100 900;font-display:swap}
 :root{--loader-color:#ef7d22;--bg:#fdf5ec;--sf:#fffaf5;--sb:#f8eee4;--ln:#ead8c8;--tx:#302629;--mu:#796b63;--pr:#2b2523;--pr2:#51433c;--ac:#ef7d22;--hv:#f3e6d8;--sh:0 2px 5px rgba(43,37,35,.035),0 12px 32px -18px rgba(91,59,39,.2)}
+:root.dark,:root.gray-theme,:root.gray-theme.dark{--loader-color:#ef7d22;--bg:#fdf5ec;--sf:#fffaf5;--sb:#f8eee4;--ln:#ead8c8;--tx:#302629;--mu:#796b63;--pr:#2b2523;--pr2:#51433c;--ac:#ef7d22;--hv:#f3e6d8;--sh:0 2px 5px rgba(43,37,35,.035),0 12px 32px -18px rgba(91,59,39,.2)}
+html,body{color-scheme:light!important}
+body{background:radial-gradient(65rem 50rem at 15% 28%,#fde3cb 0,transparent 70%),radial-gradient(50rem 40rem at 92% 8%,#fee8d4 0,transparent 70%),linear-gradient(180deg,#fdf5ec 0%,#faf0e6 55%,#fdf5ec 100%)}
+
 :root.dark{--loader-color:#f2a36a;--bg:#211c1a;--sf:#2c2522;--sb:#261f1c;--ln:#493a33;--tx:#f6eee8;--mu:#b9a79b;--pr:#f2a36a;--pr2:#ffc08f;--ac:#f2a36a;--hv:#3a2e29;--sh:0 10px 32px -16px rgba(0,0,0,.55)}
 :root.gray-theme{--loader-color:#648C83;--bg:#E9EAEB;--sf:#F8F8F7;--sb:#F0F1F0;--ln:#D4D7D6;--tx:#282D2C;--mu:#737B78;--pr:#555E5B;--pr2:#414A47;--ac:#c96a2b;--hv:#E1E5E3;--sh:0 2px 5px rgba(34,42,39,.04),0 10px 28px -16px rgba(34,42,39,.18)}
 :root.gray-theme.dark{--loader-color:#91B5AA;--bg:#202423;--sf:#292F2D;--sb:#242A28;--ln:#3A4340;--tx:#E8ECE9;--mu:#A0AAA5;--pr:#82928B;--pr2:#9BB0A6;--ac:#f2a36a;--hv:#343C38;--sh:0 8px 28px -12px rgba(0,0,0,.38)}
@@ -679,9 +683,9 @@ main>header{background:var(--bg);border-bottom:1px solid var(--ln)}
 
 <aside id="sidebar"><div class="in">
   <div class="brand">
-    <a onclick="resetChat()"><span class="mark"><!-- ▼▼ جای لوگوی ۱ (سایدبار): خط پایین را از حالت کامنت دربیاور و آدرس عکس را بنویس ▼▼ -->
+    <a onclick="resetChat()"><span class="mark">
       <img src="https://lh3.googleusercontent.com/aida/ALJJyrBZuq1042H43tKW1DSZutwAeYI8_kTD6XV8RetA5kmZ8llq3VcpP1ZUxQCglTsxaEQ3_jMwiqCHymC-SSPn_h87RpX7YR9RzQjQwdv4ASLSpixGw9gXGEXnu-0SD8AoHxX1kZPyVfzGFsewjXyLMwNp4LYY2CGsln9m1ZGSuhVf6PWeRSSoa8Dw-u4gAlbiVgeOZ3b5H6fs4g6wv56xgJFOsqWC6hjVsS55xMKAkPZorIMsOFB_dvQzAafA" alt="LUNO">
-    </span><b>LUNO</b></a>
+    </span></a>
     <button class="ib sm" onclick="toggleSidebar()" title="بستن منو" aria-label="بستن منو"><svg class="i pn"><use href="#pn"/></svg></button>
   </div>
   <nav class="nav">
@@ -932,13 +936,7 @@ main>header{background:var(--bg);border-bottom:1px solid var(--ln)}
       <div class="pane" id="p-look">
         <h3>ظاهر</h3>
         <div class="srow top2"><div><b>حالت نمایش</b><small>روشن یا تاریک</small></div></div>
-        <p class="persona-intro">بستهٔ رنگی اصلی سایت توسط مدیریت تنظیم می‌شود؛ از اینجا فقط حالت روشن یا تیره را انتخاب کن.</p>
-        <div class="themes">
-          <button id="th-light" onclick="setTheme('light')"><i style="background:linear-gradient(#F6F7F9 60%,#fff 60%)"></i>روشن</button>
-          <button id="th-dark" onclick="setTheme('dark')"><i style="background:linear-gradient(#0C1222 60%,#131C32 60%)"></i>تاریک</button>
-          <button id="th-gray-light" onclick="setTheme('gray-light')"><i style="background:linear-gradient(90deg,#E9EAEB 0 34%,#F8F8F7 34% 67%,#668C82 67% 100%)"></i>خاکستری روشن</button>
-          <button id="th-gray-dark" onclick="setTheme('gray-dark')"><i style="background:linear-gradient(90deg,#202423 0 34%,#292F2D 34% 67%,#91B5AA 67% 100%)"></i>خاکستری تیره</button>
-        </div>
+        <p class="persona-intro">ظاهر چت‌بات از هویت بصری اصلی LUNO پیروی می‌کند و به‌صورت ثابت هماهنگ با تم سایت نمایش داده می‌شود.</p>
         <div class="srow top2" style="margin-top:22px"><div><b>فونت صفحه</b><small>فونت دلخواهت را برای محیط چت‌بات انتخاب کن</small></div><select class="fld" id="chat-font-select" aria-label="فونت صفحه" onchange="setChatFont(this.value)"><option value="vazirmatn">وزیرمتن</option><option value="iransans">ایران‌سنس</option></select></div>
         <div class="srow top2"><div><b>جایگاه منو</b><small>سمت راست یا چپ صفحه</small></div></div>
         <div class="themes">
@@ -2321,23 +2319,11 @@ function setChatFont(font,note=true){
  if(note)toast(value==='iransans'?'فونت ایران‌سنس فعال شد':'فونت وزیرمتن فعال شد');
 }
 function setTheme(m,note=true){
- if(!['dark','light','gray-light','gray-dark'].includes(m))return;
- const mode=(m==='dark'||m==='gray-dark')?'dark':'light';
- if(window.MadarTheme&&typeof window.MadarTheme.setMode==='function')window.MadarTheme.setMode(mode);
- else{
-  document.documentElement.dataset.theme=mode;
-  document.body.classList.toggle('dark',mode==='dark');
-  try{localStorage.setItem('madar-theme',mode)}catch(e){}
- }
- const pack=window.MadarTheme&&window.MadarTheme.getPack?window.MadarTheme.getPack():(document.documentElement.classList.contains('gray-theme')?'gray':'madar');
- const gray=pack==='gray';
- $('th-light').classList.toggle('on',!gray&&mode==='light');
- $('th-dark').classList.toggle('on',!gray&&mode==='dark');
- $('th-gray-light').classList.toggle('on',gray&&mode==='light');
- $('th-gray-dark').classList.toggle('on',gray&&mode==='dark');
- $('th-light').disabled=gray;$('th-dark').disabled=gray;
- $('th-gray-light').disabled=!gray;$('th-gray-dark').disabled=!gray;
- if(note)toast(mode==='dark'?'حالت تیره فعال شد':'حالت روشن فعال شد');
+ document.documentElement.classList.remove('dark','gray-theme');
+ document.body.classList.remove('dark','dark-mode','gray-theme');
+ document.documentElement.dataset.theme='light';
+ document.documentElement.style.colorScheme='light';
+ if(note)toast('تم اصلی LUNO فعال است');
 }
 let att=null;
 let dictationRecognition=null;
@@ -2924,21 +2910,8 @@ function setSide(v,note=true){
 }
 let tt;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2400)}
 
-// Reflect the administrator-selected global pack after the public theme is loaded.
-window.addEventListener('madar:theme-applied',()=>{
- const mode=window.MadarTheme&&window.MadarTheme.getMode?window.MadarTheme.getMode():'light';
- const pack=window.MadarTheme&&window.MadarTheme.getPack?window.MadarTheme.getPack():'madar';
- const gray=pack==='gray';
- $('th-light').classList.toggle('on',!gray&&mode==='light');
- $('th-dark').classList.toggle('on',!gray&&mode==='dark');
- $('th-gray-light').classList.toggle('on',gray&&mode==='light');
- $('th-gray-dark').classList.toggle('on',gray&&mode==='dark');
- $('th-light').disabled=gray;$('th-dark').disabled=gray;
- $('th-gray-light').disabled=!gray;$('th-gray-dark').disabled=!gray;
-});
 (function init(){
- let s=null;try{s=localStorage.getItem('madar-theme')}catch(e){}
- setTheme((s==='dark'||s==='light')?s:(window.MadarTheme&&window.MadarTheme.getMode?window.MadarTheme.getMode():'light'),false);
+ setTheme('light',false);
  let chatFont='iransans';try{
   const fontVersion=localStorage.getItem('madar-chat-font-version');
   if(fontVersion==='2')chatFont=localStorage.getItem('madar-chat-font')||'iransans';
