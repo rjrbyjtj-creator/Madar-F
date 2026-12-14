@@ -618,6 +618,105 @@ body.exam-preview-fullscreen #examPreviewResize{display:none}
 .advisor-record-actions button:disabled{opacity:.55;cursor:wait}
 @media(max-width:650px){.advisor-record-choices{grid-template-columns:repeat(2,minmax(0,1fr))}.advisor-record-panel{padding:9px 10px 18px}.advisor-record-fields{grid-template-columns:repeat(2,minmax(0,1fr))}.advisor-record-choice{min-height:42px}}
 @media(max-width:390px){.advisor-record-fields{grid-template-columns:repeat(2,minmax(0,1fr))}.advisor-record-field.full{grid-column:1/-1}.advisor-record-choice{padding:7px}}
+
+/* LUNO / new Madar visual identity — visual-only overrides; chat logic is untouched */
+:root:not(.dark):not(.gray-theme){
+  --loader-color:#f47b2a;
+  --bg:#fdf5ec;
+  --sf:#fffaf5;
+  --sb:#f8eee4;
+  --ln:#ead8c8;
+  --tx:#302629;
+  --mu:#796b63;
+  --pr:#2b2523;
+  --pr2:#51433c;
+  --ac:#f47b2a;
+  --hv:#f3e6d8;
+  --sh:0 2px 5px rgba(43,37,35,.035),0 12px 32px -18px rgba(91,59,39,.2);
+}
+:root.dark:not(.gray-theme){
+  --loader-color:#f2a36a;
+  --bg:#211c1a;
+  --sf:#2c2522;
+  --sb:#261f1c;
+  --ln:#493a33;
+  --tx:#f6eee8;
+  --mu:#b9a79b;
+  --pr:#f2a36a;
+  --pr2:#ffc08f;
+  --ac:#f2a36a;
+  --hv:#3a2e29;
+  --sh:0 10px 32px -16px rgba(0,0,0,.55);
+}
+:root:not(.dark) .mark img{filter:none}
+.brand .mark{
+  background:transparent;
+  border-radius:0;
+  overflow:visible;
+}
+.brand .mark img{
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  transform:scale(1.08);
+}
+.nav .primary,.newchat{
+  background:#2b2523;
+  color:#fffaf5;
+  border:1px solid rgba(43,37,35,.08);
+}
+.nav .primary:hover,.newchat:hover{background:#51433c}
+:root.dark .nav .primary,:root.dark .newchat{
+  background:#f2a36a;
+  color:#2b2523;
+}
+:root.dark .nav .primary:hover,:root.dark .newchat:hover{background:#ffc08f}
+main>header{
+  background:rgba(253,245,236,.72);
+  border-bottom:1px solid rgba(234,216,200,.72);
+  backdrop-filter:blur(14px);
+}
+:root.dark main>header{
+  background:rgba(33,28,26,.78);
+  border-bottom-color:rgba(73,58,51,.8);
+}
+#welcome .mark{
+  width:76px;
+  height:76px;
+  border-radius:18px;
+  background:transparent;
+  overflow:visible;
+  margin:0 auto 22px;
+}
+#welcome .mark img{
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  transform:scale(1.08);
+  filter:none;
+}
+#welcome h1{color:var(--tx);font-weight:700}
+#welcome p{color:var(--mu)}
+.chips button{
+  border-radius:12px;
+  border-color:var(--ln);
+  background:rgba(255,250,245,.82);
+  color:var(--tx);
+}
+.chips button:hover{
+  background:#f3e6d8;
+  border-color:#e8b18a;
+  color:#9f480e;
+}
+:root.dark .chips button{background:var(--sf)}
+:root.dark .chips button:hover{background:var(--hv);color:var(--tx)}
+.box{
+  border-color:var(--ln);
+  background:var(--sf);
+  box-shadow:var(--sh);
+}
+.box:focus-within{border-color:var(--ac)}
+
 </style>
 </head>
 <body>
@@ -652,7 +751,7 @@ body.exam-preview-fullscreen #examPreviewResize{display:none}
 <aside id="sidebar"><div class="in">
   <div class="brand">
     <a onclick="resetChat()"><span class="mark"><!-- ▼▼ جای لوگوی ۱ (سایدبار): خط پایین را از حالت کامنت دربیاور و آدرس عکس را بنویس ▼▼ -->
-      <img src="../عکس ها/لوگو سایت جدید.png" alt="مدار">
+      <img src="../عکس ها/لوگو سایت جدید صفحه چت بات.png" alt="مدار">
     </span><b>مدار</b></a>
     <button class="ib sm" onclick="toggleSidebar()" title="بستن منو" aria-label="بستن منو"><svg class="i pn"><use href="#pn"/></svg></button>
   </div>
