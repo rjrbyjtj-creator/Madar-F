@@ -569,6 +569,124 @@ if(googleLoginButton)googleLoginButton.addEventListener('click',()=>{
   msg.textContent='ورود با گوگل هنوز به سرویس Google OAuth متصل نشده است.';
 });
 
+const otpLoginInputs=$('#otpLoginOtp input');
+let otpLoginChannel='telegram',otpLoginTimer=null;
+const otpLoginMessage=(selector,message,isError=false)=>{
+  const el=$(selector);el.style.color=isError?'var(--bad)':'';el.textContent=message;
+};
+function setOtpLoginChannel(channel){
+  otpLoginChannel=channel;
+  $('#otpLoginChannel').dataset.channel=channel;
+  $('#otpLoginChannel').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.channel===channel));
+}
+$('#otpLoginChannel').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>setOtpLoginChannel(b.dataset.channel)));
+$('#otpLoginBack').addEventListener('click',()=>{
+  clearInterval(otpLoginTimer);
+  box.dataset.loginMode='password';
+  $('#otpLoginVerifyPane').hidden=true;
+  $('#otpLoginIdentifier').value='';
+  otpLoginMessage('#otpLoginMsg1','');
+  otpLoginMessage('#otpLoginMsg2','');
+});
+$('#otpLoginEdit').addEventListener('click',()=>{
+  $('#otpLoginVerifyPane').hidden=true;
+  otpLoginMessage('#otpLoginMsg1','');
+  $('#otpLoginIdentifier').focus();
+});
+function otpLoginCountdown(seconds){
+  clearInterval(otpLoginTimer);
+  let left=Math.max(1,Number(seconds)||60);
+  $('#otpLoginResend').hidden=true;
+  $('#otpLoginCountdown').hidden=false;
+  const tick=()=>{
+    $('#otpLoginCountdown').textContent='ارسال دوباره تا '+fa(left)+' ثانیه دیگر';
+    if(left<=0){
+      clearInterval(otpLoginTimer);
+      $('#otpLoginCountdown').hidden=true;
+      $('#otpLoginResend').hidden=false;
+      return;
+    }
+    left--;
+  };
+  tick();
+  otpLoginTimer=setInterval(tick,1000);
+}
+async function requestOtpLoginCode(){
+  const identifier=$('#otpLoginIdentifier').value.trim();
+  const field=$('#otpLoginIdentifier').closest('.f');
+  if(!identifier){
+    field.classList.add('bad');
+    otpLoginMessage('#otpLoginMsg1','شناسه حساب را وارد کن.',true);
+    return;
+  }
+  field.classList.remove('bad');
+  const button=$('#otpLoginSend');
+  busy(button,true);
+  otpLoginMessage('#otpLoginMsg1','');
+  try{
+    const d=await apiPost(API.loginCodeSend,{identifier,channel:otpLoginChannel});
+    $('#otpLoginDestination').textContent=d.destination||(otpLoginChannel==='email'?'ایمیل ثبت‌شده':'تلگرام متصل به حساب');
+    $('#otpLoginVerifyPane').hidden=false;
+    otpLoginInputs.forEach(i=>{i.value='';i.classList.remove('fill')});
+    otpLoginMessage('#otpLoginMsg2','');
+    otpLoginCountdown(d.resendAfter||60);
+    otpLoginInputs[0].focus();
+  }catch(error){
+    otpLoginMessage('#otpLoginMsg1',why(error,'ارسال کد انجام نشد. دوباره تلاش کن.'),true);
+  }
+  busy(button,false);
+}
+$('#otpLoginSend').addEventListener('click',requestOtpLoginCode);
+$('#otpLoginResend').addEventListener('click',requestOtpLoginCode);
+otpLoginInputs.forEach((input,index)=>{
+  input.addEventListener('input',()=>{
+    input.value=en(input.value).replace(/[^0-9]/g,'').slice(-1);
+    input.classList.toggle('fill',!!input.value);
+    if(input.value&&index<5)otpLoginInputs[index+1].focus();
+  });
+  input.addEventListener('keydown',event=>{
+    if(event.key==='Backspace'&&!input.value&&index>0)otpLoginInputs[index-1].focus();
+    if(event.key==='ArrowLeft'&&index<5)otpLoginInputs[index+1].focus();
+    if(event.key==='ArrowRight'&&index>0)otpLoginInputs[index-1].focus();
+  });
+  input.addEventListener('paste',event=>{
+    const digits=en(event.clipboardData.getData('text')).replace(/[^0-9]/g,'').slice(0,6);
+    if(!digits)return;
+    event.preventDefault();
+    [...digits].forEach((digit,i)=>otpLoginInputs[i].value=digit);
+    otpLoginInputs[Math.min(digits.length-1,5)].focus();
+  });
+});
+$('#otpLoginVerify').addEventListener('click',async()=>{
+  const code=otpLoginInputs.map(i=>i.value).join('');
+  if(code.length!==6){
+    otpLoginMessage('#otpLoginMsg2','هر شش رقم کد را وارد کن.',true);
+    return;
+  }
+  const button=$('#otpLoginVerify');
+  busy(button,true);
+  otpLoginMessage('#otpLoginMsg2','');
+  try{
+    const remember=!!lf.elements.remember.checked;
+    const d=await apiPost(API.loginCodeVerify,{
+      identifier:$('#otpLoginIdentifier').value.trim(),
+      channel:otpLoginChannel,code,remember
+    });
+    if(!d.token)throw new Error('پاسخ ورود معتبر نبود.');
+    Auth.save(d.token,remember);
+    otpLoginMessage('#otpLoginMsg2','ورود موفق بود؛ در حال انتقال…');
+    clearInterval(otpLoginTimer);
+    await wait(500);
+    go(d.user||null);
+  }catch(error){
+    otpLoginMessage('#otpLoginMsg2',why(error,'کد اشتباه است یا منقضی شده.'),true);
+    otpLoginInputs.forEach(i=>{i.value='';i.classList.remove('fill')});
+    otpLoginInputs[0].focus();
+  }
+  busy(button,false);
+});
+
+
 su.pass.addEventListener('input',()=>{
   const v=su.pass.value;let s=0;
   if(v.length>=6)s++;if(v.length>=10)s++;
