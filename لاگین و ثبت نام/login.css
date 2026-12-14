@@ -778,3 +778,17 @@ body{min-height:100dvh;background:#17110f;color:#2b2523}
  .auth-alternatives{margin-top:8px}
  .auth-alt{height:40px}
 }
+
+/* ورود یک‌بارمصرف */
+#otpLoginForm{display:none}
+.card[data-m=login][data-login-mode=otp] #loginForm{display:none}
+.card[data-m=login][data-login-mode=otp] #otpLoginForm{display:block;animation:fade .45s both}
+.otp-login-form .forgot-head{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.otp-login-form .forgot-head strong{display:block;font-size:14px}
+.otp-login-form .forgot-head small{display:block;color:var(--muted);font-size:11px}
+.otp-login-form .forgot-back{width:30px;height:30px;border:1px solid var(--line);border-radius:8px;background:var(--field);cursor:pointer}
+.otp-login-form .otp-login-channel{margin-top:12px}
+.otp-login-sent{text-align:center}
+.otp-login-sent b{font-weight:700}
+.otp-login-form .forgot-later{display:block;margin:10px auto 0;background:none;border:0;color:var(--muted);font-size:11px;cursor:pointer}
+@media(max-height:760px){.otp-login-form .otp{--ob:42px;margin:10px 0 4px}}
