@@ -356,3 +356,70 @@ main{
  .showcase-stats{padding:10px}
 }
 @media(prefers-reduced-motion:reduce){.showcase-col *{animation:none!important;transition:none!important}}
+
+
+/* ===== LUNO AUTH — new supplied layout, existing auth flow preserved ===== */
+.auth-shell{
+  min-height:100svh;width:100%;display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);
+  overflow:hidden;background:#f8f4ef
+}
+.form-col{
+  grid-column:1;grid-row:1;position:relative;min-width:0;min-height:100svh;
+  display:flex;flex-direction:column;justify-content:space-between;
+  padding:24px clamp(22px,3.6vw,54px);background:#fffdfa;
+  border-left:1px solid #eee4da
+}
+.form-top{display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%}
+.form-top .logo{display:flex;align-items:center}
+.form-top .back-btn{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border:1px solid #e9ded3;border-radius:999px;background:#faf6f1;color:#51453e;font-size:12px;font-weight:700}
+.form-center{width:100%;max-width:410px;margin:auto;padding:22px 0}
+.form-center>.card,.form-center .card,.card[data-m=signup]{
+  width:100%;height:auto;min-height:0;max-height:none;overflow:visible;
+  align-self:center;justify-self:center;flex:none;padding:0;margin:0;
+  border:0;border-radius:0;background:transparent;box-shadow:none;
+  -webkit-backdrop-filter:none;backdrop-filter:none;animation:none
+}
+.form-center .card::before,.form-center .card::after{display:none}
+.form-center .brand{margin:0 0 22px;justify-content:flex-start}
+.form-center .brand .luno-wordmark-image{width:100px;height:35px;object-fit:contain}
+.form-center .luno-brand-caption{font-size:10px}
+.form-center .tabs{margin:0 0 20px}
+.form-center .sub{margin-bottom:13px;line-height:1.9}
+.form-center .grid{gap:11px}
+.form-center .grid.two{gap:10px 12px}
+.form-center .in{height:43px}
+.form-center .submit{height:45px;margin-top:12px}
+.form-center .legal{margin-top:9px;padding-top:9px}
+.form-center .sw{margin-top:8px}
+.form-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:14px;border-top:1px solid #eee4da;color:#82736a;font-size:11px}
+.form-foot-links{display:flex;gap:14px;flex-wrap:wrap}
+.form-foot-links a:hover{color:#a84e1b}
+.auth-shell .showcase-col{grid-column:2;grid-row:1;min-height:100svh}
+.auth-shell #luno-hero{display:block;width:100%;max-width:480px;aspect-ratio:3/1;background:transparent}
+.auth-shell #luno-hero canvas{display:block;width:100%;height:100%}
+.auth-shell .hero-stage{gap:24px}
+.auth-shell .hero-copy h2{font-size:25px;line-height:1.7}
+.auth-shell .showcase-stats{max-width:560px}
+@media(max-width:900px){
+  .auth-shell{grid-template-columns:minmax(0,1fr)}
+  .form-col{grid-column:1;grid-row:1;min-height:100svh;padding:22px clamp(20px,5vw,38px)}
+  .auth-shell .showcase-col{display:none}
+  .form-center{max-width:430px}
+}
+@media(max-width:560px){
+  .form-col{padding:16px 18px 22px}
+  .form-center{padding:22px 0}
+  .form-top .back-btn{padding:7px 10px;font-size:11px}
+  .form-center .grid.two{grid-template-columns:1fr;gap:9px}
+  .form-foot{flex-direction:column;justify-content:center;text-align:center}
+}
+@media(max-height:760px) and (min-width:901px){
+  .form-col{padding-top:16px;padding-bottom:16px}
+  .form-center{padding:12px 0}
+  .form-center .brand{margin-bottom:12px}
+  .form-center .tabs{margin-bottom:12px}
+  .form-center .in{height:39px}
+  .form-center .submit{height:41px;margin-top:9px}
+  .form-foot{padding-top:9px}
+}
