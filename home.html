@@ -1010,9 +1010,10 @@ function sendLunoPop(e){
     link.href=signedIn?"#account-status":"./لاگین و ثبت نام/لاگین.html";
     link.onclick=signedIn?function(event){event.preventDefault();}:null;
   };
-  setState(false);
-  if(!Auth.get())return;
-  Auth.me().then(user=>setState(!!user)).catch(()=>setState(false));
+  const token=Auth.get();
+  setState(!!token);
+  if(!token)return;
+  Auth.me().then(user=>setState(!!user)).catch(()=>setState(!!Auth.get()));
 })();
 </script>
 </body></html>
