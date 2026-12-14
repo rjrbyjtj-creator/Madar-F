@@ -10,16 +10,26 @@ const AUTH_API_BASE_URL = "https://madar-railway-production.up.railway.app/api";
 
 const API = Object.freeze({
   // Authentication
+  // Registration: email on Railway, Telegram on Render
   sendCode: `${AUTH_API_BASE_URL}/auth/register/send-code`,
+  sendCodeTelegram: `${API_BASE_URL}/auth/register/send-code`,
   verify: `${AUTH_API_BASE_URL}/auth/register/verify`,
+  verifyTelegram: `${API_BASE_URL}/auth/register/verify`,
   login: `${API_BASE_URL}/auth/login`,
+  // Login OTP: email on Railway, Telegram on Render
   loginCodeSend: `${AUTH_API_BASE_URL}/auth/login/send-code`,
+  loginCodeSendTelegram: `${API_BASE_URL}/auth/login/send-code`,
   loginCodeVerify: `${AUTH_API_BASE_URL}/auth/login/verify-code`,
+  loginCodeVerifyTelegram: `${API_BASE_URL}/auth/login/verify-code`,
 
   // Password recovery
+  // Password recovery: email on Railway, Telegram on Render
   forgotPassword: `${AUTH_API_BASE_URL}/auth/forgot-password/send-code`,
+  forgotPasswordTelegram: `${API_BASE_URL}/auth/forgot-password/send-code`,
   resetPassword: `${AUTH_API_BASE_URL}/auth/forgot-password/reset`,
+  resetPasswordTelegram: `${API_BASE_URL}/auth/forgot-password/reset`,
   forgotPasswordVerify: `${AUTH_API_BASE_URL}/auth/forgot-password/verify-code`,
+  forgotPasswordVerifyTelegram: `${API_BASE_URL}/auth/forgot-password/verify-code`,
 
   // User
   profile: `${API_BASE_URL}/users/me`,
