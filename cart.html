@@ -12,6 +12,9 @@
 <script src="./js/page-loader.js"></script>
 <script>try{var savedMadarMode=localStorage.getItem("madar-theme")||localStorage.getItem("theme");if(savedMadarMode==="dark"||savedMadarMode==="light")document.documentElement.dataset.theme=savedMadarMode;}catch(e){}</script>
 <title>LUNO — سبد خرید و تسویه حساب</title>
+<script src="./js/config.js?v=luno-checkout-auth-20261214"></script>
+<script src="./js/auth.js?v=luno-checkout-auth-20261214"></script>
+
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800&amp;display=swap" rel="stylesheet">
 <style data-stitch-css-vh="60c8b34140a23426===
 *{box-sizing:border-box;margin:0;padding:0}
@@ -1081,13 +1084,29 @@ function selectPay(btn){
   btn.classList.add('is-active');
 }
 
-function completeOrder(){
+async function completeOrder(){
   const count = document.querySelectorAll('#cart-list .cart-item').length;
   if(count === 0){
     showToast('ابتدا حداقل یک محصول به سبد خرید اضافه کنید');
     return;
   }
-  showToast('درگاه پرداخت هنوز متصل نشده است؛ سفارش ثبت نشد و مبلغی کسر نشد.');
+  const checkoutUrl = new URL('./cart.html?checkout=1', location.href).href;
+  const loginUrl = new URL('./لاگین و ثبت نام/لاگین.html', location.href);
+  loginUrl.searchParams.set('next', checkoutUrl);
+  if(!window.Auth || !Auth.get()){
+    location.href = loginUrl.href;
+    return;
+  }
+  try{
+    const user = await Auth.me();
+    if(!user){
+      location.href = loginUrl.href;
+      return;
+    }
+    showToast('حساب شما تأیید شد؛ درگاه پرداخت هنوز متصل نشده است و سفارش ثبت یا مبلغی کسر نمی‌شود.');
+  }catch(error){
+    showToast('بررسی حساب کاربری انجام نشد؛ اتصال اینترنت را بررسی و دوباره تلاش کن.');
+  }
 }
 
 renderPersistentCart();
