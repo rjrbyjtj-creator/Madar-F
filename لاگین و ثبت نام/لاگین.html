@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./login.css?v=forgot-ui-20261118">
+<link rel="stylesheet" href="./login.css?v=luno-login-20261214">
 <script>try{var savedMode=localStorage.getItem('madar-theme')||localStorage.getItem('theme');if(savedMode==='dark'||savedMode==='light')document.documentElement.dataset.theme=savedMode}catch(e){}</script>
 </head>
 <body>
@@ -62,7 +62,7 @@
   </div>
 
   <form class="form" id="loginForm" novalidate>
-    <p class="sub">به حساب مدار خودت وارد شو.</p>
+    <p class="sub">به حساب LUNO خودت وارد شو.</p>
 
     <div class="seg" id="seg" data-m="id">
       <button type="button" class="on" data-m="id">ایمیل / نام کاربری</button>
@@ -93,7 +93,7 @@
 
     <button class="submit" type="submit"><span class="sp"></span><span>ورود به حساب</span></button>
     <div class="msg" role="status"></div>
-    <p class="legal">با ورود، قوانین و حریم خصوصی مدار را می‌پذیری.</p>
+    <p class="legal">با ورود، قوانین و حریم خصوصی LUNO را می‌پذیری.</p>
     <p class="sw">حساب نداری؟ <button type="button" data-go="signup">ثبت‌نام کن</button></p>
   </form>
 
@@ -101,7 +101,7 @@
   <form class="form" id="forgotForm" data-step="1" novalidate>
     <div class="forgot-head">
       <button type="button" class="forgot-back" id="forgotBack" aria-label="بازگشت به ورود">←</button>
-      <div><strong>بازیابی رمز عبور</strong><small>دسترسی دوباره به حساب مدار</small></div>
+      <div><strong>بازیابی رمز عبور</strong><small>دسترسی دوباره به حساب LUNO</small></div>
     </div>
     <div class="forgot-progress" aria-hidden="true"><i></i><i></i><i></i></div>
 
@@ -304,7 +304,7 @@ addEventListener('pageshow',e=>{if(e.persisted)applyTheme()});
 function mode(m){
   box.dataset.m=m;
   $$('.tabs button').forEach(b=>{const on=b.dataset.go===m;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});
-  document.title=(m==='signup'?'ثبت‌نام':'ورود')+' | مدار';
+  document.title=(m==='signup'?'ثبت‌نام':'ورود')+' | LUNO';
   history.replaceState(null,'','#'+m);
 }
 $$('[data-go]').forEach(b=>b.onclick=()=>mode(b.dataset.go));
