@@ -6,3 +6,7 @@ https://rjrbyjtj-creator.github.io/Madar-F/articles/madar-platform-guide/
 https://rjrbyjtj-creator.github.io/Madar-F/articles/study-planning-with-madar/
 https://rjrbyjtj-creator.github.io/Madar-F/store.html
 https://rjrbyjtj-creator.github.io/Madar-F/cart.html
+https://rjrbyjtj-creator.github.io/Madar-F/product.html
+https://rjrbyjtj-creator.github.io/Madar-F/plans.html
+https://rjrbyjtj-creator.github.io/Madar-F/about.html
+https://rjrbyjtj-creator.github.io/Madar-F/terms.html
