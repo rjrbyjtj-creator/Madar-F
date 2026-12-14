@@ -747,7 +747,7 @@ async function apiPost(url,body,headers){
 }
 const why=(e,fb)=>e&&e.msg?e.msg:(e&&e.status?fb:'ارتباط با سرور برقرار نشد. دوباره تلاش کن.');
 
-/* بازگشت به صفحه قبلی؛ در نبود صفحه قبلی، خانه */
+/* بازگشت امن به همان صفحه‌ای که کاربر از آن وارد شده؛ در نبود مقصد، خانه */
 const go=()=>{
   const params=new URLSearchParams(location.search);
   const requested=params.get('next');
