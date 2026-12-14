@@ -98,6 +98,10 @@
     <button class="submit" type="submit"><span class="sp"></span><span>ورود به حساب</span></button>
     <div class="msg" role="status"></div>
     <p class="legal">با ورود، <a href="../terms.html" target="_blank" rel="noopener">قوانین</a> و <a href="../terms.html#sec-6" target="_blank" rel="noopener">حریم خصوصی</a> LUNO را می‌پذیری.</p>
+    <div class="auth-alternatives" aria-label="روش‌های دیگر ورود">
+      <button type="button" class="auth-alt sms-alt" id="smsLogin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-7l-5 3v-3H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z"/><path d="M8 9h8M8 12h5"/></svg><span>ورود با ارسال پیامک</span></button>
+      <button type="button" class="auth-alt google-alt" id="googleLogin"><span class="google-g" aria-hidden="true">G</span><span>ورود با گوگل</span></button>
+    </div>
     <p class="sw">حساب نداری؟ <button type="button" data-go="signup">ثبت‌نام کن</button></p>
   </form>
 
@@ -539,7 +543,20 @@ $$('[data-go]').forEach(b=>b.onclick=()=>mode(b.dataset.go));
 const fromHash=()=>mode(location.hash==='#signup'?'signup':'login');
 fromHash();addEventListener('hashchange',fromHash);
 
-$$('.eye').forEach(b=>b.onclick=()=>{const i=b.parentElement.querySelector('input');i.type=i.type==='password'?'text':'password'});
+$('.eye').forEach(b=>b.onclick=()=>{const i=b.parentElement.querySelector('input');i.type=i.type==='password'?'text':'password'});
+const smsLoginButton=$('#smsLogin');
+if(smsLoginButton)smsLoginButton.addEventListener('click',()=>{
+  const phoneMode=seg.querySelector('[data-m="phone"]');
+  if(phoneMode)phoneMode.click();
+  lf.elements.user.focus();
+  const msg=lf.querySelector('.msg');
+  msg.textContent='شماره موبایل را وارد کن؛ ورود پیامکی هنوز به سرویس ارسال و تأیید کد متصل نشده است.';
+});
+const googleLoginButton=$('#googleLogin');
+if(googleLoginButton)googleLoginButton.addEventListener('click',()=>{
+  const msg=lf.querySelector('.msg');
+  msg.textContent='ورود با گوگل هنوز به سرویس Google OAuth متصل نشده است.';
+});
 
 su.pass.addEventListener('input',()=>{
   const v=su.pass.value;let s=0;
