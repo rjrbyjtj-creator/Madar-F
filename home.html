@@ -407,12 +407,11 @@ h1{font-size:3.6rem;line-height:5.2rem}
   .luno-chat-pop{bottom:68px;left:16px;width:calc(100vw - 32px)}
 }
 
-/* وضعیت حساب کاربری در هدر */
-.login{position:relative;transition:width .2s ease,background .2s ease}
-.login .login-label{display:inline}
-.login.is-authenticated{width:4.2rem;min-width:4.2rem;margin-right:-1rem;padding:0;gap:0;border-radius:1.1rem}
-.login.is-authenticated .login-label{display:none}
-.login.is-authenticated::after{
+/* آیکون حساب کاربری و راهنمای وضعیت ورود */
+.login{position:relative;width:4.2rem;min-width:4.2rem;height:3.8rem;margin-right:-1rem;padding:0;gap:0;border-radius:1.1rem;transition:background .2s ease}
+.login .login-label{display:none}
+.login.is-authenticated{background:#315d49}
+.login::after{
   content:attr(data-tooltip);position:absolute;z-index:20;top:calc(100% + 1rem);right:50%;
   transform:translateX(50%) translateY(-4px);width:max-content;max-width:28rem;
   padding:.9rem 1.2rem;border-radius:.9rem;background:#2b2523;color:#fff;
@@ -420,7 +419,7 @@ h1{font-size:3.6rem;line-height:5.2rem}
   box-shadow:0 .6rem 1.8rem rgba(43,37,35,.18);opacity:0;visibility:hidden;
   pointer-events:none;transition:opacity .18s ease,transform .18s ease,visibility .18s ease
 }
-.login.is-authenticated:hover::after,.login.is-authenticated:focus-visible::after{
+.login:hover::after,.login:focus-visible::after{
   opacity:1;visibility:visible;transform:translateX(50%) translateY(0)
 }
 </style>
@@ -447,7 +446,7 @@ h1{font-size:3.6rem;line-height:5.2rem}
   <a class="link" href="./store.html">فروشگاه</a>
   <a class="link" href="./articles/index.html">مقالات</a>
   <label class="search"><svg viewBox="0 0 48 48" style="width:2.2rem;height:2.2rem;flex:none" aria-hidden="true" color="#241a1d"><circle cx="20.5" cy="20.8" r="15.6" fill="none" stroke="currentColor" stroke-width="4.5"></circle><path d="M32 32.3L43 42.8" fill="none" stroke="currentColor" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"></path></svg><input placeholder="جستجو در سایت..." aria-label="جستجو"></label>
-  <a class="login" id="headerAccountLink" href="./لاگین و ثبت نام/لاگین.html" aria-label="ورود / ثبت‌نام" title="ورود / ثبت‌نام" data-tooltip="ورود / ثبت‌نام"><svg viewBox="0 0 48 48" style="width:2.2rem;height:2.2rem;flex:none" aria-hidden="true" color="#fbc79c"><circle cx="24" cy="13.5" r="8" fill="none" stroke="currentColor" stroke-width="4.5"></circle><path d="M7.8 39C7.8 33 14 29.2 24 29.2S40.4 33 40.4 39Q40.4 42.3 37 42.3H11.2Q7.8 42.3 7.8 39Z" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"></path></svg><span class="login-label">ورود / ثبت‌نام</span></a>
+  <a class="login" id="headerAccountLink" href="./لاگین و ثبت نام/لاگین.html" aria-label="ورود / ثبت‌نام" title="ورود / ثبت‌نام" data-tooltip="ورود / ثبت‌نام"><svg viewBox="0 0 48 48" style="width:2.2rem;height:2.2rem;flex:none" aria-hidden="true" color="#fbc79c"><circle cx="24" cy="13.5" r="8" fill="none" stroke="currentColor" stroke-width="4.5"></circle><path d="M7.8 39C7.8 33 14 29.2 24 29.2S40.4 33 40.4 39Q40.4 42.3 37 42.3H11.2Q7.8 42.3 7.8 39Z" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"></path></svg><span class="login-label" aria-hidden="true">ورود / ثبت‌نام</span></a>
 </header>
 <nav class="box card sub">
   <a href="./داشبورد/چت بات.html"><svg viewBox="0 0 48 48" style="width:2.6rem;height:2.6rem;flex:none" aria-hidden="true" color="#241a1d"><defs><clipPath id="rbf"><rect x="8.4" y="17" width="30.6" height="25" rx="8"></rect></clipPath></defs><rect x="2" y="22" width="9" height="13" rx="4" fill="#2a2225" stroke="#2a2225" stroke-width="1"></rect><rect x="37" y="22" width="9" height="13" rx="4" fill="#2a2225" stroke="#2a2225" stroke-width="1"></rect><g clip-path="url(#rbf)"><rect x="8" y="16" width="32" height="28" fill="#fbcba5"></rect><path d="M8 16H21C20 25 19 28 22 32S23 40 23.5 44H8Z" fill="#fb8c36"></path></g><rect x="8.6" y="17" width="30.2" height="25" rx="8" fill="none" stroke="#241a1d" stroke-width="3.7"></rect><path d="M24 8V16" fill="none" stroke="#241a1d" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="24" cy="6.6" r="3.4" fill="#241a1d"></circle><circle cx="24" cy="13.6" r="2.6" fill="#241a1d"></circle><circle cx="17" cy="26.8" r="3.8" fill="#241a1d"></circle><circle cx="30.6" cy="26.6" r="3.8" fill="#241a1d"></circle><circle cx="16" cy="25.8" r="1.1" fill="#fde3cc"></circle><circle cx="31.8" cy="25.6" r="1.1" fill="#fde3cc"></circle><path d="M17.8 34.4Q23.8 38.6 30 34.2" fill="none" stroke="#241a1d" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"></path></svg>دستیار هوشمند</a><i class="sep"></i>
