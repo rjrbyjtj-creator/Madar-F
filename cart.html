@@ -652,9 +652,10 @@ body{display:block}
         </div>
 
         <div class="cart-empty" id="cart-empty">
-          <h3>سبد خرید شما در حال حاضر خالی است</h3>
-          <p>می‌توانید محصولات پیش‌فرض را برگردانید یا از فروشگاه دیجیتال فایل جدید انتخاب کنید.</p>
-          <button type="button" class="btn-restore" onclick="restoreCart()">بازگرداندن اقلام قبلی</button>
+          <h3>سبد خرید شما خالی است</h3>
+          <p>برای شروع، از فروشگاه محصول انتخاب کنید یا یکی از پلن‌های اشتراک LUNO را بررسی کنید.</p>
+          <a class="btn-restore" href="./store.html">رفتن به فروشگاه</a>
+          <a class="btn-restore" href="./plans.html">مشاهده پلن‌های اشتراک</a>
         </div>
       </div>
 
@@ -979,11 +980,41 @@ function recalc(){
   emptyBox.classList.toggle('show', items.length === 0);
 }
 
+
+function readCartStorage(){
+  try{const v=JSON.parse(localStorage.getItem('luno-cart-v1')||'[]');return Array.isArray(v)?v:[];}catch(e){return [];}
+}
+function writeCartStorage(items){localStorage.setItem('luno-cart-v1',JSON.stringify(items));}
+function escapeCartText(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function renderPersistentCart(){
+  const list=document.getElementById('cart-list');
+  const items=readCartStorage();
+  list.innerHTML='';
+  items.forEach(item=>{
+    const art=document.createElement('article');
+    art.className='cart-item';
+    art.dataset.itemId=item.id;
+    art.dataset.price=Number(item.price)||0;
+    art.dataset.personal=Number(item.personal)||Number(item.price)||0;
+    art.dataset.commercial=Number(item.commercial)||Number(item.price)||0;
+    const license=item.kind==='product'
+      ? '<div class="item-lic-row"><button type="button" class="lic-pill '+(item.license!=='commercial'?'is-active':'')+'" onclick="switchLicense(this,\'personal\')">لایسنس شخصی</button><button type="button" class="lic-pill '+(item.license==='commercial'?'is-active':'')+'" onclick="switchLicense(this,\'commercial\')">لایسنس تجاری</button></div>'
+      : '<div class="item-lic-row"><span class="lic-pill is-active">'+escapeCartText(item.period||'اشتراک')+'</span></div>';
+    art.innerHTML='<div class="item-thumb"><span aria-hidden="true">✦</span></div>'+
+      '<div class="item-info"><span class="item-cat">'+escapeCartText(item.category||'محصول دیجیتال')+'</span><h3>'+escapeCartText(item.title||'محصول LUNO')+'</h3><p class="item-meta-line">'+(item.kind==='subscription'?'اشتراک انتخاب‌شده؛ پرداخت پس از اتصال درگاه فعال می‌شود.':'محصول انتخاب‌شده؛ لایسنس را می‌توانید تغییر دهید.')+'</p>'+license+'</div>'+
+      '<div class="item-side"><span class="item-price">'+formatToman(Number(item.price)||0)+'</span><button type="button" class="btn-rem" onclick="removeItem(this)">حذف</button></div>';
+    list.appendChild(art);
+  });
+  recalc();
+}
+
 function switchLicense(btn, mode){
   const item = btn.closest('.cart-item');
   item.querySelectorAll('.lic-pill').forEach(p => p.classList.remove('is-active'));
   btn.classList.add('is-active');
   const price = Number(mode === 'commercial' ? item.dataset.commercial : item.dataset.personal);
+  item.dataset.license = mode;
+  const stored=readCartStorage(); const saved=stored.find(x=>x.id===item.dataset.itemId); if(saved){saved.license=mode;saved.price=price;writeCartStorage(stored);}
   item.dataset.price = price;
   item.querySelector('.item-price').textContent = formatToman(price);
   recalc();
@@ -991,15 +1022,18 @@ function switchLicense(btn, mode){
 }
 
 function removeItem(btn){
-  btn.closest('.cart-item').remove();
+  const row=btn.closest('.cart-item');
+  const id=row.dataset.itemId;
+  if(id) writeCartStorage(readCartStorage().filter(x=>x.id!==id));
+  row.remove();
   recalc();
   showToast('محصول از سبد خرید حذف شد');
 }
 
 function restoreCart(){
-  document.getElementById('cart-list').innerHTML = initialListHTML;
-  recalc();
-  showToast('محصولات قبلی به سبد خرید بازگردانده شدند');
+  writeCartStorage([]);
+  renderPersistentCart();
+  showToast('سبد خرید خالی شد');
 }
 
 function quickCoupon(){
@@ -1032,6 +1066,8 @@ function addUpsell(btn, cat, title, price){
     '<div class="item-thumb"><svg width="42" height="42" viewBox="0 0 48 48" fill="none"><rect x="7" y="7" width="34" height="34" rx="8" fill="#fff6ef" stroke="#2b2523" stroke-width="2.8"/><circle cx="24" cy="24" r="8" fill="#fb9a50"/></svg></div>' +
     '<div class="item-info"><span class="item-cat">' + cat + '</span><h3>' + title + '</h3><p>افزوده‌شده از پیشنهاد مکمل • دریافت آنی پس از پرداخت</p></div>' +
     '<div class="item-side"><span class="item-price">' + formatToman(price) + '</span><button type="button" class="btn-rem" onclick="removeItem(this)">حذف</button></div>';
+  art.dataset.itemId='upsell-'+Date.now();
+  const stored=readCartStorage();stored.push({id:art.dataset.itemId,kind:'product',title,category:cat,price:Number(price),personal:Number(price),commercial:Math.round(Number(price)*1.75),license:'personal'});writeCartStorage(stored);
   list.appendChild(art);
   btn.textContent = '✓ اضافه شد';
   btn.disabled = true;
@@ -1053,6 +1089,8 @@ function completeOrder(){
   }
   showToast('درگاه پرداخت هنوز متصل نشده است؛ سفارش ثبت نشد و مبلغی کسر نشد.');
 }
+
+renderPersistentCart();
 
 let toastTimer;
 function showToast(msg){
