@@ -423,3 +423,53 @@ main{
   .form-center .submit{height:41px;margin-top:9px}
   .form-foot{padding-top:9px}
 }
+
+
+/* LUNO density refinement — tighter auth layout, same forms and API flow */
+.form-col{padding-top:18px;padding-bottom:18px}
+.form-center{max-width:390px;padding:12px 0}
+.form-center .brand{margin-bottom:16px}
+.form-center .tabs{margin-bottom:14px}
+.form-center .sub{margin-bottom:10px}
+.form-center .grid{gap:9px}
+.form-center .grid.two{gap:8px 10px}
+.form-center .f>span{margin-bottom:4px}
+.form-center .in{height:40px;padding-inline:10px}
+.form-center .seg{margin-bottom:9px}
+.form-center .row{margin-top:9px}
+.form-center .submit{height:42px;margin-top:10px}
+.form-center .legal{margin-top:7px;padding-top:7px}
+.form-center .sw{margin-top:6px}
+.form-center .otp{--ob:39px;gap:6px;margin:9px 0 4px}
+.auth-shell .showcase-col{gap:22px;padding-top:28px;padding-bottom:28px}
+.auth-shell .hero-stage{gap:17px}
+.auth-shell #luno-hero{max-width:420px;aspect-ratio:3/1}
+.auth-shell .hero-copy h2{font-size:22px;line-height:1.55}
+.auth-shell .hero-copy p{font-size:12px;line-height:1.9}
+.auth-shell .feature-pills{gap:6px}
+.auth-shell .f-pill{padding:6px 10px;font-size:10.5px}
+.auth-shell .showcase-stats{padding:10px 8px}
+.auth-shell .stat-box strong{font-size:15px}
+.auth-shell .stat-box span{font-size:9.5px}
+@media(max-width:900px){
+ .form-col{padding-top:16px;padding-bottom:16px}
+ .form-center{padding:10px 0}
+}
+@media(max-width:560px){
+ .form-center .brand{margin-bottom:14px}
+ .form-center .tabs{margin-bottom:13px}
+ .form-center .grid.two{gap:8px}
+ .form-center .in{height:41px}
+ .form-center .submit{height:43px}
+ .form-foot{padding-top:10px}
+}
+@media(max-height:700px) and (min-width:901px){
+ .form-center{padding:8px 0}
+ .form-center .brand{margin-bottom:10px}
+ .form-center .tabs{margin-bottom:9px}
+ .form-center .in{height:37px}
+ .form-center .submit{height:39px;margin-top:8px}
+ .auth-shell .showcase-col{gap:14px}
+ .auth-shell .hero-stage{gap:12px}
+}
+
