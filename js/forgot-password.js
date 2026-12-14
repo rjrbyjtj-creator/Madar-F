@@ -42,14 +42,36 @@
     resetToken=''; sessionToken=''; verifiedUser=null;
     setMessage(1,''); setMessage(2,''); setMessage(3,'');
   };
-  const destination = user => user && user.role === 'admin' && API.adminDashboard ? API.adminDashboard : API.dashboard;
+  const returnToPreviousPage = () => {
+    const params = new URLSearchParams(location.search);
+    const requested = params.get('next');
+    if (requested) {
+      try {
+        const target = new URL(requested, location.origin);
+        if (target.origin === location.origin && !target.pathname.includes('/لاگین و ثبت نام/لاگین.html')) {
+          location.replace(target.href);
+          return;
+        }
+      } catch {}
+    }
+    if (document.referrer) {
+      try {
+        const previous = new URL(document.referrer);
+        if (previous.origin === location.origin && !previous.pathname.includes('/لاگین و ثبت نام/لاگین.html')) {
+          location.replace(previous.href);
+          return;
+        }
+      } catch {}
+    }
+    location.replace(new URL('../home.html', location.href).href);
+  };
   const enterAccount = () => {
     if (!sessionToken) {
-      setMessage(3,'تأیید انجام شده اما توکن ورود از سرور دریافت نشد. این مورد پس از راه‌اندازی بک‌اند تکمیل می‌شود.',true);
+      setMessage(3,'تأیید انجام شده اما توکن ورود از سرور دریافت نشد. لطفاً با رمز جدید وارد شو.',true);
       return;
     }
     Auth.save(sessionToken,true);
-    location.href = destination(verifiedUser);
+    returnToPreviousPage();
   };
   const post = async (url, body) => {
     if (!url) throw new Error('مسیر سرویس هنوز در فرانت‌اند تنظیم نشده است.');
@@ -175,7 +197,7 @@
       if(!sessionToken)throw new Error('رمز تغییر کرد اما توکن ورود دریافت نشد؛ لطفاً با رمز جدید وارد شو.');
       Auth.save(sessionToken,true);
       setMessage(3,'رمز عبور با موفقیت تغییر کرد. در حال ورود…');
-      setTimeout(()=>location.href=destination(verifiedUser),500);
+      setTimeout(returnToPreviousPage,500);
     }catch(error){setMessage(3,error.message || 'تغییر رمز انجام نشد.',true);}
     finally{setBusy(button,false);}
   });
