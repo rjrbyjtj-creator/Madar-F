@@ -106,7 +106,7 @@
     if(busy)return;
     setBusy(button,true);setMessage(1,'در حال ارسال کد…');
     try{
-      const result=await post(API.forgotPassword,requestData());
+      const result=await post(currentChannel()==='email'?API.forgotPassword:API.forgotPasswordTelegram,requestData());
       $('#forgotDestination').textContent=result.destination || value;
       digits.forEach(input=>input.value='');
       setMessage(1,'');
@@ -122,7 +122,7 @@
     if(busy)return;
     setBusy(button,true);setMessage(2,'در حال بررسی کد…');
     try{
-      const result=await post(API.forgotPasswordVerify,{...requestData(),code});
+      const result=await post(currentChannel()==='email'?API.forgotPasswordVerify:API.forgotPasswordVerifyTelegram,{...requestData(),code});
       resetToken=result.resetToken || result.reset_token || '';
       sessionToken=result.token || result.accessToken || '';
       verifiedUser=result.user || null;
@@ -169,7 +169,7 @@
     if(busy)return;
     setBusy(button,true);setMessage(3,'در حال ذخیره رمز جدید…');
     try{
-      const result=await post(API.resetPassword,{...requestData(),code:digits.map(x=>fa(x.value)).join(''),newPassword:password,resetToken});
+      const result=await post(currentChannel()==='email'?API.resetPassword:API.resetPasswordTelegram,{...requestData(),code:digits.map(x=>fa(x.value)).join(''),newPassword:password,resetToken});
       sessionToken=result.token || result.accessToken || sessionToken;
       verifiedUser=result.user || verifiedUser;
       if(!sessionToken)throw new Error('رمز تغییر کرد اما توکن ورود دریافت نشد؛ لطفاً با رمز جدید وارد شو.');
