@@ -564,7 +564,7 @@ $$('[data-go]').forEach(b=>b.onclick=()=>mode(b.dataset.go));
 const fromHash=()=>mode(location.hash==='#signup'?'signup':'login');
 fromHash();addEventListener('hashchange',fromHash);
 
-$('.eye').forEach(b=>b.onclick=()=>{const i=b.parentElement.querySelector('input');i.type=i.type==='password'?'text':'password'});
+$$('.eye').forEach(b=>b.onclick=()=>{const i=b.parentElement.querySelector('input');i.type=i.type==='password'?'text':'password'});
 const smsLoginButton=$('#smsLogin');
 if(smsLoginButton)smsLoginButton.addEventListener('click',()=>{
   box.dataset.loginMode='otp';
