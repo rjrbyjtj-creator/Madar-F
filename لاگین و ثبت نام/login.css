@@ -733,3 +733,48 @@ body{min-height:100dvh;background:#17110f;color:#2b2523}
   .showcase-col{min-height:520px;padding:25px 18px}
 }
 @media(prefers-reduced-motion:reduce){.auth-shell *{animation:none!important;transition:none!important}}
+
+
+/* LUNO auth final sizing pass — restore alternate sign-in actions and give fields room */
+.form-center{max-width:430px;padding:20px 0}
+.form-center .tabs{margin-bottom:22px}
+.form-center .sub{margin-bottom:16px;font-size:13px}
+.form-center .grid{gap:14px}
+.form-center .seg{margin-bottom:15px}
+.form-center .in{height:51px;padding-inline:15px;border-radius:12px}
+.form-center .in input{font-size:14px}
+.form-center .f>span{font-size:12.5px;margin-bottom:7px}
+.form-center .row{margin-top:15px}
+.form-center .submit{height:51px;margin-top:17px;font-size:14px}
+.form-center .legal{margin-top:12px;padding-top:10px}
+.form-center .sw{margin-top:9px}
+.auth-alternatives{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:13px}
+.auth-alt{height:46px;min-width:0;display:flex;align-items:center;justify-content:center;gap:9px;padding:0 10px;border:1px solid #e8dbcf;border-radius:11px;background:#fff;color:#342b26;font:700 12px/1.5 'Vazirmatn',Tahoma,sans-serif;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
+.auth-alt:hover{background:#fff8f1;border-color:#d9b99e;transform:translateY(-1px)}
+.auth-alt svg{width:18px;height:18px;flex:none;fill:none;stroke:#a84e1b;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.google-g{font:800 18px/1 Arial,sans-serif;color:#4285f4}
+@media(min-width:1025px){
+ .form-center{max-width:430px}
+ .form-col{padding-top:26px;padding-bottom:22px}
+}
+@media(max-width:1024px){
+ .form-center{max-width:440px;padding:22px 0}
+ .form-col{min-height:100svh}
+}
+@media(max-width:600px){
+ .form-center{padding:14px 0}
+ .form-center .in{height:49px}
+ .auth-alternatives{gap:8px}
+ .auth-alt{font-size:11px;padding-inline:7px}
+}
+@media(max-height:760px) and (min-width:1025px){
+ .form-col{padding-top:16px;padding-bottom:14px}
+ .form-center{padding:8px 0}
+ .form-center .tabs{margin-bottom:13px}
+ .form-center .sub{margin-bottom:10px}
+ .form-center .grid{gap:9px}
+ .form-center .in{height:43px}
+ .form-center .submit{height:45px;margin-top:11px}
+ .auth-alternatives{margin-top:8px}
+ .auth-alt{height:40px}
+}
