@@ -540,6 +540,14 @@ const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const PHONE=/^(\+98|0098|98|0)?9\d{9}$/;
 const norm=v=>en(v).replace(/[\s-]/g,'');
 
+// Never keep credentials accidentally supplied in the query string.
+if (/[?&](?:user|pass)=/i.test(location.search)) {
+  const clean=new URL(location.href);
+  clean.searchParams.delete('user');
+  clean.searchParams.delete('pass');
+  history.replaceState(null,'',clean.pathname+clean.search+clean.hash);
+}
+
 const applyTheme=()=>{let t=null;try{t=localStorage.getItem('madar-theme')||localStorage.getItem('theme')}catch(e){}root.dataset.theme=t==='dark'?'dark':'light'};
 applyTheme();
 addEventListener('storage',e=>{if(['madar-theme','theme','answer-sheet-theme'].includes(e.key))applyTheme()});
