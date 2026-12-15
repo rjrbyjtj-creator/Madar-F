@@ -728,7 +728,7 @@ input,select{font-family:inherit}
   <h1>دنبال چه <span>محصولی</span> در فروشگاه هستی؟</h1>
   <p>نام قالب، کیت طراحی، پک آیکون یا فایل آموزشی را جستجو کن تا مستقیم وارد نتایج کامل فروشگاه شوی.</p>
 
-  <form class="store-search-bar" id="lobbySearchForm" action="/Madar-F/store.html" method="get">
+  <form class="store-search-bar" id="lobbySearchForm" action="/Madar-F/search.html" method="get">
     <span class="ss-icon" aria-hidden="true">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
     </span>
@@ -1080,7 +1080,7 @@ document.getElementById('lobbySearchForm').addEventListener('submit', e => {
   if (q) params.set('q', q);
   if (cat && cat !== 'all') params.set('cat', cat);
   const qs = params.toString();
-  window.location.href = '/Madar-F/store.html' + (qs ? '?' + qs : '');
+  window.location.href = '/Madar-F/search.html' + (qs ? '?' + qs : '');
 });
 </script>
 
