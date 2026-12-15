@@ -57,6 +57,8 @@ const API_CONFIG = Object.freeze({
 
 /* بارگذاری خودکار تم فعال سایت */
 (function () {
+  /* صفحات با پوستهٔ مستقل نباید بستهٔ تم سراسری/سروری را دریافت کنند. */
+  if (document.documentElement && document.documentElement.hasAttribute("data-theme-lock")) return;
   if (window.__madarThemeLoaded) return;
   window.__madarThemeLoaded = true;
   var src = "../js/theme.js";
