@@ -78,7 +78,7 @@
     addStyles();
     var headers = document.querySelectorAll("header");
     headers.forEach(function (header) {
-      if (header.querySelector("[data-luno-theme-toggle]")) return;
+      if (header.querySelector("[data-luno-theme-toggle], #themeBtn, #themeToggle, .theme-toggle")) return;
       var button = document.createElement("button");
       button.type = "button";
       button.className = "luno-site-theme-button";
