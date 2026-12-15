@@ -527,21 +527,173 @@ input{font-family:inherit}
 .luno-pop-send{padding:9px 14px;border-radius:10px;background:#fb9a50;color:#2b2523;font-size:12.5px;font-weight:800;border:0;cursor:pointer}
 </style>
 <link rel="stylesheet" href="./css/luno-header-scale.css?v=20261215">
+<style id="luno-product-store-header">
+/* هدر فروشگاهی دو‌ردیفه با هویت اختصاصی لونو */
+.dk-header{position:relative;z-index:30;width:calc(100% - 4rem);max-width:136rem;margin:1.2rem auto 0;border-radius:1.25rem;background:rgba(253,248,242,.94);backdrop-filter:blur(12px);border:1px solid #ead8c6;box-shadow:0 .6rem 2rem rgba(43,37,35,.06)}
+.dk-inner{width:100%;padding:0 2rem}
+.dk-top{height:5.4rem;display:flex;align-items:center;justify-content:space-between;gap:1.6rem}
+.dk-right{display:flex;align-items:center;gap:1.6rem;flex:1;min-width:0}
+.dk-logo{display:flex;align-items:center;flex:none}
+.dk-logo img{height:2.7rem;width:auto;object-fit:contain;mix-blend-mode:multiply}
+.dk-search{flex:1;max-width:50rem;height:3.7rem;border-radius:99px;background:#f3e6d8;border:1px solid #ead8c6;display:flex;align-items:center;gap:.75rem;padding:0 1.35rem;transition:background .15s,border-color .15s}
+.dk-search:focus-within{background:#fff;border-color:#ef7d22}
+.dk-search svg{width:1.75rem;height:1.75rem;color:#6a5d56;flex:none}
+.dk-search input{flex:1;min-width:0;border:0;background:none;outline:0;font-size:1.2rem;font-weight:500;color:#2b2523}
+.dk-search input::placeholder{color:#7a6c63}
+.dk-left{display:flex;align-items:center;gap:.9rem;flex:none}
+.dk-icon-btn{width:3.4rem;height:3.4rem;border-radius:.75rem;color:#4a3f3a;display:inline-flex;align-items:center;justify-content:center;transition:background .15s,color .15s}
+.dk-icon-btn:hover{background:#f3e6d8;color:#9a3e00}
+.dk-icon-btn svg{width:1.85rem;height:1.85rem}
+.dk-auth{height:3.5rem;padding:0 1.2rem;border-radius:.75rem;border:1px solid #dfd0c0;background:#fff;color:#2b2523;font-size:1.18rem;font-weight:700;display:inline-flex;align-items:center;gap:.55rem;white-space:nowrap;transition:border-color .15s}
+.dk-auth:hover{border-color:#2b2523}
+.dk-auth svg{width:1.7rem;height:1.7rem;color:#4a3f3a;flex:none}
+.dk-vsep{width:1px;height:2.1rem;background:#e5d3c5;flex:none}
+.dk-cart{position:relative;width:3.6rem;height:3.6rem;border-radius:.75rem;color:#2b2523;display:inline-flex;align-items:center;justify-content:center;transition:background .15s}
+.dk-cart:hover{background:#f3e6d8;color:#9a3e00}
+.dk-cart svg{width:2rem;height:2rem}
+.dk-cart-badge{position:absolute;top:.2rem;right:.15rem;min-width:1.65rem;height:1.65rem;padding:0 .38rem;border-radius:99px;background:#ef7d22;color:#241305;font-size:.96rem;font-weight:800;display:inline-flex;align-items:center;justify-content:center;border:1.5px solid #fdf8f2}
+.dk-bot{height:4rem;border-top:1px solid #efe3d6;display:flex;align-items:center;justify-content:space-between;gap:1.4rem}
+.dk-nav{display:flex;align-items:center;gap:1.5rem;min-width:0;overflow:hidden}
+.dk-cats{display:inline-flex;align-items:center;gap:.5rem;font-size:1.16rem;font-weight:800;color:#fff !important;background:#2b2523;padding:.42rem 1rem;border-radius:.7rem;white-space:nowrap}
+.dk-cats svg{width:1.55rem;height:1.55rem;color:#fb9a50}
+.dk-nav-sep{width:1px;height:1.6rem;background:#e5d3c5;flex:none}
+.dk-nav a:not(.dk-cats){display:inline-flex;align-items:center;gap:.45rem;font-size:1.15rem;font-weight:600;color:#5c504a;padding:.32rem .65rem;border-radius:.6rem;white-space:nowrap;transition:color .15s,background .15s}
+.dk-nav a:not(.dk-cats):hover,.dk-nav a:not(.dk-cats).is-active{color:#9a3e00;background:#fff;font-weight:800}
+.dk-nav a svg{width:1.45rem;height:1.45rem;flex:none}
+.dk-sell{display:inline-flex;align-items:center;gap:.45rem;font-size:1.12rem;font-weight:700;color:#9a3e00;background:#fff;border:1px solid #ead8c6;padding:.32rem .95rem;border-radius:99px;white-space:nowrap;flex:none;transition:border-color .15s}
+.dk-sell:hover{border-color:#ef7d22}
+
+
+/* LUNO storefront navigation + motion refinement */
+.dk-header{z-index:80}
+.dk-bot{position:relative}
+.dk-nav{overflow:visible}
+.dk-cat-wrap{position:relative;display:flex;align-items:center;flex:none;height:100%}
+.dk-cat-trigger{height:3rem}
+.dk-cat-menu{position:absolute;top:100%;right:0;width:min(66rem,calc(100vw - 3rem));padding:.9rem;background:#fffdf9;border:1px solid #ead8c6;border-radius:1.15rem;box-shadow:0 1.6rem 4rem rgba(43,37,35,.16);opacity:0;visibility:hidden;pointer-events:none;transform:translateY(.65rem);transition:opacity .18s ease,transform .18s ease,visibility .18s;z-index:120}
+.dk-cat-wrap:hover .dk-cat-menu,.dk-cat-wrap:focus-within .dk-cat-menu,.dk-cat-wrap.is-open .dk-cat-menu{opacity:1;visibility:visible;pointer-events:auto;transform:translateY(0)}
+.dk-cat-menu-head{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;padding:.5rem .65rem 1rem;border-bottom:1px solid #f0e5da}
+.dk-cat-menu-head strong{font-size:1.45rem;color:#2b2523}
+.dk-cat-menu-head span{font-size:1.05rem;color:#82736a}
+.dk-cat-menu-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.35rem;padding:.65rem 0}
+.dk-cat-item{display:flex;align-items:center;gap:.85rem;min-width:0;padding:.85rem .7rem;border-radius:.8rem;transition:background .16s,color .16s}
+.dk-cat-item:hover{background:#fff2e6;color:#9a3e00}
+.dk-cat-symbol{width:3.3rem;height:3.3rem;flex:none;display:grid;place-items:center;border:1px solid #f0dfcf;border-radius:.8rem;background:#fbf0e6;color:#a64a0b;font-size:1.55rem;font-weight:800}
+.dk-cat-item>span:nth-child(2){display:flex;flex-direction:column;gap:.2rem;min-width:0}
+.dk-cat-item b{font-size:1.16rem;font-weight:800;color:#332a26}
+.dk-cat-item small{font-size:.98rem;color:#83746b;white-space:normal}
+.dk-cat-item i{margin-right:auto;color:#a64a0b;font-style:normal;font-size:1.2rem}
+.dk-cat-all{display:flex;align-items:center;justify-content:space-between;padding:.85rem 1rem;border-radius:.75rem;background:#2b2523;color:#fff;font-size:1.12rem;font-weight:800}
+.dk-cat-all span{color:#fb9a50}
+.shop-path{display:flex;align-items:center;justify-content:center;gap:.65rem;flex-wrap:wrap;width:min(calc(100% - 9.6rem),124rem);margin:1.4rem auto 0;padding:1rem 1.4rem;background:rgba(255,253,249,.82);border:1px solid #ead8c6;border-radius:1rem;color:#6d5e55}
+.shop-path a{display:inline-flex;align-items:center;gap:.5rem;font-size:1.08rem;font-weight:700;color:#66564d;padding:.35rem .6rem;border-radius:.55rem}
+.shop-path a:hover{background:#fff0e3;color:#9a3e00}
+.shop-path .path-step{display:inline-grid;place-items:center;width:1.8rem;height:1.8rem;border-radius:50%;background:#f3e6d8;color:#8e430f;font-size:.95rem}
+.shop-path .path-arrow{color:#b9a99c}
+.store-hero-bg{transition:opacity .65s ease,transform 1.2s ease}
+.store-hero-bg.is-changing{opacity:.18;transform:scale(1.025)}
+.luno-motion-ready .reveal-on-scroll{opacity:0;transform:translateY(1.6rem);transition:opacity .55s ease,transform .55s ease}
+.luno-motion-ready .reveal-on-scroll.is-visible{opacity:1;transform:translateY(0)}
+.five-grid,.prod-grid-5,.stagger-grid{display:flex;gap:1.2rem;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;overscroll-behavior-inline:contain;scrollbar-width:none;padding-bottom:.55rem}
+.five-grid::-webkit-scrollbar,.prod-grid-5::-webkit-scrollbar,.stagger-grid::-webkit-scrollbar{display:none}
+.five-grid>.mini-prod,.prod-grid-5>.prod-card{flex:0 0 calc((100% - 4.8rem)/5);min-width:0;scroll-snap-align:start}
+.stagger-grid>.stagger-card{flex:0 0 calc((100% - 4.8rem)/5);min-width:0;scroll-snap-align:start}
+@media(max-width:1100px){
+ .five-grid>.mini-prod,.prod-grid-5>.prod-card,.stagger-grid>.stagger-card{flex-basis:calc((100% - 2.4rem)/3)}
+}
+@media(max-width:800px){
+ .dk-nav{overflow:visible}
+ .dk-cat-menu{position:fixed;top:11.5rem;right:1.5rem;width:calc(100vw - 3rem);max-height:70vh;overflow:auto}
+ .dk-cat-menu-grid{grid-template-columns:1fr 1fr}
+ .shop-path{width:calc(100% - 2rem);justify-content:flex-start;gap:.35rem;padding:.8rem}
+ .shop-path a{font-size:1rem}
+ .five-grid>.mini-prod,.prod-grid-5>.prod-card,.stagger-grid>.stagger-card{flex-basis:68%;max-width:68%}
+}
+@media(max-width:520px){
+ .dk-cat-menu-grid{grid-template-columns:1fr}
+ .dk-cat-menu-head span{display:none}
+ .shop-path .path-arrow{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+ .luno-motion-ready .reveal-on-scroll,.store-hero-bg{transition:none!important;transform:none!important}
+ .five-grid,.prod-grid-5,.stagger-grid{scroll-behavior:auto}
+}
+
+.five-grid,.prod-grid-5{direction:rtl}
+.store-hero{isolation:isolate}
+.store-hero-bg{will-change:opacity,transform}
+
+</style>
 </head>
 <body>
 
 <div class="nav-wrap">
-  <header class="box card nav">
-    <a class="logo" href="/Madar-F/home.html" aria-label="صفحه اصلی لونو">
-      <img src="https://lh3.googleusercontent.com/aida/ALJJyrDNsW_jnv_b6AdalvvQTExX5Vim1eeClWVqecgGmU3iMbIuyHjyWH11RnQa-Onq7Kp8kJc2ZD6AybLfoxlXKkw4TLpcqf3fFg5jpJyGwyTmUtJTIq4yuBIuU28p615SPMbX5s0X5BBNqqYNFwM19WCiVqAN_t7eaJ7kVeKBA2x4TdE7MFjdZEd60IwqtfeJTggecGCgJpviMQjQQ6fSxi-z2G949FYJbk1pW1Vd9akWuXzXYO-K-DLxxABp" alt="LUNO" style="height:2.8rem;width:auto;object-fit:contain;mix-blend-mode:multiply" data-stitch-original-src="a61a58f1600d3e54===../../uploads/image-5b503f.png">
-    </a>
-    <a class="link" href="/Madar-F/home.html">خانه</a>
-    <a class="link" href="/Madar-F/داشبورد/داشبورد آموزشی جدید.html">آموزش <svg viewBox="0 0 48 48" style="width:1.8rem;height:1.8rem;flex:none" aria-hidden="true" color="#241a1d"><path d="M5.5 13.5L24.3 31.8L44 13.5" fill="none" stroke="currentColor" stroke-width="5.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
-    <a class="link active" href="/Madar-F/store.html">فروشگاه</a>
-    <a class="link" href="/Madar-F/articles/index.html">مقالات</a>
-    <label class="search"><svg viewBox="0 0 48 48" style="width:2.2rem;height:2.2rem;flex:none" aria-hidden="true" color="#241a1d"><circle cx="20.5" cy="20.8" r="15.6" fill="none" stroke="currentColor" stroke-width="4.5"></circle><path d="M32 32.3L43 42.8" fill="none" stroke="currentColor" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"></path></svg><input placeholder="جستجو در محصولات..." aria-label="جستجو در محصولات"></label>
-    <a class="login" href="/Madar-F/لاگین و ثبت نام/لاگین.html"><svg viewBox="0 0 48 48" style="width:2.2rem;height:2.2rem;flex:none" aria-hidden="true" color="#fbc79c"><circle cx="24" cy="13.5" r="8" fill="none" stroke="currentColor" stroke-width="4.5"></circle><path d="M7.8 39C7.8 33 14 29.2 24 29.2S40.4 33 40.4 39Q40.4 42.3 37 42.3H11.2Q7.8 42.3 7.8 39Z" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>ورود / ثبت‌نام</a>
-  </header>
+  <header class="dk-header">
+  <div class="dk-inner">
+    <div class="dk-top">
+      <div class="dk-right">
+        <a class="dk-logo" href="/Madar-F/home.html" aria-label="صفحه اصلی لونو">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBlZ0XxdpwAzSSLNW2ib2vkknYC2dS2SZWfavIqUwyyMbmIHy4_rzohIweiMmTEAZgVm3rOKKkswLM3Og1P5V9Z_GtxXiSaDDm6P6JXP0VJDCCDTpyGTu6BAq8n5Jvdu4sq3TPaadbitujvkBFf3PEUWzOXhY9uW6pa4AVI8Hx033nz4I_qdaGLo4edREOgCMXEgFSXTu9yFaJMpIQGR8b0n-GRaIzAu6-jTMCZxpdH0gT8IFSGq3e_lC9O" alt="LUNO" data-stitch-original-src="8d551450a00f265e===../../uploads/image-5b503f.png">
+        </a>
+        <form class="dk-search" action="/Madar-F/search.html" method="get">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
+          <input type="search" name="q" placeholder="جستجو در محصولات، آیکون‌ها و قالب‌ها..." aria-label="جستجو در محصولات" autocomplete="off">
+        </form>
+      </div>
+      <div class="dk-left">
+        <a class="dk-icon-btn" href="/Madar-F/about.html#contact" aria-label="اعلان‌ها و پشتیبانی" title="پشتیبانی">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path></svg>
+        </a>
+        <a class="dk-auth" href="/Madar-F/لاگین و ثبت نام/لاگین.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path><polyline points="10 17 15 12 10 7"></polyline><line x1="15" x2="3" y1="12" y2="12"></line></svg>
+          <span>ورود | ثبت‌نام</span>
+        </a>
+        <i class="dk-vsep" aria-hidden="true"></i>
+        <a class="dk-cart" href="/Madar-F/cart.html" aria-label="سبد خرید">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"></circle><circle cx="19" cy="21" r="1"></circle><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"></path></svg>
+          <span class="dk-cart-badge">۲</span>
+        </a>
+      </div>
+    </div>
+    <div class="dk-bot">
+      <nav class="dk-nav" aria-label="منوی فروشگاه">
+        <div class="dk-cat-wrap"><a class="dk-cats dk-cat-trigger" aria-haspopup="true" aria-expanded="false" href="/Madar-F/store.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg>
+          <span>دسته‌بندی محصولات</span>
+        </a>
+<div class="dk-cat-menu" id="lunoCategoryMenu">
+  <div class="dk-cat-menu-head"><strong>دسته‌بندی محصولات</strong><span>محصول موردنظرت را مستقیم پیدا کن</span></div>
+  <div class="dk-cat-menu-grid">
+    <a href="/Madar-F/search.html" class="dk-cat-item"><span class="dk-cat-symbol">▦</span><span><b>همه محصولات</b><small>مرور کامل فروشگاه</small></span><i>←</i></a>
+    <a href="/Madar-F/search.html?cat=icons" class="dk-cat-item"><span class="dk-cat-symbol">✳</span><span><b>آیکون و لوگو</b><small>پک آیکون، لوگوتایپ و برند</small></span><i>←</i></a>
+    <a href="/Madar-F/search.html?cat=uikit" class="dk-cat-item"><span class="dk-cat-symbol">▧</span><span><b>کیت UI و فیگما</b><small>کامپوننت و دیزاین‌سیستم</small></span><i>←</i></a>
+    <a href="/Madar-F/search.html?cat=templates" class="dk-cat-item"><span class="dk-cat-symbol">⌘</span><span><b>قالب و کد آماده</b><small>قالب سایت و داشبورد</small></span><i>←</i></a>
+    <a href="/Madar-F/search.html?cat=edu" class="dk-cat-item"><span class="dk-cat-symbol">▤</span><span><b>آموزش و منابع</b><small>جزوه و بسته‌های آموزشی</small></span><i>←</i></a>
+    <a href="/Madar-F/search.html?q=پرامپت" class="dk-cat-item"><span class="dk-cat-symbol">✦</span><span><b>پرامپت و ابزار AI</b><small>محتوا و ابزار هوش مصنوعی</small></span><i>←</i></a>
+    <a href="/Madar-F/search.html?discount=1" class="dk-cat-item"><span class="dk-cat-symbol">٪</span><span><b>تخفیف‌دارها</b><small>محصولات دارای تخفیف</small></span><i>←</i></a>
+    <a href="/Madar-F/search.html?q=رایگان" class="dk-cat-item"><span class="dk-cat-symbol">＋</span><span><b>منابع رایگان</b><small>فایل‌های قابل دریافت رایگان</small></span><i>←</i></a>
+  </div>
+  <a class="dk-cat-all" href="/Madar-F/search.html">مشاهده همه محصولات و فیلترها <span>←</span></a>
+</div></div>
+        <i class="dk-nav-sep" aria-hidden="true"></i>
+        <a href="/Madar-F/store.html#special-offers">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"></path></svg>
+          <span>شگفت‌انگیزها</span>
+        </a>
+        <a href="/Madar-F/store.html#best-sellers">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+          <span>پرفروش‌ترین‌ها</span>
+        </a>
+        <a href="/Madar-F/icons/index.html">کتابخانه آیکون</a>
+        <a href="/Madar-F/search.html">جستجوی پیشرفته</a>
+        <a href="/Madar-F/plans.html">پلن‌های اشتراک</a>
+        <a href="/Madar-F/داشبورد/چت بات.html">دستیار هوشمند</a>
+        <a href="/Madar-F/home.html">صفحه اصلی</a>
+      </nav>
+      <a class="dk-sell" href="/Madar-F/admin/index.html">در لونو بفروشید ↗</a>
+    </div>
+  </div>
+</header>
 
   <nav class="box card sub">
     <a href="/Madar-F/داشبورد/چت بات.html"><svg viewBox="0 0 48 48" style="width:2.6rem;height:2.6rem;flex:none" aria-hidden="true" color="#241a1d"><defs><clipPath id="rbf"><rect x="8.4" y="17" width="30.6" height="25" rx="8"></rect></clipPath></defs><rect x="2" y="22" width="9" height="13" rx="4" fill="#2a2225" stroke="#2a2225" stroke-width="1"></rect><rect x="37" y="22" width="9" height="13" rx="4" fill="#2a2225" stroke="#2a2225" stroke-width="1"></rect><g clip-path="url(#rbf)"><rect x="8" y="16" width="32" height="28" fill="#fbcba5"></rect><path d="M8 16H21C20 25 19 28 22 32S23 40 23.5 44H8Z" fill="#fb8c36"></path></g><rect x="8.6" y="17" width="30.2" height="25" rx="8" fill="none" stroke="#241a1d" stroke-width="3.7"></rect><path d="M24 8V16" fill="none" stroke="#241a1d" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="24" cy="6.6" r="3.4" fill="#241a1d"></circle><circle cx="24" cy="13.6" r="2.6" fill="#241a1d"></circle><circle cx="17" cy="26.8" r="3.8" fill="#241a1d"></circle><circle cx="30.6" cy="26.6" r="3.8" fill="#241a1d"></circle><circle cx="16" cy="25.8" r="1.1" fill="#fde3cc"></circle><circle cx="31.8" cy="25.6" r="1.1" fill="#fde3cc"></circle><path d="M17.8 34.4Q23.8 38.6 30 34.2" fill="none" stroke="#241a1d" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"></path></svg>دستیار هوشمند</a><i class="sep"></i>
@@ -943,4 +1095,20 @@ function sendLunoPop(e){e.preventDefault();var inp=document.getElementById('luno
 </script>
 
 
+<script id="luno-product-header-menu">
+document.querySelectorAll('.dk-cat-trigger').forEach(trigger=>{
+ const wrap=trigger.closest('.dk-cat-wrap');
+ trigger.addEventListener('click',e=>{
+  if(window.matchMedia('(hover: none)').matches && wrap && !wrap.classList.contains('is-open')){
+   e.preventDefault();wrap.classList.add('is-open');trigger.setAttribute('aria-expanded','true');
+  }
+ });
+});
+document.addEventListener('click',e=>document.querySelectorAll('.dk-cat-wrap.is-open').forEach(w=>{
+ if(!w.contains(e.target)){w.classList.remove('is-open');w.querySelector('.dk-cat-trigger')?.setAttribute('aria-expanded','false');}
+}));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.dk-cat-wrap.is-open').forEach(w=>{
+ w.classList.remove('is-open');w.querySelector('.dk-cat-trigger')?.setAttribute('aria-expanded','false');
+});});
+</script>
 </body></html>
