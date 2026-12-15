@@ -577,7 +577,7 @@ input{font-family:inherit}
     toggle.setAttribute('aria-pressed',String(dark));
     toggle.setAttribute('aria-label',dark?'فعال‌سازی حالت روشن':'فعال‌سازی حالت تیره');
     if(label)label.textContent=dark?'حالت روشن':'حالت تیره';
-    try{localStorage.setItem('luno-auth-theme',dark?'dark':'light');}catch(e){}
+    try{localStorage.setItem('luno-auth-theme',dark?'dark':'light');localStorage.setItem('luno-site-theme',dark?'dark':'light');['madar-theme-mode-choice','madar-theme','theme','answer-sheet-theme'].forEach(function(k){localStorage.setItem(k,dark?'dark':'light');});}catch(e){}
   }
   setTheme(saved);
   toggle.addEventListener('click',()=>setTheme(root.getAttribute('data-theme')==='dark'?'light':'dark'));
