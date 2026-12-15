@@ -1,7 +1,8 @@
 <!DOCTYPE html>
-<html lang="fa" dir="rtl">
+<html lang="fa" dir="rtl" data-theme-lock="fixed">
 <head>
 <meta charset="UTF-8">
+<script>document.documentElement.dataset.theme="light";document.documentElement.style.colorScheme="light";document.documentElement.classList.remove("dark","gray-theme");</script>
 <link rel="icon" type="image/png" href="../عکس ها/لوگو - تب گوگل - جدید.png?v=20261119">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link id="madar-page-loader-css" rel="stylesheet" href="../css/page-loader.css">
@@ -22,13 +23,9 @@
 <style>
 @font-face{font-family:'IranSansDN';src:url('../iransansdn.ttf') format('truetype');font-style:normal;font-weight:100 900;font-display:swap}
 :root{--loader-color:#ef7d22;--bg:#fdf5ec;--sf:#fffaf5;--sb:#f8eee4;--ln:#ead8c8;--tx:#302629;--mu:#796b63;--pr:#2b2523;--pr2:#51433c;--ac:#ef7d22;--hv:#f3e6d8;--sh:0 2px 5px rgba(43,37,35,.035),0 12px 32px -18px rgba(91,59,39,.2)}
-:root.dark,:root.gray-theme,:root.gray-theme.dark{--loader-color:#ef7d22;--bg:#fdf5ec;--sf:#fffaf5;--sb:#f8eee4;--ln:#ead8c8;--tx:#302629;--mu:#796b63;--pr:#2b2523;--pr2:#51433c;--ac:#ef7d22;--hv:#f3e6d8;--sh:0 2px 5px rgba(43,37,35,.035),0 12px 32px -18px rgba(91,59,39,.2)}
 html,body{color-scheme:light!important}
 body{background:radial-gradient(65rem 50rem at 15% 28%,#fde3cb 0,transparent 70%),radial-gradient(50rem 40rem at 92% 8%,#fee8d4 0,transparent 70%),linear-gradient(180deg,#fdf5ec 0%,#faf0e6 55%,#fdf5ec 100%)}
 
-:root.dark{--loader-color:#f2a36a;--bg:#211c1a;--sf:#2c2522;--sb:#261f1c;--ln:#493a33;--tx:#f6eee8;--mu:#b9a79b;--pr:#f2a36a;--pr2:#ffc08f;--ac:#f2a36a;--hv:#3a2e29;--sh:0 10px 32px -16px rgba(0,0,0,.55)}
-:root.gray-theme{--loader-color:#648C83;--bg:#E9EAEB;--sf:#F8F8F7;--sb:#F0F1F0;--ln:#D4D7D6;--tx:#282D2C;--mu:#737B78;--pr:#555E5B;--pr2:#414A47;--ac:#c96a2b;--hv:#E1E5E3;--sh:0 2px 5px rgba(34,42,39,.04),0 10px 28px -16px rgba(34,42,39,.18)}
-:root.gray-theme.dark{--loader-color:#91B5AA;--bg:#202423;--sf:#292F2D;--sb:#242A28;--ln:#3A4340;--tx:#E8ECE9;--mu:#A0AAA5;--pr:#82928B;--pr2:#9BB0A6;--ac:#f2a36a;--hv:#343C38;--sh:0 8px 28px -12px rgba(0,0,0,.38)}
 
 *{box-sizing:border-box;margin:0;font-family:var(--chat-font,'Vazirmatn'),sans-serif}
 body{height:100vh;display:flex;background:var(--bg);color:var(--tx);overflow:hidden;transition:background .25s}
@@ -604,7 +601,6 @@ body.exam-preview-fullscreen #examPreviewResize{display:none}
 .advisor-date-title button{width:25px;height:25px;border-radius:7px;color:var(--mu);font-size:19px}
 .advisor-date-selects{display:grid;grid-template-columns:1fr 1fr .8fr;gap:7px}
 .advisor-date-selects select{width:100%;height:36px;padding:4px 7px;border:1px solid var(--ln);border-radius:8px;background:var(--sb);color:var(--tx);font:inherit;font-size:11px;outline:none;color-scheme:light}
-:root.dark .advisor-date-selects select{color-scheme:dark}
 .advisor-date-footer{display:flex;justify-content:flex-end;gap:7px;margin-top:12px}
 .advisor-date-footer button{height:31px;padding:0 12px;border:1px solid var(--ln);border-radius:8px;font-size:11px}
 .advisor-date-footer .confirm{background:var(--pr);border-color:var(--pr);color:#fff}
@@ -621,7 +617,6 @@ body.exam-preview-fullscreen #examPreviewResize{display:none}
 .advisor-record-panel textarea{height:34px;min-height:34px;resize:none}
 .advisor-record-panel input:focus,.advisor-record-panel select:focus,.advisor-record-panel textarea:focus{border-color:var(--ac);box-shadow:0 0 0 2px color-mix(in srgb,var(--ac) 15%,transparent)}
 .advisor-record-panel input,.advisor-record-panel select,.advisor-record-panel textarea{color-scheme:light}
-:root.dark .advisor-record-panel input,:root.dark .advisor-record-panel select,:root.dark .advisor-record-panel textarea{color-scheme:dark}
 .advisor-record-field.full{grid-column:1/-1}
 .advisor-record-actions{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px}
 .advisor-record-actions .right{display:flex;gap:7px;margin-right:auto}
@@ -644,7 +639,6 @@ body.exam-preview-fullscreen #examPreviewResize{display:none}
 main>header{background:var(--bg);border-bottom:1px solid var(--ln)}
 .nav .primary,.newchat{background:var(--pr);color:#fffaf5;border:1px solid transparent}
 .nav .primary:hover,.newchat:hover{background:var(--pr2)}
-:root.dark .nav .primary,:root.dark .newchat{color:#2b2523}
 .search input{background:var(--sf);border-color:var(--ln);color:var(--tx)}
 .search input:focus{border-color:var(--ac)}
 .chips button{border-radius:12px;background:var(--sf);border-color:var(--ln);color:var(--tx)}
@@ -944,8 +938,8 @@ main>header{background:var(--bg);border-bottom:1px solid var(--ln)}
       </div>
       <div class="pane" id="p-look">
         <h3>ظاهر</h3>
-        <div class="srow top2"><div><b>حالت نمایش</b><small>روشن یا تاریک</small></div></div>
-        <p class="persona-intro">ظاهر چت‌بات از هویت بصری اصلی LUNO پیروی می‌کند و به‌صورت ثابت هماهنگ با تم سایت نمایش داده می‌شود.</p>
+        <div class="srow top2"><div><b>پوستهٔ ثابت LUNO</b><small>کرمی و نارنجی، هماهنگ با هویت اصلی سایت</small></div></div>
+        <p class="persona-intro">ظاهر چت‌بات همیشه از هویت بصری LUNO پیروی می‌کند و از تنظیمات پوستهٔ پنل مدیریت مستقل است.</p>
         <div class="srow top2" style="margin-top:22px"><div><b>فونت صفحه</b><small>فونت دلخواهت را برای محیط چت‌بات انتخاب کن</small></div><select class="fld" id="chat-font-select" aria-label="فونت صفحه" onchange="setChatFont(this.value)"><option value="vazirmatn">وزیرمتن</option><option value="iransans">ایران‌سنس</option></select></div>
         <div class="srow top2"><div><b>جایگاه منو</b><small>سمت راست یا چپ صفحه</small></div></div>
         <div class="themes">
