@@ -58,7 +58,7 @@
     var style = document.createElement("style");
     style.id = STYLE_ID;
     style.textContent = `
-      .luno-site-theme-button{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-width:38px;min-height:36px;padding:7px 10px;border:1px solid rgba(130,105,85,.22);border-radius:11px;background:rgba(255,255,255,.72);color:inherit;font:600 12px/1.3 inherit;cursor:pointer;transition:background .2s,border-color .2s,transform .2s;flex:none}
+      .luno-site-theme-button{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-width:38px;min-height:36px;padding:7px 10px;border:1px solid rgba(130,105,85,.22);border-radius:11px;background:rgba(255,255,255,.72);color:inherit;font-family:inherit;font-size:12px;font-weight:600;line-height:1.3;cursor:pointer;transition:background .2s,border-color .2s,transform .2s;flex:none}
       .luno-site-theme-button:hover{transform:translateY(-1px);background:rgba(255,255,255,.95);border-color:rgba(190,105,48,.5)}
       .luno-site-theme-button svg{width:17px;height:17px;display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
       @media(max-width:760px){.luno-site-theme-button{padding:7px;min-width:34px}.luno-theme-label{display:none}}
