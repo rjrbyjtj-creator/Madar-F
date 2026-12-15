@@ -685,6 +685,12 @@ input{font-family:inherit}
 .luno-pop-form{padding:10px 14px;display:flex;align-items:center;gap:8px;background:#fdf8f2}
 .luno-pop-input{flex:1;min-width:0;padding:9px 12px;border-radius:10px;border:1px solid #e5d2c0;background:#fff;color:#2b2523;font-family:inherit;font-size:12.8px;outline:0}
 .luno-pop-send{padding:9px 14px;border-radius:10px;background:#fb9a50;color:#2b2523;font-size:12.5px;font-weight:800;border:0;cursor:pointer}
+
+/* مسیر شروع روشن برای کاربر تازه‌وارد */
+.skip-main{position:absolute;top:-5rem;right:1.5rem;z-index:100;background:#221c19;color:#fff;padding:1rem 1.5rem;border-radius:.8rem}.skip-main:focus{top:1rem}
+.quick-start{display:flex;flex-direction:column;gap:1.35rem;padding:2rem 2.1rem;background:rgba(255,255,255,.78);border:1px solid #ead8c6;border-radius:1.35rem;box-shadow:0 .8rem 2.4rem rgba(43,37,35,.045)}.quick-start-head{display:flex;align-items:flex-end;justify-content:space-between;gap:1rem;flex-wrap:wrap}.quick-start-head h2{font-size:1.85rem;line-height:2.6rem;font-weight:800;color:#221c1a}.quick-start-head p{font-size:1.15rem;color:#62564e;line-height:1.9rem}
+.quick-start-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem}.quick-route{min-height:12rem;padding:1.45rem;border:1px solid #ead8c6;border-radius:1rem;background:#fff;display:flex;flex-direction:column;gap:.55rem;transition:transform .16s,border-color .16s,box-shadow .16s}.quick-route:hover,.quick-route:focus-visible{transform:translateY(-2px);border-color:#ef7d22;box-shadow:0 .8rem 2rem rgba(184,76,0,.09);outline:none}.quick-route-icon{width:3.4rem;height:3.4rem;display:flex;align-items:center;justify-content:center;border-radius:.85rem;background:#fdf4ea;color:#9a3e00;font-size:1.8rem;font-weight:800}.quick-route strong{font-size:1.3rem;line-height:1.9rem;color:#221c1a}.quick-route span{font-size:1.08rem;line-height:1.8rem;color:#62564e}
+@media(max-width:1024px){.quick-start-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.quick-start{padding:1.45rem}.quick-start-grid{grid-template-columns:1fr}.quick-route{min-height:auto}.quick-start-head h2{font-size:1.65rem}}
 </style>
 </head>
 <body>
@@ -697,7 +703,7 @@ input{font-family:inherit}
     <a class="link" href="داشبورد/داشبورد آموزشی جدید.html">آموزش <svg viewBox="0 0 48 48" style="width:1.6rem;height:1.6rem;flex:none" aria-hidden="true" color="#241a1d"><path d="M5.5 13.5L24.3 31.8L44 13.5" fill="none" stroke="currentColor" stroke-width="5.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
     <a class="link" href="store-lobby.html">فروشگاه</a>
     <a class="link" href="articles/index.html">مقالات</a>
-    <label class="search"><svg viewBox="0 0 48 48" style="width:2rem;height:2rem;flex:none" aria-hidden="true" color="#241a1d"><circle cx="20.5" cy="20.8" r="15.6" fill="none" stroke="currentColor" stroke-width="4.5"></circle><path d="M32 32.3L43 42.8" fill="none" stroke="currentColor" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"></path></svg><input placeholder="جستجو در سایت..." aria-label="جستجو"></label>
+    <label class="search"><svg viewBox="0 0 48 48" style="width:2rem;height:2rem;flex:none" aria-hidden="true" color="#241a1d"><circle cx="20.5" cy="20.8" r="15.6" fill="none" stroke="currentColor" stroke-width="4.5"></circle><path d="M32 32.3L43 42.8" fill="none" stroke="currentColor" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"></path></svg><input id="homeSearchInput" placeholder="جستجوی محصولات..." aria-label="جستجوی محصولات" autocomplete="off"></label>
     <a class="login" href="لاگین و ثبت نام/لاگین.html"><svg viewBox="0 0 24 24" style="width:1.7rem;height:1.7rem;flex:none;color:#4a3f3a" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path><polyline points="10 17 15 12 10 7"></polyline><line x1="15" x2="3" y1="12" y2="12"></line></svg><span>ورود | ثبت‌نام</span></a>
   </header>
   <nav class="box card sub">
@@ -708,15 +714,15 @@ input{font-family:inherit}
   </nav>
 </div>
 
-<main class="home-wrap">
+<a class="skip-main" href="#main-content">رفتن به محتوای اصلی</a>\n<main class="home-wrap" id="main-content">
   <section class="hero-grid" aria-label="معرفی لونو">
     <div class="hero-copy">
       <span class="hero-pill">لونو (LUNO) — آموزش، فروشگاه دیجیتال و هوش مصنوعی</span>
-      <h1>همه مسیرهای <span>یادگیری و طراحی</span> در یک پلتفرم تفکیک‌شده</h1>
+      <h1>هر چیزی که برای <span>یادگیری و ساختن</span> نیاز داری</h1>
       <p class="hero-lead">چه دنبال جزوه و آزمون کنکور و مدرسه باشی، چه قالب و آیکون آماده بخواهی یا بخواهی با دستیار هوشمند تمرین حل کنی؛ هر بخش مسیر اختصاصی خودش را دارد.</p>
       <div class="hero-actions">
-        <a class="btn-pri" href="#sec-pillars"><svg viewBox="0 0 24 24" style="width:1.7rem;height:1.7rem;flex:none" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"></path><path d="m12 19-7-7 7-7"></path></svg>انتخاب بخش مورد نظر</a>
-        <a class="btn-sec" href="plans.html">مشاهده پلن‌ها</a>
+        <a class="btn-pri" href="#quick-start"><svg viewBox="0 0 24 24" style="width:1.7rem;height:1.7rem;flex:none" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"></path><path d="m12 19-7-7 7-7"></path></svg>شروع سریع و انتخاب مسیر</a>
+        <a class="btn-sec" href="لاگین و ثبت نام/لاگین.html">ورود یا ساخت حساب</a>
       </div>
     </div>
     <div class="hero-visual">
@@ -884,7 +890,14 @@ input{font-family:inherit}
     </div>
   </section>
 
-  <!-- ۱. تفکیک بخش‌های اصلی سایت -->
+  <section class="quick-start" id="quick-start" aria-labelledby="quick-start-title">
+<div class="quick-start-head"><div><h2 id="quick-start-title">اولین باره اینجایی؟ از اینجا شروع کن</h2><p>لازم نیست همه بخش‌ها رو بشناسی؛ فقط بگو دنبال چی هستی.</p></div></div>
+<div class="quick-start-grid">
+<a class="quick-route" href="داشبورد/داشبورد آموزشی جدید.html"><span class="quick-route-icon" aria-hidden="true">✎</span><strong>می‌خواهم درس بخوانم</strong><span>جزوه، آزمون و پنل آموزشی</span></a>
+<a class="quick-route" href="store-lobby.html"><span class="quick-route-icon" aria-hidden="true">▣</span><strong>دنبال فایل و قالبم</strong><span>محصولات و منابع آماده دیجیتال</span></a>
+<a class="quick-route" href="داشبورد/چت بات.html"><span class="quick-route-icon" aria-hidden="true">✦</span><strong>کمک و پاسخ می‌خواهم</strong><span>گفت‌وگو با دستیار هوشمند</span></a>
+<a class="quick-route" href="icons/index.html"><span class="quick-route-icon" aria-hidden="true">◇</span><strong>ابزار طراحی می‌خواهم</strong><span>آیکون‌ها و منابع گرافیکی</span></a>
+</div></section>\n\n  <!-- ۱. تفکیک بخش‌های اصلی سایت -->
   <section class="pillars-sec" aria-labelledby="sec-pillars">
     <div class="sec-head">
       <div class="sec-title-wrap">
@@ -1300,7 +1313,7 @@ input{font-family:inherit}
 <!-- دکمه شناور و پنل چت سریع لونو -->
 
 <script>
-function toggleLunoChat(){
+document.addEventListener('DOMContentLoaded',function(){var search=document.getElementById('homeSearchInput');if(search){search.addEventListener('keydown',function(e){if(e.key==='Enter'&&search.value.trim()){window.location.href='search.html?q='+encodeURIComponent(search.value.trim());}});}});\nfunction toggleLunoChat(){
   var pop = document.getElementById('lunoChatPop');
   if(pop) pop.classList.toggle('open');
 }
