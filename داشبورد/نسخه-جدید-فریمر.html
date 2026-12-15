@@ -85,4 +85,5 @@ const data=[["حسابان ۲","تابع، حد و پیوستگی","آرمان �
 function classes(filter){document.getElementById("classGrid").innerHTML=data.map((d,i)=>'<article class="class"><span class="muted">'+(filter==="maz"?"کلاس آنلاین":"برنامهٔ مدرسه")+'</span><h3>'+d[0]+'</h3><p>'+d[1]+'</p><small>مدرس: '+d[2]+'</small><small>زمان: '+(filter==="maz"?d[3]:["شنبه · ۱۶:۰۰","یکشنبه · ۱۴:۰۰","دوشنبه · ۱۶:۳۰","سه‌شنبه · ۱۵:۰۰","چهارشنبه · ۱۴:۳۰","پنج‌شنبه · ۱۱:۰۰"][i])+'</small></article>').join("")}
 document.querySelectorAll("[data-filter]").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll("[data-filter]").forEach(x=>x.classList.remove("active"));b.classList.add("active");classes(b.dataset.filter)}));classes("maz");
 let initial=location.hash.slice(1);if(names[initial])go(initial);
-</script></body></html>
+</script><script src="../js/site-theme-toggle.js?v=20261215"></script>
+</body></html>
