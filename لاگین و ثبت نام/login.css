@@ -792,3 +792,40 @@ body{min-height:100dvh;background:#17110f;color:#2b2523}
 .otp-login-sent b{font-weight:700}
 .otp-login-form .forgot-later{display:block;margin:10px auto 0;background:none;border:0;color:var(--muted);font-size:11px;cursor:pointer}
 @media(max-height:760px){.otp-login-form .otp{--ob:42px;margin:10px 0 4px}}
+
+
+
+/* LUNO minimal auth layout — adapted to the existing live authentication forms */
+:root{--ink:#2b2523;--muted:#81736b;--line:#ead8c6;--field:#fffaf5;--accent:#e87525;--bad:#c94b3b}
+html,body{min-height:100%;background:#f9efe4!important;color:var(--ink)!important}
+body{font-family:Vazirmatn,Tahoma,sans-serif!important;overflow-x:hidden}
+.auth-page{position:relative;min-height:100vh;width:100%;display:flex;flex-direction:column;justify-content:center;overflow:hidden;background:radial-gradient(58rem 42rem at 14% 16%,rgba(239,125,34,.10) 0,transparent 65%),radial-gradient(52rem 40rem at 86% 84%,rgba(251,154,80,.12) 0,transparent 65%),linear-gradient(165deg,#fdf7f0 0%,#f9ecde 55%,#f6e4d2 100%)}
+.auth-page:before{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(rgba(154,62,0,.08) 1px,transparent 1px);background-size:2.4rem 2.4rem;mask-image:radial-gradient(ellipse 72% 68% at 50% 48%,#000 18%,transparent 78%)}
+.cream-wave{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.auth-shell{position:relative;z-index:1;display:block!important;width:100%!important;min-height:100vh!important;margin:0!important;padding:0 2rem!important;background:transparent!important}
+.form-col{width:100%!important;max-width:none!important;min-height:100vh!important;padding:0!important;display:flex!important;flex-direction:column!important;align-items:center!important}
+.form-top{width:100%!important;max-width:112rem!important;margin:0 auto!important;padding:1.4rem 3.2rem!important;display:flex!important;align-items:center!important;justify-content:space-between!important}
+.form-top .logo img{height:2.6rem!important;width:auto!important}
+.form-top .back-btn{display:inline-flex!important;align-items:center!important;gap:.6rem!important;padding:.7rem 1.2rem!important;border-radius:.9rem!important;background:rgba(255,252,248,.85)!important;border:1px solid #e7d5c3!important;color:#2b2523!important;font-size:1.2rem!important}
+.form-center{flex:1!important;width:100%!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;padding:1rem 1.8rem 3rem!important}
+#luno-hero{width:23.5rem!important;height:8.4rem!important;flex:none!important;margin:0 auto .9rem!important;background:transparent!important}
+#luno-hero canvas{display:block;width:100%;height:100%}
+.card#box{width:100%!important;max-width:40rem!important;margin:0 auto!important;padding:1.9rem 2.2rem!important;border:1px solid #ead8c6!important;border-radius:1.5rem!important;background:#fffcf8!important;box-shadow:0 1.6rem 3.8rem -1.4rem rgba(43,37,35,.10),0 .2rem .8rem rgba(43,37,35,.03)!important}
+.luno-brand{display:none!important}
+.tabs{display:grid!important;grid-template-columns:1fr 1fr!important;gap:.35rem!important;padding:.32rem!important;border-radius:.95rem!important;background:#f5ebe0!important;border:1px solid #ead8c6!important;margin-bottom:1.2rem!important}
+.tabs button{padding:.85rem .9rem!important;border-radius:.7rem!important;font-size:1.22rem!important;font-weight:700!important;color:#6e615a!important;background:transparent!important}
+.tabs button.on{background:#fff!important;color:#2b2523!important;font-weight:800!important;box-shadow:0 .2rem .7rem rgba(43,37,35,.07)!important}
+.form .sub{color:#76665d!important;font-size:1.2rem!important;line-height:1.9!important}
+.f{display:block!important;color:#443a35!important;font-size:1.15rem!important}
+.f>span{display:block;margin-bottom:.55rem!important}
+.in{height:4.4rem!important;border:1px solid #e7d5c3!important;border-radius:.85rem!important;background:#fffaf5!important;box-shadow:none!important}
+.in:focus-within{border-color:#e87525!important;box-shadow:0 0 0 3px rgba(232,117,37,.10)!important}
+.in input{color:#2b2523!important;font:500 1.25rem Vazirmatn,Tahoma,sans-serif!important}
+.submit{min-height:4.5rem!important;border:0!important;border-radius:.9rem!important;background:#e87525!important;color:#fff!important;font-size:1.25rem!important;font-weight:800!important;box-shadow:0 .6rem 1.4rem rgba(232,117,37,.16)!important}
+.submit:hover{background:#d9681d!important;transform:translateY(-1px)}
+.row,.legal,.sw,.auth-alternatives{font-size:1.05rem!important}
+.row a,.legal a,.sw button{color:#b84c00!important}
+.auth-alt{border:1px solid #ead8c6!important;border-radius:.8rem!important;background:#fffaf5!important;color:#443a35!important}
+.toast{z-index:20}
+.corner{display:none!important}
+@media(max-width:600px){.auth-shell{padding:0 1.1rem!important}.form-top{padding:1.2rem .8rem!important}.form-center{padding:1rem .2rem 2rem!important}.card#box{padding:1.6rem 1.35rem!important}#luno-hero{transform:scale(.88);margin-bottom:.2rem!important}}
