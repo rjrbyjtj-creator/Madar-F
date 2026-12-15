@@ -40,7 +40,8 @@
   .top-header > .nav { min-height: 40px !important; }
   .top-header .brand-logo { max-height: 27px !important; width: auto; }
 
-  body > header.topbar { min-height: 54px !important; }
+  body > header.topbar,
+  header.topbar { min-height: 54px !important; height: auto !important; }
   .shell > header,
   .page > header { min-height: 54px !important; padding-bottom: 0 !important; }
   .page > nav { min-height: 40px !important; }
