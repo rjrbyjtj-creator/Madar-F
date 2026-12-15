@@ -1,0 +1,1000 @@
+<!DOCTYPE html><html lang="fa" dir="rtl"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LUNO — نتایج جستجوی محصولات</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style data-stitch-css-vh="48726847e771f147===
+*{box-sizing:border-box;margin:0;padding:0}
+html{font-size:10px;overflow-x:hidden}
+body{
+  position:relative;min-height:100vh;width:100%;overflow-x:hidden;
+  display:flex;flex-direction:column;align-items:center;
+  color:#2b2523;font-family:Vazirmatn,Tahoma,sans-serif;
+  background:
+    radial-gradient(64rem 40rem at 50% 6%,rgba(251,154,80,.20) 0,transparent 72%),
+    radial-gradient(48rem 34rem at 10% 24%,rgba(244,110,18,.10) 0,transparent 70%),
+    linear-gradient(180deg,#fdf8f2 0%,#f7ebdd 52%,#fdf7f0 100%)
+}
+a,button{color:inherit;text-decoration:none;cursor:pointer;font-family:inherit}
+button{border:0;background:none}
+input,select{font-family:inherit}
+
+/* هدر فروشگاهی دو‌ردیفه با هویت اختصاصی لونو */
+.dk-header{position:relative;z-index:30;width:calc(100% - 4rem);max-width:136rem;margin:1.2rem auto 0;border-radius:1.25rem;background:rgba(253,248,242,.94);backdrop-filter:blur(12px);border:1px solid #ead8c6;box-shadow:0 .6rem 2rem rgba(43,37,35,.06)}
+.dk-inner{width:100%;padding:0 2rem}
+.dk-top{height:5.4rem;display:flex;align-items:center;justify-content:space-between;gap:1.6rem}
+.dk-right{display:flex;align-items:center;gap:1.6rem;flex:1;min-width:0}
+.dk-logo{display:flex;align-items:center;flex:none}
+.dk-logo img{height:2.7rem;width:auto;object-fit:contain;mix-blend-mode:multiply}
+.dk-search{flex:1;max-width:50rem;height:3.7rem;border-radius:99px;background:#f3e6d8;border:1px solid #ead8c6;display:flex;align-items:center;gap:.75rem;padding:0 1.35rem;transition:background .15s,border-color .15s}
+.dk-search:focus-within{background:#fff;border-color:#ef7d22}
+.dk-search svg{width:1.75rem;height:1.75rem;color:#6a5d56;flex:none}
+.dk-search input{flex:1;min-width:0;border:0;background:none;outline:0;font-size:1.2rem;font-weight:600;color:#2b2523}
+.dk-search input::placeholder{color:#7a6c63;font-weight:500}
+.dk-search-clear{width:2.2rem;height:2.2rem;border-radius:99px;color:#5c504a;display:inline-flex;align-items:center;justify-content:center;font-size:1.3rem;transition:background .15s,color .15s}
+.dk-search-clear:hover{background:#ead8c6;color:#2b2523}
+.dk-left{display:flex;align-items:center;gap:.9rem;flex:none}
+.dk-icon-btn{width:3.4rem;height:3.4rem;border-radius:.75rem;color:#4a3f3a;display:inline-flex;align-items:center;justify-content:center;transition:background .15s,color .15s}
+.dk-icon-btn:hover{background:#f3e6d8;color:#9a3e00}
+.dk-icon-btn svg{width:1.85rem;height:1.85rem}
+.dk-auth{height:3.5rem;padding:0 1.2rem;border-radius:.75rem;border:1px solid #dfd0c0;background:#fff;color:#2b2523;font-size:1.18rem;font-weight:700;display:inline-flex;align-items:center;gap:.55rem;white-space:nowrap;transition:border-color .15s}
+.dk-auth:hover{border-color:#2b2523}
+.dk-auth svg{width:1.7rem;height:1.7rem;color:#4a3f3a;flex:none}
+.dk-vsep{width:1px;height:2.1rem;background:#e5d3c5;flex:none}
+.dk-cart{position:relative;width:3.6rem;height:3.6rem;border-radius:.75rem;color:#2b2523;display:inline-flex;align-items:center;justify-content:center;transition:background .15s}
+.dk-cart:hover{background:#f3e6d8;color:#9a3e00}
+.dk-cart svg{width:2rem;height:2rem}
+.dk-cart-badge{position:absolute;top:.2rem;right:.15rem;min-width:1.65rem;height:1.65rem;padding:0 .38rem;border-radius:99px;background:#ef7d22;color:#241305;font-size:.96rem;font-weight:800;display:inline-flex;align-items:center;justify-content:center;border:1.5px solid #fdf8f2}
+.dk-bot{height:4rem;border-top:1px solid #efe3d6;display:flex;align-items:center;justify-content:space-between;gap:1.4rem}
+.dk-nav{display:flex;align-items:center;gap:1.5rem;min-width:0;overflow:hidden}
+.dk-cats{display:inline-flex;align-items:center;gap:.5rem;font-size:1.16rem;font-weight:800;color:#fff !important;background:#2b2523;padding:.42rem 1rem;border-radius:.7rem;white-space:nowrap}
+.dk-cats svg{width:1.55rem;height:1.55rem;color:#fb9a50}
+.dk-nav-sep{width:1px;height:1.6rem;background:#e5d3c5;flex:none}
+.dk-nav a:not(.dk-cats){display:inline-flex;align-items:center;gap:.45rem;font-size:1.15rem;font-weight:600;color:#5c504a;padding:.32rem .65rem;border-radius:.6rem;white-space:nowrap;transition:color .15s,background .15s}
+.dk-nav a:not(.dk-cats):hover,.dk-nav a:not(.dk-cats).is-active{color:#9a3e00;background:#fff;font-weight:800}
+.dk-nav a svg{width:1.45rem;height:1.45rem;flex:none}
+.dk-sell{display:inline-flex;align-items:center;gap:.45rem;font-size:1.12rem;font-weight:700;color:#9a3e00;background:#fff;border:1px solid #ead8c6;padding:.32rem .95rem;border-radius:99px;white-space:nowrap;flex:none;transition:border-color .15s}
+.dk-sell:hover{border-color:#ef7d22}
+
+/* بدنه صفحه نتایج جستجو (الهام‌گرفته از چیدمان ترب) */
+.search-shell{width:calc(100% - 4rem);max-width:136rem;margin:2rem auto 5.2rem;display:flex;flex-direction:column;gap:1.6rem}
+
+/* نوار مسیر و خلاصه جستجو (طراحی شیک و مدرن تیره-کهربایی) */
+.search-top-bar{
+  position:relative;overflow:hidden;
+  background:
+    radial-gradient(46rem 20rem at 8% 0%,rgba(251,154,80,.24),transparent 68%),
+    radial-gradient(32rem 18rem at 92% 100%,rgba(244,110,18,.16),transparent 70%),
+    #221c19;
+  border:1px solid rgba(251,154,80,.28);border-radius:1.35rem;
+  padding:1.8rem 2.2rem 1.5rem;display:flex;flex-direction:column;gap:1.25rem;
+  box-shadow:0 1.2rem 2.8rem rgba(34,28,25,.14);color:#fdf8f2
+}
+.stb-head{display:flex;align-items:center;justify-content:space-between;gap:1.2rem;flex-wrap:wrap}
+.breadcrumb{display:flex;align-items:center;gap:.55rem;font-size:1.12rem;color:#cbb9aa;font-weight:600}
+.breadcrumb a:hover{color:#ffb787}
+.breadcrumb .sep{color:#7c6a5e}
+.breadcrumb .current{color:#ffb787;font-weight:800}
+
+.stb-pills{display:flex;align-items:center;gap:.7rem;flex-wrap:wrap}
+.result-badge{
+  padding:.3rem .95rem;border-radius:99px;
+  background:rgba(251,154,80,.16);border:1px solid rgba(251,154,80,.36);
+  font-size:1.12rem;font-weight:800;color:#ffb787;font-variant-numeric:tabular-nums
+}
+.stb-hint{
+  padding:.3rem .85rem;border-radius:99px;
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);
+  font-size:1.06rem;font-weight:600;color:#e6d7ca
+}
+
+.query-hero{display:flex;align-items:center;justify-content:space-between;gap:1.6rem;flex-wrap:wrap}
+.query-summary{display:flex;align-items:center;gap:1.15rem}
+.qs-icon{
+  width:4.4rem;height:4.4rem;border-radius:1.05rem;flex:none;
+  background:linear-gradient(135deg,#ef7d22 0%,#d96610 100%);
+  color:#241305;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 .6rem 1.6rem rgba(239,125,34,.32)
+}
+.qs-icon svg{width:2.1rem;height:2.1rem}
+.qs-text{display:flex;flex-direction:column;gap:.25rem}
+.query-summary h1{font-size:2.05rem;font-weight:800;color:#fff;line-height:2.8rem}
+.query-summary h1 span{color:#ffb787}
+.qs-sub{font-size:1.16rem;color:#d6c5b7;font-weight:500}
+
+.related-row{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;padding-top:1.1rem;border-top:1px solid rgba(255,255,255,.1)}
+.rel-label{font-size:1.1rem;font-weight:700;color:#d6c5b7;margin-left:.25rem}
+.rel-chip{
+  padding:.34rem 1rem;border-radius:99px;
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);
+  font-size:1.1rem;font-weight:700;color:#f3e6d8;
+  transition:border-color .15s,background .15s,color .15s,transform .15s
+}
+.rel-chip:hover{border-color:#fb9a50;background:rgba(251,154,80,.18);color:#fff;transform:translateY(-1px)}
+.rel-chip.is-active{background:#ef7d22;border-color:#ef7d22;color:#241305;font-weight:800}
+
+/* چیدمان دو ستونه: سایدبار فیلتر (راست) + نتایج (چپ) */
+.search-layout{display:grid;grid-template-columns:27rem 1fr;gap:1.8rem;align-items:start}
+
+/* سایدبار فیلترها */
+.filter-sidebar{
+  background:rgba(255,255,255,.92);border:1px solid #ead8c6;border-radius:1.2rem;
+  padding:1.6rem;display:flex;flex-direction:column;gap:1.5rem;
+  box-shadow:0 .5rem 1.6rem rgba(43,37,35,.04)
+}
+.fs-head{display:flex;align-items:center;justify-content:space-between;padding-bottom:1.1rem;border-bottom:1px solid #efe3d6}
+.fs-title{display:flex;align-items:center;gap:.55rem;font-size:1.4rem;font-weight:800;color:#2b2523}
+.fs-title svg{width:1.7rem;height:1.7rem;color:#b84c00}
+.fs-reset{font-size:1.1rem;font-weight:700;color:#b84c00;padding:.25rem .65rem;border-radius:.55rem;transition:background .15s}
+.fs-reset:hover{background:#fdf4ea}
+
+.fg-block{display:flex;flex-direction:column;gap:.85rem;padding-bottom:1.35rem;border-bottom:1px solid #f1e6da}
+.fg-block:last-child{padding-bottom:0;border-bottom:0}
+.fg-title{font-size:1.22rem;font-weight:800;color:#2b2523}
+
+.cat-list{display:flex;flex-direction:column;gap:.35rem}
+.cat-opt{
+  display:flex;align-items:center;justify-content:space-between;gap:.6rem;
+  padding:.52rem .75rem;border-radius:.7rem;font-size:1.15rem;font-weight:600;color:#4a3f3a;
+  transition:background .15s,color .15s;text-align:right;width:100%
+}
+.cat-opt:hover{background:#fdf4ea;color:#9a3e00}
+.cat-opt.is-active{background:#2b2523;color:#fff;font-weight:700}
+.cat-opt .cnt{font-size:1.02rem;opacity:.75;font-variant-numeric:tabular-nums}
+
+/* محدوده قیمت */
+.price-inputs{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+.pi-box{display:flex;flex-direction:column;gap:.3rem}
+.pi-box label{font-size:1.02rem;font-weight:700;color:#6a5d56}
+.pi-box input{
+  width:100%;height:3.3rem;padding:0 .8rem;border-radius:.65rem;
+  border:1px solid #e4d2c0;background:#fdf8f2;font-size:1.12rem;font-weight:700;color:#2b2523;
+  outline:0;font-variant-numeric:tabular-nums
+}
+.pi-box input:focus{border-color:#ef7d22;background:#fff}
+.price-presets{display:flex;flex-wrap:wrap;gap:.45rem}
+.pp-btn{padding:.28rem .7rem;border-radius:.55rem;background:#fdf4ea;border:1px solid #ead8c6;font-size:1.04rem;font-weight:700;color:#6a4326;transition:border-color .15s,background .15s}
+.pp-btn:hover,.pp-btn.is-active{background:#ef7d22;border-color:#ef7d22;color:#241305}
+
+/* سوییچ‌های فیلتر */
+.switch-row{display:flex;align-items:center;justify-content:space-between;gap:.8rem;cursor:pointer;font-size:1.15rem;font-weight:600;color:#3d332f}
+.switch-row input{display:none}
+.sw-track{
+  width:3.6rem;height:2rem;border-radius:99px;background:#e4d2c0;position:relative;flex:none;transition:background .18s
+}
+.sw-track::after{
+  content:&#34;&#34;;position:absolute;top:.25rem;right:.25rem;width:1.5rem;height:1.5rem;border-radius:50%;background:#fff;
+  box-shadow:0 .15rem .4rem rgba(43,37,35,.18);transition:transform .18s
+}
+.switch-row input:checked + .sw-track{background:#ef7d22}
+.switch-row input:checked + .sw-track::after{transform:translateX(-1.6rem)}
+
+/* چک‌باکس فرمت */
+.fmt-grid{display:grid;grid-template-columns:1fr 1fr;gap:.55rem}
+.fmt-chk{
+  display:flex;align-items:center;gap:.5rem;padding:.45rem .65rem;border-radius:.6rem;
+  border:1px solid #ead8c6;background:#fdf8f2;font-size:1.08rem;font-weight:700;color:#4a3f3a;cursor:pointer;transition:border-color .15s,background .15s
+}
+.fmt-chk input{accent-color:#ef7d22;width:1.35rem;height:1.35rem}
+.fmt-chk:has(input:checked){border-color:#ef7d22;background:#fff;color:#9a3e00}
+
+/* ستون اصلی نتایج */
+.results-main{display:flex;flex-direction:column;gap:1.35rem;min-width:0}
+
+/* نوار مرتب‌سازی مشابه ترب */
+.sort-bar{
+  background:rgba(255,255,255,.92);border:1px solid #ead8c6;border-radius:1rem;
+  padding:.85rem 1.4rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;
+  box-shadow:0 .35rem 1.2rem rgba(43,37,35,.03)
+}
+.sort-tabs{display:flex;align-items:center;gap:.45rem;flex-wrap:wrap}
+.sort-label{display:inline-flex;align-items:center;gap:.4rem;font-size:1.15rem;font-weight:800;color:#2b2523;margin-left:.45rem}
+.sort-label svg{width:1.55rem;height:1.55rem;color:#b84c00}
+.sort-btn{padding:.42rem .95rem;border-radius:.65rem;font-size:1.14rem;font-weight:600;color:#5c504a;transition:background .15s,color .15s}
+.sort-btn:hover{background:#fdf4ea;color:#9a3e00}
+.sort-btn.is-active{background:#2b2523;color:#fff;font-weight:800}
+.sort-meta{font-size:1.12rem;font-weight:700;color:#6a5d56;font-variant-numeric:tabular-nums}
+
+/* شبکه کارت محصولات */
+.products-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.25rem;align-items:stretch}
+.p-card{
+  background:#fff;border:1px solid #ead8c6;border-radius:1.1rem;padding:1.15rem;
+  display:flex;flex-direction:column;gap:.85rem;
+  box-shadow:0 .4rem 1.2rem rgba(43,37,35,.04);
+  transition:transform .16s ease-out,border-color .16s ease-out,box-shadow .16s ease-out
+}
+.p-card:hover{transform:translateY(-3px);border-color:#ef7d22;box-shadow:0 1rem 2.4rem rgba(184,76,0,.10)}
+
+.p-thumb{
+  position:relative;height:13.2rem;border-radius:.85rem;
+  background:linear-gradient(145deg,#fdf4ea 0%,#f7e4cf 100%);
+  border:1px solid #efe0d0;
+  display:flex;align-items:center;justify-content:center;color:#9a3e00;overflow:hidden
+}
+.p-thumb.is-dark{background:radial-gradient(16rem 10rem at 80% 10%,rgba(244,110,18,.28),transparent 70%),#241d1a;border-color:#3a2f2a;color:#ffb787}
+.p-thumb.is-mint{background:linear-gradient(145deg,#f3f8f4 0%,#e3f0e6 100%);border-color:#d2e4d6;color:#276749}
+.p-thumb.is-slate{background:linear-gradient(145deg,#f4f5f8 0%,#e7eaf1 100%);border-color:#d6dce8;color:#334155}
+.p-thumb svg{width:4.4rem;height:4.4rem}
+
+.p-disc{
+  position:absolute;top:.7rem;right:.7rem;padding:.18rem .65rem;border-radius:99px;
+  background:#ef7d22;color:#241305;font-size:1rem;font-weight:800;font-variant-numeric:tabular-nums
+}
+.p-fmt{
+  position:absolute;bottom:.65rem;left:.65rem;padding:.16rem .58rem;border-radius:.45rem;
+  background:rgba(255,255,255,.92);border:1px solid #ead8c6;color:#4a3f3a;
+  font-size:.96rem;font-weight:800;direction:ltr
+}
+.p-fav{
+  position:absolute;top:.65rem;left:.65rem;width:2.7rem;height:2.7rem;border-radius:99px;
+  background:rgba(255,255,255,.9);border:1px solid #ead8c6;color:#6a5d56;
+  display:inline-flex;align-items:center;justify-content:center;transition:color .15s,border-color .15s
+}
+.p-fav:hover,.p-fav.is-saved{color:#d9381e;border-color:#f3b5ab}
+.p-fav svg{width:1.45rem;height:1.45rem}
+
+.p-cat-row{display:flex;align-items:center;justify-content:space-between;gap:.5rem}
+.p-cat{font-size:1.02rem;font-weight:700;color:#9a3e00}
+.p-rate{display:inline-flex;align-items:center;gap:.28rem;font-size:1.05rem;font-weight:700;color:#4a3f3a;font-variant-numeric:tabular-nums}
+.p-rate svg{width:1.25rem;height:1.25rem;color:#ef7d22;fill:#ef7d22}
+
+.p-title{
+  font-size:1.26rem;font-weight:800;line-height:1.9rem;color:#221c1a;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:3.8rem
+}
+.p-meta{font-size:1.06rem;color:#6a5d56;display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
+.p-plus{padding:.12rem .5rem;border-radius:.4rem;background:#fdf4ea;border:1px solid #f0ceb0;color:#9a3e00;font-size:.96rem;font-weight:700}
+
+.p-foot{
+  margin-top:auto;padding-top:.85rem;border-top:1px solid #f2e8dd;
+  display:flex;align-items:flex-end;justify-content:space-between;gap:.6rem
+}
+.p-price-wrap{display:flex;flex-direction:column;gap:.1rem}
+.p-old{font-size:1.02rem;color:#6e635c;text-decoration:line-through;font-variant-numeric:tabular-nums}
+.p-price{font-size:1.35rem;font-weight:800;color:#2b2523;font-variant-numeric:tabular-nums}
+.p-price.is-free{color:#1e6b43}
+.p-btn{
+  height:3.1rem;padding:0 1rem;border-radius:.68rem;background:#fdf4ea;border:1px solid #ead8c6;
+  color:#9a3e00;font-size:1.1rem;font-weight:800;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;
+  transition:background .15s,border-color .15s,color .15s
+}
+.p-card:hover .p-btn,.p-btn:hover{background:#2b2523;border-color:#2b2523;color:#fff}
+
+/* وضعیت خالی */
+.empty-state{
+  display:none;background:#fff;border:1px solid #ead8c6;border-radius:1.2rem;
+  padding:4.2rem 2rem;text-align:center;flex-direction:column;align-items:center;gap:1rem
+}
+.empty-state.is-visible{display:flex}
+.empty-state h3{font-size:1.6rem;font-weight:800;color:#2b2523}
+.empty-state p{font-size:1.2rem;color:#6a5d56}
+
+/* صفحه‌بندی */
+.pagination{
+  display:flex;align-items:center;justify-content:center;gap:.6rem;padding-top:.8rem
+}
+.pg-btn{
+  min-width:3.4rem;height:3.4rem;padding:0 1rem;border-radius:.75rem;
+  background:#fff;border:1px solid #ead8c6;font-size:1.18rem;font-weight:700;color:#4a3f3a;
+  display:inline-flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums;
+  transition:border-color .15s,background .15s,color .15s
+}
+.pg-btn:hover{border-color:#ef7d22;color:#9a3e00}
+.pg-btn.is-active{background:#2b2523;border-color:#2b2523;color:#fff}
+
+/* فوتر تمام‌عرض لونو */
+.site-footer{width:100%;margin-top:auto;background:radial-gradient(58rem 26rem at 86% 0%,rgba(244,110,18,.16),transparent 70%),radial-gradient(46rem 24rem at 12% 100%,rgba(251,154,80,.1),transparent 70%),#221c19;border-top:2px solid rgba(251,154,80,.28);color:#f5ebe0}
+.foot-inner{max-width:1440px;margin:0 auto;padding:4rem 4.8rem 2.6rem;display:flex;flex-direction:column;gap:2.8rem}
+.foot-top{display:grid;grid-template-columns:1.7fr 1fr 1fr 1fr;gap:3.2rem}
+.foot-brand-head{display:flex;align-items:center;gap:1rem;direction:ltr;justify-content:flex-end}
+.foot-brand p{font-size:1.3rem;color:#d4c4b5;line-height:2.2rem;margin-top:1rem;max-width:34rem;text-wrap:balance}
+.foot-col h4{font-size:1.45rem;font-weight:800;color:#fff;margin-bottom:1.2rem}
+.foot-col ul{list-style:none;display:flex;flex-direction:column;gap:.85rem;font-size:1.3rem;color:#d4c4b5}
+.foot-col a:hover{color:#ffb070}
+.foot-bot{padding:1.8rem 0 0 6.4rem;border-top:1px solid rgba(255,255,255,.1);display:flex;align-items:center;justify-content:space-between;font-size:1.25rem;color:#c7b7a8;gap:1.6rem}
+.foot-bot-links{display:flex;align-items:center;gap:2rem}
+.foot-bot-links a:hover{color:#ffb070}
+
+@media(max-width:1100px){
+  .products-grid{grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:900px){
+  .search-layout{grid-template-columns:1fr}
+  .products-grid{grid-template-columns:repeat(2,1fr)}
+}
+">
+*{box-sizing:border-box;margin:0;padding:0}
+html{font-size:10px;overflow-x:hidden}
+body{
+  position:relative;min-height:1024px;width:100%;overflow-x:hidden;
+  display:flex;flex-direction:column;align-items:center;
+  color:#2b2523;font-family:Vazirmatn,Tahoma,sans-serif;
+  background:
+    radial-gradient(64rem 40rem at 50% 6%,rgba(251,154,80,.20) 0,transparent 72%),
+    radial-gradient(48rem 34rem at 10% 24%,rgba(244,110,18,.10) 0,transparent 70%),
+    linear-gradient(180deg,#fdf8f2 0%,#f7ebdd 52%,#fdf7f0 100%)
+}
+a,button{color:inherit;text-decoration:none;cursor:pointer;font-family:inherit}
+button{border:0;background:none}
+input,select{font-family:inherit}
+
+/* هدر فروشگاهی دو‌ردیفه با هویت اختصاصی لونو */
+.dk-header{position:relative;z-index:30;width:calc(100% - 4rem);max-width:136rem;margin:1.2rem auto 0;border-radius:1.25rem;background:rgba(253,248,242,.94);backdrop-filter:blur(12px);border:1px solid #ead8c6;box-shadow:0 .6rem 2rem rgba(43,37,35,.06)}
+.dk-inner{width:100%;padding:0 2rem}
+.dk-top{height:5.4rem;display:flex;align-items:center;justify-content:space-between;gap:1.6rem}
+.dk-right{display:flex;align-items:center;gap:1.6rem;flex:1;min-width:0}
+.dk-logo{display:flex;align-items:center;flex:none}
+.dk-logo img{height:2.7rem;width:auto;object-fit:contain;mix-blend-mode:multiply}
+.dk-search{flex:1;max-width:50rem;height:3.7rem;border-radius:99px;background:#f3e6d8;border:1px solid #ead8c6;display:flex;align-items:center;gap:.75rem;padding:0 1.35rem;transition:background .15s,border-color .15s}
+.dk-search:focus-within{background:#fff;border-color:#ef7d22}
+.dk-search svg{width:1.75rem;height:1.75rem;color:#6a5d56;flex:none}
+.dk-search input{flex:1;min-width:0;border:0;background:none;outline:0;font-size:1.2rem;font-weight:600;color:#2b2523}
+.dk-search input::placeholder{color:#7a6c63;font-weight:500}
+.dk-search-clear{width:2.2rem;height:2.2rem;border-radius:99px;color:#5c504a;display:inline-flex;align-items:center;justify-content:center;font-size:1.3rem;transition:background .15s,color .15s}
+.dk-search-clear:hover{background:#ead8c6;color:#2b2523}
+.dk-left{display:flex;align-items:center;gap:.9rem;flex:none}
+.dk-icon-btn{width:3.4rem;height:3.4rem;border-radius:.75rem;color:#4a3f3a;display:inline-flex;align-items:center;justify-content:center;transition:background .15s,color .15s}
+.dk-icon-btn:hover{background:#f3e6d8;color:#9a3e00}
+.dk-icon-btn svg{width:1.85rem;height:1.85rem}
+.dk-auth{height:3.5rem;padding:0 1.2rem;border-radius:.75rem;border:1px solid #dfd0c0;background:#fff;color:#2b2523;font-size:1.18rem;font-weight:700;display:inline-flex;align-items:center;gap:.55rem;white-space:nowrap;transition:border-color .15s}
+.dk-auth:hover{border-color:#2b2523}
+.dk-auth svg{width:1.7rem;height:1.7rem;color:#4a3f3a;flex:none}
+.dk-vsep{width:1px;height:2.1rem;background:#e5d3c5;flex:none}
+.dk-cart{position:relative;width:3.6rem;height:3.6rem;border-radius:.75rem;color:#2b2523;display:inline-flex;align-items:center;justify-content:center;transition:background .15s}
+.dk-cart:hover{background:#f3e6d8;color:#9a3e00}
+.dk-cart svg{width:2rem;height:2rem}
+.dk-cart-badge{position:absolute;top:.2rem;right:.15rem;min-width:1.65rem;height:1.65rem;padding:0 .38rem;border-radius:99px;background:#ef7d22;color:#241305;font-size:.96rem;font-weight:800;display:inline-flex;align-items:center;justify-content:center;border:1.5px solid #fdf8f2}
+.dk-bot{height:4rem;border-top:1px solid #efe3d6;display:flex;align-items:center;justify-content:space-between;gap:1.4rem}
+.dk-nav{display:flex;align-items:center;gap:1.5rem;min-width:0;overflow:hidden}
+.dk-cats{display:inline-flex;align-items:center;gap:.5rem;font-size:1.16rem;font-weight:800;color:#fff !important;background:#2b2523;padding:.42rem 1rem;border-radius:.7rem;white-space:nowrap}
+.dk-cats svg{width:1.55rem;height:1.55rem;color:#fb9a50}
+.dk-nav-sep{width:1px;height:1.6rem;background:#e5d3c5;flex:none}
+.dk-nav a:not(.dk-cats){display:inline-flex;align-items:center;gap:.45rem;font-size:1.15rem;font-weight:600;color:#5c504a;padding:.32rem .65rem;border-radius:.6rem;white-space:nowrap;transition:color .15s,background .15s}
+.dk-nav a:not(.dk-cats):hover,.dk-nav a:not(.dk-cats).is-active{color:#9a3e00;background:#fff;font-weight:800}
+.dk-nav a svg{width:1.45rem;height:1.45rem;flex:none}
+.dk-sell{display:inline-flex;align-items:center;gap:.45rem;font-size:1.12rem;font-weight:700;color:#9a3e00;background:#fff;border:1px solid #ead8c6;padding:.32rem .95rem;border-radius:99px;white-space:nowrap;flex:none;transition:border-color .15s}
+.dk-sell:hover{border-color:#ef7d22}
+
+/* بدنه صفحه نتایج جستجو (الهام‌گرفته از چیدمان ترب) */
+.search-shell{width:calc(100% - 4rem);max-width:136rem;margin:2rem auto 5.2rem;display:flex;flex-direction:column;gap:1.6rem}
+
+/* نوار مسیر و خلاصه جستجو (طراحی شیک و مدرن تیره-کهربایی) */
+.search-top-bar{
+  position:relative;overflow:hidden;
+  background:
+    radial-gradient(46rem 20rem at 8% 0%,rgba(251,154,80,.24),transparent 68%),
+    radial-gradient(32rem 18rem at 92% 100%,rgba(244,110,18,.16),transparent 70%),
+    #221c19;
+  border:1px solid rgba(251,154,80,.28);border-radius:1.35rem;
+  padding:1.8rem 2.2rem 1.5rem;display:flex;flex-direction:column;gap:1.25rem;
+  box-shadow:0 1.2rem 2.8rem rgba(34,28,25,.14);color:#fdf8f2
+}
+.stb-head{display:flex;align-items:center;justify-content:space-between;gap:1.2rem;flex-wrap:wrap}
+.breadcrumb{display:flex;align-items:center;gap:.55rem;font-size:1.12rem;color:#cbb9aa;font-weight:600}
+.breadcrumb a:hover{color:#ffb787}
+.breadcrumb .sep{color:#7c6a5e}
+.breadcrumb .current{color:#ffb787;font-weight:800}
+
+.stb-pills{display:flex;align-items:center;gap:.7rem;flex-wrap:wrap}
+.result-badge{
+  padding:.3rem .95rem;border-radius:99px;
+  background:rgba(251,154,80,.16);border:1px solid rgba(251,154,80,.36);
+  font-size:1.12rem;font-weight:800;color:#ffb787;font-variant-numeric:tabular-nums
+}
+.stb-hint{
+  padding:.3rem .85rem;border-radius:99px;
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);
+  font-size:1.06rem;font-weight:600;color:#e6d7ca
+}
+
+.query-hero{display:flex;align-items:center;justify-content:space-between;gap:1.6rem;flex-wrap:wrap}
+.query-summary{display:flex;align-items:center;gap:1.15rem}
+.qs-icon{
+  width:4.4rem;height:4.4rem;border-radius:1.05rem;flex:none;
+  background:linear-gradient(135deg,#ef7d22 0%,#d96610 100%);
+  color:#241305;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 .6rem 1.6rem rgba(239,125,34,.32)
+}
+.qs-icon svg{width:2.1rem;height:2.1rem}
+.qs-text{display:flex;flex-direction:column;gap:.25rem}
+.query-summary h1{font-size:2.05rem;font-weight:800;color:#fff;line-height:2.8rem}
+.query-summary h1 span{color:#ffb787}
+.qs-sub{font-size:1.16rem;color:#d6c5b7;font-weight:500}
+
+.related-row{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;padding-top:1.1rem;border-top:1px solid rgba(255,255,255,.1)}
+.rel-label{font-size:1.1rem;font-weight:700;color:#d6c5b7;margin-left:.25rem}
+.rel-chip{
+  padding:.34rem 1rem;border-radius:99px;
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);
+  font-size:1.1rem;font-weight:700;color:#f3e6d8;
+  transition:border-color .15s,background .15s,color .15s,transform .15s
+}
+.rel-chip:hover{border-color:#fb9a50;background:rgba(251,154,80,.18);color:#fff;transform:translateY(-1px)}
+.rel-chip.is-active{background:#ef7d22;border-color:#ef7d22;color:#241305;font-weight:800}
+
+/* چیدمان دو ستونه: سایدبار فیلتر (راست) + نتایج (چپ) */
+.search-layout{display:grid;grid-template-columns:27rem 1fr;gap:1.8rem;align-items:start}
+
+/* سایدبار فیلترها */
+.filter-sidebar{
+  background:rgba(255,255,255,.92);border:1px solid #ead8c6;border-radius:1.2rem;
+  padding:1.6rem;display:flex;flex-direction:column;gap:1.5rem;
+  box-shadow:0 .5rem 1.6rem rgba(43,37,35,.04)
+}
+.fs-head{display:flex;align-items:center;justify-content:space-between;padding-bottom:1.1rem;border-bottom:1px solid #efe3d6}
+.fs-title{display:flex;align-items:center;gap:.55rem;font-size:1.4rem;font-weight:800;color:#2b2523}
+.fs-title svg{width:1.7rem;height:1.7rem;color:#b84c00}
+.fs-reset{font-size:1.1rem;font-weight:700;color:#b84c00;padding:.25rem .65rem;border-radius:.55rem;transition:background .15s}
+.fs-reset:hover{background:#fdf4ea}
+
+.fg-block{display:flex;flex-direction:column;gap:.85rem;padding-bottom:1.35rem;border-bottom:1px solid #f1e6da}
+.fg-block:last-child{padding-bottom:0;border-bottom:0}
+.fg-title{font-size:1.22rem;font-weight:800;color:#2b2523}
+
+.cat-list{display:flex;flex-direction:column;gap:.35rem}
+.cat-opt{
+  display:flex;align-items:center;justify-content:space-between;gap:.6rem;
+  padding:.52rem .75rem;border-radius:.7rem;font-size:1.15rem;font-weight:600;color:#4a3f3a;
+  transition:background .15s,color .15s;text-align:right;width:100%
+}
+.cat-opt:hover{background:#fdf4ea;color:#9a3e00}
+.cat-opt.is-active{background:#2b2523;color:#fff;font-weight:700}
+.cat-opt .cnt{font-size:1.02rem;opacity:.75;font-variant-numeric:tabular-nums}
+
+/* محدوده قیمت */
+.price-inputs{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+.pi-box{display:flex;flex-direction:column;gap:.3rem}
+.pi-box label{font-size:1.02rem;font-weight:700;color:#6a5d56}
+.pi-box input{
+  width:100%;height:3.3rem;padding:0 .8rem;border-radius:.65rem;
+  border:1px solid #e4d2c0;background:#fdf8f2;font-size:1.12rem;font-weight:700;color:#2b2523;
+  outline:0;font-variant-numeric:tabular-nums
+}
+.pi-box input:focus{border-color:#ef7d22;background:#fff}
+.price-presets{display:flex;flex-wrap:wrap;gap:.45rem}
+.pp-btn{padding:.28rem .7rem;border-radius:.55rem;background:#fdf4ea;border:1px solid #ead8c6;font-size:1.04rem;font-weight:700;color:#6a4326;transition:border-color .15s,background .15s}
+.pp-btn:hover,.pp-btn.is-active{background:#ef7d22;border-color:#ef7d22;color:#241305}
+
+/* سوییچ‌های فیلتر */
+.switch-row{display:flex;align-items:center;justify-content:space-between;gap:.8rem;cursor:pointer;font-size:1.15rem;font-weight:600;color:#3d332f}
+.switch-row input{display:none}
+.sw-track{
+  width:3.6rem;height:2rem;border-radius:99px;background:#e4d2c0;position:relative;flex:none;transition:background .18s
+}
+.sw-track::after{
+  content:"";position:absolute;top:.25rem;right:.25rem;width:1.5rem;height:1.5rem;border-radius:50%;background:#fff;
+  box-shadow:0 .15rem .4rem rgba(43,37,35,.18);transition:transform .18s
+}
+.switch-row input:checked + .sw-track{background:#ef7d22}
+.switch-row input:checked + .sw-track::after{transform:translateX(-1.6rem)}
+
+/* چک‌باکس فرمت */
+.fmt-grid{display:grid;grid-template-columns:1fr 1fr;gap:.55rem}
+.fmt-chk{
+  display:flex;align-items:center;gap:.5rem;padding:.45rem .65rem;border-radius:.6rem;
+  border:1px solid #ead8c6;background:#fdf8f2;font-size:1.08rem;font-weight:700;color:#4a3f3a;cursor:pointer;transition:border-color .15s,background .15s
+}
+.fmt-chk input{accent-color:#ef7d22;width:1.35rem;height:1.35rem}
+.fmt-chk:has(input:checked){border-color:#ef7d22;background:#fff;color:#9a3e00}
+
+/* ستون اصلی نتایج */
+.results-main{display:flex;flex-direction:column;gap:1.35rem;min-width:0}
+
+/* نوار مرتب‌سازی مشابه ترب */
+.sort-bar{
+  background:rgba(255,255,255,.92);border:1px solid #ead8c6;border-radius:1rem;
+  padding:.85rem 1.4rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;
+  box-shadow:0 .35rem 1.2rem rgba(43,37,35,.03)
+}
+.sort-tabs{display:flex;align-items:center;gap:.45rem;flex-wrap:wrap}
+.sort-label{display:inline-flex;align-items:center;gap:.4rem;font-size:1.15rem;font-weight:800;color:#2b2523;margin-left:.45rem}
+.sort-label svg{width:1.55rem;height:1.55rem;color:#b84c00}
+.sort-btn{padding:.42rem .95rem;border-radius:.65rem;font-size:1.14rem;font-weight:600;color:#5c504a;transition:background .15s,color .15s}
+.sort-btn:hover{background:#fdf4ea;color:#9a3e00}
+.sort-btn.is-active{background:#2b2523;color:#fff;font-weight:800}
+.sort-meta{font-size:1.12rem;font-weight:700;color:#6a5d56;font-variant-numeric:tabular-nums}
+
+/* شبکه کارت محصولات */
+.products-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.25rem;align-items:stretch}
+.p-card{
+  background:#fff;border:1px solid #ead8c6;border-radius:1.1rem;padding:1.15rem;
+  display:flex;flex-direction:column;gap:.85rem;
+  box-shadow:0 .4rem 1.2rem rgba(43,37,35,.04);
+  transition:transform .16s ease-out,border-color .16s ease-out,box-shadow .16s ease-out
+}
+.p-card:hover{transform:translateY(-3px);border-color:#ef7d22;box-shadow:0 1rem 2.4rem rgba(184,76,0,.10)}
+
+.p-thumb{
+  position:relative;height:13.2rem;border-radius:.85rem;
+  background:linear-gradient(145deg,#fdf4ea 0%,#f7e4cf 100%);
+  border:1px solid #efe0d0;
+  display:flex;align-items:center;justify-content:center;color:#9a3e00;overflow:hidden
+}
+.p-thumb.is-dark{background:radial-gradient(16rem 10rem at 80% 10%,rgba(244,110,18,.28),transparent 70%),#241d1a;border-color:#3a2f2a;color:#ffb787}
+.p-thumb.is-mint{background:linear-gradient(145deg,#f3f8f4 0%,#e3f0e6 100%);border-color:#d2e4d6;color:#276749}
+.p-thumb.is-slate{background:linear-gradient(145deg,#f4f5f8 0%,#e7eaf1 100%);border-color:#d6dce8;color:#334155}
+.p-thumb svg{width:4.4rem;height:4.4rem}
+
+.p-disc{
+  position:absolute;top:.7rem;right:.7rem;padding:.18rem .65rem;border-radius:99px;
+  background:#ef7d22;color:#241305;font-size:1rem;font-weight:800;font-variant-numeric:tabular-nums
+}
+.p-fmt{
+  position:absolute;bottom:.65rem;left:.65rem;padding:.16rem .58rem;border-radius:.45rem;
+  background:rgba(255,255,255,.92);border:1px solid #ead8c6;color:#4a3f3a;
+  font-size:.96rem;font-weight:800;direction:ltr
+}
+.p-fav{
+  position:absolute;top:.65rem;left:.65rem;width:2.7rem;height:2.7rem;border-radius:99px;
+  background:rgba(255,255,255,.9);border:1px solid #ead8c6;color:#6a5d56;
+  display:inline-flex;align-items:center;justify-content:center;transition:color .15s,border-color .15s
+}
+.p-fav:hover,.p-fav.is-saved{color:#d9381e;border-color:#f3b5ab}
+.p-fav svg{width:1.45rem;height:1.45rem}
+
+.p-cat-row{display:flex;align-items:center;justify-content:space-between;gap:.5rem}
+.p-cat{font-size:1.02rem;font-weight:700;color:#9a3e00}
+.p-rate{display:inline-flex;align-items:center;gap:.28rem;font-size:1.05rem;font-weight:700;color:#4a3f3a;font-variant-numeric:tabular-nums}
+.p-rate svg{width:1.25rem;height:1.25rem;color:#ef7d22;fill:#ef7d22}
+
+.p-title{
+  font-size:1.26rem;font-weight:800;line-height:1.9rem;color:#221c1a;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:3.8rem
+}
+.p-meta{font-size:1.06rem;color:#6a5d56;display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
+.p-plus{padding:.12rem .5rem;border-radius:.4rem;background:#fdf4ea;border:1px solid #f0ceb0;color:#9a3e00;font-size:.96rem;font-weight:700}
+
+.p-foot{
+  margin-top:auto;padding-top:.85rem;border-top:1px solid #f2e8dd;
+  display:flex;align-items:flex-end;justify-content:space-between;gap:.6rem
+}
+.p-price-wrap{display:flex;flex-direction:column;gap:.1rem}
+.p-old{font-size:1.02rem;color:#6e635c;text-decoration:line-through;font-variant-numeric:tabular-nums}
+.p-price{font-size:1.35rem;font-weight:800;color:#2b2523;font-variant-numeric:tabular-nums}
+.p-price.is-free{color:#1e6b43}
+.p-btn{
+  height:3.1rem;padding:0 1rem;border-radius:.68rem;background:#fdf4ea;border:1px solid #ead8c6;
+  color:#9a3e00;font-size:1.1rem;font-weight:800;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;
+  transition:background .15s,border-color .15s,color .15s
+}
+.p-card:hover .p-btn,.p-btn:hover{background:#2b2523;border-color:#2b2523;color:#fff}
+
+/* وضعیت خالی */
+.empty-state{
+  display:none;background:#fff;border:1px solid #ead8c6;border-radius:1.2rem;
+  padding:4.2rem 2rem;text-align:center;flex-direction:column;align-items:center;gap:1rem
+}
+.empty-state.is-visible{display:flex}
+.empty-state h3{font-size:1.6rem;font-weight:800;color:#2b2523}
+.empty-state p{font-size:1.2rem;color:#6a5d56}
+
+/* صفحه‌بندی */
+.pagination{
+  display:flex;align-items:center;justify-content:center;gap:.6rem;padding-top:.8rem
+}
+.pg-btn{
+  min-width:3.4rem;height:3.4rem;padding:0 1rem;border-radius:.75rem;
+  background:#fff;border:1px solid #ead8c6;font-size:1.18rem;font-weight:700;color:#4a3f3a;
+  display:inline-flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums;
+  transition:border-color .15s,background .15s,color .15s
+}
+.pg-btn:hover{border-color:#ef7d22;color:#9a3e00}
+.pg-btn.is-active{background:#2b2523;border-color:#2b2523;color:#fff}
+
+/* فوتر تمام‌عرض لونو */
+.site-footer{width:100%;margin-top:auto;background:radial-gradient(58rem 26rem at 86% 0%,rgba(244,110,18,.16),transparent 70%),radial-gradient(46rem 24rem at 12% 100%,rgba(251,154,80,.1),transparent 70%),#221c19;border-top:2px solid rgba(251,154,80,.28);color:#f5ebe0}
+.foot-inner{max-width:1440px;margin:0 auto;padding:4rem 4.8rem 2.6rem;display:flex;flex-direction:column;gap:2.8rem}
+.foot-top{display:grid;grid-template-columns:1.7fr 1fr 1fr 1fr;gap:3.2rem}
+.foot-brand-head{display:flex;align-items:center;gap:1rem;direction:ltr;justify-content:flex-end}
+.foot-brand p{font-size:1.3rem;color:#d4c4b5;line-height:2.2rem;margin-top:1rem;max-width:34rem;text-wrap:balance}
+.foot-col h4{font-size:1.45rem;font-weight:800;color:#fff;margin-bottom:1.2rem}
+.foot-col ul{list-style:none;display:flex;flex-direction:column;gap:.85rem;font-size:1.3rem;color:#d4c4b5}
+.foot-col a:hover{color:#ffb070}
+.foot-bot{padding:1.8rem 0 0 6.4rem;border-top:1px solid rgba(255,255,255,.1);display:flex;align-items:center;justify-content:space-between;font-size:1.25rem;color:#c7b7a8;gap:1.6rem}
+.foot-bot-links{display:flex;align-items:center;gap:2rem}
+.foot-bot-links a:hover{color:#ffb070}
+
+@media(max-width:1100px){
+  .products-grid{grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:900px){
+  .search-layout{grid-template-columns:1fr}
+  .products-grid{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+</head>
+<body>
+
+<header class="dk-header">
+  <div class="dk-inner">
+    <div class="dk-top">
+      <div class="dk-right">
+        <a class="dk-logo" href="./home.html" aria-label="صفحه اصلی لونو">
+          <img src="./assets/luno-logo.svg" alt="LUNO" data-stitch-original-src="abf6ae15f067fde7===../../uploads/image-5b503f.png">
+        </a>
+        <form class="dk-search" id="headerSearchForm">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
+          <input type="search" id="headerSearchInput" value="آیکون" placeholder="جستجو در محصولات، آیکون‌ها و قالب‌ها..." aria-label="جستجو در محصولات">
+          <button type="button" class="dk-search-clear" id="clearSearchBtn" aria-label="پاک کردن جستجو">×</button>
+        </form>
+      </div>
+      <div class="dk-left">
+        <a class="dk-icon-btn" href="./داشبورد/پنل دسکتاپ.html#support-sec" aria-label="اعلان‌ها و پشتیبانی" title="پشتیبانی">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path></svg>
+        </a>
+        <a class="dk-auth" href="./لاگین و ثبت نام/لاگین.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path><polyline points="10 17 15 12 10 7"></polyline><line x1="15" x2="3" y1="12" y2="12"></line></svg>
+          <span>ورود | ثبت‌نام</span>
+        </a>
+        <i class="dk-vsep" aria-hidden="true"></i>
+        <a class="dk-cart" href="./cart.html" aria-label="سبد خرید">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"></circle><circle cx="19" cy="21" r="1"></circle><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"></path></svg>
+          <span class="dk-cart-badge">۲</span>
+        </a>
+      </div>
+    </div>
+    <div class="dk-bot">
+      <nav class="dk-nav" aria-label="منوی فروشگاه">
+        <a class="dk-cats" href="./store.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg>
+          <span>دسته‌بندی محصولات</span>
+        </a>
+        <i class="dk-nav-sep" aria-hidden="true"></i>
+        <a href="./store.html#special-offers">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"></path></svg>
+          <span>شگفت‌انگیزها</span>
+        </a>
+        <a href="./store.html#best-sellers">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+          <span>پرفروش‌ترین‌ها</span>
+        </a>
+        <a href="./icons/index.html">کتابخانه آیکون</a>
+        <a class="is-active" href="./search.html">نتایج جستجو</a>
+        <a href="./plans.html">پلن‌های اشتراک</a>
+        <a href="./داشبورد/چت بات.html">دستیار هوشمند</a>
+        <a href="./home.html">صفحه اصلی</a>
+      </nav>
+      <a class="dk-sell" href="./admin/index.html">در لونو بفروشید ↗</a>
+    </div>
+  </div>
+</header>
+
+<main class="search-shell">
+  <!-- نوار مسیر، عنوان جستجو و جستجوهای مرتبط -->
+  <section class="search-top-bar" aria-label="خلاصه نتایج جستجو">
+    <div class="stb-head">
+      <nav class="breadcrumb" aria-label="مسیر صفحه">
+        <a href="./store.html">فروشگاه لونو</a>
+        <span class="sep">/</span>
+        <a href="./search.html">جستجو</a>
+        <span class="sep">/</span>
+        <span class="current" id="crumbQuery">آیکون</span>
+      </nav>
+      <div class="stb-pills">
+        <span class="stb-hint">تحویل فوری + لایه‌باز</span>
+        <span class="result-badge" id="topCountBadge">۱۲ محصول مرتبط</span>
+      </div>
+    </div>
+    <div class="query-hero">
+      <div class="query-summary">
+        <span class="qs-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
+        </span>
+        <div class="qs-text">
+          <h1>نتایج جستجو برای «<span id="headingQuery">آیکون</span>»</h1>
+          <p class="qs-sub">مجموعه‌ای از محصولات دیجیتال، فایل‌های برداری و کیت‌های آماده متناسب با جستجوی شما</p>
+        </div>
+      </div>
+    </div>
+    <div class="related-row">
+      <span class="rel-label">جستجوهای مرتبط:</span>
+      <button type="button" class="rel-chip is-active" data-q="آیکون">پک آیکون</button>
+      <button type="button" class="rel-chip" data-q="لوگو">لوگو و هویت بصری</button>
+      <button type="button" class="rel-chip" data-q="فیگما">کیت فیگما</button>
+      <button type="button" class="rel-chip" data-q="داشبورد">قالب داشبورد</button>
+      <button type="button" class="rel-chip" data-q="پرامپت">پک پرامپت AI</button>
+      <button type="button" class="rel-chip" data-q>نمایش همه محصولات</button>
+    </div>
+  </section>
+
+  <!-- بدنه دو ستونه: فیلترها + گرید نتایج -->
+  <div class="search-layout">
+    <aside class="filter-sidebar" aria-label="فیلترهای جستجو">
+      <div class="fs-head">
+        <span class="fs-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon></svg>
+          فیلترهای پیشرفته
+        </span>
+        <button type="button" class="fs-reset" id="resetFiltersBtn">پاک کردن</button>
+      </div>
+
+      <div class="fg-block">
+        <span class="fg-title">دسته‌بندی</span>
+        <div class="cat-list" id="catList">
+          <button type="button" class="cat-opt is-active" data-cat="all"><span>همه دسته‌ها</span><span class="cnt">۱۲</span></button>
+          <button type="button" class="cat-opt" data-cat="icons"><span>آیکون و لوگو</span><span class="cnt">۸</span></button>
+          <button type="button" class="cat-opt" data-cat="uikit"><span>کیت UI و فیگما</span><span class="cnt">۲</span></button>
+          <button type="button" class="cat-opt" data-cat="templates"><span>قالب و کد آماده</span><span class="cnt">۱</span></button>
+          <button type="button" class="cat-opt" data-cat="edu"><span>پک آموزشی و پرامپت</span><span class="cnt">۱</span></button>
+        </div>
+      </div>
+
+      <div class="fg-block">
+        <span class="fg-title">محدوده قیمت (تومان)</span>
+        <div class="price-inputs">
+          <div class="pi-box">
+            <label for="minPrice">از</label>
+            <input type="number" id="minPrice" placeholder="۰" min="0" step="10000">
+          </div>
+          <div class="pi-box">
+            <label for="maxPrice">تا</label>
+            <input type="number" id="maxPrice" placeholder="۶۰۰,۰۰۰" min="0" step="10000">
+          </div>
+        </div>
+        <div class="price-presets">
+          <button type="button" class="pp-btn" data-min="0" data-max="0">رایگان</button>
+          <button type="button" class="pp-btn" data-min="0" data-max="200000">زیر ۲۰۰ هزار</button>
+          <button type="button" class="pp-btn" data-min="200000" data-max="500000">۲۰۰ تا ۵۰۰ هزار</button>
+        </div>
+      </div>
+
+      <div class="fg-block">
+        <span class="fg-title">شرایط خرید</span>
+        <label class="switch-row">
+          <span>فقط محصولات تخفیف‌دار</span>
+          <input type="checkbox" id="swDiscount">
+          <span class="sw-track" aria-hidden="true"></span>
+        </label>
+        <label class="switch-row">
+          <span>رایگان با اشتراک لونو پلاس</span>
+          <input type="checkbox" id="swPlus">
+          <span class="sw-track" aria-hidden="true"></span>
+        </label>
+        <label class="switch-row">
+          <span>فایل لایه‌باز و وکتور</span>
+          <input type="checkbox" id="swVector" checked>
+          <span class="sw-track" aria-hidden="true"></span>
+        </label>
+      </div>
+
+      <div class="fg-block">
+        <span class="fg-title">فرمت فایل</span>
+        <div class="fmt-grid">
+          <label class="fmt-chk"><input type="checkbox" class="fmt-box" value="SVG"><span>SVG</span></label>
+          <label class="fmt-chk"><input type="checkbox" class="fmt-box" value="Figma"><span>Figma</span></label>
+          <label class="fmt-chk"><input type="checkbox" class="fmt-box" value="React"><span>React</span></label>
+          <label class="fmt-chk"><input type="checkbox" class="fmt-box" value="AI"><span>AI / EPS</span></label>
+        </div>
+      </div>
+    </aside>
+
+    <section class="results-main" aria-label="لیست محصولات مرتبط">
+      <div class="sort-bar">
+        <div class="sort-tabs" id="sortTabs">
+          <span class="sort-label">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="6" y1="12" x2="18" y2="12"></line><line x1="9" y1="18" x2="15" y2="18"></line></svg>
+            مرتب‌سازی:
+          </span>
+          <button type="button" class="sort-btn is-active" data-sort="relevant">مرتبط‌ترین</button>
+          <button type="button" class="sort-btn" data-sort="popular">پرفروش‌ترین</button>
+          <button type="button" class="sort-btn" data-sort="price-asc">ارزان‌ترین</button>
+          <button type="button" class="sort-btn" data-sort="price-desc">گران‌ترین</button>
+          <button type="button" class="sort-btn" data-sort="newest">جدیدترین</button>
+        </div>
+        <span class="sort-meta" id="visibleCountLabel">نمایش ۱۲ از ۱۲ محصول</span>
+      </div>
+
+      <div class="products-grid" id="productsGrid">
+        <!-- ۱ -->
+        <article class="p-card" data-cat="icons" data-price="185000" data-popular="480" data-newest="12" data-disc="25" data-plus="1" data-vector="1" data-fmt="SVG,Figma" data-title="پک ۱,۲۰۰ آیکون مینیمال رابط کاربری LUNO">
+          <div class="p-thumb">
+            <span class="p-disc">۲۵٪</span>
+            <button type="button" class="p-fav" aria-label="افزودن به علاقه‌مندی"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path></svg></button>
+            <span class="p-fmt">SVG · Figma</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect><circle cx="6.5" cy="17.5" r="3.5"></circle></svg>
+          </div>
+          <div class="p-cat-row">
+            <span class="p-cat">آیکون و لوگو</span>
+            <span class="p-rate"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg> ۴.۹</span>
+          </div>
+          <h2 class="p-title">پک ۱,۲۰۰ آیکون مینیمال رابط کاربری LUNO</h2>
+          <div class="p-meta"><span>۴۸۰ خرید</span><span class="p-plus">لونو پلاس</span></div>
+          <div class="p-foot">
+            <div class="p-price-wrap">
+              <span class="p-old">۲۴۵,۰۰۰</span>
+              <span class="p-price">۱۸۵,۰۰۰ تومان</span>
+            </div>
+            <a class="p-btn" href="./product.html">مشاهده</a>
+          </div>
+        </article>
+
+        <!-- ۲ -->
+        <article class="p-card" data-cat="icons" data-price="240000" data-popular="390" data-newest="11" data-disc="0" data-plus="1" data-vector="1" data-fmt="SVG,React" data-title="مجموعه ۸۵۰ آیکون دو‌رنگ اختصاصی داشبورد">
+          <div class="p-thumb is-dark">
+            <button type="button" class="p-fav" aria-label="افزودن به علاقه‌مندی"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path></svg></button>
+            <span class="p-fmt">SVG · React</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3L12 3Z"></path></svg>
+          </div>
+          <div class="p-cat-row">
+            <span class="p-cat">آیکون و لوگو</span>
+            <span class="p-rate"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg> ۴.۸</span>
+          </div>
+          <h2 class="p-title">مجموعه ۸۵۰ آیکون دو‌رنگ اختصاصی داشبورد</h2>
+          <div class="p-meta"><span>۳۹۰ خرید</span><span class="p-plus">لونو پلاس</span></div>
+          <div class="p-foot">
+            <div class="p-price-wrap">
+              <span class="p-price">۲۴۰,۰۰۰ تومان</span>
+            </div>
+            <a class="p-btn" href="./icons/index.html">ویرایش</a>
+          </div>
+        </article>
+
+        <!-- ۳ -->
+        <article class="p-card" data-cat="icons" data-price="0" data-popular="920" data-newest="9" data-disc="0" data-plus="1" data-vector="1" data-fmt="SVG" data-title="پک ۲۲۰ آیکون استارتاپی و فین‌تک رایگان">
+          <div class="p-thumb is-mint">
+            <button type="button" class="p-fav" aria-label="افزودن به علاقه‌مندی"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path></svg></button>
+            <span class="p-fmt">SVG</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
+          </div>
+          <div class="p-cat-row">
+            <span class="p-cat">آیکون و لوگو</span>
+            <span class="p-rate"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg> ۴.۹</span>
+          </div>
+          <h2 class="p-title">پک ۲۲۰ آیکون استارتاپی و فین‌تک رایگان</h2>
+          <div class="p-meta"><span>۹۲۰ دانلود</span></div>
+          <div class="p-foot">
+            <div class="p-price-wrap">
+              <span class="p-price is-free">رایگان</span>
+            </div>
+            <a class="p-btn" href="./icons/index.html">دریافت</a>
+          </div>
+        </article>
+
+        <!-- ۴ -->
+        <article class="p-card" data-cat="icons" data-price="310000" data-popular="275" data-newest="10" data-disc="20" data-plus="0" data-vector="1" data-fmt="Figma,AI" data-title="آیکون‌های سه‌بعدی شیشه‌ای برای لندینگ‌پیج">
+          <div class="p-thumb is-slate">
+            <span class="p-disc">۲۰٪</span>
+            <button type="button" class="p-fav" aria-label="افزودن به علاقه‌مندی"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path></svg></button>
+            <span class="p-fmt">Figma · AI</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L3 7v10l9 5 9-5V7l-9-5z"></path><path d="M3 7l9 5 9-5M12 12v10"></path></svg>
+          </div>
+          <div class="p-cat-row">
+            <span class="p-cat">آیکون و لوگو</span>
+            <span class="p-rate"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg> ۴.۷</span>
+          </div>
+          <h2 class="p-title">آیکون‌های سه‌بعدی شیشه‌ای برای لندینگ‌پیج</h2>
+          <div class="p-meta"><span>۲۷۵ خرید</span></div>
+          <div class="p-foot">
+            <div class="p-price-wrap">
+              <span class="p-old">۳۸۵,۰۰۰</span>
+              <span class="p-price">۳۱۰,۰۰۰ تومان</span>
+            </div>
+            <a class="p-btn" href="./product.html">مشاهده</a>
+          </div>
+        </article>
+
+        <!-- ۵ -->
+        <article class="p-card" data-cat="icons" data-price="145000" data-popular="310" data-newest="8" data-disc="0" data-plus="1" data-vector="1" data-fmt="SVG,AI" data-title="بسته ۱۵۰ لوگوتایپ و آیکون برندینگ مینیمال">
+          <div class="p-thumb">
+            <button type="button" class="p-fav" aria-label="افزودن به علاقه‌مندی"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path></svg></button>
+            <span class="p-fmt">SVG · AI</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+          </div>
+          <div class="p-cat-row">
+            <span class="p-cat">آیکون و لوگو</span>
+            <span class="p-rate"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg> ۴.۸</span>
+          </div>
+          <h2 class="p-title">بسته ۱۵۰ لوگوتایپ و آیکون برندینگ مینیمال</h2>
+          <div class="p-meta"><span>۳۱۰ خرید</span><span class="p-plus">لونو پلاس</span></div>
+          <div class="p-foot">
+            <div class="p-price-wrap">
+              <span class="p-price">۱۴۵,۰۰۰ تومان</span>
+            </div>
+            <a class="p-btn" href="./product.html">مشاهده</a>
+          </div>
+        </article>
+
+        <!-- ۶ -->
+        <article class="p-card" data-cat="icons" data-price="195000" data-popular="415" data-newest="7" data-disc="15" data-plus="1" data-vector="1" data-fmt="SVG,React" data-title="پک ۶۰۰ آیکون خطی نازک مخصوص اپلیکیشن موبایل">
+          <div class="p-thumb is-slate">
+            <span class="p-disc">۱۵٪</span>
+            <button type="button" class="p-fav" aria-label="افزودن به علاقه‌مندی"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path></svg></button>
+            <span class="p-fmt">SVG · React</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg>
+          </div>
+          <div class="p-cat-row">
+            <span class="p-cat">آیکون و لوگو</span>
+            <span class="p-rate"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg> ۴.۹</span>
+          </div>
+          <h2 class="p-title">پک ۶۰۰ آیکون خطی نازک مخصوص اپلیکیشن موبایل</h2>
+          <div class="p-meta"><span>۴۱۵ خرید</span><span class="p-plus">لونو پلاس</span></div>
+          <div class="p-foot">
+            <div class="p-price-wrap">
+              <span class="p-old">۲۳۰,۰۰۰</span>
+              <span class="p-price">۱۹۵,۰۰۰ تومان</span>
+            </div>
+            <a class="p-btn" href="./product.html">مشاهده</a>
+          </div>
+        </article>
+
+        <!-- ۷ -->
+        <article class="p-card" data-cat="icons" data-price="275000" data-popular="190" data-newest="6" data-disc="0" data-plus="0" data-vector="1" data-fmt="SVG,Figma" data-title="آیکون‌های متحرک Lottie و SVG ویژه فروشگاه‌ها">
+          <div class="p-thumb is-dark">
+            <button type="button" class="p-fav" aria-label="افزودن به علاقه‌مندی"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path></svg></button>
+            <span class="p-fmt">SVG · Figma</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+          </div>
+          <div class="p-cat-row">
+            <span class="p-cat">آیکون و لوگو</span>
+            <span class="p-rate"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg> ۴.۸</span>
+          </div>
+          <h2 class="p-title">آیکون‌های متحرک Lottie و SVG ویژه فروشگاه‌ها</h2>
+          <div class="p-meta"><span>۱۹۰ خرید</span></div>
+          <div class="p-foot">
+            <div class="p-price-wrap">
+              <span class="p-price">۲۷۵,۰۰۰ تومان</span>
+            </div>
+            <a class="p-btn" href="./product.html">مشاهده</a>
+          </div>
+        </article>
+
+        <!-- ۸ -->
+        <article class="p-card" data-cat="icons" data-price="160000" data-popular="245" data-newest="5" data-disc="30" data-plus="1" data-vector="1" data-fmt="SVG,AI" data-title="پک ۴۰۰ آیکون هوش مصنوعی، رباتیک و اتوماسیون">
+          <div class="p-thumb">
+            <span class="p-disc">۳۰٪</span>
+            <button type="button" class="p-fav" aria-label="افزودن به علاقه‌مندی"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path></svg></button>
+            <span class="p-fmt">SVG · AI</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"></rect><rect x="9" y="9" width="6" height="6"></rect><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"></path></svg>
+          </div>
+          <div class="p-cat-row">
+            <span class="p-cat">آیکون و لوگو</span>
+            <span class="p-rate"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg> ۴.۹</span>
+          </div>
+          <h2 class="p-title">پک ۴۰۰ آیکون هوش مصنوعی، رباتیک و اتوماسیون</h2>
+          <div class="p-meta"><span>۲۴۵ خرید</span><span class="p-plus">لونو پلاس</span></div>
+          <div class="p-foot">
+            <div class="p-price-wrap">
+              <span class="p-old">۲۳۰,۰۰۰</span>
+              <span class="p-price">۱۶۰,۰۰۰ تومان</span>
+            </div>
+            <a class="p-btn" href="./product.html">مشاهده</a>
+          </div>
+        </article>
+
+        <!-- ۹ -->
+        <article class="p-card" data-cat="uikit" data-price="420000" data-popular="340" data-newest="4" data-disc="0" data-plus="1" data-vector="1" data-fmt="Figma" data-title="سیستم طراحی کامل فیگما + ۵۰۰ آیکون متغیر">
+          <div class="p-thumb is-mint">
+            <button type="button" class="p-fav" aria-label="افزودن به علاقه‌مندی"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path></svg></button>
+            <span class="p-fmt">Figma</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5.5A3.5 3.5 0 0 1 8.5 2H12v7H8.5A3.5 3.5 0 0 1 5 5.5z"></path><path d="M12 2h3.5a3.5 3.5 0 1 1 0 7H12V2z"></path><path d="M12 12.5a3.5 3.5 0 1 1 7 0 3.5 3.5 0 1 1-7 0z"></path><path d="M5 19.5A3.5 3.5 0 0 1 8.5 16H12v3.5a3.5 3.5 0 1 1-7 0z"></path><path d="M5 12.5A3.5 3.5 0 0 1 8.5 9H12v7H8.5A3.5 3.5 0 0 1 5 12.5z"></path></svg>
+          </div>
+          <div class="p-cat-row">
+            <span class="p-cat">کیت UI و فیگما</span>
+            <span class="p-rate"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg> ۴.۹</span>
+          </div>
+          <h2 class="p-title">سیستم طراحی کامل فیگما + ۵۰۰ آیکون متغیر</h2>
+          <div class="p-meta"><span>۳۴۰ خرید</span><span class="p-plus">لونو پلاس</span></div>
+          <div class="p-foot">
+            <div class="p-price-wrap">
+              <span class="p-price">۴۲۰,۰۰۰ تومان</span>
+            </div>
+            <a class="p-btn" href="./product.html">مشاهده</a>
+          </div>
+        </article>
+
+        <!-- ۱۰ -->
+        <article class="p-card" data-cat="uikit" data-price="290000" data-popular="210" data-newest="3" data-disc="15" data-plus="0" data-vector="1" data-fmt="Figma,SVG" data-title="کیت رابط کاربری اپلیکیشن مالی با آیکون‌های اختصاصی">
+          <div class="p-thumb">
+            <span class="p-disc">۱۵٪</span>
+            <button type="button" class="p-fav" aria-label="افزودن به علاقه‌مندی"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path></svg></button>
+            <span class="p-fmt">Figma · SVG</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"></path><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"></path><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"></path></svg>
+          </div>
+          <div class="p-cat-row">
+            <span class="p-cat">کیت UI و فیگما</span>
+            <span class="p-rate"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg> ۴.۷</span>
+          </div>
+          <h2 class="p-title">کیت رابط کاربری اپلیکیشن مالی با آیکون‌های اختصاصی</h2>
+          <div class="p-meta"><span>۲۱۰ خرید</span></div>
+          <div class="p-foot">
+            <div class="p-price-wrap">
