@@ -1,0 +1,62 @@
+/* LUNO — shared compact header scale
+   Reference: the two-row store/store-lobby header (54px + 40px at 10px root).
+   Only site-level headers are targeted; page content and component headers are untouched. */
+@media (min-width: 801px) {
+  .dk-header .dk-top { height: 5.4rem !important; }
+  .dk-header .dk-bot { height: 4rem !important; }
+
+  header.box.card.nav {
+    top: 1.2rem !important;
+    height: 5.4rem !important;
+    border-radius: 1.25rem !important;
+    padding-inline: 1.6rem !important;
+    gap: 2rem !important;
+  }
+  nav.box.card.sub {
+    top: 6.6rem !important;
+    height: 4rem !important;
+    border-radius: 0 0 1.25rem 1.25rem !important;
+    font-size: 1.16rem !important;
+  }
+  .nav-wrap > header.box.card.nav { top: 1.2rem !important; }
+  .nav-wrap > nav.box.card.sub { top: 6.6rem !important; }
+
+  header.dh > .top,
+  header.top { height: 5.4rem !important; min-height: 5.4rem !important; }
+  header.dh > .nav,
+  header.top + nav.nav {
+    min-height: 4rem !important;
+    margin-top: 0 !important;
+    align-items: center;
+  }
+
+  .hdr .hdr-main { height: 5.4rem !important; }
+  .hdr .logo img { height: 2.7rem !important; }
+  .hdr-sub .hdr-in { height: 4rem !important; }
+
+  .auth-topbar { padding: 1.2rem 2rem !important; }
+
+  .top-header .header-row { min-height: 5.4rem !important; }
+  .top-header > .nav { min-height: 4rem !important; }
+  .top-header .brand-logo { max-height: 2.7rem !important; width: auto; }
+
+  body > header.topbar { min-height: 5.4rem !important; }
+  .header { min-height: 5.4rem; }
+}
+
+@media (max-width: 800px) {
+  .dk-header .dk-top { min-height: 5rem; height: auto !important; }
+  .dk-header .dk-bot { min-height: 3.8rem; height: auto !important; }
+
+  header.box.card.nav { min-height: 5rem !important; height: auto !important; }
+  nav.box.card.sub { min-height: 3.8rem !important; height: auto !important; }
+
+  header.dh > .top,
+  header.top { min-height: 5rem !important; height: auto !important; }
+  header.dh > .nav,
+  header.top + nav.nav { min-height: 3.8rem !important; }
+
+  .hdr .hdr-main { min-height: 5rem !important; height: auto !important; }
+  .hdr-sub .hdr-in { min-height: 3.8rem !important; height: auto !important; }
+  .auth-topbar { padding: 1rem 1.4rem !important; }
+}
