@@ -577,6 +577,44 @@ input{font-family:inherit}
 .luno-pop-form{padding:10px 14px;display:flex;align-items:center;gap:8px;background:#fdf8f2;border-top:1px solid #ead8c7}
 .luno-pop-input{flex:1;min-width:0;padding:9px 12px;border-radius:10px;border:1px solid #e5d2c0;background:#fff;color:#2b2523;font-family:inherit;font-size:12.8px;outline:0}
 .luno-pop-send{padding:9px 14px;border-radius:10px;background:#fb9a50;color:#2b2523;font-size:12.5px;font-weight:800;border:0;cursor:pointer}
+
+.nav-wrap{max-width:none}
+/* هدر فروشگاهی دو‌ردیفه با هویت اختصاصی لونو */
+.dk-header{position:relative;z-index:30;width:calc(100% - 4rem);max-width:136rem;margin:1.2rem auto 0;border-radius:1.25rem;background:rgba(253,248,242,.94);backdrop-filter:blur(12px);border:1px solid #ead8c6;box-shadow:0 .6rem 2rem rgba(43,37,35,.06)}
+.dk-inner{width:100%;padding:0 2rem}
+.dk-top{height:5.4rem;display:flex;align-items:center;justify-content:space-between;gap:1.6rem}
+.dk-right{display:flex;align-items:center;gap:1.6rem;flex:1;min-width:0}
+.dk-logo{display:flex;align-items:center;flex:none}
+.dk-logo img{height:2.7rem;width:auto;object-fit:contain;mix-blend-mode:multiply}
+.dk-search{flex:1;max-width:50rem;height:3.7rem;border-radius:99px;background:#f3e6d8;border:1px solid #ead8c6;display:flex;align-items:center;gap:.75rem;padding:0 1.35rem;transition:background .15s,border-color .15s}
+.dk-search:focus-within{background:#fff;border-color:#ef7d22}
+.dk-search svg{width:1.75rem;height:1.75rem;color:#6a5d56;flex:none}
+.dk-search input{flex:1;min-width:0;border:0;background:none;outline:0;font-size:1.2rem;font-weight:500;color:#2b2523}
+.dk-search input::placeholder{color:#7a6c63}
+.dk-left{display:flex;align-items:center;gap:.9rem;flex:none}
+.dk-icon-btn{width:3.4rem;height:3.4rem;border-radius:.75rem;color:#4a3f3a;display:inline-flex;align-items:center;justify-content:center;transition:background .15s,color .15s}
+.dk-icon-btn:hover{background:#f3e6d8;color:#9a3e00}
+.dk-icon-btn svg{width:1.85rem;height:1.85rem}
+.dk-auth{height:3.5rem;padding:0 1.2rem;border-radius:.75rem;border:1px solid #dfd0c0;background:#fff;color:#2b2523;font-size:1.18rem;font-weight:700;display:inline-flex;align-items:center;gap:.55rem;white-space:nowrap;transition:border-color .15s}
+.dk-auth:hover{border-color:#2b2523}
+.dk-auth svg{width:1.7rem;height:1.7rem;color:#4a3f3a;flex:none}
+.dk-vsep{width:1px;height:2.1rem;background:#e5d3c5;flex:none}
+.dk-cart{position:relative;width:3.6rem;height:3.6rem;border-radius:.75rem;color:#2b2523;display:inline-flex;align-items:center;justify-content:center;transition:background .15s}
+.dk-cart:hover{background:#f3e6d8;color:#9a3e00}
+.dk-cart svg{width:2rem;height:2rem}
+.dk-cart-badge{position:absolute;top:.2rem;right:.15rem;min-width:1.65rem;height:1.65rem;padding:0 .38rem;border-radius:99px;background:#ef7d22;color:#241305;font-size:.96rem;font-weight:800;display:inline-flex;align-items:center;justify-content:center;border:1.5px solid #fdf8f2}
+.dk-bot{height:4rem;border-top:1px solid #efe3d6;display:flex;align-items:center;justify-content:space-between;gap:1.4rem}
+.dk-nav{display:flex;align-items:center;gap:1.5rem;min-width:0;overflow:hidden}
+.dk-cats{display:inline-flex;align-items:center;gap:.5rem;font-size:1.16rem;font-weight:800;color:#fff !important;background:#2b2523;padding:.42rem 1rem;border-radius:.7rem;white-space:nowrap}
+.dk-cats svg{width:1.55rem;height:1.55rem;color:#fb9a50}
+.dk-nav-sep{width:1px;height:1.6rem;background:#e5d3c5;flex:none}
+.dk-nav a:not(.dk-cats){display:inline-flex;align-items:center;gap:.45rem;font-size:1.15rem;font-weight:600;color:#5c504a;padding:.32rem .65rem;border-radius:.6rem;white-space:nowrap;transition:color .15s,background .15s}
+.dk-nav a:not(.dk-cats):hover,.dk-nav a:not(.dk-cats).is-active{color:#9a3e00;background:#fff;font-weight:800}
+.dk-nav a svg{width:1.45rem;height:1.45rem;flex:none}
+.dk-sell{display:inline-flex;align-items:center;gap:.45rem;font-size:1.12rem;font-weight:700;color:#9a3e00;background:#fff;border:1px solid #ead8c6;padding:.32rem .95rem;border-radius:99px;white-space:nowrap;flex:none;transition:border-color .15s}
+.dk-sell:hover{border-color:#ef7d22}
+
+
 </style>
 </head>
 <body>
@@ -591,24 +629,58 @@ input{font-family:inherit}
 </div>
 
 <div class="nav-wrap">
-  <header class="box card nav">
-    <a class="logo" href="../luno-home/LunoHome.html" aria-label="صفحه اصلی لونو">
-      <img src="https://lh3.googleusercontent.com/aida/ALJJyrBslebOKUVtuxJbYybnZRsIMxDQiasS2fG3ujOmitDx741b2QRbwO3EsfxR5GvL_ddiwcAgXiXHNQeK_qdSffaJZMaHd7zhecYg-QE0LBX66j-b_Ei3SKx35t5v2nkdwfL_Jl8bHnCo0yvoTt_zCPumR_htkyCSEVeondLDMQkPVDyE4rvNap4tBntlBAh5ylvDgqsP_LdJaqaOFfLWZHOEuTjpbvZHb_QXf6HpyrCOR1CiEkWp14yuurhU" alt="LUNO" style="height:2.8rem;width:auto;object-fit:contain;mix-blend-mode:multiply" data-stitch-original-src="abf6ae15f067fde7===../../uploads/image-5b503f.png">
-    </a>
-    <a class="link" href="../luno-home/LunoHome.html">خانه</a>
-    <a class="link" href="../luno-edu/LunoEducation.html">آموزش <svg viewBox="0 0 48 48" style="width:1.8rem;height:1.8rem;flex:none" aria-hidden="true" color="#241a1d"><path d="M5.5 13.5L24.3 31.8L44 13.5" fill="none" stroke="currentColor" stroke-width="5.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
-    <a class="link active" href="../luno-store/LunoStore.html">فروشگاه</a>
-    <a class="link" href="../luno-articles/LunoArticles.html">مقالات</a>
-    <label class="search"><svg viewBox="0 0 48 48" style="width:2.2rem;height:2.2rem;flex:none" aria-hidden="true" color="#241a1d"><circle cx="20.5" cy="20.8" r="15.6" fill="none" stroke="currentColor" stroke-width="4.5"></circle><path d="M32 32.3L43 42.8" fill="none" stroke="currentColor" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"></path></svg><input placeholder="جستجو در کل سایت..." aria-label="جستجو در کل سایت"></label>
-    <a class="login" href="../luno-auth/LunoAuth.html"><svg viewBox="0 0 24 24" style="width:1.7rem;height:1.7rem;flex:none;color:#4a3f3a" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path><polyline points="10 17 15 12 10 7"></polyline><line x1="15" x2="3" y1="12" y2="12"></line></svg><span>ورود | ثبت‌نام</span></a>
-  </header>
-
-  <nav class="box card sub">
-    <a href="../luno-ai/LunoAI.html"><svg viewBox="0 0 48 48" style="width:2.6rem;height:2.6rem;flex:none" aria-hidden="true" color="#241a1d"><defs><clipPath id="rbf"><rect x="8.4" y="17" width="30.6" height="25" rx="8"></rect></clipPath></defs><rect x="2" y="22" width="9" height="13" rx="4" fill="#2a2225" stroke="#2a2225" stroke-width="1"></rect><rect x="37" y="22" width="9" height="13" rx="4" fill="#2a2225" stroke="#2a2225" stroke-width="1"></rect><g clip-path="url(#rbf)"><rect x="8" y="16" width="32" height="28" fill="#fbcba5"></rect><path d="M8 16H21C20 25 19 28 22 32S23 40 23.5 44H8Z" fill="#fb8c36"></path></g><rect x="8.6" y="17" width="30.2" height="25" rx="8" fill="none" stroke="#241a1d" stroke-width="3.7"></rect><path d="M24 8V16" fill="none" stroke="#241a1d" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="24" cy="6.6" r="3.4" fill="#241a1d"></circle><circle cx="24" cy="13.6" r="2.6" fill="#241a1d"></circle><circle cx="17" cy="26.8" r="3.8" fill="#241a1d"></circle><circle cx="30.6" cy="26.6" r="3.8" fill="#241a1d"></circle><circle cx="16" cy="25.8" r="1.1" fill="#fde3cc"></circle><circle cx="31.8" cy="25.6" r="1.1" fill="#fde3cc"></circle><path d="M17.8 34.4Q23.8 38.6 30 34.2" fill="none" stroke="#241a1d" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"></path></svg>دستیار هوشمند</a><i class="sep"></i>
-    <a href="../luno-plans/LunoPlans.html"><svg viewBox="0 0 48 48" style="width:2.4rem;height:2.4rem;flex:none" aria-hidden="true" color="#241a1d"><defs><linearGradient id="crg" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ff9a47"></stop><stop offset="1" stop-color="#f7781d"></stop></linearGradient></defs><path d="M3.6 12.8L15 20.6L24 4.8L33 19.6L44.4 12.8L40 34.4H8.4Z" fill="url(#crg)" stroke="#4a2718" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"></path><path d="M9.6 41H39" fill="none" stroke="#4a2c20" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg>پلن‌های اشتراک</a><i class="sep"></i>
-    <a href="../luno-edu/LunoEducation.html"><svg viewBox="0 0 48 48" style="width:2.3rem;height:2.3rem;flex:none" aria-hidden="true" color="#241a1d"><path d="M31 4.8H10.5Q5.6 4.8 5.6 9.8V36.2Q5.6 41.2 10.5 41.2H35.6Q40.6 41.2 40.6 36.2V20" fill="none" stroke="#3d231c" stroke-width="3.7" stroke-linecap="round" stroke-linejoin="round"></path><path d="M15.2 21.8L21.4 28.6L43 5.6" fill="none" stroke="#f25812" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>حل تمرین</a><i class="sep"></i>
-    <a href="../luno-dashboard/LunoDashboard.html#support-sec"><svg viewBox="0 0 48 48" style="width:2.6rem;height:2.6rem;flex:none" aria-hidden="true" color="#241a1d"><path d="M10.8 24V20C10.8 10.5 16.6 4.8 24 4.8S37.4 10.5 37.4 20V24" fill="none" stroke="#2b1b17" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"></path><rect x="3.8" y="20.6" width="9" height="15.4" rx="4.5" fill="#fba464" stroke="#2b1b17" stroke-width="3.5"></rect><rect x="36" y="20.6" width="9" height="15.4" rx="4.5" fill="#fba464" stroke="#2b1b17" stroke-width="3.5"></rect><path d="M40.4 35.6C38.5 40.5 34 42.6 27 42.4" fill="none" stroke="#2b1b17" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="25.4" cy="42.6" r="3.5" fill="#2b1b17"></circle></svg>پشتیبانی</a>
-  </nav>
+  <header class="dk-header">
+  <div class="dk-inner">
+    <div class="dk-top">
+      <div class="dk-right">
+        <a class="dk-logo" href="/Madar-F/home.html" aria-label="صفحه اصلی لونو">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBlZ0XxdpwAzSSLNW2ib2vkknYC2dS2SZWfavIqUwyyMbmIHy4_rzohIweiMmTEAZgVm3rOKKkswLM3Og1P5V9Z_GtxXiSaDDm6P6JXP0VJDCCDTpyGTu6BAq8n5Jvdu4sq3TPaadbitujvkBFf3PEUWzOXhY9uW6pa4AVI8Hx033nz4I_qdaGLo4edREOgCMXEgFSXTu9yFaJMpIQGR8b0n-GRaIzAu6-jTMCZxpdH0gT8IFSGq3e_lC9O" alt="LUNO" data-stitch-original-src="8d551450a00f265e===../../uploads/image-5b503f.png">
+        </a>
+        <label class="dk-search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
+          <input type="search" placeholder="جستجو در محصولات، آیکون‌ها و قالب‌ها..." aria-label="جستجو در محصولات">
+        </label>
+      </div>
+      <div class="dk-left">
+        <a class="dk-icon-btn" href="/Madar-F/about.html#contact" aria-label="اعلان‌ها و پشتیبانی" title="پشتیبانی">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path></svg>
+        </a>
+        <a class="dk-auth" href="/Madar-F/لاگین و ثبت نام/لاگین.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path><polyline points="10 17 15 12 10 7"></polyline><line x1="15" x2="3" y1="12" y2="12"></line></svg>
+          <span>ورود | ثبت‌نام</span>
+        </a>
+        <i class="dk-vsep" aria-hidden="true"></i>
+        <a class="dk-cart" href="/Madar-F/cart.html" aria-label="سبد خرید">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"></circle><circle cx="19" cy="21" r="1"></circle><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"></path></svg>
+          <span class="dk-cart-badge">۲</span>
+        </a>
+      </div>
+    </div>
+    <div class="dk-bot">
+      <nav class="dk-nav" aria-label="منوی فروشگاه">
+        <a class="dk-cats" href="/Madar-F/store.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg>
+          <span>دسته‌بندی محصولات</span>
+        </a>
+        <i class="dk-nav-sep" aria-hidden="true"></i>
+        <a href="/Madar-F/store.html#special-offers">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"></path></svg>
+          <span>شگفت‌انگیزها</span>
+        </a>
+        <a href="/Madar-F/store.html#best-sellers">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+          <span>پرفروش‌ترین‌ها</span>
+        </a>
+        <a class="is-active" href="/Madar-F/icons/index.html">کتابخانه آیکون</a>
+        <a class="is-active" href="/Madar-F/store-lobby.html">جستجوی پیشرفته</a>
+        <a href="/Madar-F/plans.html">پلن‌های اشتراک</a>
+        <a href="/Madar-F/داشبورد/چت بات.html">دستیار هوشمند</a>
+        <a href="/Madar-F/home.html">صفحه اصلی</a>
+      </nav>
+      <a class="dk-sell" href="/Madar-F/admin/index.html">در لونو بفروشید ↗</a>
+    </div>
+  </div>
+</header>
 </div>
 
 <!-- ۱. هیرو مینیمال، یکدست و شیک با باکس چت هوش مصنوعی در مرکز -->
