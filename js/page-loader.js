@@ -9,7 +9,7 @@
   var r=document.documentElement;if(r.classList.contains("dark")||r.dataset.theme==="dark"||(document.body&&document.body.classList.contains("dark-mode")))return "dark";
   if(r.dataset.theme==="light")return "light";return null;
  }
- function syncTheme(){var t=theme();if(t)document.documentElement.dataset.theme=t;}
+ function syncTheme(){if(document.documentElement.hasAttribute("data-theme-lock"))return;var t=theme();if(t)document.documentElement.dataset.theme=t;}
  try{pending=sessionStorage.getItem(KEY)==="1";if(pending)sessionStorage.removeItem(KEY);}catch(e){}
  function ensureCss(){
   if(document.getElementById("madar-page-loader-css"))return;
