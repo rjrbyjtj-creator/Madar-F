@@ -18,11 +18,11 @@
     gold: ["--gold", "--accent", "--acc", "--ac", "--accent-gold"],
     green: ["--green", "--ok", "--status-green"]
   };
-  var DARK = { bg: "#0f172a", surface: "#172238", line: "#2a3850", text: "#e7edf6", muted: "#9aa7bc" };
+  var DARK = { bg: "#292725", surface: "#34312e", line: "#514a43", text: "#f0eae3", muted: "#c1b7ad", navy: "#b9a18d", gold: "#d5a06f", green: "#91b5a2" };
   var GRAY_DARK = {
-    bg: "#202423", surface: "#292F2D", line: "#3A4340",
-    text: "#E8ECE9", muted: "#A0AAA5", navy: "#82928B",
-    gold: "#91B5AA", green: "#91B5AA"
+    bg: "#292725", surface: "#34312e", line: "#514a43",
+    text: "#F0EAE3", muted: "#C1B7AD", navy: "#B9A18D",
+    gold: "#D5A06F", green: "#91B5A2"
   };
   var CLAUDE_DARK = {
     bg: "#191919", surface: "#303030", line: "#414141",
