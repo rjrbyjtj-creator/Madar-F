@@ -85,8 +85,22 @@
     document.head.appendChild(style);
   }
 
+  function bindExistingButtons() {
+    document.querySelectorAll("#themeBtn, #themeToggle, .theme-toggle").forEach(function (button) {
+      if (button.hasAttribute("data-luno-theme-bound")) return;
+      button.setAttribute("data-luno-theme-bound", "true");
+      button.setAttribute("data-luno-theme-toggle", "");
+      button.addEventListener("click", function (event) {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        applyMode(readMode() === "dark" ? "light" : "dark");
+      }, true);
+    });
+  }
+
   function install() {
     addStyles();
+    bindExistingButtons();
     var headers = document.querySelectorAll("header");
     headers.forEach(function (header) {
       if (header.querySelector("[data-luno-theme-toggle], #themeBtn, #themeToggle, .theme-toggle")) return;
