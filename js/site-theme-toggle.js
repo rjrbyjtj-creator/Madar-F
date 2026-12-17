@@ -106,6 +106,7 @@
     addStyles();
     bindExistingButtons();
     document.querySelectorAll("header").forEach(function (header) {
+      if (header.classList.contains("a-head")) return;
       if (header.querySelector("[data-luno-theme-toggle], #lunoThemeBtn, #themeBtn, #themeToggle, .theme-toggle, .lh-theme-btn")) return;
       var button = document.createElement("button");
       button.type = "button";
