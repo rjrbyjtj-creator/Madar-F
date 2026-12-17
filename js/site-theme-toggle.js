@@ -66,7 +66,7 @@
       .luno-site-theme-button svg{width:17px;height:17px;display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
       @media(max-width:760px){.luno-site-theme-button{padding:7px;min-width:34px}.luno-theme-label{display:none}}
       @media(min-width:0px){
-        body>header,body>.luno-header,body>.dk-header,body>header.box.card.nav,body>.nav-wrap,body>header.topbar,body>header.top,body>header.header,body>.top-header{width:100%!important;max-width:none!important;margin-inline:0!important;left:0!important;right:0!important;border-radius:0!important}
+        body>header,body>.luno-header,body>.dk-header,body>header.box.card.nav,body>.nav-wrap,body>header.topbar,body>header.top,body>header.header,body>.top-header{width:100%!important;max-width:none!important;margin:0!important;left:0!important;right:0!important;border-radius:0!important}
         body>header,body>.luno-header,body>.dk-header,body>header.box.card.nav,body>.nav-wrap>header,body>.shell>header,body>.page>header,body>header.topbar,body>header.top{top:0!important}
         body>.nav-wrap{padding-inline:0!important}
         body>.luno-header{border-radius:0!important}
