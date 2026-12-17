@@ -72,7 +72,7 @@
         body>.luno-header{border-radius:0!important}
       }
       :root[data-theme="dark"],:root.dark,:root.dark-mode{color-scheme:dark;--luno-bg:#191411;--luno-surface:#241c18;--luno-raised:#2f241e;--luno-line:rgba(251,154,80,.2);--luno-text:#fdf8f2;--luno-muted:#cbb8a6}
-      :root[data-theme="dark"] body,:root.dark body,:root.dark-mode body{background-color:#191411!important;background-image:radial-gradient(68rem 44rem at 52% 14%,rgba(239,125,34,.16) 0,transparent 72%),radial-gradient(50rem 36rem at 12% 22%,rgba(251,154,80,.08) 0,transparent 70%),linear-gradient(180deg,#191411 0%,#221b17 48%,#181310 100%)!important;color:#f5ebe0!important}
+      :root[data-theme="dark"] body,:root.dark body,:root.dark-mode body{background-color:#191411!important;background-image:radial-gradient(68rem 44rem at 52% 14%,rgba(239,125,34,.16) 0,transparent 72%),radial-gradient(50rem 36rem at 12% 22%,rgba(251,154,80,.08) 0,transparent 70%),radial-gradient(54rem 38rem at 88% 26%,rgba(235,176,118,.08) 0,transparent 70%),radial-gradient(72rem 44rem at 50% 66%,rgba(251,154,80,.06) 0,transparent 74%),linear-gradient(180deg,#191411 0%,#221b17 48%,#181310 100%)!important;color:#f5ebe0!important}
       :root[data-theme="dark"] header,:root[data-theme="dark"] .nav,:root[data-theme="dark"] .sub,:root[data-theme="dark"] aside,:root[data-theme="dark"] .sidebar,:root[data-theme="dark"] .side-panel,:root[data-theme="dark"] .surface-card,:root[data-theme="dark"] [class*="card"],:root[data-theme="dark"] [class*="panel"],:root[data-theme="dark"] [class*="modal"],:root[data-theme="dark"] [class*="tile"],:root[data-theme="dark"] [class*="widget"]{background-color:#241c18!important;border-color:rgba(251,154,80,.2)!important;color:#fdf8f2}
       :root[data-theme="dark"] .item,:root[data-theme="dark"] .prod-thumb,:root[data-theme="dark"] .tool-ic,:root[data-theme="dark"] .search,:root[data-theme="dark"] .ai-pill,:root[data-theme="dark"] .feature,:root[data-theme="dark"] [class*="inner"],:root[data-theme="dark"] [class*="row"]{background-color:#2f241e!important;border-color:rgba(251,154,80,.2)!important;color:#fdf8f2}
       :root[data-theme="dark"] h1,:root[data-theme="dark"] h2,:root[data-theme="dark"] h3,:root[data-theme="dark"] h4,:root[data-theme="dark"] p,:root[data-theme="dark"] label,:root[data-theme="dark"] .link,:root[data-theme="dark"] a:not(.primary):not(.prod-btn),:root[data-theme="dark"] span:not(.badge){color:#fdf8f2}
@@ -115,7 +115,7 @@
       button.addEventListener("click", function () {
         applyMode(readMode() === "dark" ? "light" : "dark");
       });
-      var anchor = header.querySelector(".lh-left, .login, .back-btn, .actions, .account-group, .auth-top-actions");
+      var anchor = header.querySelector(".lh-auth, .login, .back-btn, .actions, .account-group, .auth-top-actions");
       if (anchor && anchor.parentNode === header) anchor.insertAdjacentElement("beforebegin", button);
       else if (anchor) anchor.insertAdjacentElement("beforebegin", button);
       else header.appendChild(button);
