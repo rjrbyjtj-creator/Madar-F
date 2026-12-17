@@ -38,7 +38,7 @@
 }
 </script>
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
-<style data-stitch-css-vh="34c3a6cbcb00aa63===
+<style data-stitch-css-vh="adb2cff5ba3a6541===
 *{box-sizing:border-box;margin:0;padding:0}
 html{font-size:10px;overflow-x:hidden;scroll-behavior:smooth}
 body{
@@ -242,13 +242,18 @@ input{font-family:inherit}
 .slider-dots button{width:.75rem;height:.75rem;border-radius:99px;background:rgba(255,255,255,.45);transition:background .2s,transform .2s}
 .slider-dots button.is-active{width:2.2rem;background:#fb9a50}
 
-/* ۲. نوار دسترسی سریع ۸ تایی با آیکون‌های کیوت و حرکات زنده */
+/* ۲. نوار دسترسی سریع ۸ تایی با اسلاید پله‌ای هر ۶ ثانیه به سمت راست */
 .quick-icons-strip{
-  display:grid;grid-template-columns:repeat(8,1fr);gap:.8rem;
   background:rgba(255,255,255,.78);border:1px solid #ead8c6;border-radius:1.45rem;padding:1.25rem 1.3rem;
   box-shadow:0 .6rem 1.8rem rgba(43,37,35,.04)
 }
+.qi-viewport{overflow:hidden;min-width:0;padding:.5rem .2rem;margin:-.5rem -.2rem;direction:ltr}
+.qi-track{
+  display:flex;gap:.8rem;direction:ltr;
+  transition:transform .75s cubic-bezier(.22,1,.36,1);will-change:transform
+}
 .qi-item{
+  flex:0 0 calc((100% - 5.6rem) / 8);min-width:13rem;direction:rtl;
   display:flex;flex-direction:column;align-items:center;gap:.65rem;text-align:center;
   padding:.55rem .35rem;border-radius:1.1rem;transition:transform .22s cubic-bezier(.22,1,.36,1),background .2s
 }
@@ -271,7 +276,7 @@ input{font-family:inherit}
 .qi-ic svg{width:2.25rem;height:2.25rem;transition:transform .25s}
 .qi-item span{font-size:1.15rem;font-weight:700;color:#2b2523;line-height:1.5rem}
 
-/* ۳. بخش پیشنهادهای ویژه لونو (ترکیب اختصاصی اسپرسو و کهربایی) */
+/* ۳. بخش پیشنهادهای ویژه لونو (اسلاید پله‌ای هر ۶ ثانیه به سمت راست) */
 .flash-drops-band{
   border-radius:1.55rem;padding:1.9rem;
   background:
@@ -301,16 +306,11 @@ input{font-family:inherit}
   box-shadow:0 .4rem 1.2rem rgba(239,125,34,.3);transition:transform .18s,background .18s
 }
 .flash-all-btn:hover{transform:translateY(-2px) scale(1.03);background:#fb9a50}
-@keyframes slideRightLoop{
-  0%{transform:translateX(-50%)}
-  100%{transform:translateX(0%)}
-}
 .flash-viewport{overflow:hidden;min-width:0;padding:.8rem .2rem 1.2rem;margin:-.8rem -.2rem -1.2rem;direction:ltr}
 .flash-cards{
-  display:flex;width:max-content;gap:1.05rem;direction:ltr;
-  animation:slideRightLoop 38s linear infinite;will-change:transform
+  display:flex;gap:1.05rem;direction:ltr;
+  transition:transform .75s cubic-bezier(.22,1,.36,1);will-change:transform
 }
-.flash-viewport:hover .flash-cards{animation-play-state:paused}
 .fl-card{
   flex:0 0 20.6rem;width:20.6rem;direction:rtl;
   background:#fffdf9;border:1px solid #ead8c6;border-radius:1.25rem;padding:1.05rem;display:flex;flex-direction:column;
@@ -389,19 +389,9 @@ input{font-family:inherit}
 .filter-pill{padding:.52rem 1.25rem;border-radius:.95rem;background:#f3e6d8;color:#2b2523;font-size:1.16rem;font-weight:700;transition:background .16s,color .16s,transform .16s}
 .filter-pill:hover{transform:translateY(-1px)}
 .filter-pill.is-active,.filter-pill:hover{background:#221c19;color:#fff}
-.prod-viewport{overflow:hidden;min-width:0;padding:.8rem .2rem 1.2rem;margin:-.8rem -.2rem -1.2rem;direction:ltr}
-.prod-grid-5{
-  display:flex;width:max-content;gap:1.15rem;direction:ltr;
-  animation:slideRightLoop 40s linear infinite;will-change:transform
-}
-.cat-band:nth-of-type(odd) .prod-grid-5{animation-duration:43s}
-.prod-viewport:hover .prod-grid-5{animation-play-state:paused}
-.prod-grid-5.is-filtered{
-  width:100%;display:grid;grid-template-columns:repeat(4,1fr);direction:rtl;animation:none
-}
-.prod-grid-5.is-filtered .prod-card{flex:none;width:auto}
+.prod-viewport{min-width:0}
+.prod-grid-5{display:grid;grid-template-columns:repeat(4,1fr);gap:1.15rem}
 .prod-card{
-  flex:0 0 24.4rem;width:24.4rem;direction:rtl;
   display:flex;flex-direction:column;padding:1.05rem;background:#fff;border:1px solid #ead8c6;border-radius:1.25rem;
   transition:transform .24s cubic-bezier(.22,1,.36,1),border-color .2s,box-shadow .24s
 }
@@ -683,13 +673,18 @@ input{font-family:inherit}
 .slider-dots button{width:.75rem;height:.75rem;border-radius:99px;background:rgba(255,255,255,.45);transition:background .2s,transform .2s}
 .slider-dots button.is-active{width:2.2rem;background:#fb9a50}
 
-/* ۲. نوار دسترسی سریع ۸ تایی با آیکون‌های کیوت و حرکات زنده */
+/* ۲. نوار دسترسی سریع ۸ تایی با اسلاید پله‌ای هر ۶ ثانیه به سمت راست */
 .quick-icons-strip{
-  display:grid;grid-template-columns:repeat(8,1fr);gap:.8rem;
   background:rgba(255,255,255,.78);border:1px solid #ead8c6;border-radius:1.45rem;padding:1.25rem 1.3rem;
   box-shadow:0 .6rem 1.8rem rgba(43,37,35,.04)
 }
+.qi-viewport{overflow:hidden;min-width:0;padding:.5rem .2rem;margin:-.5rem -.2rem;direction:ltr}
+.qi-track{
+  display:flex;gap:.8rem;direction:ltr;
+  transition:transform .75s cubic-bezier(.22,1,.36,1);will-change:transform
+}
 .qi-item{
+  flex:0 0 calc((100% - 5.6rem) / 8);min-width:13rem;direction:rtl;
   display:flex;flex-direction:column;align-items:center;gap:.65rem;text-align:center;
   padding:.55rem .35rem;border-radius:1.1rem;transition:transform .22s cubic-bezier(.22,1,.36,1),background .2s
 }
@@ -712,7 +707,7 @@ input{font-family:inherit}
 .qi-ic svg{width:2.25rem;height:2.25rem;transition:transform .25s}
 .qi-item span{font-size:1.15rem;font-weight:700;color:#2b2523;line-height:1.5rem}
 
-/* ۳. بخش پیشنهادهای ویژه لونو (ترکیب اختصاصی اسپرسو و کهربایی) */
+/* ۳. بخش پیشنهادهای ویژه لونو (اسلاید پله‌ای هر ۶ ثانیه به سمت راست) */
 .flash-drops-band{
   border-radius:1.55rem;padding:1.9rem;
   background:
@@ -742,16 +737,11 @@ input{font-family:inherit}
   box-shadow:0 .4rem 1.2rem rgba(239,125,34,.3);transition:transform .18s,background .18s
 }
 .flash-all-btn:hover{transform:translateY(-2px) scale(1.03);background:#fb9a50}
-@keyframes slideRightLoop{
-  0%{transform:translateX(-50%)}
-  100%{transform:translateX(0%)}
-}
 .flash-viewport{overflow:hidden;min-width:0;padding:.8rem .2rem 1.2rem;margin:-.8rem -.2rem -1.2rem;direction:ltr}
 .flash-cards{
-  display:flex;width:max-content;gap:1.05rem;direction:ltr;
-  animation:slideRightLoop 38s linear infinite;will-change:transform
+  display:flex;gap:1.05rem;direction:ltr;
+  transition:transform .75s cubic-bezier(.22,1,.36,1);will-change:transform
 }
-.flash-viewport:hover .flash-cards{animation-play-state:paused}
 .fl-card{
   flex:0 0 20.6rem;width:20.6rem;direction:rtl;
   background:#fffdf9;border:1px solid #ead8c6;border-radius:1.25rem;padding:1.05rem;display:flex;flex-direction:column;
@@ -830,19 +820,9 @@ input{font-family:inherit}
 .filter-pill{padding:.52rem 1.25rem;border-radius:.95rem;background:#f3e6d8;color:#2b2523;font-size:1.16rem;font-weight:700;transition:background .16s,color .16s,transform .16s}
 .filter-pill:hover{transform:translateY(-1px)}
 .filter-pill.is-active,.filter-pill:hover{background:#221c19;color:#fff}
-.prod-viewport{overflow:hidden;min-width:0;padding:.8rem .2rem 1.2rem;margin:-.8rem -.2rem -1.2rem;direction:ltr}
-.prod-grid-5{
-  display:flex;width:max-content;gap:1.15rem;direction:ltr;
-  animation:slideRightLoop 40s linear infinite;will-change:transform
-}
-.cat-band:nth-of-type(odd) .prod-grid-5{animation-duration:43s}
-.prod-viewport:hover .prod-grid-5{animation-play-state:paused}
-.prod-grid-5.is-filtered{
-  width:100%;display:grid;grid-template-columns:repeat(4,1fr);direction:rtl;animation:none
-}
-.prod-grid-5.is-filtered .prod-card{flex:none;width:auto}
+.prod-viewport{min-width:0}
+.prod-grid-5{display:grid;grid-template-columns:repeat(4,1fr);gap:1.15rem}
 .prod-card{
-  flex:0 0 24.4rem;width:24.4rem;direction:rtl;
   display:flex;flex-direction:column;padding:1.05rem;background:#fff;border:1px solid #ead8c6;border-radius:1.25rem;
   transition:transform .24s cubic-bezier(.22,1,.36,1),border-color .2s,box-shadow .24s
 }
@@ -941,7 +921,7 @@ input{font-family:inherit}
     <div class="lh-top">
       <div class="lh-right">
         <a class="lh-logo" href="../home.html" aria-label="صفحه اصلی لونو">
-          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDBAruf5aIvNfMX6MwQD9b2sEWa9tbFlmXFuIq4tovGo3DAKFMj6DSBKe0euDpF23jzENwRGno7kF2LksrE5aHwmwzVN2TZhZVs_6aGVzFBu4rSpVtKRcwa5QyDCErv-hjAZcJBNeiz_usAu3JkbuSVToocz-jteSoyEzu4tb5ynUw5G8TaLTg0xCsJEMucPNg5x5FrHU6zNFNMjKK3THaNboPinc1edaHw3lg1ZI8vzNQZJ7S1ZCCCZ5zh" alt="LUNO" data-stitch-original-src="14b3dbb41bfc2872===../../uploads/image-5b503f.png">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDABuo49It4WXHZrVFAigx-isKqjffondwweN-YpFrDUpuAjWP_EUZioEkLCuKy45r28F6qxKJDyTYBd6pxigEzOV-bIxLikSi6vM-SZ2U0Zwy8iZw0YI1o4u3K2mkcFI40y409Guwhxs0LIHDM1LRXtJcT370TckZv_OroP8F-wCJ20jDuRRcjgy-2pAC2D29ezQRkt2KxPqfofZUPr7iEVp7FluO63Q8_5b49GSA9FQSY4VrH41Po5Ox5" alt="LUNO" data-stitch-original-src="a5b22ce8c0df7e2d===../../uploads/image-5b503f.png">
         </a>
         <label class="lh-search">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
@@ -1004,7 +984,7 @@ input{font-family:inherit}
   <section class="hero-banner-card" aria-label="پیشنهاد ویژه فروشگاه">
     <div class="hero-track" id="heroTrack">
       <div class="hero-slide">
-        <img class="hero-bg-img" src="https://lh3.googleusercontent.com/aida/ALJJyrDCS1UfJroFdxj-30C8SjA_XLGMuGYePj2p39Od61f1ZdhyUaJjXVLVHCnZaka6d0QVLs55ruXFbav9wFSCesW9aE8Ioa5GO8W4NvcatR-UDCslNWqigXclH38elfvp8QNDuzaLuDyKpixnvBEnzZWgiaPraOIMvFRAZB0fuvuraWdDMV5kbCEj6V6OyRL5VdLhSmphnhNpwfg4j8nBrLEnHmvZ-GfG2pJFkSOImVP89ZD9Lh96Kg" alt="ابزارها و قالب‌های دیجیتال لونو" data-stitch-original-src="d2d7fc5391746258===../../images/hero_slide_1.jpg">
+        <img class="hero-bg-img" src="https://lh3.googleusercontent.com/aida/ALJJyrBjo4sKI4FxGSj_DLy3Q_0aQs32Xt6y7Q_A_lHTvLJ-b-t9sMkp4JpE4k-O08l61jszbEfNCGmy1zBvJHSA8gPtXp-xW9rh-zJrQ_ECefTVmXsdB_rBpGUrdZeTkRMCpKR-SrBkuupU-g4GXFEIaiR8i_VtMdN53RywaHYImvw0Pc8oxSv7NObVoWFYFIR9zIA2QSbiJK407QcXg_w-qEoLzHQHeqT8Li2Qd8rtbz8H61RXBFZlaQ" alt="ابزارها و قالب‌های دیجیتال لونو" data-stitch-original-src="ab731a064f50a62c===../../images/hero_slide_1.jpg">
         <div class="hero-content">
           <div class="hero-live-pill"><span class="live-dot"></span>به‌روزرسانی روزانه • ۱۲۴ دانلود در یک ساعت اخیر</div>
           <h1>ابزارها، قالب‌ها و فایل‌های آماده برای <span>ساخت سریع‌تر</span></h1>
@@ -1016,7 +996,7 @@ input{font-family:inherit}
         </div>
       </div>
       <div class="hero-slide is-dark">
-        <img class="hero-bg-img" src="https://lh3.googleusercontent.com/aida/ALJJyrATm5zKHydz8XsLgngZeUFlmLKjrlTUR63VSsu5PTLdycVl3fdQDhxIsERjWnfU6ogMD46p_zo86NMO2PShmOPg-llS3rbpP7MuJOByrl_PdLmUJkrdUgp0sNHLuHWVunjxz3Bi8rSKZ8lDe0UldbdgCMYMlwCYP0KhgMZ4LcXCv4-HgzCDBiqYklIJTGLD5QjFaOHbKGQUoD5omPEMmhDBoSVHIXo-Dk5aHOMhPjFyqjw7GEmbsA" alt="باندل جامع طراحان و برنامه‌نویسان" data-stitch-original-src="d1aeb7d6efceb8c1===../../images/hero_slide_2.jpg">
+        <img class="hero-bg-img" src="https://lh3.googleusercontent.com/aida/ALJJyrDc677Sud5nVKfrx8UUuzZvUvrBB6QxrhX6LfMKJynLDbN8RjMLVp5j4RdzwanoCp-t4QLQ1D5xWTs5B19bpyy3BPdjLd8oFDptUcKo7HzJG8YxjZLuopAIA9MOMcTxkY84ie0fCM4x02aDNthK3mObDgiebNXWnwVe5QTlgobaH5LKMxIKgfBfkJ73uUDjiJ8EEn5vzuuFvHeTR3x5S4_DFcdzWY2s8qPlLh5QacfjuFbIRxxLWA" alt="باندل جامع طراحان و برنامه‌نویسان" data-stitch-original-src="05546bfdc633510e===../../images/hero_slide_2.jpg">
         <div class="hero-content">
           <div class="hero-live-pill"><span class="live-dot"></span>جشنواره پاییزی • ۴۰٪ تخفیف باندل</div>
           <h2>باندل جامع <span>طراحان و توسعه‌دهندگان</span></h2>
@@ -1028,7 +1008,7 @@ input{font-family:inherit}
         </div>
       </div>
       <div class="hero-slide">
-        <img class="hero-bg-img" src="https://lh3.googleusercontent.com/aida/ALJJyrCTNEi3KFT_GSzCJuy4guWsCa2HL5K-UJQjcU-RfgLf71Xt0OWPqdyGM2QXHiAM9uBqoujNooAOLTkUYZyTu5OelWR23Y8ak2Cpa3XX1gf8IhMiUssBg40AfBMvRg0q5DhHJoNFmKA5KOaFtanMLPLQDV6wxYv2NTu7CR_w5Y80GwFOMmfrbhPFWU9nGNNKGuXNp47vt-QbncJdQwE9epOJezRuiXfZ8gCbMAu6fdDV5npKLh_Q" alt="کتابخانه جزوه‌ها و راهنماهای تخصصی" data-stitch-original-src="7fb4e7811fbb4efa===../../images/hero_slide_3.jpg">
+        <img class="hero-bg-img" src="https://lh3.googleusercontent.com/aida/ALJJyrArjX319McTHg47MIuANjVcU_oqfor7krMPug8XoaBeqDbghNm70TPdpHb3qVnCzCy1gO_sBuypa2fD-7r6APEQOhw_2mTc1Wplr95bkq8QUyp_trF1v3nitUMzP3Bnt3lwV5sSyggHHDQEaa9tGZDpItkrA3Zdu2JRBDzbQZA17qJAjDMNV8GpIwxFizX2kngoRa4WgOed5u3kPYeumpbqPTxJuNo4qxa-w1g4vveb1az--sqh" alt="کتابخانه جزوه‌ها و راهنماهای تخصصی" data-stitch-original-src="83a936881530d742===../../images/hero_slide_3.jpg">
         <div class="hero-content">
           <div class="hero-live-pill"><span class="live-dot"></span>نسخه ۱۴۰۵ • فایل‌های PDF و تمرینی</div>
           <h2>بانک <span>جزوه‌ها و راهنماهای تخصصی</span></h2>
@@ -1049,40 +1029,44 @@ input{font-family:inherit}
     </div>
   </section>
 
-  <!-- ۲) نوار دسترسی سریع ۸ تایی مینیمال با آیکون‌های پک لونو -->
+  <!-- ۲) نوار دسترسی سریع ۸ تایی با اسلاید پله‌ای هر ۶ ثانیه به سمت راست -->
   <section class="quick-icons-strip" aria-label="دسترسی سریع">
-    <a class="qi-item" href="#special-offers">
-      <div class="qi-ic"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M14 25c-4.7 0-8-3.1-8-7.6 0-3 1.7-5.2 3.4-7.2 1.1-1.3 2-2.7 2.1-4.7.1-1.3 1.2-1.9 2.2-1.1 3.7 2.8 8.3 6.8 8.3 13 0 4.1-3.4 7.6-8 7.6Z"></path><path d="M14 21.2c-1.9 0-3.2-1.2-3.2-3 0-1.4.8-2.3 1.7-3.4"></path></svg></div>
-      <span>پیشنهاد لحظه‌ای</span>
-    </a>
-    <a class="qi-item" href="#cat-icons">
-      <div class="qi-ic"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="8.5" height="8.5" rx="3"></rect><rect x="15.5" y="4" width="8.5" height="8.5" rx="3"></rect><rect x="4" y="15.5" width="8.5" height="8.5" rx="3"></rect><rect x="15.5" y="15.5" width="8.5" height="8.5" rx="3"></rect></svg></div>
-      <span>آیکون و لوگو</span>
-    </a>
-    <a class="qi-item" href="#cat-frontend">
-      <div class="qi-ic"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><rect x="3.8" y="14" width="5.2" height="10" rx="2"></rect><rect x="11.4" y="4" width="5.2" height="20" rx="2"></rect><rect x="19" y="9.5" width="5.2" height="14.5" rx="2"></rect><path d="M14 9v3.5"></path></svg></div>
-      <span>قالب فرانت‌اند</span>
-    </a>
-    <a class="qi-item" href="#cat-prompts">
-      <div class="qi-ic"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M12.5 4.5c.6 4.6 2.4 6.4 7 7-4.6.6-6.4 2.4-7 7-.6-4.6-2.4-6.4-7-7 4.6-.6 6.4-2.4 7-7Z"></path><path d="M21.5 17.5c.3 2.2 1.1 3 3.3 3.3-2.2.3-3 1.1-3.3 3.3-.3-2.2-1.1-3-3.3-3.3 2.2-.3 3-1.1 3.3-3.3Z"></path><path d="M22 3.5v3.5M20.25 5.25h3.5"></path></svg></div>
-      <span>پرامپت AI</span>
-    </a>
-    <a class="qi-item" href="#cat-animations">
-      <div class="qi-ic"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5.5" width="21" height="17" rx="5"></rect><path d="M12 10.5v7l5.8-3.5L12 10.5Z"></path></svg></div>
-      <span>انیمیشن UI</span>
-    </a>
-    <a class="qi-item" href="#best-sellers">
-      <div class="qi-ic"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"><path d="M7.33 1.34H6C2.67 1.34 1.33 2.67 1.33 6v4c0 3.33 1.34 4.67 4.67 4.67h4c3.33 0 4.67-1.34 4.67-4.67V8.67"></path><path d="M10.69 2.01 5.44 7.26c-.2.2-.4.6-.44.89l-.29 2c-.1.73.4 1.23 1.14 1.13l2-.28c.28-.04.67-.24.88-.44l5.25-5.26c.9-.9 1.34-1.95 0-3.29-1.33-1.33-2.38-.9-3.28 0Z"></path><path d="M9.94 2.77c.45 1.59 1.7 2.84 3.3 3.29"></path></svg></div>
-      <span>کیت‌های فیگما</span>
-    </a>
-    <a class="qi-item" href="../edu/">
-      <div class="qi-ic"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M14 6.5c-1.8-1.6-4.6-2.4-8.7-2.2-.8 0-1.3.6-1.3 1.4v13.7c0 .9.7 1.5 1.5 1.5 3.8-.1 6.4.6 8.5 2.3"></path><path d="M14 6.5c1.8-1.6 4.6-2.4 8.7-2.2.8 0 1.3.6 1.3 1.4v13.7c0 .9-.7 1.5-1.5 1.5-3.8-.1-6.4.6-8.5 2.3"></path><path d="M14 6.5v16.7"></path><path d="M7.5 9.5H11M7.5 13H11"></path></svg></div>
-      <span>جزوه و آزمون</span>
-    </a>
-    <a class="qi-item" href="../plans.html">
-      <div class="qi-ic"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 3.5h11v8.2c0 3-2.5 5.5-5.5 5.5s-5.5-2.5-5.5-5.5V3.5Z"></path><path d="M8.5 6H5.6c-1 0-1.6.8-1.4 1.8.4 2.3 1.9 3.9 4.3 4.3"></path><path d="M19.5 6h2.9c1 0 1.6.8 1.4 1.8-.4 2.3-1.9 3.9-4.3 4.3"></path><path d="M14 17.2v3.5"></path><path d="M10.8 20.7h6.4c.9 0 1.6.7 1.6 1.6v2.2H9.2v-2.2c0-.9.7-1.6 1.6-1.6Z"></path></svg></div>
-      <span>اشتراک پرو</span>
-    </a>
+    <div class="qi-viewport">
+      <div class="qi-track" id="qiTrack">
+        <a class="qi-item" href="#special-offers">
+          <div class="qi-ic"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M14 25c-4.7 0-8-3.1-8-7.6 0-3 1.7-5.2 3.4-7.2 1.1-1.3 2-2.7 2.1-4.7.1-1.3 1.2-1.9 2.2-1.1 3.7 2.8 8.3 6.8 8.3 13 0 4.1-3.4 7.6-8 7.6Z"></path><path d="M14 21.2c-1.9 0-3.2-1.2-3.2-3 0-1.4.8-2.3 1.7-3.4"></path></svg></div>
+          <span>پیشنهاد لحظه‌ای</span>
+        </a>
+        <a class="qi-item" href="#cat-icons">
+          <div class="qi-ic"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="8.5" height="8.5" rx="3"></rect><rect x="15.5" y="4" width="8.5" height="8.5" rx="3"></rect><rect x="4" y="15.5" width="8.5" height="8.5" rx="3"></rect><rect x="15.5" y="15.5" width="8.5" height="8.5" rx="3"></rect></svg></div>
+          <span>آیکون و لوگو</span>
+        </a>
+        <a class="qi-item" href="#cat-frontend">
+          <div class="qi-ic"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><rect x="3.8" y="14" width="5.2" height="10" rx="2"></rect><rect x="11.4" y="4" width="5.2" height="20" rx="2"></rect><rect x="19" y="9.5" width="5.2" height="14.5" rx="2"></rect><path d="M14 9v3.5"></path></svg></div>
+          <span>قالب فرانت‌اند</span>
+        </a>
+        <a class="qi-item" href="#cat-prompts">
+          <div class="qi-ic"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M12.5 4.5c.6 4.6 2.4 6.4 7 7-4.6.6-6.4 2.4-7 7-.6-4.6-2.4-6.4-7-7 4.6-.6 6.4-2.4 7-7Z"></path><path d="M21.5 17.5c.3 2.2 1.1 3 3.3 3.3-2.2.3-3 1.1-3.3 3.3-.3-2.2-1.1-3-3.3-3.3 2.2-.3 3-1.1 3.3-3.3Z"></path><path d="M22 3.5v3.5M20.25 5.25h3.5"></path></svg></div>
+          <span>پرامپت AI</span>
+        </a>
+        <a class="qi-item" href="#cat-animations">
+          <div class="qi-ic"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5.5" width="21" height="17" rx="5"></rect><path d="M12 10.5v7l5.8-3.5L12 10.5Z"></path></svg></div>
+          <span>انیمیشن UI</span>
+        </a>
+        <a class="qi-item" href="#best-sellers">
+          <div class="qi-ic"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"><path d="M7.33 1.34H6C2.67 1.34 1.33 2.67 1.33 6v4c0 3.33 1.34 4.67 4.67 4.67h4c3.33 0 4.67-1.34 4.67-4.67V8.67"></path><path d="M10.69 2.01 5.44 7.26c-.2.2-.4.6-.44.89l-.29 2c-.1.73.4 1.23 1.14 1.13l2-.28c.28-.04.67-.24.88-.44l5.25-5.26c.9-.9 1.34-1.95 0-3.29-1.33-1.33-2.38-.9-3.28 0Z"></path><path d="M9.94 2.77c.45 1.59 1.7 2.84 3.3 3.29"></path></svg></div>
+          <span>کیت‌های فیگما</span>
+        </a>
+        <a class="qi-item" href="../edu/">
+          <div class="qi-ic"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M14 6.5c-1.8-1.6-4.6-2.4-8.7-2.2-.8 0-1.3.6-1.3 1.4v13.7c0 .9.7 1.5 1.5 1.5 3.8-.1 6.4.6 8.5 2.3"></path><path d="M14 6.5c1.8-1.6 4.6-2.4 8.7-2.2.8 0 1.3.6 1.3 1.4v13.7c0 .9-.7 1.5-1.5 1.5-3.8-.1-6.4.6-8.5 2.3"></path><path d="M14 6.5v16.7"></path><path d="M7.5 9.5H11M7.5 13H11"></path></svg></div>
+          <span>جزوه و آزمون</span>
+        </a>
+        <a class="qi-item" href="../plans.html">
+          <div class="qi-ic"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 3.5h11v8.2c0 3-2.5 5.5-5.5 5.5s-5.5-2.5-5.5-5.5V3.5Z"></path><path d="M8.5 6H5.6c-1 0-1.6.8-1.4 1.8.4 2.3 1.9 3.9 4.3 4.3"></path><path d="M19.5 6h2.9c1 0 1.6.8 1.4 1.8-.4 2.3-1.9 3.9-4.3 4.3"></path><path d="M14 17.2v3.5"></path><path d="M10.8 20.7h6.4c.9 0 1.6.7 1.6 1.6v2.2H9.2v-2.2c0-.9.7-1.6 1.6-1.6Z"></path></svg></div>
+          <span>اشتراک پرو</span>
+        </a>
+      </div>
+    </div>
   </section>
 
   <!-- ۴) بخش اختصاصی پیشنهادهای ویژه لونو (اسپرسو و کهربایی) -->
@@ -1100,51 +1084,51 @@ input{font-family:inherit}
       <a class="flash-all-btn" href="#best-sellers">مشاهده همه <svg class="luno-arrow" viewBox="0 0 256 512" fill="none" stroke="currentColor" stroke-width="38" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M176 120C131 160 93 205 62 256C98 307 139 353 184 396"></path></svg></a>
     </div>
     <div class="flash-viewport">
-      <div class="flash-cards">
+      <div class="flash-cards" id="flashTrack">
         <a class="fl-card" href="../product.html">
-          <div class="fl-thumb"><span class="fl-badge">۲۵٪</span><img src="https://lh3.googleusercontent.com/aida/ALJJyrCfv-hW9cUPt61zxnKBUX-eQsNOloaNE2cHnqoKTVSC7Qy0uJAvdz2GlkS3fwOBxUOd_L59T-bdjSaewPiO6Ose6qonW4CAh-Lg4lPg6UXqp0LNmtlX9bKoLlQUAC4SS5hiMsOgYsXy11O1lMRetlYIsTBVcva3Eba_k9UR_K2mGWg8U7smdrlBi1fGHWbGGY8qgzTl7dIVhnOpxBqnv46ddkYdksa-kOo-xhHygxir5gr3CJ-ubwPQ" alt="پک ۲۴۰ آیکون دورنگ رابط کاربری" data-stitch-original-src="6b8af9d2974cb817===../../images/prod_icon_pack.jpg"></div>
+          <div class="fl-thumb"><span class="fl-badge">۲۵٪</span><img src="https://lh3.googleusercontent.com/aida/ALJJyrCjk0nX4zGUMK4Y66BQLeef-K_KBAeLOEU_uMTwn-9729-s4ciQu1Wx8d9z6vVyax4LbmlX_Jm45fSdbSqxV6iGi2nH_jG2Ephr0Nop1JX_PlUupTp_h429Xle_k69WRNh-f78oMVr6Uh9HuS3snPTXAaWk1Wxb2B_CcE0V3RKOx_bxoFGs8AXV5ApspcVgGfvDTJO0URxDXlfKAgxraGtfYpjJICak-E1BQxN-5B6fXG1fmYDjwuAV" alt="پک ۲۴۰ آیکون دورنگ رابط کاربری" data-stitch-original-src="ca96e2c6b8fc3200===../../images/prod_icon_pack.jpg"></div>
           <div class="fl-title">پک ۲۴۰ آیکون دورنگ رابط کاربری</div>
           <div class="fl-digital-meta"><span class="fl-instant"><span class="fl-dot"></span>دانلود آنی</span><span class="fl-upd">Figma + SVG</span></div>
           <div class="fl-price-row"><span class="fl-old">۳۶۰,۰۰۰</span><span class="fl-now">۲۷۰,۰۰۰ تومان</span></div>
         </a>
         <a class="fl-card" href="../product.html">
-          <div class="fl-thumb"><span class="fl-badge">۲۰٪</span><img src="https://lh3.googleusercontent.com/aida/ALJJyrCrDYIsclXYpUV1F8qmJTjDJyTbicbvFXqaLsu1Ldt8vfhzBzzGM_QteO0lsEHhg4UzCtAxzEcons_tVU4eTQJGb2fUF8P-zB_lXBLeE4Mcr2rFqvWlddhZxzdy4K_tfPyTW_6QrJIiEo_xX1DFwfsMJiQddIV3cWIxRQHH3PK3ekcrLoUNXNd6FtnKlCv2nWNXfefhOOjppdguuQfuyjTxcNZqmeSFPw0KdrfFYPfYiiXzv85O5kbrHJ0Lazg" alt="قالب داشبورد مدیریتی راست‌چین" data-stitch-original-src="6a4ab4c50e15e3ec===../../images/prod_dashboard_rtl.jpg"></div>
+          <div class="fl-thumb"><span class="fl-badge">۲۰٪</span><img src="https://lh3.googleusercontent.com/aida/ALJJyrBg0WLrCCFiAgUma-SWO1HW7TsGOW8CyCvE2SAGwTzQa58nYezPjsS7p-8smfc9Mi1_JY_fsUmNdcGkirGUv5RuoQAXmftDPSX_1rs-JuOwH69dvOaTt2xg-UwMRgYWAav6aZ_HkFCTe3LyBWJp6ZWfWPJujv9pLxJCOUuxiG_oCCc6p3grDplm0a5w9iI6Zom3pux3pi7PnewSlW2z1PTDwJFZ6K2d0kc3ok_KLhgWitq4cwkliWh33pdMyvw" alt="قالب داشبورد مدیریتی راست‌چین" data-stitch-original-src="2927fd04ea5e1f16===../../images/prod_dashboard_rtl.jpg"></div>
           <div class="fl-title">قالب داشبورد مدیریتی راست‌چین</div>
           <div class="fl-digital-meta"><span class="fl-instant"><span class="fl-dot"></span>دانلود آنی</span><span class="fl-upd">آپدیت رایگان</span></div>
           <div class="fl-price-row"><span class="fl-old">۴۹۵,۰۰۰</span><span class="fl-now">۳۹۵,۰۰۰ تومان</span></div>
         </a>
         <a class="fl-card" href="../product.html">
-          <div class="fl-thumb"><span class="fl-badge">۳۰٪</span><img src="https://lh3.googleusercontent.com/aida/ALJJyrCKDtDRRr6QKZHjwEmBVa-MLMZD4GWaolJw2A90HpIIdixMogwwLTqogZXR9PRrf-JXqgjt7GeM7nEADQ_u2Jm7v8E9vU10QhmT7Gpsyt4RwlCXyILaGnTHTEO_kTPyvifPSIr5kv6lHvs-zid_j7GklG78oujI8MLJ-duozICeE6VIljVmz0QJkK5lpgTaI-X5hs5_e7Ehl__9G6iP6ej4e3L7yx2Eng9_zUgf7hInZlExYNHw2NZh7A" alt="کیت کامل هویت بصری استارتاپ" data-stitch-original-src="9f345847106d8a28===../../images/prod_brand_kit.jpg"></div>
+          <div class="fl-thumb"><span class="fl-badge">۳۰٪</span><img src="https://lh3.googleusercontent.com/aida/ALJJyrC9S8uwPcto-CFztwAWRex54idrG_NFLvHQ_PqG-GgykG9aIWWDHJb_YV2qNpzgQlWEZDmuQJ2yLQeeg252RopCqz8unhaW-syQMvzSGdHLtXjg9k7ksEQ6-p-igiEymjCwpIbb50OxvTCGDVOjnYsb0rpENAjMzjH9vemyqavG4c8JvtA29_4hM6_iC4-FKWjpGEoPBy27sKJAKF1Gf9I8uAzg7ebbMddccrcSARho4vhi2A8D09D2og" alt="کیت کامل هویت بصری استارتاپ" data-stitch-original-src="3050e826ec6bba29===../../images/prod_brand_kit.jpg"></div>
           <div class="fl-title">کیت کامل هویت بصری استارتاپ</div>
           <div class="fl-digital-meta"><span class="fl-instant"><span class="fl-dot"></span>دانلود آنی</span><span class="fl-upd">لایسنس نامحدود</span></div>
           <div class="fl-price-row"><span class="fl-old">۶۸۰,۰۰۰</span><span class="fl-now">۴۷۵,۰۰۰ تومان</span></div>
         </a>
         <a class="fl-card" href="../product.html">
-          <div class="fl-thumb"><span class="fl-badge">۱۵٪</span><img src="https://lh3.googleusercontent.com/aida/ALJJyrBcZLxUzFCeKEthdlzbY1PBaSMgBRxH5zKVrKWvDHmO6fCVqcgnErQ2eIB2VQQoyKDc21NGhV48i93lCBLz-CjGujzq7iy62uQpEzEWD6-YiF1eW8Exjg_O_C3v0Bq2qSPkyOgGWDnUEe7_egvl64_dauLRlI_9wFzTn2Yye0xnAQ4-t9JMWDLir8JiIIQxGr23jBghp-lJv1nt6UGpn1v7TAWtJLuw_DBp7wH1ucuu607elLe89vUblYQE" alt="بسته جامع سؤالات ریاضی و فیزیک" data-stitch-original-src="4fc314a8feb52b45===../../images/prod_math_bundle.jpg"></div>
+          <div class="fl-thumb"><span class="fl-badge">۱۵٪</span><img src="https://lh3.googleusercontent.com/aida/ALJJyrCCZjFM7SHwD-VnMZ5_gOTb6bFsJV5rugBysoZp9CD6HmnYohY3h8IorNHPWxRmJsXzryWAgv6auqtyXVudX8r2dUHV3YlkAlGlk35116biYLNWmzhrawFq4OYvWHcC9KbA1h2CG21EDnIfrtYG75UVIqVUuhxF-HVRsn_zTs5pQSR_5ICuNrdgdR93HipqhMC2iYotrO6FX2jEXTmD_SlFzt1ZUlLzNeeVlejANb1Bdu7TdX6NUlnW4SVi" alt="بسته جامع سؤالات ریاضی و فیزیک" data-stitch-original-src="5cb87a6ef0d3e9cb===../../images/prod_math_bundle.jpg"></div>
           <div class="fl-title">بسته جامع سؤالات ریاضی و فیزیک</div>
           <div class="fl-digital-meta"><span class="fl-instant"><span class="fl-dot"></span>دانلود آنی</span><span class="fl-upd">PDF + پاسخ‌نامه</span></div>
           <div class="fl-price-row"><span class="fl-old">۲۰۰,۰۰۰</span><span class="fl-now">۱۷۰,۰۰۰ تومان</span></div>
         </a>
         <a class="fl-card" href="../product.html">
-          <div class="fl-thumb"><span class="fl-badge">۲۰٪</span><img src="https://lh3.googleusercontent.com/aida/ALJJyrARhV24ypcFBOygQk1MXSrfqNdnib0nMVnKDLD_oQiLNn-4Nfrq-6pUsjjeilptWAdsbq7_w1T7-4sjVwNtCI8Odk2soGKqotPeL3lZzlRjGrP7YxSmX0a2bt4ruCLXaotVgVVI0HJR64fQcEYgCrR7E15d9pOs61KJmMf7ySd3etkXb7rv-pCOGVTsd80S8xrUx8PbRTYsRg7ioSS-4L4e9gFpAj-89m7i1K947E7g25IADitqR9cfFw" alt="مجموعه ۱۲۰ پرامپت حرفه‌ای AI" data-stitch-original-src="05c67e7859c54f7f===../../images/prod_ai_prompts.jpg"></div>
+          <div class="fl-thumb"><span class="fl-badge">۲۰٪</span><img src="https://lh3.googleusercontent.com/aida/ALJJyrB7X_pEMOOdqFUims86uurcHaRBRAIIg1RaJqey4vHdAzivxtUfmcgSIUOQgDqwxtpWDKHmhbn6oBmZ2nUC_zJ88UGA8V9g0mx9P8N3rbVnIo92YBczWbHYW1Rn7xaobLM9rKFYkoejPNd1wB3MgKnGLxFzfEHOZJwF3xBRVEZZ-sKfwLx3OTQT9pOV4D7G6XNW89A8TC3IJaRP_odSmMEmDFfZd_GPBurdTHjx6bCn1svCfMPxmCg8gg" alt="مجموعه ۱۲۰ پرامپت حرفه‌ای AI" data-stitch-original-src="e548fc2629bf4d14===../../images/prod_ai_prompts.jpg"></div>
           <div class="fl-title">مجموعه ۱۲۰ پرامپت حرفه‌ای AI</div>
           <div class="fl-digital-meta"><span class="fl-instant"><span class="fl-dot"></span>دانلود آنی</span><span class="fl-upd">Notion + PDF</span></div>
           <div class="fl-price-row"><span class="fl-old">۲۵۰,۰۰۰</span><span class="fl-now">۲۰۰,۰۰۰ تومان</span></div>
         </a>
         <a class="fl-card" href="../product.html">
-          <div class="fl-thumb"><span class="fl-badge">۳۵٪</span><img src="https://lh3.googleusercontent.com/aida/ALJJyrD8K5_vWNWhnTp-wLPRdNQUAZyIzqK-_kjhLIvd_gzzQxZyU6azWspk4Dvn1EhwgTq67vK7S6crWokpLsrRKIBQa-gNqTIvU_NutkyJLQj5sMa5HwLiWWRo6QDv2CUMQOonJWez2KS7lwFfoBYvcbUk56HWuY0_bEHvCexTLyJqulo1NgzscNIeeFJm8aTtzC0jZFNfp4FmbZ721IBnjq3vCCuF-IiD7RPe2ClqgvtBRaa5x9xtrCo0emk" alt="قالب فرانت‌اند SaaS نکست‌جی‌اس" data-stitch-original-src="01953bde21516b99===../../images/prod_front_saas.jpg"></div>
+          <div class="fl-thumb"><span class="fl-badge">۳۵٪</span><img src="https://lh3.googleusercontent.com/aida/ALJJyrDWLFdWN_9Qhbs16lIJRjaHjVkeMrIof5ZV3kb-ne9XnyN-q0h0Jkd9UBs8qwTb_9OWMrCpYjw6urD302BlvyxW42adQ8dWi-lK_Mw36LmWPZY6bmgXlsBaMLY47ZcGDEk-I0ls7WaHNqY8y3-4RwyceWK6KyrQ_xdbg9Hh_Nmhya8AeYqOFs5V90NaT9JcfRPZM5F9LasMLM4rsgO3c2TneZ2bX3yVxfgyTTYyXydaAlm0ILWgHwYQDzc" alt="قالب فرانت‌اند SaaS نکست‌جی‌اس" data-stitch-original-src="d91fc3bac7e11d13===../../images/prod_front_saas.jpg"></div>
           <div class="fl-title">قالب فرانت‌اند SaaS نکست‌جی‌اس</div>
           <div class="fl-digital-meta"><span class="fl-instant"><span class="fl-dot"></span>دانلود آنی</span><span class="fl-upd">Next.js 15 + TS</span></div>
           <div class="fl-price-row"><span class="fl-old">۵۸۰,۰۰۰</span><span class="fl-now">۳۷۵,۰۰۰ تومان</span></div>
         </a>
         <a class="fl-card" href="../product.html">
-          <div class="fl-thumb"><span class="fl-badge">۲۵٪</span><img src="https://lh3.googleusercontent.com/aida/ALJJyrClrNT2QRW_GCluMEH2Hs8GHnfXx5xdFkNaebmHjM6aPn7hql0m6F6sZRtzRwHNr0bduBp01t9vqihthHye7hveq8nXc4rQ-PgxDXSlnl9dSzkCKFs-rAoHA41cj8Uj6l-NYqRy-X0iY_DojU_F2P-dv-CoB2Ji-JgfEcVb9tAlQYx-K9poIeiz1tV5s6geLgH0ZYWGKS72RUwdYgCNMaPnGowb2l7vRoC_Nfxe54dFGLZ6BieAqjytRLY" alt="پک ۶۰ میکروتعامل و دکمه متحرک" data-stitch-original-src="7a11b7133d43adad===../../images/prod_anim_micro.jpg"></div>
+          <div class="fl-thumb"><span class="fl-badge">۲۵٪</span><img src="https://lh3.googleusercontent.com/aida/ALJJyrAUkWCQMwn_qIDmnAauYtgmGLXkSNf4MlOqIlML7BOAb_5uJq7quDP2sDaV-ooOJ87YWNVAb6hpZOU39AtkzEy6jMEsAsNgp6VFD0dc0ZooJwK_xhN22n7BpTfno00dv8Zjd6q3ss0j4Oibi7wFgMAWjEEphQVpYCrvSXJ9LO_KMoYdmx-t2NSQKfvJTL7joZVJPH9Lsv_0e19gY1EiJmy_kk_kUb-AqKUBYM_R6gcA31ysyL7Bm48j1Uc" alt="پک ۶۰ میکروتعامل و دکمه متحرک" data-stitch-original-src="1d2669c6918d654b===../../images/prod_anim_micro.jpg"></div>
           <div class="fl-title">پک ۶۰ میکروتعامل و دکمه متحرک</div>
           <div class="fl-digital-meta"><span class="fl-instant"><span class="fl-dot"></span>دانلود آنی</span><span class="fl-upd">Lottie + CSS</span></div>
           <div class="fl-price-row"><span class="fl-old">۳۲۰,۰۰۰</span><span class="fl-now">۲۴۰,۰۰۰ تومان</span></div>
         </a>
         <a class="fl-card" href="../product.html">
-          <div class="fl-thumb"><span class="fl-badge">۴۰٪</span><img src="https://lh3.googleusercontent.com/aida/ALJJyrC_lsjANZLOUcaKfYI5a_jw9ci5FaxbpXD1ejY9zpgK2g2FvOlgAz_kjBfRKF--jejMb7Q7uaaxp9881S-xgbiRfan9r3TTtwbjvgcC2N0xGbfhxtIitNZAhf5pdqMPcuiWLqg29ockNJylr9KDKTf3dwkY_T_3jBak-3zSNJwWnLqvMxWk1uqDW3VS8W-okt3GfTCh0wikUvYfpfFOtg9kjbY5k8bNn1ztF3doCdiBsQOndztrZc3V" alt="باندل آیکون‌های سه‌بعدی فین‌تک" data-stitch-original-src="563f88acc77a436c===../../images/prod_3d_icons.jpg"></div>
+          <div class="fl-thumb"><span class="fl-badge">۴۰٪</span><img src="https://lh3.googleusercontent.com/aida/ALJJyrC4cAgO2Em-nSiX0bGOdbYkXLhgrZEkvJ3CnqVckTIePxirsKRZjzN7rkQsuFR6kglmzYey5eZnPE4QwLpB6XXO65s7J8fbQC9aKRJ8gWNVE0tDMtp-INnT5_i0sH1ooTjdGNdlNfXKVJ4StRnJlYwXYMcWjFEUwUe_sHVi7q_6Lo9R9szoI-Nqu6Tb3bBGTVwfGMg-h0Zggzp-9z2wDMkuiwWdALjApUdOvgxa2yZT5n8uYSJM2h6x" alt="باندل آیکون‌های سه‌بعدی فین‌تک" data-stitch-original-src="29ecc7f3b9529a00===../../images/prod_3d_icons.jpg"></div>
           <div class="fl-title">باندل آیکون‌های سه‌بعدی فین‌تک</div>
           <div class="fl-digital-meta"><span class="fl-instant"><span class="fl-dot"></span>دانلود آنی</span><span class="fl-upd">PNG 4K + Blender</span></div>
           <div class="fl-price-row"><span class="fl-old">۴۵۰,۰۰۰</span><span class="fl-now">۲۷۰,۰۰۰ تومان</span></div>
@@ -1174,56 +1158,56 @@ input{font-family:inherit}
     <div class="prod-viewport">
       <div class="prod-grid-5" id="prod-grid">
         <article class="prod-card" data-cat="design">
-          <div class="prod-thumb"><img src="https://lh3.googleusercontent.com/aida/ALJJyrC_lsjANZLOUcaKfYI5a_jw9ci5FaxbpXD1ejY9zpgK2g2FvOlgAz_kjBfRKF--jejMb7Q7uaaxp9881S-xgbiRfan9r3TTtwbjvgcC2N0xGbfhxtIitNZAhf5pdqMPcuiWLqg29ockNJylr9KDKTf3dwkY_T_3jBak-3zSNJwWnLqvMxWk1uqDW3VS8W-okt3GfTCh0wikUvYfpfFOtg9kjbY5k8bNn1ztF3doCdiBsQOndztrZc3V" alt="ست آیکون‌های سه‌بعدی و تخت" data-stitch-original-src="563f88acc77a436c===../../images/prod_3d_icons.jpg"></div>
+          <div class="prod-thumb"><img src="https://lh3.googleusercontent.com/aida/ALJJyrC4cAgO2Em-nSiX0bGOdbYkXLhgrZEkvJ3CnqVckTIePxirsKRZjzN7rkQsuFR6kglmzYey5eZnPE4QwLpB6XXO65s7J8fbQC9aKRJ8gWNVE0tDMtp-INnT5_i0sH1ooTjdGNdlNfXKVJ4StRnJlYwXYMcWjFEUwUe_sHVi7q_6Lo9R9szoI-Nqu6Tb3bBGTVwfGMg-h0Zggzp-9z2wDMkuiwWdALjApUdOvgxa2yZT5n8uYSJM2h6x" alt="ست آیکون‌های سه‌بعدی و تخت" data-stitch-original-src="29ecc7f3b9529a00===../../images/prod_3d_icons.jpg"></div>
           <span class="prod-cat">طراحی و گرافیک</span>
           <h3 class="prod-name">ست آیکون‌های سه‌بعدی و تخت</h3>
           <div class="prod-meta"><span>SVG + Figma</span><span>★ ۴.۹</span></div>
           <div class="prod-foot"><span class="prod-now">۲۹۰,۰۰۰ تومان</span><a class="prod-btn" href="../product.html">مشاهده</a></div>
         </article>
         <article class="prod-card" data-cat="web">
-          <div class="prod-thumb"><img src="https://lh3.googleusercontent.com/aida/ALJJyrBNNJYvlkAueYmsj25YOOD6xouRDxhs0ulj8iJyIYc_enHFfbXcH-WG4m4Fa4UKNFqk0ctwr2jLwZ3CapkLEXN0ww6rM1O8hkTZzrSHJKyQ0okMXtcypRVHLXpkQFsMmcPJUXDVqLF6BXbqF_1j4Ek666vahKFhRCylpLn2ifbQ_j0GOfpjKqrrrH-pQ0Zut7mG0IfG6vmCT3IqS7tL2nMUcWSM8QvyWblnNo-6skdqU_34DPnnicp-PXqu-8lR" alt="قالب فروشگاهی مدرن لونو" data-stitch-original-src="7515be1a97490f4f===../../images/prod_store_template.jpg"></div>
+          <div class="prod-thumb"><img src="https://lh3.googleusercontent.com/aida/ALJJyrBfWTm7wkFvaGSbCSBXKUAjekDvzawWyloZ8hic5zr_ySnsNlTL3_2g-ghiVkLJjBOfdyHblpbdXUIbkv1qqrnNUxmtrdwgVyjqZN0lcytEV6k9wsaQE6FR42baEm9052OyOKL7ELKBGUvAfvhU84RoSQAbQyX9Fx6oYm18kPI24gEonRzZjRNjlSf_-zf6US2FZGo6O9H_Ni973D8LdS4ga2FbBvsYEzBiVxR17w0JPIXV8ujc9bSp6Lo4GTA1" alt="قالب فروشگاهی مدرن لونو" data-stitch-original-src="cad7b8233c3e791b===../../images/prod_store_template.jpg"></div>
           <span class="prod-cat">قالب سایت</span>
           <h3 class="prod-name">قالب فروشگاهی مدرن لونو</h3>
           <div class="prod-meta"><span>HTML + Tailwind</span><span>★ ۴.۸</span></div>
           <div class="prod-foot"><span class="prod-now">۴۲۰,۰۰۰ تومان</span><a class="prod-btn" href="../product.html">مشاهده</a></div>
         </article>
         <article class="prod-card" data-cat="design">
-          <div class="prod-thumb"><img src="https://lh3.googleusercontent.com/aida/ALJJyrCV9DP1J8i4uCZM9fk_366ym8sOmzzf34q9ob4knhmOsqrL_ddRBLR2TA0ho9poPQMmBVdlBtJ3vR-6VXo0zzo71tOBGVBdwKsZTnNxhz2Al0Z7XvwG4r-NQUCViDP7fRFFmlCKFndCEMlCi_Cn_ixovx-yOjJ8fKXRi0pleRnJyR48lK28aOHFv08qi9aiXRoIPMXJNop8aMIA7PTveULJ6lj_FU2VnHskBOWSVUL9vUWhvWD9wHybmBCN" alt="پکیج موکاپ و پرزنتیشن برند" data-stitch-original-src="f97ce11430fc7706===../../images/prod_mockup_pack.jpg"></div>
+          <div class="prod-thumb"><img src="https://lh3.googleusercontent.com/aida/ALJJyrBx3i9jADN72qbRLgsJQHuaWvKA0Sp-r1AJkQOnTxPgSrq2sEk96hvZou7CGuu3Ke1fUfVzqQpud0VGazFasMtEIXB3Mrhb12uY_5mkP52QypqGVpCxu8_udr0VWfkmYg9gBlJABniaxOpARpg21qXsonxeXGUeNlPLPaaOQV0TiII8gUaBgrIsHf2VVbJY28e4Oa6Z__1FMb7eBkhgWVnZsXzBSL49k3OvnWD4L4YGUQaGM6cArIQ4sPNA" alt="پکیج موکاپ و پرزنتیشن برند" data-stitch-original-src="079779e95cd9e1fe===../../images/prod_mockup_pack.jpg"></div>
           <span class="prod-cat">طراحی و گرافیک</span>
           <h3 class="prod-name">پکیج موکاپ و پرزنتیشن برند</h3>
           <div class="prod-meta"><span>PSD + Figma</span><span>★ ۴.۹</span></div>
           <div class="prod-foot"><span class="prod-now">۵۴۰,۰۰۰ تومان</span><a class="prod-btn" href="../product.html">مشاهده</a></div>
         </article>
         <article class="prod-card" data-cat="edu">
-          <div class="prod-thumb"><img src="https://lh3.googleusercontent.com/aida/ALJJyrDtvb25pV9pgbPVeje3qVVltlZBGN8ycC8ERea_AxE7Vz75nGrI3eNGzJqPLB2HRITiQA9BWvu6r4B0IE8miSupDTqwQOvDl2f_gCNZTg1tTybpNFEyF8URJIleXCvTnnfMg0_7pmMu7W-cUe_MxI38_BKxIumQOKVBBUMF4ygxA-hAXrhzCCV-l1m4bWEXT_Tvf_Ej8H0ZGQ8YYZqSJDNK858nlt3_JzFXvfgW7z35ankamSK2WhR-E1k" alt="جزوه کامل طراحی رابط کاربری" data-stitch-original-src="86b016ad4625e9a5===../../images/prod_ui_booklet.jpg"></div>
+          <div class="prod-thumb"><img src="https://lh3.googleusercontent.com/aida/ALJJyrB99d1e8bflYbZ1qZMWg9I6w_AuT3Q3zgsLlqzrHj7y9mwCjQ5RBAfVV8p5y9bAEcqMQZ6uMkT4o6KYigMkNJgDe0mlv6T7DrqIaZNP8TMW8SVD-SsIPg_MIOIUh5onkVGKIKX7QWrgerykf8J4wLewBk3i9RuEJJuXWTWuCE2MZQdsA6g-A9o83oJaZOUncVzrSwj4S0r2dZ3qlnNWdzg3-R8Y5FpXH5H7FVIq4fp5vSQyDzEwSs8sDX8" alt="جزوه کامل طراحی رابط کاربری" data-stitch-original-src="45b2f9273f5a1c68===../../images/prod_ui_booklet.jpg"></div>
           <span class="prod-cat">محصولات آموزشی</span>
           <h3 class="prod-name">جزوه کامل طراحی رابط کاربری</h3>
           <div class="prod-meta"><span>PDF + تمرین</span><span>★ ۴.۷</span></div>
           <div class="prod-foot"><span class="prod-now">۱۸۰,۰۰۰ تومان</span><a class="prod-btn" href="../product.html">مشاهده</a></div>
         </article>
         <article class="prod-card" data-cat="web">
-          <div class="prod-thumb"><img src="https://lh3.googleusercontent.com/aida/ALJJyrDdxcZS5Mw889KOzsYaF80bS1wLD26gz3bYVstQGOwrOpIGcOpssZkWtzQwTeaEWkhAKvJrbqcUOH0uGwzBdI0D4RL-YUc_saErBVb52qEWSaFYQSA3ABFlpCGilZPfw8ZZTvckdKkZNGt7Y5B2fhtNH_sMm1L5PgtOXRAgHgNScFAKOkxVORIVysYxTU6IAC5MAmO5dS8lOg23yHJf1CWQ1djjC90W1Vz71y0KAmritmNrUtM6jN7WeQ_H" alt="کیت صفحه فرود استارتاپ" data-stitch-original-src="3ee550d4a9ff511a===../../images/prod_landing_kit.jpg"></div>
+          <div class="prod-thumb"><img src="https://lh3.googleusercontent.com/aida/ALJJyrD2e8HusIUj_HAK4yW9zQjsn_ZQGNm5v45XCX1JIqTX8ZxzIMshDr9FoFSoe5c0UHDX-1Bf3W5CSzwgloJfZeLZnlLPBtw3shQvPrWnTYysj06fWNRUWmxTbV0nxMW-B3ugeoY5o6nsEaXM7uehHttdVOQ4vdd42JFuw86jY2-hUq9dWP1wuMe2Cwcl1TH9iD1mDnpUJphdUhEhNceSdD6pFkhZx4eFhtpNKeKsu29heMtoAQDjQCSFxqyx" alt="کیت صفحه فرود استارتاپ" data-stitch-original-src="365a1729253ec30e===../../images/prod_landing_kit.jpg"></div>
           <span class="prod-cat">قالب سایت</span>
           <h3 class="prod-name">کیت صفحه فرود استارتاپ</h3>
           <div class="prod-meta"><span>۱۲ صفحه آماده</span><span>★ ۴.۹</span></div>
           <div class="prod-foot"><span class="prod-now">۳۵۰,۰۰۰ تومان</span><a class="prod-btn" href="../product.html">مشاهده</a></div>
         </article>
         <article class="prod-card" data-cat="web">
-          <div class="prod-thumb"><img src="https://lh3.googleusercontent.com/aida/ALJJyrCrDYIsclXYpUV1F8qmJTjDJyTbicbvFXqaLsu1Ldt8vfhzBzzGM_QteO0lsEHhg4UzCtAxzEcons_tVU4eTQJGb2fUF8P-zB_lXBLeE4Mcr2rFqvWlddhZxzdy4K_tfPyTW_6QrJIiEo_xX1DFwfsMJiQddIV3cWIxRQHH3PK3ekcrLoUNXNd6FtnKlCv2nWNXfefhOOjppdguuQfuyjTxcNZqmeSFPw0KdrfFYPfYiiXzv85O5kbrHJ0Lazg" alt="پنل مدیریت راست‌چین React" data-stitch-original-src="6a4ab4c50e15e3ec===../../images/prod_dashboard_rtl.jpg"></div>
+          <div class="prod-thumb"><img src="https://lh3.googleusercontent.com/aida/ALJJyrBg0WLrCCFiAgUma-SWO1HW7TsGOW8CyCvE2SAGwTzQa58nYezPjsS7p-8smfc9Mi1_JY_fsUmNdcGkirGUv5RuoQAXmftDPSX_1rs-JuOwH69dvOaTt2xg-UwMRgYWAav6aZ_HkFCTe3LyBWJp6ZWfWPJujv9pLxJCOUuxiG_oCCc6p3grDplm0a5w9iI6Zom3pux3pi7PnewSlW2z1PTDwJFZ6K2d0kc3ok_KLhgWitq4cwkliWh33pdMyvw" alt="پنل مدیریت راست‌چین React" data-stitch-original-src="2927fd04ea5e1f16===../../images/prod_dashboard_rtl.jpg"></div>
           <span class="prod-cat">قالب سایت</span>
           <h3 class="prod-name">پنل مدیریت راست‌چین React</h3>
           <div class="prod-meta"><span>Tailwind + TS</span><span>★ ۴.۹</span></div>
           <div class="prod-foot"><span class="prod-now">۳۹۵,۰۰۰ تومان</span><a class="prod-btn" href="../product.html">مشاهده</a></div>
         </article>
         <article class="prod-card" data-cat="design">
-          <div class="prod-thumb"><img src="https://lh3.googleusercontent.com/aida/ALJJyrCKDtDRRr6QKZHjwEmBVa-MLMZD4GWaolJw2A90HpIIdixMogwwLTqogZXR9PRrf-JXqgjt7GeM7nEADQ_u2Jm7v8E9vU10QhmT7Gpsyt4RwlCXyILaGnTHTEO_kTPyvifPSIr5kv6lHvs-zid_j7GklG78oujI8MLJ-duozICeE6VIljVmz0QJkK5lpgTaI-X5hs5_e7Ehl__9G6iP6ej4e3L7yx2Eng9_zUgf7hInZlExYNHw2NZh7A" alt="کیت جامع هویت بصری برند" data-stitch-original-src="9f345847106d8a28===../../images/prod_brand_kit.jpg"></div>
+          <div class="prod-thumb"><img src="https://lh3.googleusercontent.com/aida/ALJJyrC9S8uwPcto-CFztwAWRex54idrG_NFLvHQ_PqG-GgykG9aIWWDHJb_YV2qNpzgQlWEZDmuQJ2yLQeeg252RopCqz8unhaW-syQMvzSGdHLtXjg9k7ksEQ6-p-igiEymjCwpIbb50OxvTCGDVOjnYsb0rpENAjMzjH9vemyqavG4c8JvtA29_4hM6_iC4-FKWjpGEoPBy27sKJAKF1Gf9I8uAzg7ebbMddccrcSARho4vhi2A8D09D2og" alt="کیت جامع هویت بصری برند" data-stitch-original-src="3050e826ec6bba29===../../images/prod_brand_kit.jpg"></div>
           <span class="prod-cat">طراحی و گرافیک</span>
           <h3 class="prod-name">کیت جامع هویت بصری برند</h3>
           <div class="prod-meta"><span>Figma + AI</span><span>★ ۵.۰</span></div>
           <div class="prod-foot"><span class="prod-now">۴۷۵,۰۰۰ تومان</span><a class="prod-btn" href="../product.html">مشاهده</a></div>
         </article>
         <article class="prod-card" data-cat="edu">
-          <div class="prod-thumb"><img src="https://lh3.googleusercontent.com/aida/ALJJyrBcZLxUzFCeKEthdlzbY1PBaSMgBRxH5zKVrKWvDHmO6fCVqcgnErQ2eIB2VQQoyKDc21NGhV48i93lCBLz-CjGujzq7iy62uQpEzEWD6-YiF1eW8Exjg_O_C3v0Bq2qSPkyOgGWDnUEe7_egvl64_dauLRlI_9wFzTn2Yye0xnAQ4-t9JMWDLir8JiIIQxGr23jBghp-lJv1nt6UGpn1v7TAWtJLuw_DBp7wH1ucuu607elLe89vUblYQE" alt="بسته تمرین و آزمون ریاضی" data-stitch-original-src="4fc314a8feb52b45===../../images/prod_math_bundle.jpg"></div>
+          <div class="prod-thumb"><img src="https://lh3.googleusercontent.com/aida/ALJJyrCCZjFM7SHwD-VnMZ5_gOTb6bFsJV5rugBysoZp9CD6HmnYohY3h8IorNHPWxRmJsXzryWAgv6auqtyXVudX8r2dUHV3YlkAlGlk35116biYLNWmzhrawFq4OYvWHcC9KbA1h2CG21EDnIfrtYG75UVIqVUuhxF-HVRsn_zTs5pQSR_5ICuNrdgdR93HipqhMC2iYotrO6FX2jEXTmD_SlFzt1ZUlLzNeeVlejANb1Bdu7TdX6NUlnW4SVi" alt="بسته تمرین و آزمون ریاضی" data-stitch-original-src="5cb87a6ef0d3e9cb===../../images/prod_math_bundle.jpg"></div>
           <span class="prod-cat">محصولات آموزشی</span>
           <h3 class="prod-name">بسته تمرین و آزمون ریاضی</h3>
           <div class="prod-meta"><span>PDF + پاسخ‌نامه</span><span>★ ۴.۸</span></div>
@@ -1248,56 +1232,56 @@ input{font-family:inherit}
     <div class="prod-viewport">
       <div class="prod-grid-5">
         <article class="prod-card">
-          <div class="prod-thumb"><span class="prod-tag">۲۴۰ آیکون</span><img src="https://lh3.googleusercontent.com/aida/ALJJyrCfv-hW9cUPt61zxnKBUX-eQsNOloaNE2cHnqoKTVSC7Qy0uJAvdz2GlkS3fwOBxUOd_L59T-bdjSaewPiO6Ose6qonW4CAh-Lg4lPg6UXqp0LNmtlX9bKoLlQUAC4SS5hiMsOgYsXy11O1lMRetlYIsTBVcva3Eba_k9UR_K2mGWg8U7smdrlBi1fGHWbGGY8qgzTl7dIVhnOpxBqnv46ddkYdksa-kOo-xhHygxir5gr3CJ-ubwPQ" alt="پک آیکون‌های خطی و دورنگ لونو" data-stitch-original-src="6b8af9d2974cb817===../../images/prod_icon_pack.jpg"></div>
+          <div class="prod-thumb"><span class="prod-tag">۲۴۰ آیکون</span><img src="https://lh3.googleusercontent.com/aida/ALJJyrCjk0nX4zGUMK4Y66BQLeef-K_KBAeLOEU_uMTwn-9729-s4ciQu1Wx8d9z6vVyax4LbmlX_Jm45fSdbSqxV6iGi2nH_jG2Ephr0Nop1JX_PlUupTp_h429Xle_k69WRNh-f78oMVr6Uh9HuS3snPTXAaWk1Wxb2B_CcE0V3RKOx_bxoFGs8AXV5ApspcVgGfvDTJO0URxDXlfKAgxraGtfYpjJICak-E1BQxN-5B6fXG1fmYDjwuAV" alt="پک آیکون‌های خطی و دورنگ لونو" data-stitch-original-src="ca96e2c6b8fc3200===../../images/prod_icon_pack.jpg"></div>
           <span class="prod-cat">آیکون UI</span>
           <h3 class="prod-name">پک آیکون‌های خطی و دورنگ لونو</h3>
           <div class="prod-meta"><span>SVG + Figma</span><span>★ ۴.۹</span></div>
           <div class="prod-foot"><span class="prod-now">۲۷۰,۰۰۰ تومان</span><a class="prod-btn" href="../product.html">مشاهده</a></div>
         </article>
         <article class="prod-card">
-          <div class="prod-thumb"><span class="prod-tag">۳ بعدی</span><img src="https://lh3.googleusercontent.com/aida/ALJJyrC_lsjANZLOUcaKfYI5a_jw9ci5FaxbpXD1ejY9zpgK2g2FvOlgAz_kjBfRKF--jejMb7Q7uaaxp9881S-xgbiRfan9r3TTtwbjvgcC2N0xGbfhxtIitNZAhf5pdqMPcuiWLqg29ockNJylr9KDKTf3dwkY_T_3jBak-3zSNJwWnLqvMxWk1uqDW3VS8W-okt3GfTCh0wikUvYfpfFOtg9kjbY5k8bNn1ztF3doCdiBsQOndztrZc3V" alt="مجموعه آیکون‌های سه‌بعدی استارتاپ" data-stitch-original-src="563f88acc77a436c===../../images/prod_3d_icons.jpg"></div>
+          <div class="prod-thumb"><span class="prod-tag">۳ بعدی</span><img src="https://lh3.googleusercontent.com/aida/ALJJyrC4cAgO2Em-nSiX0bGOdbYkXLhgrZEkvJ3CnqVckTIePxirsKRZjzN7rkQsuFR6kglmzYey5eZnPE4QwLpB6XXO65s7J8fbQC9aKRJ8gWNVE0tDMtp-INnT5_i0sH1ooTjdGNdlNfXKVJ4StRnJlYwXYMcWjFEUwUe_sHVi7q_6Lo9R9szoI-Nqu6Tb3bBGTVwfGMg-h0Zggzp-9z2wDMkuiwWdALjApUdOvgxa2yZT5n8uYSJM2h6x" alt="مجموعه آیکون‌های سه‌بعدی استارتاپ" data-stitch-original-src="29ecc7f3b9529a00===../../images/prod_3d_icons.jpg"></div>
           <span class="prod-cat">آیکون سه‌بعدی</span>
           <h3 class="prod-name">مجموعه آیکون‌های سه‌بعدی استارتاپ</h3>
           <div class="prod-meta"><span>PNG 4K + Blender</span><span>★ ۴.۹</span></div>
           <div class="prod-foot"><span class="prod-now">۳۴۰,۰۰۰ تومان</span><a class="prod-btn" href="../product.html">مشاهده</a></div>
         </article>
         <article class="prod-card">
-          <div class="prod-thumb"><span class="prod-tag">۵۰ لوگو</span><img src="https://lh3.googleusercontent.com/aida/ALJJyrBgzY5m9XfNf52boLlRt-xU-pztNnINJ0eu6cePnfQy1dDLeRpeIhHhlZ7AanbaZ9tzra9G0u7A9nslJzKUqSWQbYo1jpg2GtyDc8GMzV6Q-ioe241yOLKnYR9TYSpCHAatbhlZzI3E2jhVCmBxHXJA0cBn8DFgNyf1FLAsALwi94XAfpisRLnV2_RV7GxFW53iqoJau7wjvxAS8WfiK4_UiLpuHI1wRDjPW5Vq44M0MM_HdA-Vk_rM" alt="پک ۵۰ لوگوی هندسی آماده" data-stitch-original-src="d3d741b0d0b2c398===../../images/prod_logo_geo.jpg"></div>
+          <div class="prod-thumb"><span class="prod-tag">۵۰ لوگو</span><img src="https://lh3.googleusercontent.com/aida/ALJJyrDggtuNwYn-i4KUB9LixdKBV0RkGLnq4I-V7EhbLKNIa1o-u8pLHy1fCLz_-KQiflubFPbzGcP_a1WzWxyH9SZglNUbV5NXL8ZX9C9Kzm5O7R-SbjPLcBJjQ7mvjnhGXtXyCZnIfPOMM4bw3ABig3dnqibwUZd-YZbiRCcke9jbDGbCx3l9Kqknl39GbfTR607YJcxvrS9hCDFVKjt8GKERndfMt_X3cIyXHhERh2--g9hrAgEl0z-h" alt="پک ۵۰ لوگوی هندسی آماده" data-stitch-original-src="8d4829812bafaca8===../../images/prod_logo_geo.jpg"></div>
           <span class="prod-cat">لوگو و نشان</span>
           <h3 class="prod-name">پک ۵۰ لوگوی هندسی آماده استارتاپ</h3>
           <div class="prod-meta"><span>AI + SVG قابل ویرایش</span><span>★ ۴.۸</span></div>
           <div class="prod-foot"><span class="prod-now">۳۹۰,۰۰۰ تومان</span><a class="prod-btn" href="../product.html">مشاهده</a></div>
         </article>
         <article class="prod-card">
-          <div class="prod-thumb"><span class="prod-tag">برندینگ</span><img src="https://lh3.googleusercontent.com/aida/ALJJyrBrwDW7bhhasAiM-1Y3ENJK-Qdkr6qqJd5FrLchHJMAXZ1SAx9Cb4FjPJQGHIJIehyhuH-R5NGNQezD7jcoN5fYlkrOP-TFSt2erPJlnczXtCiCvSWJ-4v6pEhuHSesA0pkEgFTHnBZt4dykG9b8vftmHCInyTRkFYE2-A52b4b-pOfuQd7V4Lvq-x2zJNoOPcligKuTpq3rDIzSetAoK04G3Ey_BrR-RKk7ZYj3253QPEbmCUnNg" alt="کیت لوگوی سه‌بعدی و مونوگرام" data-stitch-original-src="12719748d0c50462===../../images/prod_logo_3d.jpg"></div>
+          <div class="prod-thumb"><span class="prod-tag">برندینگ</span><img src="https://lh3.googleusercontent.com/aida/ALJJyrBIRN6_RwFL8t2HD7zoVVu83J3sCotPFfXu0Q8YiuRizG0ZE5qcpydMYQg19kqHA3HAORxDFeNTs2jqor2DEcfG8wsKOT75QC4yYVOZIgnjIBNczvUz-cQ59AIBXeMHbeGke9ZTHVSzfimBiVsKZIo6kRLmcO_FFV4WV55bEYgTLQXP9G3OuMgUEilOAqXeJVEWkfvuu4Fh3lYq6Y4NbynT_CqaWRKuqbkclSYJfMpzLHx2F54jSg" alt="کیت لوگوی سه‌بعدی و مونوگرام" data-stitch-original-src="ab0f2c7e4b463208===../../images/prod_logo_3d.jpg"></div>
           <span class="prod-cat">لوگو و نشان</span>
           <h3 class="prod-name">کیت لوگوی سه‌بعدی و مونوگرام مدرن</h3>
           <div class="prod-meta"><span>Figma + EPS</span><span>★ ۴.۹</span></div>
           <div class="prod-foot"><span class="prod-now">۴۵۰,۰۰۰ تومان</span><a class="prod-btn" href="../product.html">مشاهده</a></div>
         </article>
         <article class="prod-card">
-          <div class="prod-thumb"><span class="prod-tag">پکیج کامل</span><img src="https://lh3.googleusercontent.com/aida/ALJJyrCKDtDRRr6QKZHjwEmBVa-MLMZD4GWaolJw2A90HpIIdixMogwwLTqogZXR9PRrf-JXqgjt7GeM7nEADQ_u2Jm7v8E9vU10QhmT7Gpsyt4RwlCXyILaGnTHTEO_kTPyvifPSIr5kv6lHvs-zid_j7GklG78oujI8MLJ-duozICeE6VIljVmz0QJkK5lpgTaI-X5hs5_e7Ehl__9G6iP6ej4e3L7yx2Eng9_zUgf7hInZlExYNHw2NZh7A" alt="ست کامل هویت بصری و گایدلاین" data-stitch-original-src="9f345847106d8a28===../../images/prod_brand_kit.jpg"></div>
+          <div class="prod-thumb"><span class="prod-tag">پکیج کامل</span><img src="https://lh3.googleusercontent.com/aida/ALJJyrC9S8uwPcto-CFztwAWRex54idrG_NFLvHQ_PqG-GgykG9aIWWDHJb_YV2qNpzgQlWEZDmuQJ2yLQeeg252RopCqz8unhaW-syQMvzSGdHLtXjg9k7ksEQ6-p-igiEymjCwpIbb50OxvTCGDVOjnYsb0rpENAjMzjH9vemyqavG4c8JvtA29_4hM6_iC4-FKWjpGEoPBy27sKJAKF1Gf9I8uAzg7ebbMddccrcSARho4vhi2A8D09D2og" alt="ست کامل هویت بصری و گایدلاین" data-stitch-original-src="3050e826ec6bba29===../../images/prod_brand_kit.jpg"></div>
           <span class="prod-cat">هویت بصری</span>
           <h3 class="prod-name">ست کامل هویت بصری و گایدلاین برند</h3>
           <div class="prod-meta"><span>Figma + PSD</span><span>★ ۵.۰</span></div>
           <div class="prod-foot"><span class="prod-now">۴۷۵,۰۰۰ تومان</span><a class="prod-btn" href="../product.html">مشاهده</a></div>
         </article>
         <article class="prod-card">
-          <div class="prod-thumb"><span class="prod-tag">شیشه‌ای</span><img src="https://lh3.googleusercontent.com/aida/ALJJyrClrNT2QRW_GCluMEH2Hs8GHnfXx5xdFkNaebmHjM6aPn7hql0m6F6sZRtzRwHNr0bduBp01t9vqihthHye7hveq8nXc4rQ-PgxDXSlnl9dSzkCKFs-rAoHA41cj8Uj6l-NYqRy-X0iY_DojU_F2P-dv-CoB2Ji-JgfEcVb9tAlQYx-K9poIeiz1tV5s6geLgH0ZYWGKS72RUwdYgCNMaPnGowb2l7vRoC_Nfxe54dFGLZ6BieAqjytRLY" alt="پک ۱۲۰ آیکون گلس‌مورفیسم" data-stitch-original-src="7a11b7133d43adad===../../images/prod_anim_micro.jpg"></div>
+          <div class="prod-thumb"><span class="prod-tag">شیشه‌ای</span><img src="https://lh3.googleusercontent.com/aida/ALJJyrAUkWCQMwn_qIDmnAauYtgmGLXkSNf4MlOqIlML7BOAb_5uJq7quDP2sDaV-ooOJ87YWNVAb6hpZOU39AtkzEy6jMEsAsNgp6VFD0dc0ZooJwK_xhN22n7BpTfno00dv8Zjd6q3ss0j4Oibi7wFgMAWjEEphQVpYCrvSXJ9LO_KMoYdmx-t2NSQKfvJTL7joZVJPH9Lsv_0e19gY1EiJmy_kk_kUb-AqKUBYM_R6gcA31ysyL7Bm48j1Uc" alt="پک ۱۲۰ آیکون گلس‌مورفیسم" data-stitch-original-src="1d2669c6918d654b===../../images/prod_anim_micro.jpg"></div>
           <span class="prod-cat">آیکون شیشه‌ای</span>
           <h3 class="prod-name">پک ۱۲۰ آیکون گلس‌مورفیسم داشبورد</h3>
           <div class="prod-meta"><span>Figma + PNG</span><span>★ ۴.۹</span></div>
           <div class="prod-foot"><span class="prod-now">۳۱۰,۰۰۰ تومان</span><a class="prod-btn" href="../product.html">مشاهده</a></div>
         </article>
         <article class="prod-card">
-          <div class="prod-thumb"><span class="prod-tag">فین‌تک</span><img src="https://lh3.googleusercontent.com/aida/ALJJyrCV9DP1J8i4uCZM9fk_366ym8sOmzzf34q9ob4knhmOsqrL_ddRBLR2TA0ho9poPQMmBVdlBtJ3vR-6VXo0zzo71tOBGVBdwKsZTnNxhz2Al0Z7XvwG4r-NQUCViDP7fRFFmlCKFndCEMlCi_Cn_ixovx-yOjJ8fKXRi0pleRnJyR48lK28aOHFv08qi9aiXRoIPMXJNop8aMIA7PTveULJ6lj_FU2VnHskBOWSVUL9vUWhvWD9wHybmBCN" alt="نشان‌های اختصاصی فین‌تک و رمزارز" data-stitch-original-src="f97ce11430fc7706===../../images/prod_mockup_pack.jpg"></div>
+          <div class="prod-thumb"><span class="prod-tag">فین‌تک</span><img src="https://lh3.googleusercontent.com/aida/ALJJyrBx3i9jADN72qbRLgsJQHuaWvKA0Sp-r1AJkQOnTxPgSrq2sEk96hvZou7CGuu3Ke1fUfVzqQpud0VGazFasMtEIXB3Mrhb12uY_5mkP52QypqGVpCxu8_udr0VWfkmYg9gBlJABniaxOpARpg21qXsonxeXGUeNlPLPaaOQV0TiII8gUaBgrIsHf2VVbJY28e4Oa6Z__1FMb7eBkhgWVnZsXzBSL49k3OvnWD4L4YGUQaGM6cArIQ4sPNA" alt="نشان‌های اختصاصی فین‌تک و رمزارز" data-stitch-original-src="079779e95cd9e1fe===../../images/prod_mockup_pack.jpg"></div>
           <span class="prod-cat">آیکون تخصصی</span>
           <h3 class="prod-name">مجموعه ۱۸۰ آیکون فین‌تک و پرداخت</h3>
           <div class="prod-meta"><span>SVG + React</span><span>★ ۴.۸</span></div>
           <div class="prod-foot"><span class="prod-now">۲۸۵,۰۰۰ تومان</span><a class="prod-btn" href="../product.html">مشاهده</a></div>
         </article>
         <article class="prod-card">
-          <div class="prod-thumb"><span class="prod-tag">مینیمال</span><img src="https://lh3.googleusercontent.com/aida/ALJJyrDtvb25pV9pgbPVeje3qVVltlZBGN8ycC8ERea_AxE7Vz75nGrI3eNGzJqPLB2HRITiQA9BWvu6r4B0IE8miSupDTqwQOvDl2f_gCNZTg1tTybpNFEyF8URJIleXCvTnnfMg0_7pmMu7W-cUe_MxI38_BKxIumQOKVBBUMF4ygxA-hAXrhzCCV-l1m4bWEXT_Tvf_Ej8H0ZGQ8YYZqSJDNK858nlt3_JzFXvfgW7z35ankamSK2WhR-E1k" alt="کیت تایپوگرافی و لوگوتایپ فارسی" data-stitch-original-src="86b016ad4625e9a5===../../images/prod_ui_booklet.jpg"></div>
+          <div class="prod-thumb"><span class="prod-tag">مینیمال</span><img src="https://lh3.googleusercontent.com/aida/ALJJyrB99d1e8bflYbZ1qZMWg9I6w_AuT3Q3zgsLlqzrHj7y9mwCjQ5RBAfVV8p5y9bAEcqMQZ6uMkT4o6KYigMkNJgDe0mlv6T7DrqIaZNP8TMW8SVD-SsIPg_MIOIUh5onkVGKIKX7QWrgerykf8J4wLewBk3i9RuEJJuXWTWuCE2MZQdsA6g-A9o83oJaZOUncVzrSwj4S0r2dZ3qlnNWdzg3-R8Y5FpXH5H7FVIq4fp5vSQyDzEwSs8sDX8" alt="کیت تایپوگرافی و لوگوتایپ فارسی" data-stitch-original-src="45b2f9273f5a1c68===../../images/prod_ui_booklet.jpg"></div>
           <span class="prod-cat">لوگوتایپ فارسی</span>
           <h3 class="prod-name">۳۵ لوگوتایپ و مونوگرام مینیمال فارسی</h3>
           <div class="prod-meta"><span>AI + SVG</span><span>★ ۴.۹</span></div>
@@ -1322,56 +1306,56 @@ input{font-family:inherit}
     <div class="prod-viewport">
       <div class="prod-grid-5">
         <article class="prod-card">
-          <div class="prod-thumb"><span class="prod-tag">Next.js 15</span><img src="https://lh3.googleusercontent.com/aida/ALJJyrD8K5_vWNWhnTp-wLPRdNQUAZyIzqK-_kjhLIvd_gzzQxZyU6azWspk4Dvn1EhwgTq67vK7S6crWokpLsrRKIBQa-gNqTIvU_NutkyJLQj5sMa5HwLiWWRo6QDv2CUMQOonJWez2KS7lwFfoBYvcbUk56HWuY0_bEHvCexTLyJqulo1NgzscNIeeFJm8aTtzC0jZFNfp4FmbZ721IBnjq3vCCuF-IiD7RPe2ClqgvtBRaa5x9xtrCo0emk" alt="قالب فرانت‌اند SaaS راست‌چین" data-stitch-original-src="01953bde21516b99===../../images/prod_front_saas.jpg"></div>
+          <div class="prod-thumb"><span class="prod-tag">Next.js 15</span><img src="https://lh3.googleusercontent.com/aida/ALJJyrDWLFdWN_9Qhbs16lIJRjaHjVkeMrIof5ZV3kb-ne9XnyN-q0h0Jkd9UBs8qwTb_9OWMrCpYjw6urD302BlvyxW42adQ8dWi-lK_Mw36LmWPZY6bmgXlsBaMLY47ZcGDEk-I0ls7WaHNqY8y3-4RwyceWK6KyrQ_xdbg9Hh_Nmhya8AeYqOFs5V90NaT9JcfRPZM5F9LasMLM4rsgO3c2TneZ2bX3yVxfgyTTYyXydaAlm0ILWgHwYQDzc" alt="قالب فرانت‌اند SaaS راست‌چین" data-stitch-original-src="d91fc3bac7e11d13===../../images/prod_front_saas.jpg"></div>
           <span class="prod-cat">فرانت‌اند SaaS</span>
           <h3 class="prod-name">قالب فرانت‌اند SaaS با Next.js 15</h3>
           <div class="prod-meta"><span>Tailwind + TS</span><span>★ ۴.۹</span></div>
           <div class="prod-foot"><span class="prod-now">۵۲۰,۰۰۰ تومان</span><a class="prod-btn" href="../product.html">مشاهده</a></div>
         </article>
         <article class="prod-card">
-          <div class="prod-thumb"><span class="prod-tag">راست‌چین</span><img src="https://lh3.googleusercontent.com/aida/ALJJyrCrDYIsclXYpUV1F8qmJTjDJyTbicbvFXqaLsu1Ldt8vfhzBzzGM_QteO0lsEHhg4UzCtAxzEcons_tVU4eTQJGb2fUF8P-zB_lXBLeE4Mcr2rFqvWlddhZxzdy4K_tfPyTW_6QrJIiEo_xX1DFwfsMJiQddIV3cWIxRQHH3PK3ekcrLoUNXNd6FtnKlCv2nWNXfefhOOjppdguuQfuyjTxcNZqmeSFPw0KdrfFYPfYiiXzv85O5kbrHJ0Lazg" alt="پنل مدیریت و آمار React" data-stitch-original-src="6a4ab4c50e15e3ec===../../images/prod_dashboard_rtl.jpg"></div>
+          <div class="prod-thumb"><span class="prod-tag">راست‌چین</span><img src="https://lh3.googleusercontent.com/aida/ALJJyrBg0WLrCCFiAgUma-SWO1HW7TsGOW8CyCvE2SAGwTzQa58nYezPjsS7p-8smfc9Mi1_JY_fsUmNdcGkirGUv5RuoQAXmftDPSX_1rs-JuOwH69dvOaTt2xg-UwMRgYWAav6aZ_HkFCTe3LyBWJp6ZWfWPJujv9pLxJCOUuxiG_oCCc6p3grDplm0a5w9iI6Zom3pux3pi7PnewSlW2z1PTDwJFZ6K2d0kc3ok_KLhgWitq4cwkliWh33pdMyvw" alt="پنل مدیریت و آمار React" data-stitch-original-src="2927fd04ea5e1f16===../../images/prod_dashboard_rtl.jpg"></div>
           <span class="prod-cat">داشبورد ادمین</span>
           <h3 class="prod-name">داشبورد مدیریتی راست‌چین React</h3>
           <div class="prod-meta"><span>۴۰ صفحه آماده</span><span>★ ۴.۹</span></div>
           <div class="prod-foot"><span class="prod-now">۳۹۵,۰۰۰ تومان</span><a class="prod-btn" href="../product.html">مشاهده</a></div>
         </article>
         <article class="prod-card">
-          <div class="prod-thumb"><span class="prod-tag">فروشگاهی</span><img src="https://lh3.googleusercontent.com/aida/ALJJyrBNNJYvlkAueYmsj25YOOD6xouRDxhs0ulj8iJyIYc_enHFfbXcH-WG4m4Fa4UKNFqk0ctwr2jLwZ3CapkLEXN0ww6rM1O8hkTZzrSHJKyQ0okMXtcypRVHLXpkQFsMmcPJUXDVqLF6BXbqF_1j4Ek666vahKFhRCylpLn2ifbQ_j0GOfpjKqrrrH-pQ0Zut7mG0IfG6vmCT3IqS7tL2nMUcWSM8QvyWblnNo-6skdqU_34DPnnicp-PXqu-8lR" alt="قالب فروشگاهی مینیمال لونو" data-stitch-original-src="7515be1a97490f4f===../../images/prod_store_template.jpg"></div>
+          <div class="prod-thumb"><span class="prod-tag">فروشگاهی</span><img src="https://lh3.googleusercontent.com/aida/ALJJyrBfWTm7wkFvaGSbCSBXKUAjekDvzawWyloZ8hic5zr_ySnsNlTL3_2g-ghiVkLJjBOfdyHblpbdXUIbkv1qqrnNUxmtrdwgVyjqZN0lcytEV6k9wsaQE6FR42baEm9052OyOKL7ELKBGUvAfvhU84RoSQAbQyX9Fx6oYm18kPI24gEonRzZjRNjlSf_-zf6US2FZGo6O9H_Ni973D8LdS4ga2FbBvsYEzBiVxR17w0JPIXV8ujc9bSp6Lo4GTA1" alt="قالب فروشگاهی مینیمال لونو" data-stitch-original-src="cad7b8233c3e791b===../../images/prod_store_template.jpg"></div>
           <span class="prod-cat">فروشگاه آنلاین</span>
           <h3 class="prod-name">قالب فروشگاهی مینیمال HTML + TW</h3>
           <div class="prod-meta"><span>کاملاً ریسپانسیو</span><span>★ ۴.۸</span></div>
           <div class="prod-foot"><span class="prod-now">۴۲۰,۰۰۰ تومان</span><a class="prod-btn" href="../product.html">مشاهده</a></div>
         </article>
         <article class="prod-card">
-          <div class="prod-thumb"><span class="prod-tag">لندینگ</span><img src="https://lh3.googleusercontent.com/aida/ALJJyrDdxcZS5Mw889KOzsYaF80bS1wLD26gz3bYVstQGOwrOpIGcOpssZkWtzQwTeaEWkhAKvJrbqcUOH0uGwzBdI0D4RL-YUc_saErBVb52qEWSaFYQSA3ABFlpCGilZPfw8ZZTvckdKkZNGt7Y5B2fhtNH_sMm1L5PgtOXRAgHgNScFAKOkxVORIVysYxTU6IAC5MAmO5dS8lOg23yHJf1CWQ1djjC90W1Vz71y0KAmritmNrUtM6jN7WeQ_H" alt="کیت صفحه فرود استارتاپ" data-stitch-original-src="3ee550d4a9ff511a===../../images/prod_landing_kit.jpg"></div>
+          <div class="prod-thumb"><span class="prod-tag">لندینگ</span><img src="https://lh3.googleusercontent.com/aida/ALJJyrD2e8HusIUj_HAK4yW9zQjsn_ZQGNm5v45XCX1JIqTX8ZxzIMshDr9FoFSoe5c0UHDX-1Bf3W5CSzwgloJfZeLZnlLPBtw3shQvPrWnTYysj06fWNRUWmxTbV0nxMW-B3ugeoY5o6nsEaXM7uehHttdVOQ4vdd42JFuw86jY2-hUq9dWP1wuMe2Cwcl1TH9iD1mDnpUJphdUhEhNceSdD6pFkhZx4eFhtpNKeKsu29heMtoAQDjQCSFxqyx" alt="کیت صفحه فرود استارتاپ" data-stitch-original-src="365a1729253ec30e===../../images/prod_landing_kit.jpg"></div>
           <span class="prod-cat">صفحه فرود</span>
           <h3 class="prod-name">کیت ۱۲ صفحه فرود استارتاپ و اپلیکیشن</h3>
           <div class="prod-meta"><span>HTML + Figma</span><span>★ ۴.۹</span></div>
           <div class="prod-foot"><span class="prod-now">۳۵۰,۰۰۰ تومان</span><a class="prod-btn" href="../product.html">مشاهده</a></div>
         </article>
         <article class="prod-card">
-          <div class="prod-thumb"><span class="prod-tag">پورتفولیو</span><img src="https://lh3.googleusercontent.com/aida/ALJJyrCV9DP1J8i4uCZM9fk_366ym8sOmzzf34q9ob4knhmOsqrL_ddRBLR2TA0ho9poPQMmBVdlBtJ3vR-6VXo0zzo71tOBGVBdwKsZTnNxhz2Al0Z7XvwG4r-NQUCViDP7fRFFmlCKFndCEMlCi_Cn_ixovx-yOjJ8fKXRi0pleRnJyR48lK28aOHFv08qi9aiXRoIPMXJNop8aMIA7PTveULJ6lj_FU2VnHskBOWSVUL9vUWhvWD9wHybmBCN" alt="قالب نمونه‌کار و آژانس طراحی" data-stitch-original-src="f97ce11430fc7706===../../images/prod_mockup_pack.jpg"></div>
+          <div class="prod-thumb"><span class="prod-tag">پورتفولیو</span><img src="https://lh3.googleusercontent.com/aida/ALJJyrBx3i9jADN72qbRLgsJQHuaWvKA0Sp-r1AJkQOnTxPgSrq2sEk96hvZou7CGuu3Ke1fUfVzqQpud0VGazFasMtEIXB3Mrhb12uY_5mkP52QypqGVpCxu8_udr0VWfkmYg9gBlJABniaxOpARpg21qXsonxeXGUeNlPLPaaOQV0TiII8gUaBgrIsHf2VVbJY28e4Oa6Z__1FMb7eBkhgWVnZsXzBSL49k3OvnWD4L4YGUQaGM6cArIQ4sPNA" alt="قالب نمونه‌کار و آژانس طراحی" data-stitch-original-src="079779e95cd9e1fe===../../images/prod_mockup_pack.jpg"></div>
           <span class="prod-cat">پورتفولیو</span>
           <h3 class="prod-name">قالب آژانس خلاقیت و نمونه‌کار</h3>
           <div class="prod-meta"><span>React + Motion</span><span>★ ۴.۸</span></div>
           <div class="prod-foot"><span class="prod-now">۳۱۰,۰۰۰ تومان</span><a class="prod-btn" href="../product.html">مشاهده</a></div>
         </article>
         <article class="prod-card">
-          <div class="prod-thumb"><span class="prod-tag">آموزشی</span><img src="https://lh3.googleusercontent.com/aida/ALJJyrDtvb25pV9pgbPVeje3qVVltlZBGN8ycC8ERea_AxE7Vz75nGrI3eNGzJqPLB2HRITiQA9BWvu6r4B0IE8miSupDTqwQOvDl2f_gCNZTg1tTybpNFEyF8URJIleXCvTnnfMg0_7pmMu7W-cUe_MxI38_BKxIumQOKVBBUMF4ygxA-hAXrhzCCV-l1m4bWEXT_Tvf_Ej8H0ZGQ8YYZqSJDNK858nlt3_JzFXvfgW7z35ankamSK2WhR-E1k" alt="قالب پلتفرم آموزش آنلاین" data-stitch-original-src="86b016ad4625e9a5===../../images/prod_ui_booklet.jpg"></div>
+          <div class="prod-thumb"><span class="prod-tag">آموزشی</span><img src="https://lh3.googleusercontent.com/aida/ALJJyrB99d1e8bflYbZ1qZMWg9I6w_AuT3Q3zgsLlqzrHj7y9mwCjQ5RBAfVV8p5y9bAEcqMQZ6uMkT4o6KYigMkNJgDe0mlv6T7DrqIaZNP8TMW8SVD-SsIPg_MIOIUh5onkVGKIKX7QWrgerykf8J4wLewBk3i9RuEJJuXWTWuCE2MZQdsA6g-A9o83oJaZOUncVzrSwj4S0r2dZ3qlnNWdzg3-R8Y5FpXH5H7FVIq4fp5vSQyDzEwSs8sDX8" alt="قالب پلتفرم آموزش آنلاین" data-stitch-original-src="45b2f9273f5a1c68===../../images/prod_ui_booklet.jpg"></div>
           <span class="prod-cat">پلتفرم LMS</span>
           <h3 class="prod-name">قالب سایت آموزش آنلاین و دوره ویدیویی</h3>
           <div class="prod-meta"><span>Next.js + Tailwind</span><span>★ ۴.۹</span></div>
           <div class="prod-foot"><span class="prod-now">۴۸۰,۰۰۰ تومان</span><a class="prod-btn" href="../product.html">مشاهده</a></div>
         </article>
         <article class="prod-card">
-          <div class="prod-thumb"><span class="prod-tag">هوش مصنوعی</span><img src="https://lh3.googleusercontent.com/aida/ALJJyrARhV24ypcFBOygQk1MXSrfqNdnib0nMVnKDLD_oQiLNn-4Nfrq-6pUsjjeilptWAdsbq7_w1T7-4sjVwNtCI8Odk2soGKqotPeL3lZzlRjGrP7YxSmX0a2bt4ruCLXaotVgVVI0HJR64fQcEYgCrR7E15d9pOs61KJmMf7ySd3etkXb7rv-pCOGVTsd80S8xrUx8PbRTYsRg7ioSS-4L4e9gFpAj-89m7i1K947E7g25IADitqR9cfFw" alt="قالب چت‌بات و ابزار AI" data-stitch-original-src="05c67e7859c54f7f===../../images/prod_ai_prompts.jpg"></div>
+          <div class="prod-thumb"><span class="prod-tag">هوش مصنوعی</span><img src="https://lh3.googleusercontent.com/aida/ALJJyrB7X_pEMOOdqFUims86uurcHaRBRAIIg1RaJqey4vHdAzivxtUfmcgSIUOQgDqwxtpWDKHmhbn6oBmZ2nUC_zJ88UGA8V9g0mx9P8N3rbVnIo92YBczWbHYW1Rn7xaobLM9rKFYkoejPNd1wB3MgKnGLxFzfEHOZJwF3xBRVEZZ-sKfwLx3OTQT9pOV4D7G6XNW89A8TC3IJaRP_odSmMEmDFfZd_GPBurdTHjx6bCn1svCfMPxmCg8gg" alt="قالب چت‌بات و ابزار AI" data-stitch-original-src="e548fc2629bf4d14===../../images/prod_ai_prompts.jpg"></div>
           <span class="prod-cat">رابط هوش مصنوعی</span>
           <h3 class="prod-name">قالب رابط کاربری چت‌بات و دستیار AI</h3>
           <div class="prod-meta"><span>React + Streaming</span><span>★ ۵.۰</span></div>
           <div class="prod-foot"><span class="prod-now">۴۴۰,۰۰۰ تومان</span><a class="prod-btn" href="../product.html">مشاهده</a></div>
         </article>
         <article class="prod-card">
-          <div class="prod-thumb"><span class="prod-tag">بلاگ و مجله</span><img src="https://lh3.googleusercontent.com/aida/ALJJyrCKDtDRRr6QKZHjwEmBVa-MLMZD4GWaolJw2A90HpIIdixMogwwLTqogZXR9PRrf-JXqgjt7GeM7nEADQ_u2Jm7v8E9vU10QhmT7Gpsyt4RwlCXyILaGnTHTEO_kTPyvifPSIr5kv6lHvs-zid_j7GklG78oujI8MLJ-duozICeE6VIljVmz0QJkK5lpgTaI-X5hs5_e7Ehl__9G6iP6ej4e3L7yx2Eng9_zUgf7hInZlExYNHw2NZh7A" alt="قالب مجله خبری و وبلاگ مدرن" data-stitch-original-src="9f345847106d8a28===../../images/prod_brand_kit.jpg"></div>
+          <div class="prod-thumb"><span class="prod-tag">بلاگ و مجله</span><img src="https://lh3.googleusercontent.com/aida/ALJJyrC9S8uwPcto-CFztwAWRex54idrG_NFLvHQ_PqG-GgykG9aIWWDHJb_YV2qNpzgQlWEZDmuQJ2yLQeeg252RopCqz8unhaW-syQMvzSGdHLtXjg9k7ksEQ6-p-igiEymjCwpIbb50OxvTCGDVOjnYsb0rpENAjMzjH9vemyqavG4c8JvtA29_4hM6_iC4-FKWjpGEoPBy27sKJAKF1Gf9I8uAzg7ebbMddccrcSARho4vhi2A8D09D2og" alt="قالب مجله خبری و وبلاگ مدرن" data-stitch-original-src="3050e826ec6bba29===../../images/prod_brand_kit.jpg"></div>
           <span class="prod-cat">مجله و وبلاگ</span>
           <h3 class="prod-name">قالب مجله تحریریه و وبلاگ مینیمال</h3>
           <div class="prod-meta"><span>Astro + MDX</span><span>★ ۴.۸</span></div>
@@ -1396,56 +1380,56 @@ input{font-family:inherit}
     <div class="prod-viewport">
       <div class="prod-grid-5">
         <article class="prod-card">
-          <div class="prod-thumb"><span class="prod-tag">۱۲۰ پرامپت</span><img src="https://lh3.googleusercontent.com/aida/ALJJyrARhV24ypcFBOygQk1MXSrfqNdnib0nMVnKDLD_oQiLNn-4Nfrq-6pUsjjeilptWAdsbq7_w1T7-4sjVwNtCI8Odk2soGKqotPeL3lZzlRjGrP7YxSmX0a2bt4ruCLXaotVgVVI0HJR64fQcEYgCrR7E15d9pOs61KJmMf7ySd3etkXb7rv-pCOGVTsd80S8xrUx8PbRTYsRg7ioSS-4L4e9gFpAj-89m7i1K947E7g25IADitqR9cfFw" alt="مجموعه ۱۲۰ پرامپت طراحی UI/UX" data-stitch-original-src="05c67e7859c54f7f===../../images/prod_ai_prompts.jpg"></div>
+          <div class="prod-thumb"><span class="prod-tag">۱۲۰ پرامپت</span><img src="https://lh3.googleusercontent.com/aida/ALJJyrB7X_pEMOOdqFUims86uurcHaRBRAIIg1RaJqey4vHdAzivxtUfmcgSIUOQgDqwxtpWDKHmhbn6oBmZ2nUC_zJ88UGA8V9g0mx9P8N3rbVnIo92YBczWbHYW1Rn7xaobLM9rKFYkoejPNd1wB3MgKnGLxFzfEHOZJwF3xBRVEZZ-sKfwLx3OTQT9pOV4D7G6XNW89A8TC3IJaRP_odSmMEmDFfZd_GPBurdTHjx6bCn1svCfMPxmCg8gg" alt="مجموعه ۱۲۰ پرامپت طراحی UI/UX" data-stitch-original-src="e548fc2629bf4d14===../../images/prod_ai_prompts.jpg"></div>
           <span class="prod-cat">طراحی رابط کاربری</span>
           <h3 class="prod-name">مجموعه ۱۲۰ پرامپت حرفه‌ای UI/UX</h3>
           <div class="prod-meta"><span>Notion + PDF</span><span>★ ۴.۹</span></div>
           <div class="prod-foot"><span class="prod-now">۲۰۰,۰۰۰ تومان</span><a class="prod-btn" href="../product.html">مشاهده</a></div>
         </article>
         <article class="prod-card">
-          <div class="prod-thumb"><span class="prod-tag">تولید تصویر</span><img src="https://lh3.googleusercontent.com/aida/ALJJyrDnjdlz8jWMJ1bNF8jX2C3F4v14d2eHl2uW9C0OQsaaZXqrDwtk5WrG9IXx2OwZRi8vZpAhcAdpUz7RYfInhYl_fPraG9kjJjCSbfFejcOZdMOsgVC41vj1jb6ZA_RkiHawC6iyWjfp1B0E0Ck5J1Z0Qd3X8GfsNX7buTtZX8Qg6z0X4pgKtxLhnyLirLHSgxWYBvA6L7HCxbEO3AGl6d-5F3SjK_FaGwDxY9QQv2PnESc6GEc_o3Z0iS9kqR8" alt="پک پرامپت رندر سه‌بعدی و برندینگ" data-stitch-original-src="fa872f9f55237057===../../images/prod_ai_midjourney.jpg"></div>
+          <div class="prod-thumb"><span class="prod-tag">تولید تصویر</span><img src="https://lh3.googleusercontent.com/aida/ALJJyrDcaiYK1XUwVu8wz07viMFuj7v1Ptgx4aC7AIrOhtvoK_Fe8Un2kMFh1kV_-AEAGyWzXk8a7mCbCmeh2uQvTsp10ln02p-m9xMKX4TqeI24HwqkjRrJBxQS2nlKK90TEb8rM0STO9lh9eV1OIDEkV6Q5ZHlMeSHGdEM73gvKDAXG5G7Nfdi-OEyZdiVU1w1mRoj0367cqVmTp4zEuoNOrdNg9p_K1bCOETjqYEBoac5DkSUDFtSQL6BrfQJ2MM" alt="پک پرامپت رندر سه‌بعدی و برندینگ" data-stitch-original-src="506a895076ab3e24===../../images/prod_ai_midjourney.jpg"></div>
           <span class="prod-cat">تولید تصویر AI</span>
           <h3 class="prod-name">پک پرامپت رندر سه‌بعدی و موکاپ محصول</h3>
           <div class="prod-meta"><span>Midjourney + Flux</span><span>★ ۴.۹</span></div>
           <div class="prod-foot"><span class="prod-now">۲۴۰,۰۰۰ تومان</span><a class="prod-btn" href="../product.html">مشاهده</a></div>
         </article>
         <article class="prod-card">
-          <div class="prod-thumb"><span class="prod-tag">فرانت‌اند</span><img src="https://lh3.googleusercontent.com/aida/ALJJyrD8K5_vWNWhnTp-wLPRdNQUAZyIzqK-_kjhLIvd_gzzQxZyU6azWspk4Dvn1EhwgTq67vK7S6crWokpLsrRKIBQa-gNqTIvU_NutkyJLQj5sMa5HwLiWWRo6QDv2CUMQOonJWez2KS7lwFfoBYvcbUk56HWuY0_bEHvCexTLyJqulo1NgzscNIeeFJm8aTtzC0jZFNfp4FmbZ721IBnjq3vCCuF-IiD7RPe2ClqgvtBRaa5x9xtrCo0emk" alt="پرامپت‌های ساخت کامپوننت React" data-stitch-original-src="01953bde21516b99===../../images/prod_front_saas.jpg"></div>
+          <div class="prod-thumb"><span class="prod-tag">فرانت‌اند</span><img src="https://lh3.googleusercontent.com/aida/ALJJyrDWLFdWN_9Qhbs16lIJRjaHjVkeMrIof5ZV3kb-ne9XnyN-q0h0Jkd9UBs8qwTb_9OWMrCpYjw6urD302BlvyxW42adQ8dWi-lK_Mw36LmWPZY6bmgXlsBaMLY47ZcGDEk-I0ls7WaHNqY8y3-4RwyceWK6KyrQ_xdbg9Hh_Nmhya8AeYqOFs5V90NaT9JcfRPZM5F9LasMLM4rsgO3c2TneZ2bX3yVxfgyTTYyXydaAlm0ILWgHwYQDzc" alt="پرامپت‌های ساخت کامپوننت React" data-stitch-original-src="d91fc3bac7e11d13===../../images/prod_front_saas.jpg"></div>
           <span class="prod-cat">برنامه‌نویسی</span>
           <h3 class="prod-name">پرامپت‌های مهندسی فرانت‌اند و Tailwind</h3>
           <div class="prod-meta"><span>۸۵ پرامپت تست‌شده</span><span>★ ۴.۸</span></div>
           <div class="prod-foot"><span class="prod-now">۱۹۰,۰۰۰ تومان</span><a class="prod-btn" href="../product.html">مشاهده</a></div>
         </article>
         <article class="prod-card">
-          <div class="prod-thumb"><span class="prod-tag">کپی‌رایتینگ</span><img src="https://lh3.googleusercontent.com/aida/ALJJyrDtvb25pV9pgbPVeje3qVVltlZBGN8ycC8ERea_AxE7Vz75nGrI3eNGzJqPLB2HRITiQA9BWvu6r4B0IE8miSupDTqwQOvDl2f_gCNZTg1tTybpNFEyF8URJIleXCvTnnfMg0_7pmMu7W-cUe_MxI38_BKxIumQOKVBBUMF4ygxA-hAXrhzCCV-l1m4bWEXT_Tvf_Ej8H0ZGQ8YYZqSJDNK858nlt3_JzFXvfgW7z35ankamSK2WhR-E1k" alt="پرامپت‌های محتوا و لندینگ فارسی" data-stitch-original-src="86b016ad4625e9a5===../../images/prod_ui_booklet.jpg"></div>
+          <div class="prod-thumb"><span class="prod-tag">کپی‌رایتینگ</span><img src="https://lh3.googleusercontent.com/aida/ALJJyrB99d1e8bflYbZ1qZMWg9I6w_AuT3Q3zgsLlqzrHj7y9mwCjQ5RBAfVV8p5y9bAEcqMQZ6uMkT4o6KYigMkNJgDe0mlv6T7DrqIaZNP8TMW8SVD-SsIPg_MIOIUh5onkVGKIKX7QWrgerykf8J4wLewBk3i9RuEJJuXWTWuCE2MZQdsA6g-A9o83oJaZOUncVzrSwj4S0r2dZ3qlnNWdzg3-R8Y5FpXH5H7FVIq4fp5vSQyDzEwSs8sDX8" alt="پرامپت‌های محتوا و لندینگ فارسی" data-stitch-original-src="45b2f9273f5a1c68===../../images/prod_ui_booklet.jpg"></div>
           <span class="prod-cat">محتوا و فروش</span>
           <h3 class="prod-name">پرامپت‌های کپی‌رایتینگ و صفحه فرود فارسی</h3>
           <div class="prod-meta"><span>GPT + Claude</span><span>★ ۴.۸</span></div>
           <div class="prod-foot"><span class="prod-now">۱۶۰,۰۰۰ تومان</span><a class="prod-btn" href="../product.html">مشاهده</a></div>
         </article>
         <article class="prod-card">
-          <div class="prod-thumb"><span class="prod-tag">لوگوسازی</span><img src="https://lh3.googleusercontent.com/aida/ALJJyrBgzY5m9XfNf52boLlRt-xU-pztNnINJ0eu6cePnfQy1dDLeRpeIhHhlZ7AanbaZ9tzra9G0u7A9nslJzKUqSWQbYo1jpg2GtyDc8GMzV6Q-ioe241yOLKnYR9TYSpCHAatbhlZzI3E2jhVCmBxHXJA0cBn8DFgNyf1FLAsALwi94XAfpisRLnV2_RV7GxFW53iqoJau7wjvxAS8WfiK4_UiLpuHI1wRDjPW5Vq44M0MM_HdA-Vk_rM" alt="پرامپت‌های طراحی لوگو و آیکون" data-stitch-original-src="d3d741b0d0b2c398===../../images/prod_logo_geo.jpg"></div>
+          <div class="prod-thumb"><span class="prod-tag">لوگوسازی</span><img src="https://lh3.googleusercontent.com/aida/ALJJyrDggtuNwYn-i4KUB9LixdKBV0RkGLnq4I-V7EhbLKNIa1o-u8pLHy1fCLz_-KQiflubFPbzGcP_a1WzWxyH9SZglNUbV5NXL8ZX9C9Kzm5O7R-SbjPLcBJjQ7mvjnhGXtXyCZnIfPOMM4bw3ABig3dnqibwUZd-YZbiRCcke9jbDGbCx3l9Kqknl39GbfTR607YJcxvrS9hCDFVKjt8GKERndfMt_X3cIyXHhERh2--g9hrAgEl0z-h" alt="پرامپت‌های طراحی لوگو و آیکون" data-stitch-original-src="8d4829812bafaca8===../../images/prod_logo_geo.jpg"></div>
           <span class="prod-cat">هویت بصری AI</span>
           <h3 class="prod-name">پرامپت‌های ایده‌پردازی لوگو و آیکون</h3>
           <div class="prod-meta"><span>۶۰ فرمول آماده</span><span>★ ۴.۹</span></div>
           <div class="prod-foot"><span class="prod-now">۱۷۵,۰۰۰ تومان</span><a class="prod-btn" href="../product.html">مشاهده</a></div>
         </article>
         <article class="prod-card">
-          <div class="prod-thumb"><span class="prod-tag">اتوماسیون</span><img src="https://lh3.googleusercontent.com/aida/ALJJyrCrDYIsclXYpUV1F8qmJTjDJyTbicbvFXqaLsu1Ldt8vfhzBzzGM_QteO0lsEHhg4UzCtAxzEcons_tVU4eTQJGb2fUF8P-zB_lXBLeE4Mcr2rFqvWlddhZxzdy4K_tfPyTW_6QrJIiEo_xX1DFwfsMJiQddIV3cWIxRQHH3PK3ekcrLoUNXNd6FtnKlCv2nWNXfefhOOjppdguuQfuyjTxcNZqmeSFPw0KdrfFYPfYiiXzv85O5kbrHJ0Lazg" alt="پرامپت‌های ساخت ایجنت و گردش کار AI" data-stitch-original-src="6a4ab4c50e15e3ec===../../images/prod_dashboard_rtl.jpg"></div>
+          <div class="prod-thumb"><span class="prod-tag">اتوماسیون</span><img src="https://lh3.googleusercontent.com/aida/ALJJyrBg0WLrCCFiAgUma-SWO1HW7TsGOW8CyCvE2SAGwTzQa58nYezPjsS7p-8smfc9Mi1_JY_fsUmNdcGkirGUv5RuoQAXmftDPSX_1rs-JuOwH69dvOaTt2xg-UwMRgYWAav6aZ_HkFCTe3LyBWJp6ZWfWPJujv9pLxJCOUuxiG_oCCc6p3grDplm0a5w9iI6Zom3pux3pi7PnewSlW2z1PTDwJFZ6K2d0kc3ok_KLhgWitq4cwkliWh33pdMyvw" alt="پرامپت‌های ساخت ایجنت و گردش کار AI" data-stitch-original-src="2927fd04ea5e1f16===../../images/prod_dashboard_rtl.jpg"></div>
           <span class="prod-cat">ایجنت هوشمند</span>
           <h3 class="prod-name">پرامپت‌های ساخت ایجنت و اتوماسیون</h3>
           <div class="prod-meta"><span>System Prompts</span><span>★ ۵.۰</span></div>
           <div class="prod-foot"><span class="prod-now">۲۲۰,۰۰۰ تومان</span><a class="prod-btn" href="../product.html">مشاهده</a></div>
         </article>
         <article class="prod-card">
-          <div class="prod-thumb"><span class="prod-tag">تحقیق و سئو</span><img src="https://lh3.googleusercontent.com/aida/ALJJyrBcZLxUzFCeKEthdlzbY1PBaSMgBRxH5zKVrKWvDHmO6fCVqcgnErQ2eIB2VQQoyKDc21NGhV48i93lCBLz-CjGujzq7iy62uQpEzEWD6-YiF1eW8Exjg_O_C3v0Bq2qSPkyOgGWDnUEe7_egvl64_dauLRlI_9wFzTn2Yye0xnAQ4-t9JMWDLir8JiIIQxGr23jBghp-lJv1nt6UGpn1v7TAWtJLuw_DBp7wH1ucuu607elLe89vUblYQE" alt="پرامپت‌های تحلیل داده و سئو محتوا" data-stitch-original-src="4fc314a8feb52b45===../../images/prod_math_bundle.jpg"></div>
+          <div class="prod-thumb"><span class="prod-tag">تحقیق و سئو</span><img src="https://lh3.googleusercontent.com/aida/ALJJyrCCZjFM7SHwD-VnMZ5_gOTb6bFsJV5rugBysoZp9CD6HmnYohY3h8IorNHPWxRmJsXzryWAgv6auqtyXVudX8r2dUHV3YlkAlGlk35116biYLNWmzhrawFq4OYvWHcC9KbA1h2CG21EDnIfrtYG75UVIqVUuhxF-HVRsn_zTs5pQSR_5ICuNrdgdR93HipqhMC2iYotrO6FX2jEXTmD_SlFzt1ZUlLzNeeVlejANb1Bdu7TdX6NUlnW4SVi" alt="پرامپت‌های تحلیل داده و سئو محتوا" data-stitch-original-src="5cb87a6ef0d3e9cb===../../images/prod_math_bundle.jpg"></div>
           <span class="prod-cat">سئو و تحلیل</span>
           <h3 class="prod-name">بانک ۹۵ پرامپت سئو و تحلیل رقبا</h3>
           <div class="prod-meta"><span>Notion + CSV</span><span>★ ۴.۸</span></div>
           <div class="prod-foot"><span class="prod-now">۱۵۵,۰۰۰ تومان</span><a class="prod-btn" href="../product.html">مشاهده</a></div>
         </article>
         <article class="prod-card">
-          <div class="prod-thumb"><span class="prod-tag">ویدیو و موشن</span><img src="https://lh3.googleusercontent.com/aida/ALJJyrCKcc2qTPyypkTV8IpUuh6xrlDsCkM3FKoOWAWgdqL7c2TLdSVhdlyhJO0au-v_aWYugJO60Gc-2boz8iXqcqwAN3iC4IEZsQ8K-NAExswBdI7nzadnkJYt2ejhHs-5HaDcxHcY_0XuRDgVWYuvdgI8Whk2W4I_qYAX-wSBQVuvxjJYHtoOVB5SaxTYSu-FJUdBILL8ZIn3FVzTqw8aq5Ba-jvOsUxcW-cgHGGu25qDEnq5-aee0hSq" alt="پرامپت‌های تولید ویدیو تبلیغاتی AI" data-stitch-original-src="94a6204acaee846b===../../images/prod_anim_hero.jpg"></div>
+          <div class="prod-thumb"><span class="prod-tag">ویدیو و موشن</span><img src="https://lh3.googleusercontent.com/aida/ALJJyrASQxDABr_5I2E12Q5SAEuItXuggp_B2oZlDFrE876lXp85KbYAmCsa7X8yLfuxIWuHpnRNK3WplJmw7XzRDItiw3lqqej8jJ_vPI5m3ZlRodOnLpTUxCDoZijURqhF7b54vN5iOs7C3oFFy0hGgAJmnJU_J7tATgAtKto3w0zbiFf1qTNmq7mPa1kMATZG5l2-ApuquDe92JwuaCXG4Ox8PkIox5xIxVfSjbPYGR9d2yRAxxU2H6tb" alt="پرامپت‌های تولید ویدیو تبلیغاتی AI" data-stitch-original-src="c7611dfe7a35c734===../../images/prod_anim_hero.jpg"></div>
           <span class="prod-cat">تولید ویدیو AI</span>
           <h3 class="prod-name">پرامپت‌های ساخت تیزر و موشن تبلیغاتی</h3>
           <div class="prod-meta"><span>Runway + Kling</span><span>★ ۴.۹</span></div>
@@ -1470,56 +1454,56 @@ input{font-family:inherit}
     <div class="prod-viewport">
       <div class="prod-grid-5">
         <article class="prod-card">
-          <div class="prod-thumb"><span class="prod-tag">Lottie + CSS</span><img src="https://lh3.googleusercontent.com/aida/ALJJyrClrNT2QRW_GCluMEH2Hs8GHnfXx5xdFkNaebmHjM6aPn7hql0m6F6sZRtzRwHNr0bduBp01t9vqihthHye7hveq8nXc4rQ-PgxDXSlnl9dSzkCKFs-rAoHA41cj8Uj6l-NYqRy-X0iY_DojU_F2P-dv-CoB2Ji-JgfEcVb9tAlQYx-K9poIeiz1tV5s6geLgH0ZYWGKS72RUwdYgCNMaPnGowb2l7vRoC_Nfxe54dFGLZ6BieAqjytRLY" alt="پک ۶۰ میکروتعامل دکمه و سوئیچ" data-stitch-original-src="7a11b7133d43adad===../../images/prod_anim_micro.jpg"></div>
+          <div class="prod-thumb"><span class="prod-tag">Lottie + CSS</span><img src="https://lh3.googleusercontent.com/aida/ALJJyrAUkWCQMwn_qIDmnAauYtgmGLXkSNf4MlOqIlML7BOAb_5uJq7quDP2sDaV-ooOJ87YWNVAb6hpZOU39AtkzEy6jMEsAsNgp6VFD0dc0ZooJwK_xhN22n7BpTfno00dv8Zjd6q3ss0j4Oibi7wFgMAWjEEphQVpYCrvSXJ9LO_KMoYdmx-t2NSQKfvJTL7joZVJPH9Lsv_0e19gY1EiJmy_kk_kUb-AqKUBYM_R6gcA31ysyL7Bm48j1Uc" alt="پک ۶۰ میکروتعامل دکمه و سوئیچ" data-stitch-original-src="1d2669c6918d654b===../../images/prod_anim_micro.jpg"></div>
           <span class="prod-cat">میکروتعامل UI</span>
           <h3 class="prod-name">پک ۶۰ میکروتعامل دکمه، کارت و لودر</h3>
           <div class="prod-meta"><span>CSS + JSON</span><span>★ ۴.۹</span></div>
           <div class="prod-foot"><span class="prod-now">۲۶۰,۰۰۰ تومان</span><a class="prod-btn" href="../product.html">مشاهده</a></div>
         </article>
         <article class="prod-card">
-          <div class="prod-thumb"><span class="prod-tag">GSAP</span><img src="https://lh3.googleusercontent.com/aida/ALJJyrCKcc2qTPyypkTV8IpUuh6xrlDsCkM3FKoOWAWgdqL7c2TLdSVhdlyhJO0au-v_aWYugJO60Gc-2boz8iXqcqwAN3iC4IEZsQ8K-NAExswBdI7nzadnkJYt2ejhHs-5HaDcxHcY_0XuRDgVWYuvdgI8Whk2W4I_qYAX-wSBQVuvxjJYHtoOVB5SaxTYSu-FJUdBILL8ZIn3FVzTqw8aq5Ba-jvOsUxcW-cgHGGu25qDEnq5-aee0hSq" alt="انیمیشن‌های اسکرول و هیرو صفحه فرود" data-stitch-original-src="94a6204acaee846b===../../images/prod_anim_hero.jpg"></div>
+          <div class="prod-thumb"><span class="prod-tag">GSAP</span><img src="https://lh3.googleusercontent.com/aida/ALJJyrASQxDABr_5I2E12Q5SAEuItXuggp_B2oZlDFrE876lXp85KbYAmCsa7X8yLfuxIWuHpnRNK3WplJmw7XzRDItiw3lqqej8jJ_vPI5m3ZlRodOnLpTUxCDoZijURqhF7b54vN5iOs7C3oFFy0hGgAJmnJU_J7tATgAtKto3w0zbiFf1qTNmq7mPa1kMATZG5l2-ApuquDe92JwuaCXG4Ox8PkIox5xIxVfSjbPYGR9d2yRAxxU2H6tb" alt="انیمیشن‌های اسکرول و هیرو صفحه فرود" data-stitch-original-src="c7611dfe7a35c734===../../images/prod_anim_hero.jpg"></div>
           <span class="prod-cat">موشن اسکرول</span>
           <h3 class="prod-name">پکیج انیمیشن هیرو و اسکرول GSAP</h3>
           <div class="prod-meta"><span>React + Vanilla JS</span><span>★ ۵.۰</span></div>
           <div class="prod-foot"><span class="prod-now">۳۸۰,۰۰۰ تومان</span><a class="prod-btn" href="../product.html">مشاهده</a></div>
         </article>
         <article class="prod-card">
-          <div class="prod-thumb"><span class="prod-tag">آیکون متحرک</span><img src="https://lh3.googleusercontent.com/aida/ALJJyrC_lsjANZLOUcaKfYI5a_jw9ci5FaxbpXD1ejY9zpgK2g2FvOlgAz_kjBfRKF--jejMb7Q7uaaxp9881S-xgbiRfan9r3TTtwbjvgcC2N0xGbfhxtIitNZAhf5pdqMPcuiWLqg29ockNJylr9KDKTf3dwkY_T_3jBak-3zSNJwWnLqvMxWk1uqDW3VS8W-okt3GfTCh0wikUvYfpfFOtg9kjbY5k8bNn1ztF3doCdiBsQOndztrZc3V" alt="۴۵ آیکون متحرک داشبورد و منو" data-stitch-original-src="563f88acc77a436c===../../images/prod_3d_icons.jpg"></div>
+          <div class="prod-thumb"><span class="prod-tag">آیکون متحرک</span><img src="https://lh3.googleusercontent.com/aida/ALJJyrC4cAgO2Em-nSiX0bGOdbYkXLhgrZEkvJ3CnqVckTIePxirsKRZjzN7rkQsuFR6kglmzYey5eZnPE4QwLpB6XXO65s7J8fbQC9aKRJ8gWNVE0tDMtp-INnT5_i0sH1ooTjdGNdlNfXKVJ4StRnJlYwXYMcWjFEUwUe_sHVi7q_6Lo9R9szoI-Nqu6Tb3bBGTVwfGMg-h0Zggzp-9z2wDMkuiwWdALjApUdOvgxa2yZT5n8uYSJM2h6x" alt="۴۵ آیکون متحرک داشبورد و منو" data-stitch-original-src="29ecc7f3b9529a00===../../images/prod_3d_icons.jpg"></div>
           <span class="prod-cat">آیکون Lottie</span>
           <h3 class="prod-name">۴۵ آیکون متحرک منو و نوتیفیکیشن</h3>
           <div class="prod-meta"><span>Lottie + SVG</span><span>★ ۴.۸</span></div>
           <div class="prod-foot"><span class="prod-now">۲۹۰,۰۰۰ تومان</span><a class="prod-btn" href="../product.html">مشاهده</a></div>
         </article>
         <article class="prod-card">
-          <div class="prod-thumb"><span class="prod-tag">تایپوگرافی</span><img src="https://lh3.googleusercontent.com/aida/ALJJyrDdxcZS5Mw889KOzsYaF80bS1wLD26gz3bYVstQGOwrOpIGcOpssZkWtzQwTeaEWkhAKvJrbqcUOH0uGwzBdI0D4RL-YUc_saErBVb52qEWSaFYQSA3ABFlpCGilZPfw8ZZTvckdKkZNGt7Y5B2fhtNH_sMm1L5PgtOXRAgHgNScFAKOkxVORIVysYxTU6IAC5MAmO5dS8lOg23yHJf1CWQ1djjC90W1Vz71y0KAmritmNrUtM6jN7WeQ_H" alt="انیمیشن‌های متنی و ورود تیترها" data-stitch-original-src="3ee550d4a9ff511a===../../images/prod_landing_kit.jpg"></div>
+          <div class="prod-thumb"><span class="prod-tag">تایپوگرافی</span><img src="https://lh3.googleusercontent.com/aida/ALJJyrD2e8HusIUj_HAK4yW9zQjsn_ZQGNm5v45XCX1JIqTX8ZxzIMshDr9FoFSoe5c0UHDX-1Bf3W5CSzwgloJfZeLZnlLPBtw3shQvPrWnTYysj06fWNRUWmxTbV0nxMW-B3ugeoY5o6nsEaXM7uehHttdVOQ4vdd42JFuw86jY2-hUq9dWP1wuMe2Cwcl1TH9iD1mDnpUJphdUhEhNceSdD6pFkhZx4eFhtpNKeKsu29heMtoAQDjQCSFxqyx" alt="انیمیشن‌های متنی و ورود تیترها" data-stitch-original-src="365a1729253ec30e===../../images/prod_landing_kit.jpg"></div>
           <span class="prod-cat">موشن متنی</span>
           <h3 class="prod-name">انیمیشن‌های ورود تیتر و اسلایدر فارسی</h3>
           <div class="prod-meta"><span>CSS Keyframes</span><span>★ ۴.۸</span></div>
           <div class="prod-foot"><span class="prod-now">۲۱۰,۰۰۰ تومان</span><a class="prod-btn" href="../product.html">مشاهده</a></div>
         </article>
         <article class="prod-card">
-          <div class="prod-thumb"><span class="prod-tag">لوگو موشن</span><img src="https://lh3.googleusercontent.com/aida/ALJJyrBrwDW7bhhasAiM-1Y3ENJK-Qdkr6qqJd5FrLchHJMAXZ1SAx9Cb4FjPJQGHIJIehyhuH-R5NGNQezD7jcoN5fYlkrOP-TFSt2erPJlnczXtCiCvSWJ-4v6pEhuHSesA0pkEgFTHnBZt4dykG9b8vftmHCInyTRkFYE2-A52b4b-pOfuQd7V4Lvq-x2zJNoOPcligKuTpq3rDIzSetAoK04G3Ey_BrR-RKk7ZYj3253QPEbmCUnNg" alt="کیت انیمیشن معرفی لوگو SVG" data-stitch-original-src="12719748d0c50462===../../images/prod_logo_3d.jpg"></div>
+          <div class="prod-thumb"><span class="prod-tag">لوگو موشن</span><img src="https://lh3.googleusercontent.com/aida/ALJJyrBIRN6_RwFL8t2HD7zoVVu83J3sCotPFfXu0Q8YiuRizG0ZE5qcpydMYQg19kqHA3HAORxDFeNTs2jqor2DEcfG8wsKOT75QC4yYVOZIgnjIBNczvUz-cQ59AIBXeMHbeGke9ZTHVSzfimBiVsKZIo6kRLmcO_FFV4WV55bEYgTLQXP9G3OuMgUEilOAqXeJVEWkfvuu4Fh3lYq6Y4NbynT_CqaWRKuqbkclSYJfMpzLHx2F54jSg" alt="کیت انیمیشن معرفی لوگو SVG" data-stitch-original-src="ab0f2c7e4b463208===../../images/prod_logo_3d.jpg"></div>
           <span class="prod-cat">لوگو متحرک</span>
           <h3 class="prod-name">کیت انیمیشن SVG معرفی برند و لوگو</h3>
           <div class="prod-meta"><span>SVG + CSS</span><span>★ ۴.۹</span></div>
           <div class="prod-foot"><span class="prod-now">۳۲۰,۰۰۰ تومان</span><a class="prod-btn" href="../hero-animation/">مشاهده</a></div>
         </article>
         <article class="prod-card">
-          <div class="prod-thumb"><span class="prod-tag">Framer Motion</span><img src="https://lh3.googleusercontent.com/aida/ALJJyrD8K5_vWNWhnTp-wLPRdNQUAZyIzqK-_kjhLIvd_gzzQxZyU6azWspk4Dvn1EhwgTq67vK7S6crWokpLsrRKIBQa-gNqTIvU_NutkyJLQj5sMa5HwLiWWRo6QDv2CUMQOonJWez2KS7lwFfoBYvcbUk56HWuY0_bEHvCexTLyJqulo1NgzscNIeeFJm8aTtzC0jZFNfp4FmbZ721IBnjq3vCCuF-IiD7RPe2ClqgvtBRaa5x9xtrCo0emk" alt="کامپوننت‌های ترنزیشن صفحه React" data-stitch-original-src="01953bde21516b99===../../images/prod_front_saas.jpg"></div>
+          <div class="prod-thumb"><span class="prod-tag">Framer Motion</span><img src="https://lh3.googleusercontent.com/aida/ALJJyrDWLFdWN_9Qhbs16lIJRjaHjVkeMrIof5ZV3kb-ne9XnyN-q0h0Jkd9UBs8qwTb_9OWMrCpYjw6urD302BlvyxW42adQ8dWi-lK_Mw36LmWPZY6bmgXlsBaMLY47ZcGDEk-I0ls7WaHNqY8y3-4RwyceWK6KyrQ_xdbg9Hh_Nmhya8AeYqOFs5V90NaT9JcfRPZM5F9LasMLM4rsgO3c2TneZ2bX3yVxfgyTTYyXydaAlm0ILWgHwYQDzc" alt="کامپوننت‌های ترنزیشن صفحه React" data-stitch-original-src="d91fc3bac7e11d13===../../images/prod_front_saas.jpg"></div>
           <span class="prod-cat">ترنزیشن صفحه</span>
           <h3 class="prod-name">کیت ترنزیشن و مودال Framer Motion</h3>
           <div class="prod-meta"><span>React + TS</span><span>★ ۴.۹</span></div>
           <div class="prod-foot"><span class="prod-now">۳۴۵,۰۰۰ تومان</span><a class="prod-btn" href="../product.html">مشاهده</a></div>
         </article>
         <article class="prod-card">
-          <div class="prod-thumb"><span class="prod-tag">۳ بعدی WebGL</span><img src="https://lh3.googleusercontent.com/aida/ALJJyrDnjdlz8jWMJ1bNF8jX2C3F4v14d2eHl2uW9C0OQsaaZXqrDwtk5WrG9IXx2OwZRi8vZpAhcAdpUz7RYfInhYl_fPraG9kjJjCSbfFejcOZdMOsgVC41vj1jb6ZA_RkiHawC6iyWjfp1B0E0Ck5J1Z0Qd3X8GfsNX7buTtZX8Qg6z0X4pgKtxLhnyLirLHSgxWYBvA6L7HCxbEO3AGl6d-5F3SjK_FaGwDxY9QQv2PnESc6GEc_o3Z0iS9kqR8" alt="بک‌گراندهای تعاملی و پارتیکل سه‌بعدی" data-stitch-original-src="fa872f9f55237057===../../images/prod_ai_midjourney.jpg"></div>
+          <div class="prod-thumb"><span class="prod-tag">۳ بعدی WebGL</span><img src="https://lh3.googleusercontent.com/aida/ALJJyrDcaiYK1XUwVu8wz07viMFuj7v1Ptgx4aC7AIrOhtvoK_Fe8Un2kMFh1kV_-AEAGyWzXk8a7mCbCmeh2uQvTsp10ln02p-m9xMKX4TqeI24HwqkjRrJBxQS2nlKK90TEb8rM0STO9lh9eV1OIDEkV6Q5ZHlMeSHGdEM73gvKDAXG5G7Nfdi-OEyZdiVU1w1mRoj0367cqVmTp4zEuoNOrdNg9p_K1bCOETjqYEBoac5DkSUDFtSQL6BrfQJ2MM" alt="بک‌گراندهای تعاملی و پارتیکل سه‌بعدی" data-stitch-original-src="506a895076ab3e24===../../images/prod_ai_midjourney.jpg"></div>
           <span class="prod-cat">افکت WebGL</span>
           <h3 class="prod-name">پک ۱۰ پس‌زمینه تعاملی و پارتیکل سه‌بعدی</h3>
           <div class="prod-meta"><span>Three.js + CSS</span><span>★ ۵.۰</span></div>
           <div class="prod-foot"><span class="prod-now">۴۱۰,۰۰۰ تومان</span><a class="prod-btn" href="../product.html">مشاهده</a></div>
         </article>
         <article class="prod-card">
-          <div class="prod-thumb"><span class="prod-tag">حالت خالی</span><img src="https://lh3.googleusercontent.com/aida/ALJJyrCfv-hW9cUPt61zxnKBUX-eQsNOloaNE2cHnqoKTVSC7Qy0uJAvdz2GlkS3fwOBxUOd_L59T-bdjSaewPiO6Ose6qonW4CAh-Lg4lPg6UXqp0LNmtlX9bKoLlQUAC4SS5hiMsOgYsXy11O1lMRetlYIsTBVcva3Eba_k9UR_K2mGWg8U7smdrlBi1fGHWbGGY8qgzTl7dIVhnOpxBqnv46ddkYdksa-kOo-xhHygxir5gr3CJ-ubwPQ" alt="ایلاستریشن‌های متحرک وضعیت سبد و جستجو" data-stitch-original-src="6b8af9d2974cb817===../../images/prod_icon_pack.jpg"></div>
+          <div class="prod-thumb"><span class="prod-tag">حالت خالی</span><img src="https://lh3.googleusercontent.com/aida/ALJJyrCjk0nX4zGUMK4Y66BQLeef-K_KBAeLOEU_uMTwn-9729-s4ciQu1Wx8d9z6vVyax4LbmlX_Jm45fSdbSqxV6iGi2nH_jG2Ephr0Nop1JX_PlUupTp_h429Xle_k69WRNh-f78oMVr6Uh9HuS3snPTXAaWk1Wxb2B_CcE0V3RKOx_bxoFGs8AXV5ApspcVgGfvDTJO0URxDXlfKAgxraGtfYpjJICak-E1BQxN-5B6fXG1fmYDjwuAV" alt="ایلاستریشن‌های متحرک وضعیت سبد و جستجو" data-stitch-original-src="ca96e2c6b8fc3200===../../images/prod_icon_pack.jpg"></div>
           <span class="prod-cat">وضعیت و لودینگ</span>
           <h3 class="prod-name">۳۰ انیمیشن لودینگ و صفحات وضعیت</h3>
           <div class="prod-meta"><span>Lottie + Rive</span><span>★ ۴.۸</span></div>
@@ -1554,7 +1538,7 @@ input{font-family:inherit}
 
     <div class="foot-top">
       <div class="foot-brand">
-        <img src="https://lh3.googleusercontent.com/aida/ALJJyrDBAruf5aIvNfMX6MwQD9b2sEWa9tbFlmXFuIq4tovGo3DAKFMj6DSBKe0euDpF23jzENwRGno7kF2LksrE5aHwmwzVN2TZhZVs_6aGVzFBu4rSpVtKRcwa5QyDCErv-hjAZcJBNeiz_usAu3JkbuSVToocz-jteSoyEzu4tb5ynUw5G8TaLTg0xCsJEMucPNg5x5FrHU6zNFNMjKK3THaNboPinc1edaHw3lg1ZI8vzNQZJ7S1ZCCCZ5zh" alt="LUNO" style="height:3rem;width:auto;object-fit:contain;filter:invert(1);mix-blend-mode:screen" data-stitch-original-src="14b3dbb41bfc2872===../../uploads/image-5b503f.png">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrDABuo49It4WXHZrVFAigx-isKqjffondwweN-YpFrDUpuAjWP_EUZioEkLCuKy45r28F6qxKJDyTYBd6pxigEzOV-bIxLikSi6vM-SZ2U0Zwy8iZw0YI1o4u3K2mkcFI40y409Guwhxs0LIHDM1LRXtJcT370TckZv_OroP8F-wCJ20jDuRRcjgy-2pAC2D29ezQRkt2KxPqfofZUPr7iEVp7FluO63Q8_5b49GSA9FQSY4VrH41Po5Ox5" alt="LUNO" style="height:3rem;width:auto;object-fit:contain;filter:invert(1);mix-blend-mode:screen" data-stitch-original-src="a5b22ce8c0df7e2d===../../uploads/image-5b503f.png">
         <p>یک دنیای دیجیتال برای یادگیری، خلاقیت و پیشرفت. همه ابزارها، قالب‌های فرانت‌اند، آیکون‌ها، پرامپت‌های هوش مصنوعی و آموزش‌های تخصصی در یک پلتفرم یکپارچه.</p>
         <div class="foot-social-wrap">
           <span class="foot-social-title">ما را در شبکه‌های اجتماعی دنبال کنید</span>
@@ -1639,37 +1623,66 @@ input{font-family:inherit}
 </footer>
 
 <script>
-// تکرار خودکار کارت‌ها برای اسلاید بی‌نهایت به سمت راست
-document.querySelectorAll('.flash-cards, .prod-grid-5').forEach(track => {
-  const originals = Array.from(track.children);
+// اسلاید پله‌ای هر ۶ ثانیه به سمت راست (برای نوار دسترسی سریع و پیشنهادهای طلایی)
+function initSteppedRightCarousel(trackEl, stepCount, intervalMs) {
+  if (!trackEl) return;
+  const originals = Array.from(trackEl.children);
+  const n = originals.length;
+  if (!n) return;
   originals.forEach(item => {
     const clone = item.cloneNode(true);
     clone.classList.add('is-clone');
     clone.setAttribute('aria-hidden', 'true');
-    track.appendChild(clone);
+    trackEl.appendChild(clone);
   });
-});
 
-// فیلتر پرفروش‌ترین‌ها
-const bestGrid = document.getElementById('prod-grid');
+  let index = n;
+  function getStepPx() {
+    const first = trackEl.children[0];
+    const second = trackEl.children[1];
+    if (!first || !second) return 0;
+    return second.getBoundingClientRect().left - first.getBoundingClientRect().left;
+  }
+  function applyPos(animate) {
+    trackEl.style.transition = animate ? 'transform .75s cubic-bezier(.22,1,.36,1)' : 'none';
+    const px = index * getStepPx();
+    trackEl.style.transform = `translateX(-${px}px)`;
+  }
+
+  applyPos(false);
+  window.addEventListener('resize', () => applyPos(false));
+
+  function stepRight() {
+    if (index < stepCount) {
+      index += n;
+      applyPos(false);
+      void trackEl.offsetWidth;
+    }
+    index -= stepCount;
+    applyPos(true);
+  }
+
+  let timer = setInterval(stepRight, intervalMs);
+  const hoverBox = trackEl.parentElement || trackEl;
+  hoverBox.addEventListener('mouseenter', () => clearInterval(timer));
+  hoverBox.addEventListener('mouseleave', () => {
+    clearInterval(timer);
+    timer = setInterval(stepRight, intervalMs);
+  });
+}
+
+initSteppedRightCarousel(document.getElementById('qiTrack'), 3, 6000);
+initSteppedRightCarousel(document.getElementById('flashTrack'), 3, 6000);
+
+// فیلتر پرفروش‌ترین‌ها (ثابت)
 document.querySelectorAll('.filter-pill').forEach(btn => {
   btn.addEventListener('click', () => {
     document.querySelectorAll('.filter-pill').forEach(b => b.classList.remove('is-active'));
     btn.classList.add('is-active');
     const f = btn.dataset.filter;
-    if (!bestGrid) return;
-    if (f === 'all') {
-      bestGrid.classList.remove('is-filtered');
-      bestGrid.querySelectorAll('.prod-card').forEach(card => {
-        card.style.display = 'flex';
-      });
-    } else {
-      bestGrid.classList.add('is-filtered');
-      bestGrid.querySelectorAll('.prod-card').forEach(card => {
-        const isClone = card.classList.contains('is-clone');
-        card.style.display = (!isClone && card.dataset.cat === f) ? 'flex' : 'none';
-      });
-    }
+    document.querySelectorAll('#prod-grid .prod-card').forEach(card => {
+      card.style.display = (f === 'all' || card.dataset.cat === f) ? 'flex' : 'none';
+    });
   });
 });
 
