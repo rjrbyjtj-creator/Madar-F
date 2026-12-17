@@ -121,7 +121,7 @@
       else header.appendChild(button);
     });
     if (!document.querySelector("header")) {
-      var fallbackHost = document.querySelector(".page-crumb") || document.querySelector(".side");
+      var fallbackHost = document.querySelector(".page-crumb");
       if (fallbackHost && !fallbackHost.querySelector("[data-luno-theme-toggle]")) {
         var fallbackButton = document.createElement("button");
         fallbackButton.type = "button";
