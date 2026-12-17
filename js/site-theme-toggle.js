@@ -85,6 +85,13 @@
       :root[data-theme="dark"] .luno-header,:root[data-theme="dark"] .dk-header,:root[data-theme="dark"] header.box.card.nav{background:rgba(28,22,19,.96)!important;border-color:rgba(251,154,80,.2)!important;box-shadow:0 .6rem 2rem rgba(0,0,0,.35)!important}
       :root[data-theme="dark"] .logo img,:root[data-theme="dark"] .lh-logo img{filter:brightness(1.08)}
       :root[data-theme="dark"] .primary,:root[data-theme="dark"] .lh-cats,:root[data-theme="dark"] .lh-sell{background:#ef7d22!important;color:#241305!important}
+      :root[data-theme="light"] body.luno-has-side-nav{--bg:#fdf8f2;--panel:#fffdfa;--chip:#f3e6d8;--text:#4a3f3a;--accent:#ef7d22;--sel:#fff1e4;--ink:#241305;--line:#ead8c6;background:var(--bg)!important;color:var(--text)!important}
+      :root[data-theme="light"] body.luno-has-side-nav .side{background:var(--panel)!important;border-color:var(--line)!important}
+      :root[data-theme="light"] body.luno-has-side-nav .item{color:var(--text)!important}
+      :root[data-theme="light"] body.luno-has-side-nav .item .chip{background:var(--chip)!important;color:var(--text)!important}
+      :root[data-theme="light"] body.luno-has-side-nav .item.on .label{color:var(--accent)!important}
+      :root[data-theme="light"] body.luno-has-side-nav .item.on .chip{background:var(--accent)!important;color:var(--ink)!important}
+      :root[data-theme="light"] body.luno-has-side-nav .luno-site-theme-button{background:#fffdfa!important;border-color:#ead8c6!important;color:#4a3f3a!important}
     `;
     document.head.appendChild(style);
   }
@@ -122,8 +129,9 @@
       else header.appendChild(button);
     });
     if (!document.querySelector("header")) {
-      var fallbackHost = document.querySelector(".page-crumb");
+      var fallbackHost = document.querySelector(".page-crumb, .side");
       if (fallbackHost && !fallbackHost.querySelector("[data-luno-theme-toggle]")) {
+        if (fallbackHost.classList.contains("side")) document.body.classList.add("luno-has-side-nav");
         var fallbackButton = document.createElement("button");
         fallbackButton.type = "button";
         fallbackButton.className = "luno-site-theme-button";
