@@ -115,7 +115,7 @@
       button.addEventListener("click", function () {
         applyMode(readMode() === "dark" ? "light" : "dark");
       });
-      var anchor = header.querySelector(".lh-auth, .login, .back-btn, .actions, .account-group, .auth-top-actions");
+      var anchor = header.querySelector(".lh-auth, .dk-auth, .login, .back-btn, .actions, .account-group, .auth-top-actions");
       if (anchor && anchor.parentNode === header) anchor.insertAdjacentElement("beforebegin", button);
       else if (anchor) anchor.insertAdjacentElement("beforebegin", button);
       else header.appendChild(button);
