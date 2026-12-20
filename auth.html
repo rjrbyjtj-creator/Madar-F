@@ -931,25 +931,29 @@ body.is-dark .quick-btn:hover{
 const loginPanel = document.getElementById('panel-login');
 const regPanel = document.getElementById('panel-register');
 
-// حالت اولیه را به‌صورت قطعی روی ورود قرار بده؛ پنل ثبت‌نام نباید
-// حتی در صورت تداخل استایل‌ها فضایی در صفحه اشغال کند.
-regPanel.hidden = true;
-regPanel.style.display = 'none';
-loginPanel.hidden = false;
-loginPanel.style.display = 'flex';
+// نمایش پنل ورود یا ثبت‌نام بر اساس لینک مستقیم صفحه.
+function showAuthPanel(mode, updateUrl = false) {
+  const showRegister = mode === 'register';
+  regPanel.hidden = !showRegister;
+  regPanel.style.display = showRegister ? 'flex' : 'none';
+  loginPanel.hidden = showRegister;
+  loginPanel.style.display = showRegister ? 'none' : 'flex';
 
-document.getElementById('toRegister').addEventListener('click', () => {
-  loginPanel.hidden = true;
-  loginPanel.style.display = 'none';
-  regPanel.hidden = false;
-  regPanel.style.display = 'flex';
+  if (updateUrl) {
+    const nextHash = showRegister ? '#register' : '#login';
+    if (window.location.hash !== nextHash) {
+      history.replaceState(null, '', window.location.pathname + window.location.search + nextHash);
+    }
+  }
+}
+
+document.getElementById('toRegister').addEventListener('click', () => showAuthPanel('register', true));
+document.getElementById('toLogin').addEventListener('click', () => showAuthPanel('login', true));
+
+window.addEventListener('hashchange', () => {
+  showAuthPanel(window.location.hash === '#register' ? 'register' : 'login');
 });
-document.getElementById('toLogin').addEventListener('click', () => {
-  regPanel.hidden = true;
-  regPanel.style.display = 'none';
-  loginPanel.hidden = false;
-  loginPanel.style.display = 'flex';
-});
+showAuthPanel(window.location.hash === '#register' ? 'register' : 'login');
 
 document.querySelectorAll('.eye-btn').forEach(btn => {
   btn.addEventListener('click', () => {
