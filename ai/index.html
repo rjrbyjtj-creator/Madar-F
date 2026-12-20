@@ -656,6 +656,28 @@ main>header{background:var(--bg);border-bottom:1px solid var(--ln)}
 .t2 .md-table th,.t2 .md-table td{border-color:var(--ln)}
 .t2 .md-table-wrap{background:var(--sf)}
 :focus-visible{outline-color:var(--ac)}
+
+/* Header strip removed: keep the chat canvas full-height and transparent. */
+main{position:relative}
+main>header{
+  position:absolute;top:0;right:0;left:0;
+  height:0!important;min-height:0!important;
+  padding:0!important;margin:0!important;
+  overflow:visible;background:transparent!important;
+  border:0!important;box-shadow:none!important;
+  z-index:20;
+}
+main>header .t{display:none!important}
+main>header #openBtn,
+main>header #newTop{
+  position:absolute;top:10px;margin:0;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+main>header #openBtn{right:12px}
+main>header #newTop{right:54px}
+#scroll{height:100%;min-height:0}
+
 </style>
 <link rel="stylesheet" href="/Madar-F/css/replik-header-scale.css?v=20261215">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"REPLIK AI","applicationCategory":"EducationalApplication","operatingSystem":"Web","url":"https://rjrbyjtj-creator.github.io/Madar-F/ai/","description":"دستیار هوشمند REPLIK برای پشتیبانی از یادگیری و کارهای آموزشی."}</script><style id="replik-brand-overrides">
