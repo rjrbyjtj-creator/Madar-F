@@ -1400,24 +1400,31 @@ window.toggleLunoTheme = function(){
 
   $('panel-login').querySelector('.forgot-link')?.addEventListener('click',e=>{
     e.preventDefault();
-    openDialog('بازیابی رمز عبور','ایمیل یا نام کاربری تلگرام متصل به حسابت را وارد کن.',[
+    openDialog('بازیابی رمز عبور','روش دریافت کد بازیابی را انتخاب کن و ایمیل یا نام کاربری تلگرام متصل را وارد کن.',[
       {name:'identifier',label:'ایمیل یا نام کاربری تلگرام',placeholder:'name@example.com یا @username'}
     ],async(values,status,submit,overlay)=>{
-      const channel=values.identifier.includes('@')&&!values.identifier.includes('.')?'telegram':'email';
+      const channel=overlay.querySelector('[data-channel]')?.value||'email';
       const base=channel==='email'?RAILWAY:API;
       await request(base+'/auth/forgot-password/send-code',{identifier:values.identifier,channel});
       overlay.remove();
-      let resetToken='';
       openDialog('تأیید کد بازیابی','کد ارسال‌شده را وارد کن و رمز جدیدت را تعیین کن.',[
         {name:'code',label:'کد شش‌رقمی',placeholder:'123456',inputmode:'numeric',maxlength:6},
         {name:'newPassword',label:'رمز عبور جدید',type:'password',placeholder:'حداقل ۶ کاراکتر'}
       ],async(v,st,btn,ov)=>{
         const verified=await request(base+'/auth/forgot-password/verify-code',{identifier:values.identifier,channel,code:v.code});
-        resetToken=verified.resetToken;
-        const data=await request(base+'/auth/forgot-password/reset',{identifier:values.identifier,channel,resetToken,newPassword:v.newPassword});
+        const data=await request(base+'/auth/forgot-password/reset',{identifier:values.identifier,channel,resetToken:verified.resetToken,newPassword:v.newPassword});
         ov.remove();finish(data);
       });
     });
+    const forgotDialog=$('madar-auth-dialog');
+    const forgotForm=forgotDialog?.querySelector('form');
+    if(forgotForm&&!forgotForm.querySelector('[data-channel]')){
+      const label=document.createElement('label');label.style.cssText='display:grid;gap:7px;font-size:13px';
+      const caption=document.createElement('span');caption.textContent='روش دریافت کد';
+      const select=document.createElement('select');select.dataset.channel='1';select.style.cssText='padding:12px;border-radius:12px;background:#172438;color:white;border:1px solid rgba(140,165,205,.3);font:inherit';
+      select.innerHTML='<option value="email">ایمیل</option><option value="telegram">تلگرام (حساب متصل)</option>';
+      label.append(caption,select);forgotForm.insertBefore(label,forgotForm.firstChild);
+    }
   });
 
   // Social-provider buttons are hidden because this backend has no OAuth route;
