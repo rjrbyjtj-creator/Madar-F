@@ -764,7 +764,7 @@ html[data-theme="dark"],html[data-theme="dark"] body{
   --mu:#94a3b8;
   --pr:#0955c0;
   --pr2:#2563eb;
-  --ac:#60a5fa;
+  --ac:#3388ff;
   --hv:rgba(51,136,255,.16);
   --sh:0 2px 5px rgba(0,0,0,.22),0 12px 32px -18px rgba(0,0,0,.58);
 }
@@ -784,6 +784,11 @@ html[data-theme="dark"] .brand .mark,
 html[data-theme="dark"] #welcome .mark,
 html[data-theme="dark"] .a .mark{background:transparent!important}
 html[data-theme="dark"] .mark img{filter:none!important}
+html[data-theme="dark"] #sidebar .brand .replik-wordmark{filter:brightness(0) invert(1)}
+html[data-theme="dark"] .box textarea{background:transparent!important;border:0!important;color:var(--tx)!important}
+html[data-theme="dark"] .bp-hatch-line{stroke:#60a5fa;stroke-opacity:.26}
+html[data-theme="dark"] .bp-tile,
+html[data-theme="dark"] .bp-tile-float{stroke:#60a5fa;stroke-opacity:.22}
 html[data-theme="dark"] .newchat,
 html[data-theme="dark"] .nav .primary{background:var(--pr)!important;color:#fff!important}
 html[data-theme="dark"] .newchat:hover,
@@ -847,9 +852,9 @@ html[data-theme="dark"] .box,
 html[data-theme="dark"] .exam-file-card,
 html[data-theme="dark"] .md-table-wrap,
 html[data-theme="dark"] .attachment-square,
-html[data-theme="dark"] .examPreview .preview-head,
+html[data-theme="dark"] #examPreview .preview-head,
 html[data-theme="dark"] #examPreviewBody,
-html[data-theme="dark"] .examPreview .preview-action{
+html[data-theme="dark"] #examPreview .preview-action{
   background:var(--sf);
   border-color:var(--ln);
   color:var(--tx);
