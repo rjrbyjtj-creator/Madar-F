@@ -774,7 +774,44 @@ input,select,textarea{font-family:inherit}
   .hero-cat-strip{grid-template-columns:1fr}
 }
  .replik-wordmark{display:block;width:13rem;height:auto;max-width:42vw;object-fit:contain}\n</style>
-<link rel="icon" type="image/svg+xml" href="/Madar-F/assets/replik-mark.svg?v=20261220"><link rel="apple-touch-icon" href="/Madar-F/assets/replik-mark.svg?v=20261220"></head>
+<link rel="icon" type="image/svg+xml" href="/Madar-F/assets/replik-mark.svg?v=20261220"><link rel="apple-touch-icon" href="/Madar-F/assets/replik-mark.svg?v=20261220"><style id="replik-shared-dark-theme">
+html[data-theme="dark"]{
+  color-scheme:dark;
+  --c1:#6ba7ff;--c2:#3979d6;--c3:#e7edf6;--c4:#9aa8ba;
+  --bg-page:#101722;--bg-soft:#172231;--bg-card:#1a2737;
+  --border-cool:#2a3a4f;--border-strong:#3a4d65;--text-muted:#a5b2c3;
+}
+html[data-theme="dark"] body{
+  color:var(--c3);
+  background:
+    radial-gradient(68rem 44rem at 52% 8%,rgba(57,121,214,.17) 0,transparent 72%),
+    radial-gradient(50rem 36rem at 12% 24%,rgba(57,121,214,.12) 0,transparent 70%),
+    linear-gradient(180deg,#101722 0%,#121d2a 52%,#172231 100%);
+}
+html[data-theme="dark"] body::before{background-image:radial-gradient(rgba(107,167,255,.15) 1.15px,transparent 1.15px)}
+html[data-theme="dark"] body::after{background:radial-gradient(circle at center,transparent 24%,rgba(107,167,255,.12) 24.1%,transparent 24.3%,transparent 37%,rgba(57,121,214,.1) 37.1%,transparent 37.3%,transparent 50%,rgba(107,167,255,.06) 50.1%,transparent 50.3%)}
+html[data-theme="dark"] .luno-header{background:rgba(16,23,34,.92);border-color:var(--border-cool);box-shadow:0 .6rem 2rem rgba(0,0,0,.22)}
+html[data-theme="dark"] .lh-logo-word,html[data-theme="dark"] .lh-icon-btn,html[data-theme="dark"] .lh-auth,html[data-theme="dark"] .lh-cart{color:var(--c3)}
+html[data-theme="dark"] .lh-search,html[data-theme="dark"] .luno-theme-btn,html[data-theme="dark"] .lh-auth{background:#1a2737;border-color:var(--border-strong)}
+html[data-theme="dark"] .lh-search input{color:var(--c3)}
+html[data-theme="dark"] .lh-search input::placeholder{color:#91a0b3}
+html[data-theme="dark"] .lh-search svg,html[data-theme="dark"] .lh-auth svg{color:#a5b2c3}
+html[data-theme="dark"] .lh-bot{border-color:var(--border-cool)}
+html[data-theme="dark"] .lh-nav a:not(.lh-cats),html[data-theme="dark"] .lh-nav button.lh-nav-btn{color:#c3cedc}
+html[data-theme="dark"] .lh-nav a:not(.lh-cats):hover,html[data-theme="dark"] .lh-nav a:not(.lh-cats).is-active,html[data-theme="dark"] .lh-nav button.lh-nav-btn:hover,html[data-theme="dark"] .lh-icon-btn:hover,html[data-theme="dark"] .luno-theme-btn:hover{background:#22334a;color:#a9cbff}
+html[data-theme="dark"] .lh-cats{background:#e7edf6;color:#152235!important}
+html[data-theme="dark"] .hero-lobby h1,html[data-theme="dark"] .hero-lobby>p{color:var(--c3)}
+html[data-theme="dark"] .lobby-badge,html[data-theme="dark"] .ai-chat-shell,html[data-theme="dark"] .lobby-sections,html[data-theme="dark"] .site-footer{background:#1a2737;color:var(--c3);border-color:var(--border-cool)}
+html[data-theme="dark"] .chat-topbar{background:#172231;border-color:var(--border-cool)}
+html[data-theme="dark"] .ai-chat-shell input,html[data-theme="dark"] .ai-chat-shell textarea{background:#101722;color:var(--c3);border-color:var(--border-strong)}
+html[data-theme="dark"] .luno-theme-btn .ic-moon{display:none}
+html[data-theme="dark"] .luno-theme-btn .ic-sun{display:block}
+html[data-theme="dark"] .top-promo-bar{background:#0b111b;border-color:#2a3a4f}
+html[data-theme="dark"] .tp-link{background:rgba(255,255,255,.08)}
+html[data-theme="dark"] .lh-vsep,html[data-theme="dark"] .lh-nav-sep{background:var(--border-cool)}
+html[data-theme="dark"] .lh-cart-badge{border-color:#1a2737}
+</style>
+</head>
 <body>
 
 <div class="cream-waves" aria-hidden="true">
@@ -1590,13 +1627,31 @@ input,select,textarea{font-family:inherit}
   });
 })();
 
-window.toggleReplicTheme = function () {
-  const btn = document.getElementById('lunoThemeBtn');
-  if (btn) {
-    const pressed = btn.getAttribute('aria-pressed') === 'true';
-    btn.setAttribute('aria-pressed', pressed ? 'false' : 'true');
+(function () {
+  const KEY = 'replik-theme';
+  function applyTheme(theme) {
+    const dark = theme === 'dark';
+    document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+    document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
+    const btn = document.getElementById('lunoThemeBtn');
+    if (btn) {
+      btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+      btn.setAttribute('aria-label', dark ? 'فعال‌کردن تم روشن' : 'فعال‌کردن تم تاریک');
+      btn.title = dark ? 'تم روشن' : 'تم تاریک';
+    }
   }
-};
+  let initial = 'light';
+  try { initial = localStorage.getItem(KEY) === 'dark' ? 'dark' : 'light'; } catch (e) {}
+  applyTheme(initial);
+  window.toggleReplicTheme = function () {
+    const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    applyTheme(next);
+    try { localStorage.setItem(KEY, next); } catch (e) {}
+  };
+  window.addEventListener('storage', event => {
+    if (event.key === KEY) applyTheme(event.newValue === 'dark' ? 'dark' : 'light');
+  });
+})();
 </script>
 
 
