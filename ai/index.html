@@ -700,6 +700,27 @@ body{background:radial-gradient(68rem 44rem at 52% 8%,rgba(86,137,216,.11) 0,tra
 .bp-tile-dyn.is-shown{opacity:1;transform:scale(1)}
 @media(prefers-reduced-motion:reduce){.bp-tile-dyn{transition:none}}
 </style>
+
+<style id="replik-remove-topbar-final">
+/* Final override: remove the complete top strip, including its title and border. */
+body>main>header,
+main>header{
+  display:none!important;
+  visibility:hidden!important;
+  height:0!important;
+  min-height:0!important;
+  max-height:0!important;
+  padding:0!important;
+  margin:0!important;
+  border:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  overflow:hidden!important;
+}
+body>main{padding-top:0!important;margin-top:0!important}
+body>main>#scroll{flex:1 1 auto;height:100%;min-height:0}
+</style>
+
 </head>
 <body>
 <svg id="blueprintSvg" class="blueprint-svg ai-blueprint" viewBox="0 0 1920 840" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
