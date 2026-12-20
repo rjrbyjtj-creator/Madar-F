@@ -1,9 +1,4 @@
 User-agent: *
 Allow: /
-Disallow: /admin/
-Disallow: /cart/
-Disallow: /dashboard/
-Disallow: /profile/
-Disallow: /auth/
 
 Sitemap: https://rjrbyjtj-creator.github.io/Madar-F/sitemap.xml

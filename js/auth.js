@@ -10,7 +10,7 @@
 
 const Auth = (() => {
   const KEY = "madar_token";
-  const LOGIN_PAGE = "../لاگین و ثبت نام/لاگین.html";
+  const LOGIN_PAGE = "https://rjrbyjtj-creator.github.io/Madar-F/";
 
   function read(store) {
     try { return store.getItem(KEY); } catch { return null; }
