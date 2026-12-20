@@ -1099,6 +1099,17 @@ html[data-theme="dark"] #toast{background:#e2e8f0!important;color:#0b1120!import
     </nav>
   </section>
 
+  <section class="side-section side-plugin-section" aria-label="اتصال‌ها">
+    <div class="side-section-title"><span class="side-section-dot"></span>اتصال‌ها</div>
+    <nav class="nav quick-nav" aria-label="اتصال‌ها">
+      <button id="pluginNavButton" type="button" onclick="openPluginTestChat()">
+        <span class="side-nav-icon"><svg class="i" viewBox="0 0 24 24"><path d="M9 12h6M12 9v6"/><path d="M7 7h3V4h4v3h3a3 3 0 0 1 3 3v4a3 3 0 0 1-3 3h-3v3h-4v-3H7a3 3 0 0 1-3-3v-4a3 3 0 0 1 3-3Z"/></svg></span>
+        <span class="side-action-copy"><b>تست اتصال ChatGPT</b><small>بررسی ارتباط سایت و پلاگین</small></span>
+        <svg class="side-nav-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+      </button>
+    </nav>
+  </section>
+
   <section class="side-history" aria-label="تاریخچه گفتگوها">
     <div class="search side-search">
       <svg class="i"><use href="#sr"/></svg>
@@ -1190,6 +1201,83 @@ html[data-theme="dark"] #toast{background:#e2e8f0!important;color:#0b1120!import
       </div>
     <button id="advisorRecordButton" class="advisor-record-launch" type="button" hidden onclick="openAdvisorRecordForm()">＋ ثبت گزارش تحصیلی</button>
     <div id="slotD"></div></div><div id="voiceStatusBar" aria-live="polite"></div><small>روبو ممکن است اشتباه کند؛ نکات کلیدی را با دبیر خود نیز بررسی کنید.</small></div></div>
+
+  <section id="pluginTestPanel" class="plugin-test-panel" hidden aria-label="تست اتصال REPLIK به ChatGPT">
+    <div class="plugin-page-head">
+      <div>
+        <div class="plugin-eyebrow"><span></span>REPLIK CONNECTOR</div>
+        <h1>اتصال REPLIK به ChatGPT</h1>
+        <p>وضعیت سرویس را بررسی کن و یک پیام آزمایشی از مسیر افزونه عبور بده.</p>
+      </div>
+      <button type="button" class="plugin-close-btn" onclick="closePluginTestChat()"><svg class="i"><use href="#x"/></svg>بازگشت به چت</button>
+    </div>
+
+    <div class="plugin-status-grid">
+      <article class="plugin-status-card">
+        <div class="plugin-status-top"><span class="plugin-status-icon"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.35-5.65L4 8.5"/><path d="M4 4v4.5h4.5"/><path d="m9 12 2 2 4-4"/></svg></span><span class="plugin-status-pill" id="plugin-backend-state">در حال بررسی</span></div>
+        <b>سرویس مدار</b>
+        <small id="plugin-backend-detail">در حال بررسی دسترسی به بک‌اند Railway…</small>
+      </article>
+      <article class="plugin-status-card">
+        <div class="plugin-status-top"><span class="plugin-status-icon"><svg viewBox="0 0 24 24"><path d="M8 8 4 12l4 4M16 8l4 4-4 4M14 5l-4 14"/></svg></span><span class="plugin-status-pill" id="plugin-mcp-state">در انتظار</span></div>
+        <b>درگاه MCP</b>
+        <small id="plugin-mcp-detail">در حال بررسی پروتکل و ابزارهای افزونه…</small>
+      </article>
+      <article class="plugin-status-card">
+        <div class="plugin-status-top"><span class="plugin-status-icon"><svg viewBox="0 0 24 24"><path d="M12 3 4 7v5c0 5 3.5 8 8 9 4.5-1 8-4 8-9V7l-8-4Z"/><path d="m9 12 2 2 4-4"/></svg></span><span class="plugin-status-pill is-waiting" id="plugin-chatgpt-state">منتظر اتصال</span></div>
+        <b>اتصال از ChatGPT</b>
+        <small id="plugin-chatgpt-detail">پس از نصب افزونه و اولین فراخوانی ابزار، این وضعیت به‌روزرسانی می‌شود.</small>
+      </article>
+    </div>
+
+    <div class="plugin-endpoint-row">
+      <div class="plugin-endpoint-copy">
+        <span>آدرس اتصال افزونه در ChatGPT</span>
+        <code id="plugin-endpoint-value" dir="ltr">https://madar-railway-production.up.railway.app/mcp</code>
+      </div>
+      <button type="button" class="plugin-copy-btn" onclick="copyPluginEndpoint()"><svg class="i"><use href="#cp"/></svg>کپی آدرس</button>
+    </div>
+
+    <div class="plugin-test-layout">
+      <div class="plugin-test-chat">
+        <div class="plugin-chat-heading">
+          <div class="plugin-chat-heading-icon"><svg viewBox="0 0 24 24"><path d="M7 18.5 3 21V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H7Z"/><path d="M8 9h8M8 13h5"/></svg></div>
+          <div><b>گفتگوی آزمایشی اتصال</b><small>آزمون رفت‌وبرگشت پیام از سایت به سرویس افزونه</small></div>
+          <span class="plugin-test-live"><i></i>TEST</span>
+        </div>
+        <div id="plugin-test-messages" class="plugin-test-messages" role="log" aria-live="polite">
+          <div class="plugin-chat-message system">
+            <span>راهنمای تست</span>
+            <p>این پنل اتصال سایت به سرویس افزونه را آزمایش می‌کند. پیام‌ها به مدل هوش مصنوعی ارسال نمی‌شوند و فقط برای تست شبکه echo می‌شوند.</p>
+          </div>
+        </div>
+        <form id="plugin-test-form" class="plugin-test-form" onsubmit="sendPluginTestMessage(event)">
+          <textarea id="plugin-test-input" rows="1" maxlength="600" placeholder="یک پیام کوتاه برای آزمایش اتصال بنویس…" aria-label="پیام آزمایشی"></textarea>
+          <button type="submit" id="plugin-test-send"><svg viewBox="0 0 24 24"><path d="m5 12 14-7-4 14-3-6-7-1Z"/><path d="m12 13 7-8"/></svg><span>ارسال تست</span></button>
+        </form>
+        <div class="plugin-test-footnote">متن آزمایشی ذخیره نمی‌شود. برای اطمینان از اتصال ChatGPT، افزونه باید جداگانه در ChatGPT نصب شود.</div>
+      </div>
+
+      <aside class="plugin-test-info">
+        <div class="plugin-info-block">
+          <div class="plugin-info-heading"><svg class="i"><use href="#ck"/></svg><b>ابزارهای فعال نسخهٔ اول</b></div>
+          <div id="plugin-tools-list" class="plugin-tools-list">
+            <div class="plugin-tool-row"><code>get_connection_status</code><small>بررسی وضعیت اتصال افزونه</small></div>
+            <div class="plugin-tool-row"><code>echo_test</code><small>آزمایش ارسال و بازگشت پیام</small></div>
+          </div>
+        </div>
+        <div class="plugin-info-block">
+          <div class="plugin-info-heading"><svg class="i"><use href="#hp"/></svg><b>محدودهٔ دسترسی فعلی</b></div>
+          <p>نسخهٔ اولیه فقط ابزارهای تشخیصی و خواندنی دارد. هنوز به پروفایل، سوابق تحصیلی، گفت‌وگوهای خصوصی یا عملیات تغییردهنده دسترسی نمی‌دهد.</p>
+        </div>
+        <div class="plugin-info-block plugin-info-note">
+          <b>مرحلهٔ بعد</b>
+          <p>پس از تأیید اتصال، برای دسترسی امن به داده‌های هر دانش‌آموز باید احراز هویت و مجوزدهی اختصاصی اضافه کنیم.</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
 </main>
 
 <aside id="examPreview" aria-label="پیش‌نمایش PDF آزمون">
@@ -4019,5 +4107,355 @@ body.left #sidebar{border-left:0!important;border-right:1px solid var(--ln)!impo
  #sidebar .nav button,#sidebar .hist-item,#sidebar .acct{transition:none}
 }
 </style>
+<style id="replik-plugin-test-ui">
+#sidebar .side-plugin-section{margin-top:14px;padding-top:13px;border-top:1px solid var(--ln)}
+#sidebar .side-plugin-section .plugin-nav-active,
+#sidebar .side-plugin-section button[aria-current="page"]{background:color-mix(in srgb,var(--ac) 10%,var(--sf));border-color:color-mix(in srgb,var(--ac) 28%,var(--ln))}
+#sidebar .side-plugin-section .side-nav-icon{background:color-mix(in srgb,#3388ff 12%,var(--sf));color:#3388ff}
+#sidebar .side-plugin-section .side-nav-icon svg{color:#3388ff}
+#sidebar .side-plugin-section .side-action-copy b{font-size:11px}
+.plugin-test-panel{
+ display:none;
+ flex:1 1 auto;
+ min-height:0;
+ width:100%;
+ max-width:1180px;
+ margin:0 auto;
+ padding:24px clamp(14px,3vw,34px) 26px;
+ overflow-y:auto;
+ flex-direction:column;
+ gap:18px;
+ color:var(--tx);
+}
+body.plugin-test-open #scroll,
+body.plugin-test-open #dock{display:none!important}
+body.plugin-test-open #pluginTestPanel{display:flex}
+.plugin-page-head{display:flex;align-items:flex-start;justify-content:space-between;gap:18px}
+.plugin-page-head h1{margin:5px 0 5px;font-size:21px;font-weight:750;letter-spacing:-.3px;color:var(--tx)}
+.plugin-page-head p{font-size:11.5px;color:var(--mu);line-height:1.9}
+.plugin-eyebrow{display:flex;align-items:center;gap:7px;color:var(--ac);font-size:9px;font-weight:800;letter-spacing:1.1px;direction:ltr;justify-content:flex-end}
+.plugin-eyebrow span{width:7px;height:7px;border-radius:50%;background:var(--ac);box-shadow:0 0 0 4px color-mix(in srgb,var(--ac) 12%,transparent)}
+.plugin-close-btn,.plugin-copy-btn{
+ display:inline-flex;align-items:center;justify-content:center;gap:7px;
+ min-height:34px;padding:0 11px;border:1px solid var(--ln);border-radius:9px;
+ background:var(--sf);color:var(--tx);font-size:10.5px;font-weight:650;white-space:nowrap;
+ transition:background .16s,border-color .16s,transform .16s;
+}
+.plugin-close-btn:hover,.plugin-copy-btn:hover{background:var(--hv);border-color:var(--ac);transform:translateY(-1px)}
+.plugin-close-btn svg,.plugin-copy-btn svg{width:15px;height:15px}
+.plugin-status-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.plugin-status-card{
+ min-width:0;padding:13px 14px;border:1px solid var(--ln);border-radius:12px;
+ background:var(--sf);box-shadow:var(--sh);display:flex;flex-direction:column;gap:7px;
+}
+.plugin-status-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.plugin-status-icon{width:30px;height:30px;display:grid;place-items:center;border-radius:9px;background:var(--hv);color:var(--ac)}
+.plugin-status-icon svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.plugin-status-card>b{font-size:11.5px;font-weight:750}
+.plugin-status-card>small{min-height:32px;color:var(--mu);font-size:9.5px;line-height:1.7}
+.plugin-status-pill{display:inline-flex;align-items:center;min-height:21px;padding:3px 8px;border-radius:99px;background:var(--hv);color:var(--mu);font-size:9px;font-weight:700;white-space:nowrap}
+.plugin-status-pill.is-connected{background:rgba(34,197,94,.12);color:#169b63}
+.plugin-status-pill.is-waiting{background:rgba(51,136,255,.11);color:var(--ac)}
+.plugin-status-pill.is-error{background:rgba(220,80,80,.12);color:#dc6262}
+.plugin-endpoint-row{
+ display:flex;align-items:center;justify-content:space-between;gap:14px;
+ padding:11px 13px;border:1px solid var(--ln);border-radius:11px;
+ background:var(--sb);
+}
+.plugin-endpoint-copy{display:flex;flex-direction:column;gap:4px;min-width:0}
+.plugin-endpoint-copy span{font-size:9px;color:var(--mu);font-weight:650}
+.plugin-endpoint-copy code{font-size:10px;color:var(--tx);direction:ltr;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.plugin-test-layout{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(220px,.85fr);gap:13px;min-height:0;flex:1}
+.plugin-test-chat,.plugin-test-info{
+ min-width:0;border:1px solid var(--ln);border-radius:13px;background:var(--sf);box-shadow:var(--sh);
+}
+.plugin-test-chat{display:flex;flex-direction:column;min-height:380px;overflow:hidden}
+.plugin-chat-heading{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--ln)}
+.plugin-chat-heading-icon{width:31px;height:31px;display:grid;place-items:center;border-radius:9px;background:var(--hv);color:var(--ac);flex:none}
+.plugin-chat-heading-icon svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.plugin-chat-heading>div:nth-child(2){display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}
+.plugin-chat-heading b{font-size:11.5px;font-weight:750}
+.plugin-chat-heading small{font-size:9px;color:var(--mu);line-height:1.6}
+.plugin-test-live{display:flex;align-items:center;gap:5px;direction:ltr;color:var(--mu);font-size:8px;font-weight:800;letter-spacing:.7px}
+.plugin-test-live i{width:6px;height:6px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 3px rgba(34,197,94,.12)}
+.plugin-test-messages{display:flex;flex:1;min-height:210px;max-height:400px;overflow-y:auto;flex-direction:column;gap:9px;padding:15px}
+.plugin-chat-message{max-width:min(84%,620px);display:flex;flex-direction:column;gap:4px;padding:9px 11px;border-radius:11px;font-size:10.5px;line-height:1.85;overflow-wrap:anywhere}
+.plugin-chat-message p{white-space:pre-wrap}
+.plugin-chat-message>span{font-size:8.5px;font-weight:750;opacity:.72}
+.plugin-chat-message.system{align-self:stretch;max-width:none;background:var(--hv);color:var(--mu);border:1px solid var(--ln)}
+.plugin-chat-message.user{align-self:flex-start;background:var(--pr);color:#fff;border-bottom-right-radius:4px}
+.plugin-chat-message.assistant{align-self:flex-end;background:var(--sb);border:1px solid var(--ln);color:var(--tx);border-bottom-left-radius:4px}
+.plugin-chat-message.error{align-self:flex-end;background:rgba(220,80,80,.10);border:1px solid rgba(220,80,80,.24);color:var(--tx)}
+.plugin-test-form{display:flex;align-items:flex-end;gap:8px;padding:10px 12px;border-top:1px solid var(--ln);background:var(--sb)}
+.plugin-test-form textarea{
+ flex:1;min-width:0;max-height:100px;min-height:39px;resize:vertical;
+ padding:9px 10px;border:1px solid var(--ln);border-radius:9px;outline:0;
+ background:var(--sf);color:var(--tx);font:inherit;font-size:10.5px;line-height:1.7;
+}
+.plugin-test-form textarea:focus{border-color:var(--ac);box-shadow:0 0 0 3px color-mix(in srgb,var(--ac) 12%,transparent)}
+.plugin-test-form textarea::placeholder{color:var(--mu)}
+.plugin-test-form button{
+ min-height:38px;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+ padding:0 12px;border-radius:9px;background:var(--pr);color:#fff;font-size:10px;font-weight:700;
+}
+.plugin-test-form button:hover{background:var(--pr2)}
+.plugin-test-form button:disabled{opacity:.5;cursor:wait}
+.plugin-test-form button svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.plugin-test-footnote{padding:0 13px 10px;color:var(--mu);font-size:8.5px;line-height:1.7}
+.plugin-test-info{display:flex;flex-direction:column;gap:0;align-self:start}
+.plugin-info-block{padding:13px;border-bottom:1px solid var(--ln)}
+.plugin-info-block:last-child{border-bottom:0}
+.plugin-info-heading{display:flex;align-items:center;gap:7px;margin-bottom:10px}
+.plugin-info-heading svg{width:15px;height:15px;color:var(--ac)}
+.plugin-info-heading b,.plugin-info-block> b{font-size:10.5px;font-weight:750}
+.plugin-tools-list{display:flex;flex-direction:column;gap:8px}
+.plugin-tool-row{display:flex;flex-direction:column;gap:2px;padding:8px 9px;border-radius:9px;background:var(--sb)}
+.plugin-tool-row code{direction:ltr;text-align:left;color:var(--pr2);font-size:9.5px;font-weight:700}
+.plugin-tool-row small{color:var(--mu);font-size:8.5px}
+.plugin-info-block p{color:var(--mu);font-size:9.5px;line-height:1.9}
+.plugin-info-note{background:color-mix(in srgb,var(--ac) 5%,var(--sf))}
+.plugin-info-note>b{display:block;margin-bottom:5px;color:var(--ac);font-size:10px}
+@media(max-width:800px){
+ .plugin-test-layout{grid-template-columns:1fr}
+ .plugin-test-info{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .plugin-info-block:last-child{grid-column:1/-1}
+ .plugin-status-grid{gap:7px}
+ .plugin-status-card{padding:10px}
+}
+@media(max-width:560px){
+ .plugin-test-panel{padding:15px 12px 20px;gap:12px}
+ .plugin-page-head{align-items:flex-start}
+ .plugin-page-head h1{font-size:17px}
+ .plugin-page-head p{max-width:240px;font-size:10px}
+ .plugin-close-btn{font-size:9px;padding:0 8px}
+ .plugin-status-grid{grid-template-columns:1fr}
+ .plugin-status-card{display:grid;grid-template-columns:32px 1fr auto;align-items:center;gap:6px 9px}
+ .plugin-status-card .plugin-status-top{display:contents}
+ .plugin-status-icon{grid-row:1/3}
+ .plugin-status-card>b{grid-column:2;grid-row:1}
+ .plugin-status-card>small{grid-column:2;grid-row:2;min-height:0}
+ .plugin-status-pill{grid-column:3;grid-row:1/3}
+ .plugin-endpoint-row{align-items:flex-start}
+ .plugin-endpoint-copy code{max-width:62vw;font-size:8.5px}
+ .plugin-test-chat{min-height:430px}
+ .plugin-test-info{grid-template-columns:1fr}
+ .plugin-info-block:last-child{grid-column:auto}
+ .plugin-test-form button span{display:none}
+ .plugin-test-form button{width:39px;padding:0}
+ .plugin-chat-message{max-width:94%}
+}
+html[data-theme="dark"] .plugin-status-pill.is-connected{background:rgba(34,197,94,.14);color:#86efac}
+html[data-theme="dark"] .plugin-status-pill.is-waiting{background:rgba(51,136,255,.17);color:#93c5fd}
+html[data-theme="dark"] .plugin-status-pill.is-error{background:rgba(248,113,113,.14);color:#fca5a5}
+html[data-theme="dark"] .plugin-tool-row code{color:#93c5fd}
+</style>
+<script id="replik-plugin-test-client">
+(() => {
+  const PLUGIN_BASE_URL = "https://madar-railway-production.up.railway.app";
+  const PLUGIN_STATUS_URL = PLUGIN_BASE_URL + "/plugin/status";
+  const PLUGIN_TEST_URL = PLUGIN_BASE_URL + "/plugin/test";
+  const MCP_ENDPOINT = PLUGIN_BASE_URL + "/mcp";
+  let statusTimer = null;
+  let requestId = 100;
+  let previousTitle = "روبو";
+  let testSending = false;
+  let statusBusy = false;
+  let firstOpen = true;
+
+  const byId = (id) => document.getElementById(id);
+
+  function setPill(id, state, label) {
+    const el = byId(id);
+    if (!el) return;
+    el.className = "plugin-status-pill" + (state ? " is-" + state : "");
+    el.textContent = label;
+  }
+
+  function appendMessage(role, text) {
+    const host = byId("plugin-test-messages");
+    if (!host) return;
+    const item = document.createElement("div");
+    item.className = "plugin-chat-message " + role;
+    const label = document.createElement("span");
+    label.textContent = role === "user" ? "شما" : role === "error" ? "خطا در اتصال" : role === "system" ? "راهنمای تست" : "سرویس REPLIK";
+    const body = document.createElement("p");
+    body.textContent = text;
+    item.append(label, body);
+    host.appendChild(item);
+    host.scrollTop = host.scrollHeight;
+  }
+
+  function parseMcpBody(raw, contentType) {
+    if (contentType.includes("text/event-stream")) {
+      const dataLines = raw.split(/\r?\n/).filter(line => line.startsWith("data:"));
+      const data = dataLines.map(line => line.slice(5).trim()).filter(Boolean).pop();
+      if (!data) throw new Error("پاسخی از جریان MCP دریافت نشد.");
+      return JSON.parse(data);
+    }
+    return JSON.parse(raw);
+  }
+
+  async function mcpRequest(method, params = {}) {
+    requestId += 1;
+    const id = requestId;
+    const meta = {
+      "io.modelcontextprotocol/protocolVersion": "2026-07-28",
+      "io.modelcontextprotocol/clientInfo": { name: "REPLIK Website Test Console", version: "0.1.0" },
+      "io.modelcontextprotocol/clientCapabilities": {}
+    };
+    const body = { jsonrpc: "2.0", id, method, params: { ...params, _meta: meta } };
+    const response = await fetch(MCP_ENDPOINT, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Accept": "application/json, text/event-stream",
+        "MCP-Protocol-Version": "2026-07-28"
+      },
+      cache: "no-store",
+      body: JSON.stringify(body)
+    });
+    const raw = await response.text();
+    if (!response.ok) throw new Error("MCP HTTP " + response.status + (raw ? ": " + raw.slice(0, 180) : ""));
+    const payload = parseMcpBody(raw, response.headers.get("content-type") || "");
+    if (payload.error) throw new Error(payload.error.message || "خطای پروتکل MCP");
+    if (!payload.result) throw new Error("پاسخ MCP ساختار معتبری ندارد.");
+    return payload.result;
+  }
+
+  async function refreshPluginStatus() {
+    if (statusBusy || !document.body.classList.contains("plugin-test-open")) return;
+    statusBusy = true;
+    setPill("plugin-backend-state", "", "در حال بررسی");
+    setPill("plugin-mcp-state", "", "در حال بررسی");
+    try {
+      const statusResponse = await fetch(PLUGIN_STATUS_URL, { cache: "no-store" });
+      if (!statusResponse.ok) throw new Error("سرویس افزونه پاسخ HTTP " + statusResponse.status + " داد.");
+      const status = await statusResponse.json();
+      setPill("plugin-backend-state", "connected", "متصل");
+      byId("plugin-backend-detail").textContent = "سرویس " + (status.name || "REPLIK") + " در دسترس است.";
+
+      const discovery = await mcpRequest("server/discover");
+      const toolsResult = await mcpRequest("tools/list");
+      const tools = Array.isArray(toolsResult.tools) ? toolsResult.tools : [];
+      setPill("plugin-mcp-state", "connected", "پروتکل آماده");
+      byId("plugin-mcp-detail").textContent = "پروتکل MCP فعال است؛ " + tools.length + " ابزار از سرور دریافت شد.";
+      const list = byId("plugin-tools-list");
+      if (list && tools.length) {
+        list.replaceChildren();
+        tools.forEach(tool => {
+          const row = document.createElement("div");
+          row.className = "plugin-tool-row";
+          const name = document.createElement("code");
+          name.textContent = tool.name || "tool";
+          const desc = document.createElement("small");
+          desc.textContent = tool.description || tool.title || "ابزار افزونه";
+          row.append(name, desc);
+          list.appendChild(row);
+        });
+      }
+
+      if (status.lastChatGPTCallAt) {
+        setPill("plugin-chatgpt-state", "connected", "فراخوانی ثبت شد");
+        const when = new Date(status.lastChatGPTCallAt).toLocaleString("fa-IR");
+        byId("plugin-chatgpt-detail").textContent = "آخرین فراخوانی از ChatGPT: " + when + (status.lastChatGPTTool ? " · " + status.lastChatGPTTool : "");
+      } else {
+        setPill("plugin-chatgpt-state", "waiting", "منتظر اتصال");
+        byId("plugin-chatgpt-detail").textContent = "هنوز ChatGPT ابزاری را صدا نزده است. پس از افزودن پلاگین و اولین تست، اینجا به‌روزرسانی می‌شود.";
+      }
+    } catch (error) {
+      setPill("plugin-backend-state", "error", "ناموفق");
+      setPill("plugin-mcp-state", "error", "در دسترس نیست");
+      byId("plugin-backend-detail").textContent = error.message || "اتصال به سرویس برقرار نشد.";
+      byId("plugin-mcp-detail").textContent = "آدرس MCP یا در دسترس بودن سرویس را بررسی کن.";
+    } finally {
+      statusBusy = false;
+    }
+  }
+
+  window.openPluginTestChat = function () {
+    const panel = byId("pluginTestPanel");
+    if (!panel) return;
+    previousTitle = byId("ttl")?.textContent || "روبو";
+    panel.hidden = false;
+    document.body.classList.add("plugin-test-open");
+    byId("ttl").textContent = "اتصال ChatGPT";
+    byId("pluginNavButton")?.setAttribute("aria-current", "page");
+    if (window.innerWidth < 900) document.body.classList.remove("m-open");
+    if (firstOpen) {
+      appendMessage("system", "این پنل ابتدا اتصال صفحه به بک‌اند و درگاه واقعی MCP را بررسی می‌کند. پیام‌هایی که پایین می‌فرستی فقط به مسیر آزمایشی سرویس می‌روند؛ پاسخ آن‌ها echo است و از مدل هوش مصنوعی تولید نمی‌شوند. اتصال ChatGPT تنها پس از نصب افزونه و فراخوانی ابزار از داخل ChatGPT تأیید می‌شود.");
+      firstOpen = false;
+    }
+    void refreshPluginStatus();
+    if (!statusTimer) statusTimer = window.setInterval(() => void refreshPluginStatus(), 12000);
+  };
+
+  window.closePluginTestChat = function () {
+    document.body.classList.remove("plugin-test-open");
+    const panel = byId("pluginTestPanel");
+    if (panel) panel.hidden = true;
+    const title = byId("ttl");
+    if (title) title.textContent = previousTitle || "روبو";
+    byId("pluginNavButton")?.removeAttribute("aria-current");
+    if (statusTimer) {
+      window.clearInterval(statusTimer);
+      statusTimer = null;
+    }
+  };
+
+  window.copyPluginEndpoint = async function () {
+    try {
+      await navigator.clipboard.writeText(MCP_ENDPOINT);
+      appendMessage("system", "آدرس MCP کپی شد: " + MCP_ENDPOINT);
+    } catch {
+      appendMessage("error", "کپی خودکار انجام نشد. آدرس اتصال: " + MCP_ENDPOINT);
+    }
+  };
+
+  window.sendPluginTestMessage = async function (event) {
+    event.preventDefault();
+    if (testSending) return;
+    const input = byId("plugin-test-input");
+    const button = byId("plugin-test-send");
+    const message = input.value.trim();
+    if (!message) {
+      input.focus();
+      return;
+    }
+    if (message.length > 600) {
+      appendMessage("error", "پیام آزمایشی نمی‌تواند بیشتر از ۶۰۰ نویسه باشد.");
+      return;
+    }
+    testSending = true;
+    button.disabled = true;
+    appendMessage("user", message);
+    input.value = "";
+    try {
+      const response = await fetch(PLUGIN_TEST_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        cache: "no-store",
+        body: JSON.stringify({ message })
+      });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok || !data.ok) throw new Error(data.message || "ارسال پیام آزمایشی ناموفق بود.");
+      appendMessage("assistant", data.reply + "\n\nزمان پاسخ سرور: " + new Date(data.timestamp).toLocaleString("fa-IR"));
+      void refreshPluginStatus();
+    } catch (error) {
+      appendMessage("error", error.message || "اتصال آزمایشی برقرار نشد.");
+    } finally {
+      testSending = false;
+      button.disabled = false;
+      input.focus();
+    }
+  };
+
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && document.body.classList.contains("plugin-test-open")) {
+      window.closePluginTestChat();
+    }
+  });
+})();
+</script>
+
 </body>
 </html>
