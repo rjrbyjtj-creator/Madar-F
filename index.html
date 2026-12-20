@@ -1,9 +1,9 @@
 <!DOCTYPE html><html lang="fa" dir="rtl"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>REPLIK — لابی هوش مصنوعی</title>
+<title>REPLIC — لابی هوش مصنوعی و معرفی امکانات</title>
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&amp;family=Plus+Jakarta+Sans:wght@700;800&amp;family=JetBrains+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
-<style data-stitch-css-vh="12173004d1fc6087===
+<style data-stitch-css-vh="0590d0e8ab1773c6===
 *{box-sizing:border-box;margin:0;padding:0}
 :root{
   --c1:#3388ff;
@@ -22,26 +22,9 @@ body{
   position:relative;min-height:100vh;width:100%;overflow-x:hidden;display:flex;flex-direction:column;align-items:center;
   color:var(--c3);font-family:&#39;Vazirmatn&#39;,&#39;Plus Jakarta Sans&#39;,sans-serif;
   background:
-    radial-gradient(68rem 44rem at 52% 8%,rgba(51,136,255,.11) 0,transparent 72%),
-    radial-gradient(50rem 36rem at 12% 24%,rgba(9,85,192,.07) 0,transparent 70%),
-    radial-gradient(54rem 38rem at 88% 28%,rgba(167,167,167,.12) 0,transparent 70%),
-    linear-gradient(180deg,#ffffff 0%,#f8fafc 48%,#f1f5f9 100%)
+    radial-gradient(64rem 38rem at 50% 6%,rgba(51,136,255,.08) 0,transparent 72%),
+    linear-gradient(180deg,#ffffff 0%,#f8fafc 55%,#f1f5f9 100%)
 }
-body::before{
-  content:&#34;&#34;;position:absolute;inset:0 0 auto 0;height:82rem;pointer-events:none;z-index:0;
-  background-image:radial-gradient(rgba(9,85,192,.12) 1.15px,transparent 1.15px);
-  background-size:2.6rem 2.6rem;
-  -webkit-mask-image:radial-gradient(ellipse 68% 62% at 50% 34%,#000 18%,transparent 76%);
-  mask-image:radial-gradient(ellipse 68% 62% at 50% 34%,#000 18%,transparent 76%)
-}
-body::after{
-  content:&#34;&#34;;position:absolute;top:10rem;left:50%;width:92rem;height:92rem;transform:translateX(-50%);pointer-events:none;z-index:0;border-radius:50%;
-  background:radial-gradient(circle at center,transparent 24%,rgba(51,136,255,.09) 24.1%,transparent 24.3%,transparent 37%,rgba(9,85,192,.06) 37.1%,transparent 37.3%,transparent 50%,rgba(51,136,255,.04) 50.1%,transparent 50.3%);
-  -webkit-mask-image:radial-gradient(circle at center,#000 28%,transparent 72%);
-  mask-image:radial-gradient(circle at center,#000 28%,transparent 72%)
-}
-.cream-waves{position:absolute;inset:0 0 auto 0;height:78rem;pointer-events:none;z-index:0;overflow:hidden}
-.cream-waves svg{width:100%;height:100%;display:block}
 .blueprint-svg{position:absolute;top:9.6rem;left:0;width:100%;height:72rem;z-index:1;user-select:none;pointer-events:none}
 .bp-hatch-line{stroke:var(--c1);stroke-width:1;stroke-opacity:.22}
 .bp-tile,.bp-tile-float{stroke:var(--c1);stroke-width:.75;stroke-opacity:.18;fill:url(#bpHatch)}
@@ -160,72 +143,46 @@ input,select,textarea{font-family:inherit}
 }
 .hero-lobby &gt; p{font-size:1.26rem;line-height:2rem;color:var(--text-muted);max-width:56rem}
 
-/* باکس چت تعاملی در قلب هیرو */
-.ai-chat-shell{
-  width:100%;max-width:76rem;background:rgba(255,255,255,.96);
-  border:1.5px solid var(--border-strong);border-radius:1.45rem;
-  box-shadow:0 1.2rem 3.4rem rgba(39,39,39,.08);overflow:hidden;text-align:right;
-  transition:border-color .18s,box-shadow .18s
+/* نوار جستجو و شروع سریع تک‌ردیفه مشابه کتابخانه آیکون‌ها */
+.store-search-bar{
+  width:100%;max-width:66rem;height:4.9rem;background:#fff;border:1.5px solid var(--border-strong);
+  border-radius:1.15rem;padding:.45rem .65rem .45rem .45rem;
+  box-shadow:0 .8rem 2.2rem rgba(39,39,39,.06);
+  display:flex;align-items:center;gap:.65rem;
+  transition:border-color .18s,box-shadow .18s,transform .18s
 }
-.ai-chat-shell:focus-within{border-color:var(--c1);box-shadow:0 1.4rem 3.6rem rgba(51,136,255,.14)}
-.chat-topbar{
-  padding:.85rem 1.4rem;background:#f8fafc;border-bottom:1px solid var(--border-cool);
-  display:flex;align-items:center;justify-content:space-between;gap:1rem
-}
-.chat-bot-id{display:inline-flex;align-items:center;gap:.65rem;font-size:1.18rem;font-weight:800;color:var(--c3)}
-.chat-bot-dot{width:.75rem;height:.75rem;border-radius:50%;background:var(--c1);box-shadow:0 0 0 3px rgba(51,136,255,.18)}
-.chat-intro-btn{
-  display:inline-flex;align-items:center;gap:.45rem;padding:.38rem .95rem;border-radius:99px;
-  background:#eef4ff;border:1px solid rgba(51,136,255,.35);color:var(--c2);
-  font-size:1.08rem;font-weight:800;transition:background .15s,color .15s,transform .15s
-}
-.chat-intro-btn:hover{background:var(--c2);color:#fff;transform:translateY(-1px)}
-.chat-intro-btn svg{width:1.3rem;height:1.3rem}
-
-.chat-messages{
-  padding:1.4rem 1.6rem;display:flex;flex-direction:column;gap:1rem;
-  max-height:26rem;overflow-y:auto;background:linear-gradient(180deg,#ffffff 0%,#fbfdff 100%)
-}
-.msg-row{display:flex;flex-direction:column;gap:.4rem;max-width:88%}
-.msg-row.is-user{align-self:flex-start}
-.msg-row.is-ai{align-self:flex-end}
-.msg-bubble{
-  padding:.95rem 1.3rem;border-radius:1.15rem;font-size:1.18rem;line-height:1.72
-}
-.msg-row.is-user .msg-bubble{
-  background:var(--c3);color:#f8fafc;border-bottom-right-radius:.3rem
-}
-.msg-row.is-ai .msg-bubble{
-  background:#f1f5f9;border:1px solid var(--border-cool);color:var(--c3);border-bottom-left-radius:.3rem
-}
-.msg-bubble ul{margin:.55rem 0 .2rem 0;padding-right:1.6rem;display:flex;flex-direction:column;gap:.3rem}
-.msg-cta-row{display:flex;align-items:center;gap:.65rem;margin-top:.6rem;flex-wrap:wrap}
-.msg-cta-link{
-  display:inline-flex;align-items:center;gap:.4rem;padding:.4rem .95rem;border-radius:.75rem;
-  background:var(--c2);color:#fff;font-size:1.08rem;font-weight:800;transition:background .15s
-}
-.msg-cta-link:hover{background:var(--c3)}
-
-.chat-composer{
-  padding:.75rem 1rem;background:#fff;border-top:1px solid var(--border-cool);
-  display:flex;align-items:center;gap:.75rem
-}
-.cc-icon{width:3.4rem;height:3.4rem;border-radius:.85rem;background:#eef4ff;color:var(--c2);display:flex;align-items:center;justify-content:center;flex:none}
-.cc-icon svg{width:1.7rem;height:1.7rem}
-.cc-input{flex:1;min-width:0;height:3.8rem;border:0;outline:0;background:transparent;font-size:1.24rem;font-weight:500;color:var(--c3)}
-.cc-input::placeholder{color:#64748b}
-.cc-sep{width:1px;height:2.2rem;background:var(--border-cool);flex:none}
-.cc-cat{
+.store-search-bar:focus-within{border-color:var(--c1);box-shadow:0 1.2rem 3rem rgba(51,136,255,.14);transform:translateY(-1px)}
+.ss-icon{width:3.2rem;height:3.2rem;border-radius:.8rem;background:#eef4ff;color:var(--c2);display:flex;align-items:center;justify-content:center;flex:none}
+.ss-input{flex:1;min-width:0;height:100%;border:0;outline:0;background:transparent;font-size:1.24rem;font-weight:500;color:var(--c3)}
+.ss-input::placeholder{color:#64748b}
+.ss-sep{width:1px;height:2.2rem;background:var(--border-cool);flex:none}
+.ss-cat{
   height:3.2rem;padding:0 .9rem 0 2.2rem;border:0;border-radius:.7rem;
   background:transparent url(&#34;data:image/svg+xml,%3Csvg xmlns=&#39;http://www.w3.org/2000/svg&#39; width=&#39;11&#39; height=&#39;11&#39; viewBox=&#39;0 0 24 24&#39; fill=&#39;none&#39; stroke=&#39;%2352525b&#39; stroke-width=&#39;2.4&#39; stroke-linecap=&#39;round&#39; stroke-linejoin=&#39;round&#39;%3E%3Cpolyline points=&#39;6 9 12 15 18 9&#39;/%3E%3C/svg%3E&#34;) no-repeat left .7rem center;
-  appearance:none;-webkit-appearance:none;font-size:1.12rem;font-weight:700;color:var(--c3);outline:0;cursor:pointer
+  appearance:none;-webkit-appearance:none;font-size:1.14rem;font-weight:700;color:var(--c3);outline:0;cursor:pointer
 }
-.cc-btn{
-  height:3.8rem;padding:0 1.65rem;border-radius:.9rem;background:var(--c3);color:#fff;
-  font-size:1.18rem;font-weight:800;display:inline-flex;align-items:center;gap:.45rem;flex:none;
-  transition:background .15s,transform .15s
+.ss-cat:hover{color:var(--c2)}
+.ss-btn{
+  height:3.8rem;padding:0 1.6rem;border-radius:.85rem;background:var(--c3);color:#fff;
+  font-size:1.18rem;font-weight:800;display:inline-flex;align-items:center;gap:.5rem;flex:none;
+  transition:background .15s,color .15s,transform .15s
 }
-.cc-btn:hover{background:var(--c2);transform:translateY(-1px)}
+.ss-btn:hover{background:var(--c2);color:#fff;transform:translateY(-1px)}
+
+/* کارت جمع‌وجور معرفی خودکار دستیار (فقط هنگام کلیک باز می‌شود) */
+.ai-intro-drawer{
+  width:100%;max-width:66rem;background:rgba(255,255,255,.96);border:1.5px solid rgba(51,136,255,.35);
+  border-radius:1.25rem;padding:1.4rem 1.6rem;text-align:right;
+  box-shadow:0 1.2rem 2.8rem rgba(9,85,192,.12);display:flex;flex-direction:column;gap:.85rem
+}
+.aid-head{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.aid-title{display:inline-flex;align-items:center;gap:.6rem;font-size:1.24rem;font-weight:800;color:var(--c2)}
+.aid-close{width:2.6rem;height:2.6rem;border-radius:.7rem;background:#f1f5f9;color:var(--c3);display:inline-flex;align-items:center;justify-content:center;font-weight:800}
+.aid-close:hover{background:#e2e8f0}
+.aid-list{margin:0;padding-right:1.6rem;display:flex;flex-direction:column;gap:.4rem;font-size:1.14rem;line-height:1.7;color:var(--c3)}
+.aid-foot{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding-top:.6rem;border-top:1px solid var(--border-cool)}
+.aid-cta{display:inline-flex;align-items:center;gap:.45rem;padding:.48rem 1.15rem;border-radius:.8rem;background:var(--c2);color:#fff;font-size:1.1rem;font-weight:800}
+.aid-cta:hover{background:var(--c3)}
 
 /* پیشنهادهای سریع زیر باکس چت */
 .quick-tags{display:flex;align-items:center;justify-content:center;gap:.55rem;flex-wrap:wrap}
@@ -375,6 +332,79 @@ input,select,textarea{font-family:inherit}
 .foot-col a:hover{color:#93c5fd}
 .foot-bot{padding-top:1.6rem;border-top:1px solid rgba(255,255,255,.1);display:flex;align-items:center;justify-content:space-between;gap:1.2rem;font-size:1.12rem;color:var(--c4)}
 
+/* تم تاریک یکپارچه */
+[data-theme=&#34;dark&#34;]{
+  --c3:#f1f5f9;
+  --c4:#94a3b8;
+  --bg-page:#0b1120;
+  --bg-soft:#111827;
+  --bg-card:#162033;
+  --border-cool:rgba(148,163,184,.18);
+  --border-strong:rgba(148,163,184,.28);
+  --text-muted:#94a3b8;
+}
+[data-theme=&#34;dark&#34;] body{color:#f1f5f9;background:var(--bg-page)}
+[data-theme=&#34;dark&#34;] .bp-hatch-line{stroke:#60a5fa;stroke-opacity:.26}
+[data-theme=&#34;dark&#34;] .bp-tile,[data-theme=&#34;dark&#34;] .bp-tile-float{stroke:#60a5fa;stroke-opacity:.22}
+[data-theme=&#34;dark&#34;] .top-promo-bar{background:#090d16;border-bottom-color:rgba(51,136,255,.28)}
+[data-theme=&#34;dark&#34;] .luno-header{background:rgba(15,23,42,.92);border-bottom-color:var(--border-cool);box-shadow:0 .6rem 2rem rgba(0,0,0,.35)}
+[data-theme=&#34;dark&#34;] .lh-logo-word{color:#f8fafc}
+[data-theme=&#34;dark&#34;] .lh-search{background:#1e293b;border-color:var(--border-cool)}
+[data-theme=&#34;dark&#34;] .lh-search:focus-within{background:#0f172a;border-color:var(--c1)}
+[data-theme=&#34;dark&#34;] .lh-search svg,[data-theme=&#34;dark&#34;] .lh-search input::placeholder{color:#94a3b8}
+[data-theme=&#34;dark&#34;] .lh-search input{color:#f8fafc}
+[data-theme=&#34;dark&#34;] .lh-icon-btn,[data-theme=&#34;dark&#34;] .lh-cart{color:#e2e8f0}
+[data-theme=&#34;dark&#34;] .lh-icon-btn:hover,[data-theme=&#34;dark&#34;] .lh-cart:hover{background:rgba(51,136,255,.16);color:#93c5fd}
+[data-theme=&#34;dark&#34;] .luno-theme-btn,[data-theme=&#34;dark&#34;] .lh-auth{background:#1e293b;border-color:var(--border-strong);color:#f1f5f9}
+[data-theme=&#34;dark&#34;] .luno-theme-btn:hover,[data-theme=&#34;dark&#34;] .lh-auth:hover{background:rgba(51,136,255,.18);border-color:var(--c1);color:#93c5fd}
+[data-theme=&#34;dark&#34;] .luno-theme-btn .ic-moon{display:none}
+[data-theme=&#34;dark&#34;] .luno-theme-btn .ic-sun{display:block;color:#fbbf24}
+[data-theme=&#34;dark&#34;] .lh-auth svg{color:#94a3b8}
+[data-theme=&#34;dark&#34;] .lh-cart-badge{border-color:#0f172a}
+[data-theme=&#34;dark&#34;] .lh-bot{border-top-color:rgba(148,163,184,.12)}
+[data-theme=&#34;dark&#34;] .lh-cats{background:#1e293b;border:1px solid rgba(51,136,255,.32)}
+[data-theme=&#34;dark&#34;] .lh-cats:hover{background:#273549}
+[data-theme=&#34;dark&#34;] .lh-nav a:not(.lh-cats),[data-theme=&#34;dark&#34;] .lh-nav button.lh-nav-btn{color:#cbd5e1}
+[data-theme=&#34;dark&#34;] .lh-nav a:not(.lh-cats):hover,[data-theme=&#34;dark&#34;] .lh-nav a:not(.lh-cats).is-active,[data-theme=&#34;dark&#34;] .lh-nav button.lh-nav-btn:hover{background:rgba(51,136,255,.16);color:#93c5fd}
+[data-theme=&#34;dark&#34;] .lobby-badge{background:#1e293b;border-color:rgba(51,136,255,.32);color:#93c5fd}
+[data-theme=&#34;dark&#34;] .hero-lobby h1{color:#f8fafc}
+[data-theme=&#34;dark&#34;] .hero-lobby h1 span{background:linear-gradient(120deg,#60a5fa 0%,#93c5fd 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+[data-theme=&#34;dark&#34;] .store-search-bar{background:#162033;border-color:var(--border-strong);box-shadow:0 .8rem 2.2rem rgba(0,0,0,.35)}
+[data-theme=&#34;dark&#34;] .ss-icon{background:rgba(51,136,255,.18);color:#93c5fd}
+[data-theme=&#34;dark&#34;] .ss-input{color:#f8fafc}
+[data-theme=&#34;dark&#34;] .ss-input::placeholder{color:#94a3b8}
+[data-theme=&#34;dark&#34;] .ss-cat{color:#e2e8f0}
+[data-theme=&#34;dark&#34;] .ss-cat option{background:#162033;color:#f8fafc}
+[data-theme=&#34;dark&#34;] .ss-btn{background:var(--c2);color:#fff}
+[data-theme=&#34;dark&#34;] .ss-btn:hover{background:#2563eb}
+[data-theme=&#34;dark&#34;] .ai-intro-drawer{background:#162033;border-color:rgba(51,136,255,.4);box-shadow:0 1.4rem 3.2rem rgba(0,0,0,.45)}
+[data-theme=&#34;dark&#34;] .aid-title{color:#93c5fd}
+[data-theme=&#34;dark&#34;] .aid-list{color:#e2e8f0}
+[data-theme=&#34;dark&#34;] .aid-close{background:#1e293b;color:#cbd5e1}
+[data-theme=&#34;dark&#34;] .qt-link{background:#1e293b;border-color:var(--border-cool);color:#e2e8f0}
+[data-theme=&#34;dark&#34;] .qt-link:hover{background:#273549;color:#93c5fd}
+[data-theme=&#34;dark&#34;] .qt-link.is-highlight{background:rgba(51,136,255,.18);border-color:rgba(51,136,255,.45);color:#93c5fd}
+[data-theme=&#34;dark&#34;] .hc-pill{background:rgba(22,32,51,.92);border-color:var(--border-cool)}
+[data-theme=&#34;dark&#34;] .hc-pill:hover{background:#1e293b;border-color:var(--c1)}
+[data-theme=&#34;dark&#34;] .hc-pill.is-featured{background:linear-gradient(145deg,#1e293b,#172554);border-color:rgba(51,136,255,.45)}
+[data-theme=&#34;dark&#34;] .hc-ic{background:rgba(51,136,255,.18);color:#93c5fd}
+[data-theme=&#34;dark&#34;] .hc-name{color:#f8fafc}
+[data-theme=&#34;dark&#34;] .sec-title-wrap h2{color:#f8fafc}
+[data-theme=&#34;dark&#34;] .sec-pill,[data-theme=&#34;dark&#34;] .sec-more{background:#1e293b;border-color:var(--border-cool);color:#93c5fd}
+[data-theme=&#34;dark&#34;] .sec-more:hover{background:rgba(51,136,255,.2);border-color:var(--c1)}
+[data-theme=&#34;dark&#34;] .wb-free{background:linear-gradient(155deg,#162033 0%,#1e293b 100%);border-color:var(--border-strong);color:#f1f5f9}
+[data-theme=&#34;dark&#34;] .wb-xp{background:linear-gradient(145deg,#172554 0%,#1e293b 100%);border-color:var(--c1);color:#f1f5f9}
+[data-theme=&#34;dark&#34;] .wb-specialty{background:#162033;border-color:var(--border-cool);color:#f1f5f9}
+[data-theme=&#34;dark&#34;] .wb-free .wb-ic,[data-theme=&#34;dark&#34;] .wb-xp .wb-ic,[data-theme=&#34;dark&#34;] .wb-specialty .wb-ic{background:rgba(51,136,255,.18) !important;color:#93c5fd !important;border-color:rgba(51,136,255,.3)}
+[data-theme=&#34;dark&#34;] .wb-free .wb-tag,[data-theme=&#34;dark&#34;] .wb-xp .wb-tag,[data-theme=&#34;dark&#34;] .wb-specialty .wb-tag{background:#0f172a !important;border-color:var(--border-cool) !important;color:#93c5fd !important}
+[data-theme=&#34;dark&#34;] .wb-chip{background:#0f172a;border-color:var(--border-cool);color:#cbd5e1}
+[data-theme=&#34;dark&#34;] .wb-btn{background:var(--c2);color:#fff}
+[data-theme=&#34;dark&#34;] .wb-btn:hover{background:#2563eb}
+[data-theme=&#34;dark&#34;] .j-card{background:#162033;border-color:var(--border-cool)}
+[data-theme=&#34;dark&#34;] .j-num{background:rgba(51,136,255,.18);color:#93c5fd}
+[data-theme=&#34;dark&#34;] .j-card h3{color:#f8fafc}
+[data-theme=&#34;dark&#34;] .site-footer{background:#090d16}
+
 @media(max-width:1024px){
   .lh-search,.tp-link{display:none}
   .hero-cat-strip{grid-template-columns:repeat(2,1fr)}
@@ -407,26 +437,9 @@ body{
   position:relative;min-height:1024px;width:100%;overflow-x:hidden;display:flex;flex-direction:column;align-items:center;
   color:var(--c3);font-family:'Vazirmatn','Plus Jakarta Sans',sans-serif;
   background:
-    radial-gradient(68rem 44rem at 52% 8%,rgba(51,136,255,.11) 0,transparent 72%),
-    radial-gradient(50rem 36rem at 12% 24%,rgba(9,85,192,.07) 0,transparent 70%),
-    radial-gradient(54rem 38rem at 88% 28%,rgba(167,167,167,.12) 0,transparent 70%),
-    linear-gradient(180deg,#ffffff 0%,#f8fafc 48%,#f1f5f9 100%)
+    radial-gradient(64rem 38rem at 50% 6%,rgba(51,136,255,.08) 0,transparent 72%),
+    linear-gradient(180deg,#ffffff 0%,#f8fafc 55%,#f1f5f9 100%)
 }
-body::before{
-  content:"";position:absolute;inset:0 0 auto 0;height:82rem;pointer-events:none;z-index:0;
-  background-image:radial-gradient(rgba(9,85,192,.12) 1.15px,transparent 1.15px);
-  background-size:2.6rem 2.6rem;
-  -webkit-mask-image:radial-gradient(ellipse 68% 62% at 50% 34%,#000 18%,transparent 76%);
-  mask-image:radial-gradient(ellipse 68% 62% at 50% 34%,#000 18%,transparent 76%)
-}
-body::after{
-  content:"";position:absolute;top:10rem;left:50%;width:92rem;height:92rem;transform:translateX(-50%);pointer-events:none;z-index:0;border-radius:50%;
-  background:radial-gradient(circle at center,transparent 24%,rgba(51,136,255,.09) 24.1%,transparent 24.3%,transparent 37%,rgba(9,85,192,.06) 37.1%,transparent 37.3%,transparent 50%,rgba(51,136,255,.04) 50.1%,transparent 50.3%);
-  -webkit-mask-image:radial-gradient(circle at center,#000 28%,transparent 72%);
-  mask-image:radial-gradient(circle at center,#000 28%,transparent 72%)
-}
-.cream-waves{position:absolute;inset:0 0 auto 0;height:78rem;pointer-events:none;z-index:0;overflow:hidden}
-.cream-waves svg{width:100%;height:100%;display:block}
 .blueprint-svg{position:absolute;top:9.6rem;left:0;width:100%;height:72rem;z-index:1;user-select:none;pointer-events:none}
 .bp-hatch-line{stroke:var(--c1);stroke-width:1;stroke-opacity:.22}
 .bp-tile,.bp-tile-float{stroke:var(--c1);stroke-width:.75;stroke-opacity:.18;fill:url(#bpHatch)}
@@ -545,72 +558,46 @@ input,select,textarea{font-family:inherit}
 }
 .hero-lobby > p{font-size:1.26rem;line-height:2rem;color:var(--text-muted);max-width:56rem}
 
-/* باکس چت تعاملی در قلب هیرو */
-.ai-chat-shell{
-  width:100%;max-width:76rem;background:rgba(255,255,255,.96);
-  border:1.5px solid var(--border-strong);border-radius:1.45rem;
-  box-shadow:0 1.2rem 3.4rem rgba(39,39,39,.08);overflow:hidden;text-align:right;
-  transition:border-color .18s,box-shadow .18s
+/* نوار جستجو و شروع سریع تک‌ردیفه مشابه کتابخانه آیکون‌ها */
+.store-search-bar{
+  width:100%;max-width:66rem;height:4.9rem;background:#fff;border:1.5px solid var(--border-strong);
+  border-radius:1.15rem;padding:.45rem .65rem .45rem .45rem;
+  box-shadow:0 .8rem 2.2rem rgba(39,39,39,.06);
+  display:flex;align-items:center;gap:.65rem;
+  transition:border-color .18s,box-shadow .18s,transform .18s
 }
-.ai-chat-shell:focus-within{border-color:var(--c1);box-shadow:0 1.4rem 3.6rem rgba(51,136,255,.14)}
-.chat-topbar{
-  padding:.85rem 1.4rem;background:#f8fafc;border-bottom:1px solid var(--border-cool);
-  display:flex;align-items:center;justify-content:space-between;gap:1rem
-}
-.chat-bot-id{display:inline-flex;align-items:center;gap:.65rem;font-size:1.18rem;font-weight:800;color:var(--c3)}
-.chat-bot-dot{width:.75rem;height:.75rem;border-radius:50%;background:var(--c1);box-shadow:0 0 0 3px rgba(51,136,255,.18)}
-.chat-intro-btn{
-  display:inline-flex;align-items:center;gap:.45rem;padding:.38rem .95rem;border-radius:99px;
-  background:#eef4ff;border:1px solid rgba(51,136,255,.35);color:var(--c2);
-  font-size:1.08rem;font-weight:800;transition:background .15s,color .15s,transform .15s
-}
-.chat-intro-btn:hover{background:var(--c2);color:#fff;transform:translateY(-1px)}
-.chat-intro-btn svg{width:1.3rem;height:1.3rem}
-
-.chat-messages{
-  padding:1.4rem 1.6rem;display:flex;flex-direction:column;gap:1rem;
-  max-height:26rem;overflow-y:auto;background:linear-gradient(180deg,#ffffff 0%,#fbfdff 100%)
-}
-.msg-row{display:flex;flex-direction:column;gap:.4rem;max-width:88%}
-.msg-row.is-user{align-self:flex-start}
-.msg-row.is-ai{align-self:flex-end}
-.msg-bubble{
-  padding:.95rem 1.3rem;border-radius:1.15rem;font-size:1.18rem;line-height:1.72
-}
-.msg-row.is-user .msg-bubble{
-  background:var(--c3);color:#f8fafc;border-bottom-right-radius:.3rem
-}
-.msg-row.is-ai .msg-bubble{
-  background:#f1f5f9;border:1px solid var(--border-cool);color:var(--c3);border-bottom-left-radius:.3rem
-}
-.msg-bubble ul{margin:.55rem 0 .2rem 0;padding-right:1.6rem;display:flex;flex-direction:column;gap:.3rem}
-.msg-cta-row{display:flex;align-items:center;gap:.65rem;margin-top:.6rem;flex-wrap:wrap}
-.msg-cta-link{
-  display:inline-flex;align-items:center;gap:.4rem;padding:.4rem .95rem;border-radius:.75rem;
-  background:var(--c2);color:#fff;font-size:1.08rem;font-weight:800;transition:background .15s
-}
-.msg-cta-link:hover{background:var(--c3)}
-
-.chat-composer{
-  padding:.75rem 1rem;background:#fff;border-top:1px solid var(--border-cool);
-  display:flex;align-items:center;gap:.75rem
-}
-.cc-icon{width:3.4rem;height:3.4rem;border-radius:.85rem;background:#eef4ff;color:var(--c2);display:flex;align-items:center;justify-content:center;flex:none}
-.cc-icon svg{width:1.7rem;height:1.7rem}
-.cc-input{flex:1;min-width:0;height:3.8rem;border:0;outline:0;background:transparent;font-size:1.24rem;font-weight:500;color:var(--c3)}
-.cc-input::placeholder{color:#64748b}
-.cc-sep{width:1px;height:2.2rem;background:var(--border-cool);flex:none}
-.cc-cat{
+.store-search-bar:focus-within{border-color:var(--c1);box-shadow:0 1.2rem 3rem rgba(51,136,255,.14);transform:translateY(-1px)}
+.ss-icon{width:3.2rem;height:3.2rem;border-radius:.8rem;background:#eef4ff;color:var(--c2);display:flex;align-items:center;justify-content:center;flex:none}
+.ss-input{flex:1;min-width:0;height:100%;border:0;outline:0;background:transparent;font-size:1.24rem;font-weight:500;color:var(--c3)}
+.ss-input::placeholder{color:#64748b}
+.ss-sep{width:1px;height:2.2rem;background:var(--border-cool);flex:none}
+.ss-cat{
   height:3.2rem;padding:0 .9rem 0 2.2rem;border:0;border-radius:.7rem;
   background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='11' viewBox='0 0 24 24' fill='none' stroke='%2352525b' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E") no-repeat left .7rem center;
-  appearance:none;-webkit-appearance:none;font-size:1.12rem;font-weight:700;color:var(--c3);outline:0;cursor:pointer
+  appearance:none;-webkit-appearance:none;font-size:1.14rem;font-weight:700;color:var(--c3);outline:0;cursor:pointer
 }
-.cc-btn{
-  height:3.8rem;padding:0 1.65rem;border-radius:.9rem;background:var(--c3);color:#fff;
-  font-size:1.18rem;font-weight:800;display:inline-flex;align-items:center;gap:.45rem;flex:none;
-  transition:background .15s,transform .15s
+.ss-cat:hover{color:var(--c2)}
+.ss-btn{
+  height:3.8rem;padding:0 1.6rem;border-radius:.85rem;background:var(--c3);color:#fff;
+  font-size:1.18rem;font-weight:800;display:inline-flex;align-items:center;gap:.5rem;flex:none;
+  transition:background .15s,color .15s,transform .15s
 }
-.cc-btn:hover{background:var(--c2);transform:translateY(-1px)}
+.ss-btn:hover{background:var(--c2);color:#fff;transform:translateY(-1px)}
+
+/* کارت جمع‌وجور معرفی خودکار دستیار (فقط هنگام کلیک باز می‌شود) */
+.ai-intro-drawer{
+  width:100%;max-width:66rem;background:rgba(255,255,255,.96);border:1.5px solid rgba(51,136,255,.35);
+  border-radius:1.25rem;padding:1.4rem 1.6rem;text-align:right;
+  box-shadow:0 1.2rem 2.8rem rgba(9,85,192,.12);display:flex;flex-direction:column;gap:.85rem
+}
+.aid-head{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.aid-title{display:inline-flex;align-items:center;gap:.6rem;font-size:1.24rem;font-weight:800;color:var(--c2)}
+.aid-close{width:2.6rem;height:2.6rem;border-radius:.7rem;background:#f1f5f9;color:var(--c3);display:inline-flex;align-items:center;justify-content:center;font-weight:800}
+.aid-close:hover{background:#e2e8f0}
+.aid-list{margin:0;padding-right:1.6rem;display:flex;flex-direction:column;gap:.4rem;font-size:1.14rem;line-height:1.7;color:var(--c3)}
+.aid-foot{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding-top:.6rem;border-top:1px solid var(--border-cool)}
+.aid-cta{display:inline-flex;align-items:center;gap:.45rem;padding:.48rem 1.15rem;border-radius:.8rem;background:var(--c2);color:#fff;font-size:1.1rem;font-weight:800}
+.aid-cta:hover{background:var(--c3)}
 
 /* پیشنهادهای سریع زیر باکس چت */
 .quick-tags{display:flex;align-items:center;justify-content:center;gap:.55rem;flex-wrap:wrap}
@@ -760,6 +747,79 @@ input,select,textarea{font-family:inherit}
 .foot-col a:hover{color:#93c5fd}
 .foot-bot{padding-top:1.6rem;border-top:1px solid rgba(255,255,255,.1);display:flex;align-items:center;justify-content:space-between;gap:1.2rem;font-size:1.12rem;color:var(--c4)}
 
+/* تم تاریک یکپارچه */
+[data-theme="dark"]{
+  --c3:#f1f5f9;
+  --c4:#94a3b8;
+  --bg-page:#0b1120;
+  --bg-soft:#111827;
+  --bg-card:#162033;
+  --border-cool:rgba(148,163,184,.18);
+  --border-strong:rgba(148,163,184,.28);
+  --text-muted:#94a3b8;
+}
+[data-theme="dark"] body{color:#f1f5f9;background:var(--bg-page)}
+[data-theme="dark"] .bp-hatch-line{stroke:#60a5fa;stroke-opacity:.26}
+[data-theme="dark"] .bp-tile,[data-theme="dark"] .bp-tile-float{stroke:#60a5fa;stroke-opacity:.22}
+[data-theme="dark"] .top-promo-bar{background:#090d16;border-bottom-color:rgba(51,136,255,.28)}
+[data-theme="dark"] .luno-header{background:rgba(15,23,42,.92);border-bottom-color:var(--border-cool);box-shadow:0 .6rem 2rem rgba(0,0,0,.35)}
+[data-theme="dark"] .lh-logo-word{color:#f8fafc}
+[data-theme="dark"] .lh-search{background:#1e293b;border-color:var(--border-cool)}
+[data-theme="dark"] .lh-search:focus-within{background:#0f172a;border-color:var(--c1)}
+[data-theme="dark"] .lh-search svg,[data-theme="dark"] .lh-search input::placeholder{color:#94a3b8}
+[data-theme="dark"] .lh-search input{color:#f8fafc}
+[data-theme="dark"] .lh-icon-btn,[data-theme="dark"] .lh-cart{color:#e2e8f0}
+[data-theme="dark"] .lh-icon-btn:hover,[data-theme="dark"] .lh-cart:hover{background:rgba(51,136,255,.16);color:#93c5fd}
+[data-theme="dark"] .luno-theme-btn,[data-theme="dark"] .lh-auth{background:#1e293b;border-color:var(--border-strong);color:#f1f5f9}
+[data-theme="dark"] .luno-theme-btn:hover,[data-theme="dark"] .lh-auth:hover{background:rgba(51,136,255,.18);border-color:var(--c1);color:#93c5fd}
+[data-theme="dark"] .luno-theme-btn .ic-moon{display:none}
+[data-theme="dark"] .luno-theme-btn .ic-sun{display:block;color:#fbbf24}
+[data-theme="dark"] .lh-auth svg{color:#94a3b8}
+[data-theme="dark"] .lh-cart-badge{border-color:#0f172a}
+[data-theme="dark"] .lh-bot{border-top-color:rgba(148,163,184,.12)}
+[data-theme="dark"] .lh-cats{background:#1e293b;border:1px solid rgba(51,136,255,.32)}
+[data-theme="dark"] .lh-cats:hover{background:#273549}
+[data-theme="dark"] .lh-nav a:not(.lh-cats),[data-theme="dark"] .lh-nav button.lh-nav-btn{color:#cbd5e1}
+[data-theme="dark"] .lh-nav a:not(.lh-cats):hover,[data-theme="dark"] .lh-nav a:not(.lh-cats).is-active,[data-theme="dark"] .lh-nav button.lh-nav-btn:hover{background:rgba(51,136,255,.16);color:#93c5fd}
+[data-theme="dark"] .lobby-badge{background:#1e293b;border-color:rgba(51,136,255,.32);color:#93c5fd}
+[data-theme="dark"] .hero-lobby h1{color:#f8fafc}
+[data-theme="dark"] .hero-lobby h1 span{background:linear-gradient(120deg,#60a5fa 0%,#93c5fd 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+[data-theme="dark"] .store-search-bar{background:#162033;border-color:var(--border-strong);box-shadow:0 .8rem 2.2rem rgba(0,0,0,.35)}
+[data-theme="dark"] .ss-icon{background:rgba(51,136,255,.18);color:#93c5fd}
+[data-theme="dark"] .ss-input{color:#f8fafc}
+[data-theme="dark"] .ss-input::placeholder{color:#94a3b8}
+[data-theme="dark"] .ss-cat{color:#e2e8f0}
+[data-theme="dark"] .ss-cat option{background:#162033;color:#f8fafc}
+[data-theme="dark"] .ss-btn{background:var(--c2);color:#fff}
+[data-theme="dark"] .ss-btn:hover{background:#2563eb}
+[data-theme="dark"] .ai-intro-drawer{background:#162033;border-color:rgba(51,136,255,.4);box-shadow:0 1.4rem 3.2rem rgba(0,0,0,.45)}
+[data-theme="dark"] .aid-title{color:#93c5fd}
+[data-theme="dark"] .aid-list{color:#e2e8f0}
+[data-theme="dark"] .aid-close{background:#1e293b;color:#cbd5e1}
+[data-theme="dark"] .qt-link{background:#1e293b;border-color:var(--border-cool);color:#e2e8f0}
+[data-theme="dark"] .qt-link:hover{background:#273549;color:#93c5fd}
+[data-theme="dark"] .qt-link.is-highlight{background:rgba(51,136,255,.18);border-color:rgba(51,136,255,.45);color:#93c5fd}
+[data-theme="dark"] .hc-pill{background:rgba(22,32,51,.92);border-color:var(--border-cool)}
+[data-theme="dark"] .hc-pill:hover{background:#1e293b;border-color:var(--c1)}
+[data-theme="dark"] .hc-pill.is-featured{background:linear-gradient(145deg,#1e293b,#172554);border-color:rgba(51,136,255,.45)}
+[data-theme="dark"] .hc-ic{background:rgba(51,136,255,.18);color:#93c5fd}
+[data-theme="dark"] .hc-name{color:#f8fafc}
+[data-theme="dark"] .sec-title-wrap h2{color:#f8fafc}
+[data-theme="dark"] .sec-pill,[data-theme="dark"] .sec-more{background:#1e293b;border-color:var(--border-cool);color:#93c5fd}
+[data-theme="dark"] .sec-more:hover{background:rgba(51,136,255,.2);border-color:var(--c1)}
+[data-theme="dark"] .wb-free{background:linear-gradient(155deg,#162033 0%,#1e293b 100%);border-color:var(--border-strong);color:#f1f5f9}
+[data-theme="dark"] .wb-xp{background:linear-gradient(145deg,#172554 0%,#1e293b 100%);border-color:var(--c1);color:#f1f5f9}
+[data-theme="dark"] .wb-specialty{background:#162033;border-color:var(--border-cool);color:#f1f5f9}
+[data-theme="dark"] .wb-free .wb-ic,[data-theme="dark"] .wb-xp .wb-ic,[data-theme="dark"] .wb-specialty .wb-ic{background:rgba(51,136,255,.18) !important;color:#93c5fd !important;border-color:rgba(51,136,255,.3)}
+[data-theme="dark"] .wb-free .wb-tag,[data-theme="dark"] .wb-xp .wb-tag,[data-theme="dark"] .wb-specialty .wb-tag{background:#0f172a !important;border-color:var(--border-cool) !important;color:#93c5fd !important}
+[data-theme="dark"] .wb-chip{background:#0f172a;border-color:var(--border-cool);color:#cbd5e1}
+[data-theme="dark"] .wb-btn{background:var(--c2);color:#fff}
+[data-theme="dark"] .wb-btn:hover{background:#2563eb}
+[data-theme="dark"] .j-card{background:#162033;border-color:var(--border-cool)}
+[data-theme="dark"] .j-num{background:rgba(51,136,255,.18);color:#93c5fd}
+[data-theme="dark"] .j-card h3{color:#f8fafc}
+[data-theme="dark"] .site-footer{background:#090d16}
+
 @media(max-width:1024px){
   .lh-search,.tp-link{display:none}
   .hero-cat-strip{grid-template-columns:repeat(2,1fr)}
@@ -773,64 +833,9 @@ input,select,textarea{font-family:inherit}
   .hero-lobby h1{font-size:2.3rem;line-height:3.2rem}
   .hero-cat-strip{grid-template-columns:1fr}
 }
- .replik-wordmark{display:block;width:13rem;height:auto;max-width:42vw;object-fit:contain}\n</style>
-<link rel="icon" type="image/svg+xml" href="/Madar-F/assets/replik-mark.svg?v=20261220"><link rel="apple-touch-icon" href="/Madar-F/assets/replik-mark.svg?v=20261220"><style id="replik-shared-dark-theme">
-html[data-theme="dark"]{
-  color-scheme:dark;
-  --c1:#6ba7ff;--c2:#3979d6;--c3:#e7edf6;--c4:#9aa8ba;
-  --bg-page:#101722;--bg-soft:#172231;--bg-card:#1a2737;
-  --border-cool:#2a3a4f;--border-strong:#3a4d65;--text-muted:#a5b2c3;
-}
-html[data-theme="dark"] body{
-  color:var(--c3);
-  background:
-    radial-gradient(68rem 44rem at 52% 8%,rgba(57,121,214,.17) 0,transparent 72%),
-    radial-gradient(50rem 36rem at 12% 24%,rgba(57,121,214,.12) 0,transparent 70%),
-    linear-gradient(180deg,#101722 0%,#121d2a 52%,#172231 100%);
-}
-html[data-theme="dark"] body::before{background-image:radial-gradient(rgba(107,167,255,.15) 1.15px,transparent 1.15px)}
-html[data-theme="dark"] body::after{background:radial-gradient(circle at center,transparent 24%,rgba(107,167,255,.12) 24.1%,transparent 24.3%,transparent 37%,rgba(57,121,214,.1) 37.1%,transparent 37.3%,transparent 50%,rgba(107,167,255,.06) 50.1%,transparent 50.3%)}
-html[data-theme="dark"] .luno-header{background:rgba(16,23,34,.92);border-color:var(--border-cool);box-shadow:0 .6rem 2rem rgba(0,0,0,.22)}
-html[data-theme="dark"] .lh-logo-word,html[data-theme="dark"] .lh-icon-btn,html[data-theme="dark"] .lh-auth,html[data-theme="dark"] .lh-cart{color:var(--c3)}
-html[data-theme="dark"] .lh-search,html[data-theme="dark"] .luno-theme-btn,html[data-theme="dark"] .lh-auth{background:#1a2737;border-color:var(--border-strong)}
-html[data-theme="dark"] .lh-search input{color:var(--c3)}
-html[data-theme="dark"] .lh-search input::placeholder{color:#91a0b3}
-html[data-theme="dark"] .lh-search svg,html[data-theme="dark"] .lh-auth svg{color:#a5b2c3}
-html[data-theme="dark"] .lh-bot{border-color:var(--border-cool)}
-html[data-theme="dark"] .lh-nav a:not(.lh-cats),html[data-theme="dark"] .lh-nav button.lh-nav-btn{color:#c3cedc}
-html[data-theme="dark"] .lh-nav a:not(.lh-cats):hover,html[data-theme="dark"] .lh-nav a:not(.lh-cats).is-active,html[data-theme="dark"] .lh-nav button.lh-nav-btn:hover,html[data-theme="dark"] .lh-icon-btn:hover,html[data-theme="dark"] .luno-theme-btn:hover{background:#22334a;color:#a9cbff}
-html[data-theme="dark"] .lh-cats{background:#e7edf6;color:#152235!important}
-html[data-theme="dark"] .hero-lobby h1,html[data-theme="dark"] .hero-lobby>p{color:var(--c3)}
-html[data-theme="dark"] .lobby-badge,html[data-theme="dark"] .ai-chat-shell,html[data-theme="dark"] .lobby-sections,html[data-theme="dark"] .site-footer{background:#1a2737;color:var(--c3);border-color:var(--border-cool)}
-html[data-theme="dark"] .chat-topbar{background:#172231;border-color:var(--border-cool)}
-html[data-theme="dark"] .ai-chat-shell input,html[data-theme="dark"] .ai-chat-shell textarea{background:#101722;color:var(--c3);border-color:var(--border-strong)}
-html[data-theme="dark"] .luno-theme-btn .ic-moon{display:none}
-html[data-theme="dark"] .luno-theme-btn .ic-sun{display:block}
-html[data-theme="dark"] .top-promo-bar{background:#0b111b;border-color:#2a3a4f}
-html[data-theme="dark"] .tp-link{background:rgba(255,255,255,.08)}
-html[data-theme="dark"] .lh-vsep,html[data-theme="dark"] .lh-nav-sep{background:var(--border-cool)}
-html[data-theme="dark"] .lh-cart-badge{border-color:#1a2737}
 </style>
 </head>
 <body>
-
-<div class="cream-waves" aria-hidden="true">
-  <svg viewBox="0 0 1440 780" preserveAspectRatio="none">
-    <defs>
-      <linearGradient id="cw1" x1="0" y1="0" x2="1" y2="1">
-        <stop stop-color="#dbeafe" stop-opacity=".55"></stop>
-        <stop offset="1" stop-color="#f8fafc" stop-opacity=".18"></stop>
-      </linearGradient>
-      <linearGradient id="cw2" x1="1" y1="0" x2="0" y2="1">
-        <stop stop-color="#e2e8f0" stop-opacity=".55"></stop>
-        <stop offset="1" stop-color="#ffffff" stop-opacity=".25"></stop>
-      </linearGradient>
-    </defs>
-    <path fill="url(#cw1)" d="M0 140C240 70 460 220 720 250C980 280 1220 160 1440 100V560C1200 510 960 490 720 570C460 660 220 530 0 580Z"></path>
-    <path fill="url(#cw2)" d="M0 320C300 410 540 270 840 310C1120 350 1290 250 1440 210V780H0Z"></path>
-    <path fill="#f8fafc" opacity=".78" d="M0 470C280 560 520 420 820 460C1100 500 1280 390 1440 350V780H0Z"></path>
-  </svg>
-</div>
 
 <!-- شبکه کاشی‌های مربعی هاشورخورده انیمیشنی -->
 <svg id="blueprintSvg" class="blueprint-svg" viewBox="0 0 1920 840" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
@@ -845,7 +850,7 @@ html[data-theme="dark"] .lh-cart-badge{border-color:#1a2737}
     <span id="tpType">دستیار هوشمند گفت‌وگو، کدنویسی، تحلیل اسناد و تولید محتوا در یک پلتفرم</span>
     <span class="tp-cursor" aria-hidden="true"></span>
   </span>
-  <a href="/Madar-F/auth.html#register" class="tp-link">
+  <a href="../luno-auth-light/LunoAuthLight.html#register" class="tp-link">
     <span>ثبت‌نام سریع و ورود به چت</span>
     <svg class="luno-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg>
   </a>
@@ -856,7 +861,7 @@ html[data-theme="dark"] .lh-cart-badge{border-color:#1a2737}
   <div class="lh-inner">
     <div class="lh-top">
       <div class="lh-right">
-        <a class="lh-logo" href="#hero" aria-label="REPLIK">
+        <a class="lh-logo" href="#hero" aria-label="REPLIC">
           <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
             <defs>
               <linearGradient id="replicTriA" x1="14" y1="6" x2="34" y2="30" gradientUnits="userSpaceOnUse">
@@ -878,7 +883,7 @@ html[data-theme="dark"] .lh-cart-badge{border-color:#1a2737}
               <path d="M 15.5 19 L 24 5 L 34.5 23 L 28.5 32 L 25.5 27.5 L 29 22.2 L 24 13.8 L 20.8 19 Z" fill="url(#replicTriB)" transform="rotate(240 24 26)"></path>
             </g>
           </svg>
-          <img class="replik-wordmark" src="/Madar-F/assets/replik-wordmark.svg" alt="REPLIK">
+          <span class="lh-logo-word" dir="ltr">REPLIC</span>
         </a>
         <div class="lh-search">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
@@ -894,7 +899,7 @@ html[data-theme="dark"] .lh-cart-badge{border-color:#1a2737}
           <svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg>
           <svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>
         </button>
-        <a class="lh-auth" href="/Madar-F/auth.html">
+        <a class="lh-auth" href="../luno-auth-light/LunoAuthLight.html">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path><polyline points="10 17 15 12 10 7"></polyline><line x1="15" x2="3" y1="12" y2="12"></line></svg>
           <span>ورود | ثبت‌نام</span>
         </a>
@@ -934,7 +939,7 @@ html[data-theme="dark"] .lh-cart-badge{border-color:#1a2737}
           <span>مسیر شروع</span>
         </a>
       </nav>
-      <a class="lh-sell" href="/Madar-F/auth.html#register">
+      <a class="lh-sell" href="../luno-auth-light/LunoAuthLight.html#register">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
         <span>ورود به محیط چت</span>
       </a>
@@ -949,47 +954,45 @@ html[data-theme="dark"] .lh-cart-badge{border-color:#1a2737}
     <span>لابی هوشمند ریپلیک — آمادهٔ پاسخ‌گویی و معرفی قابلیت‌ها</span>
   </span>
 
-  <h1>باکس چت هوشمند <span>REPLIK</span> در همین صفحه</h1>
-  <p>همین‌جا سوالتان را بپرسید، از هوش مصنوعی بخواهید خودش را معرفی کند، یا پس از ثبت‌نام وارد محیط کامل چت شوید.</p>
+  <h1>دنبال چه <span>ابزار یا دستیار هوشمندی</span> برای کارت هستی؟</h1>
+  <p>قابلیت مورد نظرتان را جستجو کنید، از هوش مصنوعی بپرسید چه کارهایی بلد است، یا مستقیم وارد محیط کامل چت ریپلیک شوید.</p>
 
-  <!-- باکس چت تعاملی -->
-  <div class="ai-chat-shell" aria-label="باکس چت هوش مصنوعی">
-    <div class="chat-topbar">
-      <div class="chat-bot-id">
-        <span class="chat-bot-dot" aria-hidden="true"></span>
-        <span>دستیار ریپلیک (Replic Pro)</span>
+  <!-- نوار جستجو و شروع سریع تک‌ردیفه مشابه کتابخانه آیکون‌ها -->
+  <form class="store-search-bar" id="lobbySearchForm" action="../luno-auth-light/LunoAuthLight.html#register" method="get">
+    <span class="ss-icon" aria-hidden="true">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+    </span>
+    <input type="text" class="ss-input" id="lobbyQuery" placeholder="جستجوی ابزار هوش مصنوعی، کدنویسی، تحلیل اسناد یا پرسش سریع..." autocomplete="off">
+    <span class="ss-sep" aria-hidden="true"></span>
+    <select class="ss-cat" id="lobbyCat" aria-label="انتخاب دسته‌بندی">
+      <option value="all">همه قابلیت‌ها</option>
+      <option value="general">گفت‌وگوی هوشمند</option>
+      <option value="code">کدنویسی و دیباگ</option>
+      <option value="content">تولید محتوا</option>
+      <option value="files">تحلیل اسناد</option>
+    </select>
+    <button type="submit" class="ss-btn">شروع در چت</button>
+  </form>
+
+  <!-- کارت جمع‌وجور معرفی خودکار دستیار (فقط هنگام کلیک روی «من چه کارهایی بلدم؟» باز می‌شود) -->
+  <div class="ai-intro-drawer" id="aiIntroDrawer" hidden>
+    <div class="aid-head">
+      <div class="aid-title">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"></path></svg>
+        <span>سلام! من دستیار هوشمند REPLIC هستم — چه کارهایی بلدم؟</span>
       </div>
-      <button type="button" class="chat-intro-btn" id="btnAskCapabilities">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"></path></svg>
-        <span>من چه کارهایی بلدم؟</span>
-      </button>
+      <button type="button" class="aid-close" id="aidCloseBtn" aria-label="بستن">✕</button>
     </div>
-
-    <div class="chat-messages" id="chatMessages" aria-live="polite">
-      <div class="msg-row is-ai">
-        <div class="msg-bubble">
-          سلام! من دستیار هوشمند <strong>ریپلیک</strong> هستم. می‌توانید همین‌جا با من گفت‌وگو کنید یا روی دکمهٔ <strong>«من چه کارهایی بلدم؟»</strong> بزنید تا تمام قابلیت‌هایم را معرفی کنم.
-        </div>
-      </div>
+    <ul class="aid-list">
+      <li><strong>گفت‌وگوی هوشمند و حل مسئله:</strong> پاسخ دقیق به پرسش‌های تخصصی و ایده‌پردازی به فارسی و انگلیسی.</li>
+      <li><strong>کدنویسی و دیباگ:</strong> تولید کد HTML، CSS، JavaScript، پایتون و رفع خطاهای برنامه.</li>
+      <li><strong>تولید و ویرایش محتوا:</strong> نگارش مقاله، بازنویسی متن، ترجمهٔ روان و تنظیم لحن حرفه‌ای.</li>
+      <li><strong>تحلیل فایل و خلاصه‌سازی:</strong> استخراج نکات کلیدی از اسناد و گزارش‌های طولانی.</li>
+    </ul>
+    <div class="aid-foot">
+      <span class="qt-label">برای استفادهٔ نامحدود و ذخیرهٔ تاریخچه وارد محیط چت شوید.</span>
+      <a class="aid-cta" href="../luno-auth-light/LunoAuthLight.html#register">ثبت‌نام و ورود به محیط چت ←</a>
     </div>
-
-    <form class="chat-composer" id="lobbyChatForm">
-      <div class="cc-icon" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
-      </div>
-      <input id="chatInput" class="cc-input" type="text" placeholder="پیام خود را بنویسید... مثلاً: تو چه کارهایی بلدی؟" autocomplete="off">
-      <span class="cc-sep" aria-hidden="true"></span>
-      <select id="chatCategory" class="cc-cat" aria-label="انتخاب دسته‌بندی گفتگو">
-        <option value="general">گفت‌وگوی عمومی</option>
-        <option value="intro">معرفی قابلیت‌ها</option>
-        <option value="code">کدنویسی و دیباگ</option>
-        <option value="content">تولید محتوا</option>
-        <option value="files">تحلیل اسناد</option>
-      </select>
-      <button type="submit" class="cc-btn">
-        <span>ارسال</span>
-      </button>
-    </form>
   </div>
 
   <!-- پیشنهادهای سریع زیر باکس چت -->
@@ -1063,7 +1066,7 @@ html[data-theme="dark"] .lh-cart-badge{border-color:#1a2737}
         <h2>امکانات و بخش‌های ریپلیک</h2>
         <span class="sec-pill">آماده برای جزئیات شما</span>
       </div>
-      <a class="sec-more" href="/Madar-F/auth.html#register">
+      <a class="sec-more" href="../luno-auth-light/LunoAuthLight.html#register">
         <span>ثبت‌نام و تجربهٔ کامل</span>
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg>
       </a>
@@ -1107,7 +1110,7 @@ html[data-theme="dark"] .lh-cart-badge{border-color:#1a2737}
           <span class="wb-chip">تحلیل خطا</span>
           <span class="wb-chip">کپی فوری</span>
         </div>
-        <a class="wb-btn" href="/Madar-F/auth.html#register">ورود و شروع کدنویسی</a>
+        <a class="wb-btn" href="../luno-auth-light/LunoAuthLight.html#register">ورود و شروع کدنویسی</a>
       </article>
 
       <!-- باکس ۳: آبی یخی خط‌چین -->
@@ -1127,7 +1130,7 @@ html[data-theme="dark"] .lh-cart-badge{border-color:#1a2737}
           <span class="wb-chip">تحلیل داده</span>
           <span class="wb-chip">پرسش از متن</span>
         </div>
-        <a class="wb-btn" href="/Madar-F/auth.html#register">آپلود و تحلیل در چت</a>
+        <a class="wb-btn" href="../luno-auth-light/LunoAuthLight.html#register">آپلود و تحلیل در چت</a>
       </article>
     </div>
 
@@ -1137,7 +1140,7 @@ html[data-theme="dark"] .lh-cart-badge{border-color:#1a2737}
           <span class="wb-tag" style="align-self:flex-start;background:rgba(51,136,255,.18);color:#93c5fd;border:1px solid rgba(51,136,255,.35)">بخش ۰۴ — فضای کاری یکپارچه</span>
           <h3 class="wb-title">حفظ تاریخچه، دسته‌بندی پروژه‌ها و انتقال مستقیم از لابی</h3>
           <p class="wb-desc">هر گفت‌وگویی که از باکس چت لابی شروع کنید، پس از ثبت‌نام در تاریخچهٔ حساب شما ذخیره می‌شود تا همیشه ادامه دهید.</p>
-          <a class="wb-btn" style="background:var(--c2)" href="/Madar-F/auth.html#register">ساخت حساب و ادامه</a>
+          <a class="wb-btn" style="background:var(--c2)" href="../luno-auth-light/LunoAuthLight.html#register">ساخت حساب و ادامه</a>
         </div>
         <div class="wb-mini-panel" aria-hidden="true">
           <div class="wb-mini-row"><span>حالت گفت‌وگو</span><strong>Replic Pro</strong></div>
@@ -1158,7 +1161,7 @@ html[data-theme="dark"] .lh-cart-badge{border-color:#1a2737}
           <h3 class="wb-title">بخش‌های اختصاصی و دستیارهای آماده</h3>
           <p class="wb-desc">این بخش آمادهٔ قرارگیری لیست امکانات اختصاصی سایت شماست تا هر ابزار با دسته‌بندی دقیق نمایش داده شود.</p>
         </div>
-        <a class="wb-btn" href="/Madar-F/auth.html#register">مشاهده پس از ورود</a>
+        <a class="wb-btn" href="../luno-auth-light/LunoAuthLight.html#register">مشاهده پس از ورود</a>
       </article>
     </div>
   </section>
@@ -1197,8 +1200,8 @@ html[data-theme="dark"] .lh-cart-badge{border-color:#1a2737}
       <p>همین حالا ثبت‌نام کنید و تمام امکانات هوش مصنوعی را در یک فضای یکپارچه تجربه کنید.</p>
     </div>
     <div class="cta-btns">
-      <a class="cta-btn-light" href="/Madar-F/auth.html">ورود به حساب</a>
-      <a class="cta-btn-blue" href="/Madar-F/auth.html#register">
+      <a class="cta-btn-light" href="../luno-auth-light/LunoAuthLight.html">ورود به حساب</a>
+      <a class="cta-btn-blue" href="../luno-auth-light/LunoAuthLight.html#register">
         <span>ثبت‌نام و شروع</span>
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"></path><path d="m12 19-7-7 7-7"></path></svg>
       </a>
@@ -1212,7 +1215,7 @@ html[data-theme="dark"] .lh-cart-badge{border-color:#1a2737}
     <div class="foot-top">
       <div class="foot-brand">
         <div class="lh-logo" style="color:#fff">
-          <span class="lh-logo-word" style="color:#fff" dir="ltr">REPLIK</span>
+          <span class="lh-logo-word" style="color:#fff" dir="ltr">REPLIC</span>
         </div>
         <p>پلتفرم یکپارچهٔ دستیار هوش مصنوعی، گفت‌وگوی هوشمند، کدنویسی و تحلیل اسناد با رابط کاربری فارسی و سریع.</p>
       </div>
@@ -1227,8 +1230,8 @@ html[data-theme="dark"] .lh-cart-badge{border-color:#1a2737}
       <div class="foot-col">
         <h4>دسترسی سریع</h4>
         <ul>
-          <li><a href="/Madar-F/auth.html">ورود به حساب</a></li>
-          <li><a href="/Madar-F/auth.html#register">ثبت‌نام رایگان</a></li>
+          <li><a href="../luno-auth-light/LunoAuthLight.html">ورود به حساب</a></li>
+          <li><a href="../luno-auth-light/LunoAuthLight.html#register">ثبت‌نام رایگان</a></li>
         </ul>
       </div>
       <div class="foot-col">
@@ -1240,7 +1243,7 @@ html[data-theme="dark"] .lh-cart-badge{border-color:#1a2737}
       </div>
     </div>
     <div class="foot-bot">
-      <span>© ۲۰۲۵ REPLIK — تمامی حقوق محفوظ است.</span>
+      <span>© ۲۰۲۵ REPLIC — تمامی حقوق محفوظ است.</span>
       <span>طراحی‌شده برای تجربهٔ سریع هوش مصنوعی</span>
     </div>
   </div>
@@ -1265,66 +1268,39 @@ html[data-theme="dark"] .lh-cart-badge{border-color:#1a2737}
 
 // منطق تعاملی باکس چت لابی و معرفی خودکار هوش مصنوعی
 (function(){
-  const messagesEl = document.getElementById('chatMessages');
-  const form = document.getElementById('lobbyChatForm');
-  const input = document.getElementById('chatInput');
-  const catSelect = document.getElementById('chatCategory');
+  const form = document.getElementById('lobbySearchForm');
+  const input = document.getElementById('lobbyQuery');
+  const catSelect = document.getElementById('lobbyCat');
   const headerSearch = document.getElementById('headerQuickInput');
+  const introDrawer = document.getElementById('aiIntroDrawer');
+  const closeBtn = document.getElementById('aidCloseBtn');
 
-  function appendMsg(role, htmlText) {
-    if (!messagesEl) return;
-    const row = document.createElement('div');
-    row.className = 'msg-row ' + (role === 'user' ? 'is-user' : 'is-ai');
-    const bubble = document.createElement('div');
-    bubble.className = 'msg-bubble';
-    bubble.innerHTML = htmlText;
-    row.appendChild(bubble);
-    messagesEl.appendChild(row);
-    messagesEl.scrollTop = messagesEl.scrollHeight;
+  function openIntro() {
+    if (introDrawer) introDrawer.hidden = false;
   }
 
-  function replySelfIntro() {
-    appendMsg('user', 'من چه کارهایی بلدم؟ لطفاً خودت و قابلیت‌هایت را معرفی کن.');
-    setTimeout(() => {
-      appendMsg('ai', `
-        <strong>سلام! من دستیار هوشمند REPLIK هستم.</strong> این کارها را برای شما انجام می‌دهم:
-        <ul>
-          <li><strong>گفت‌وگوی هوشمند و پاسخ‌گویی دقیق:</strong> حل مسئله، ایده‌پردازی و پاسخ به پرسش‌های تخصصی به زبان فارسی و انگلیسی.</li>
-          <li><strong>کدنویسی و دیباگ:</strong> نوشتن کد HTML، CSS، JavaScript، پایتون و رفع خطاهای برنامه.</li>
-          <li><strong>تولید و ویرایش محتوا:</strong> نگارش مقاله، بازنویسی متن، ترجمهٔ روان و تنظیم لحن حرفه‌ای.</li>
-          <li><strong>تحلیل فایل و خلاصه‌سازی:</strong> استخراج نکات کلیدی از اسناد و گزارش‌های طولانی.</li>
-        </ul>
-        <div class="msg-cta-row">
-          <a class="msg-cta-link" href="/Madar-F/auth.html#register">ثبت‌نام و ادامه در محیط کامل چت ←</a>
-        </div>
-      `);
-    }, 220);
+  if (closeBtn && introDrawer) {
+    closeBtn.addEventListener('click', () => { introDrawer.hidden = true; });
   }
 
-  function handleUserPrompt(text, cat) {
+  function handleLobbyAction(text, cat) {
     const clean = (text || '').trim();
-    if (!clean) return;
-    if (/بلد|معرفی|کی هستی|چه کارهایی/.test(clean) || cat === 'intro') {
-      replySelfIntro();
-      return;
+    if (/بلد|معرفی|کی هستی|چه کارهایی/.test(clean)) {
+      openIntro();
+      return false;
     }
-    appendMsg('user', clean.replace(/</g, '&lt;'));
-    try { sessionStorage.setItem('replic_draft_prompt', clean); } catch (e) {}
-    setTimeout(() => {
-      appendMsg('ai', `
-        پیام شما دریافت شد! برای دریافت پاسخ کامل و ادامهٔ این گفت‌وگو در محیط چت اختصاصی ریپلیک، کافی است وارد حساب خود شوید.
-        <div class="msg-cta-row">
-          <a class="msg-cta-link" href="/Madar-F/auth.html#register">ثبت‌نام و ورود به محیط چت ←</a>
-        </div>
-      `);
-    }, 240);
+    if (clean) {
+      try { sessionStorage.setItem('replic_draft_prompt', clean); } catch (e) {}
+    }
+    if (cat && catSelect) catSelect.value = cat;
+    return true;
   }
 
   if (form) {
     form.addEventListener('submit', (e) => {
-      e.preventDefault();
-      handleUserPrompt(input.value, catSelect ? catSelect.value : 'general');
-      input.value = '';
+      if (!handleLobbyAction(input ? input.value : '', catSelect ? catSelect.value : 'all')) {
+        e.preventDefault();
+      }
     });
   }
 
@@ -1332,8 +1308,11 @@ html[data-theme="dark"] .lh-cart-badge{border-color:#1a2737}
     headerSearch.addEventListener('keydown', (e) => {
       if (e.key === 'Enter' && headerSearch.value.trim()) {
         e.preventDefault();
-        handleUserPrompt(headerSearch.value, 'general');
+        if (input) input.value = headerSearch.value.trim();
         headerSearch.value = '';
+        if (handleLobbyAction(input ? input.value : '', 'all')) {
+          openIntro();
+        }
         document.getElementById('hero').scrollIntoView({ behavior: 'smooth' });
       }
     });
@@ -1341,19 +1320,16 @@ html[data-theme="dark"] .lh-cart-badge{border-color:#1a2737}
 
   document.querySelectorAll('[data-ask-intro="true"]').forEach(btn => {
     btn.addEventListener('click', () => {
-      replySelfIntro();
+      openIntro();
       document.getElementById('hero').scrollIntoView({ behavior: 'smooth' });
     });
   });
 
-  const btnAsk = document.getElementById('btnAskCapabilities');
-  if (btnAsk) btnAsk.addEventListener('click', replySelfIntro);
-
   document.querySelectorAll('[data-prompt]').forEach(btn => {
     btn.addEventListener('click', () => {
-      const cat = btn.dataset.catPick;
-      if (cat && catSelect) catSelect.value = cat;
-      handleUserPrompt(btn.dataset.prompt, cat || 'general');
+      if (input) input.value = btn.dataset.prompt || '';
+      if (btn.dataset.catPick && catSelect) catSelect.value = btn.dataset.catPick;
+      if (input) input.focus();
     });
   });
 })();
@@ -1396,7 +1372,7 @@ html[data-theme="dark"] .lh-cart-badge{border-color:#1a2737}
   const cornerDir = { tl: 1, br: -1 };
 
   function overlapsHeroBox(x, y, pad) {
-    const box = document.querySelector('.ai-chat-shell');
+    const box = document.querySelector('.store-search-bar');
     if (!box) return false;
     const margin = pad == null ? 24 : pad;
     const rect = box.getBoundingClientRect();
@@ -1628,29 +1604,23 @@ html[data-theme="dark"] .lh-cart-badge{border-color:#1a2737}
 })();
 
 (function () {
-  const KEY = 'replik-theme';
-  function applyTheme(theme) {
-    const dark = theme === 'dark';
-    document.documentElement.dataset.theme = dark ? 'dark' : 'light';
-    document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
+  function applyReplicTheme(theme) {
+    const isDark = theme === 'dark';
+    document.documentElement.dataset.theme = isDark ? 'dark' : 'light';
     const btn = document.getElementById('lunoThemeBtn');
-    if (btn) {
-      btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
-      btn.setAttribute('aria-label', dark ? 'فعال‌کردن تم روشن' : 'فعال‌کردن تم تاریک');
-      btn.title = dark ? 'تم روشن' : 'تم تاریک';
-    }
+    if (btn) btn.setAttribute('aria-pressed', isDark ? 'true' : 'false');
   }
-  let initial = 'light';
-  try { initial = localStorage.getItem(KEY) === 'dark' ? 'dark' : 'light'; } catch (e) {}
-  applyTheme(initial);
+
+  try {
+    const saved = localStorage.getItem('replic_lobby_theme');
+    if (saved === 'dark' || saved === 'light') applyReplicTheme(saved);
+  } catch (e) {}
+
   window.toggleReplicTheme = function () {
     const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
-    applyTheme(next);
-    try { localStorage.setItem(KEY, next); } catch (e) {}
+    applyReplicTheme(next);
+    try { localStorage.setItem('replic_lobby_theme', next); } catch (e) {}
   };
-  window.addEventListener('storage', event => {
-    if (event.key === KEY) applyTheme(event.newValue === 'dark' ? 'dark' : 'light');
-  });
 })();
 </script>
 
