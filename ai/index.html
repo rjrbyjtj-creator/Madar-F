@@ -218,6 +218,21 @@ body.closed #openBtn,body.closed #newTop{display:flex}
 .themes button{border:1.5px solid var(--ln);border-radius:14px;padding:10px;text-align:right;font-size:13px;transition:.15s}
 .themes button.on{border-color:var(--ac);box-shadow:0 0 0 3px rgba(184,137,45,.15)}
 .themes i{display:block;height:54px;border-radius:9px;margin-bottom:9px;border:1px solid #ccd}
+.theme-setting-heading{padding-top:8px!important}
+.theme-current{display:inline-flex;align-items:center;justify-content:center;min-width:48px;padding:4px 10px;border-radius:999px;background:var(--hv);color:var(--ac);font-size:11px;font-weight:700;white-space:nowrap}
+.theme-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:10px 0 8px}
+.theme-option{min-width:0;min-height:60px;display:flex;align-items:center;gap:9px;padding:9px 11px;border:1px solid var(--ln);border-radius:10px;background:var(--sf);color:var(--tx);text-align:right;transition:background .18s,border-color .18s,box-shadow .18s,transform .18s}
+.theme-option:hover{background:var(--hv);border-color:var(--ac);transform:translateY(-1px)}
+.theme-option.is-active{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 8%,var(--sf));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ac) 35%,transparent)}
+.theme-option-icon{width:32px;height:32px;flex:0 0 32px;display:grid;place-items:center;border-radius:9px;background:var(--hv);color:var(--pr2)}
+.theme-option-icon svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.theme-option-copy{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}
+.theme-option-copy b{font-size:12px;font-weight:650}
+.theme-option-copy small{font-size:10px;line-height:1.5;color:var(--mu)}
+.theme-option-state{width:18px;height:18px;flex:0 0 18px;display:grid;place-items:center;border:1px solid var(--ln);border-radius:50%;color:transparent;font-size:10px;transition:background .18s,border-color .18s,color .18s}
+.theme-option.is-active .theme-option-state{background:var(--ac);border-color:var(--ac);color:#fff}
+@media(max-width:430px){.theme-options{gap:7px}.theme-option{gap:7px;padding:8px}.theme-option-copy small{font-size:9px}.theme-option-icon{width:29px;height:29px;flex-basis:29px}}
+
 .pane ul{padding-right:18px;font-size:13px;line-height:2.1;color:var(--mu)}
 .persona-intro{font-size:12px;line-height:1.9;color:var(--mu);margin:10px 0 13px}
 .app-update-card{margin-top:18px;padding:18px;border:1px solid var(--ln);border-radius:14px;background:linear-gradient(145deg,var(--sf),var(--sb));box-shadow:var(--sh)}
@@ -737,27 +752,190 @@ body>main>#scroll{flex:1 1 auto;height:100%;min-height:0}
 </style>
 
 <style id="replik-shared-dark-theme">
+/* REPLIC homepage dark palette: navy, slate and clear blue accents. */
 html[data-theme="dark"],html[data-theme="dark"] body{
- color-scheme:dark!important;
- --bg:#101722;--sf:#1a2737;--sb:#152131;--ln:#2b3b50;--tx:#e7edf6;--mu:#a3b1c3;
- --pr:#3478d4;--pr2:#2867b9;--ac:#75adff;--hv:#24364d;
- --sh:0 2px 5px rgba(0,0,0,.18),0 12px 32px -18px rgba(0,0,0,.5);
+  color-scheme:dark!important;
+  --loader-color:#3388ff;
+  --bg:#0b1120;
+  --sf:#162033;
+  --sb:#111827;
+  --ln:rgba(148,163,184,.18);
+  --tx:#f1f5f9;
+  --mu:#94a3b8;
+  --pr:#0955c0;
+  --pr2:#2563eb;
+  --ac:#60a5fa;
+  --hv:rgba(51,136,255,.16);
+  --sh:0 2px 5px rgba(0,0,0,.22),0 12px 32px -18px rgba(0,0,0,.58);
 }
 html[data-theme="dark"] body{
- background:radial-gradient(65rem 50rem at 15% 28%,rgba(52,120,212,.14) 0,transparent 70%),radial-gradient(50rem 40rem at 92% 8%,rgba(52,120,212,.12) 0,transparent 70%),linear-gradient(180deg,#101722 0%,#121d2a 55%,#101722 100%)!important;
- color:var(--tx)!important;
+  background:
+    radial-gradient(64rem 38rem at 50% 6%,rgba(51,136,255,.09) 0,transparent 72%),
+    radial-gradient(48rem 34rem at 92% 8%,rgba(9,85,192,.10) 0,transparent 70%),
+    linear-gradient(180deg,#0b1120 0%,#0b1120 55%,#111827 100%)!important;
+  color:var(--tx)!important;
 }
-html[data-theme="dark"] #sidebar{background:var(--sb);border-color:var(--ln)}
-html[data-theme="dark"] .newchat{background:var(--pr);color:#fff}
-html[data-theme="dark"] .mark{background:#24364d}
+html[data-theme="dark"] #sidebar{
+  background:rgba(17,24,39,.94)!important;
+  border-color:var(--ln)!important;
+  backdrop-filter:blur(12px);
+}
+html[data-theme="dark"] .brand .mark,
+html[data-theme="dark"] #welcome .mark,
+html[data-theme="dark"] .a .mark{background:transparent!important}
 html[data-theme="dark"] .mark img{filter:none!important}
-html[data-theme="dark"] .search input,html[data-theme="dark"] .fld,html[data-theme="dark"] input,html[data-theme="dark"] textarea,html[data-theme="dark"] select{background:#172536;color:var(--tx);border-color:var(--ln);color-scheme:dark}
-html[data-theme="dark"] .pop,html[data-theme="dark"] .card,html[data-theme="dark"] .pane,html[data-theme="dark"] .exam-file-card,html[data-theme="dark"] .app-update-card{background:var(--sf);border-color:var(--ln);color:var(--tx)}
-html[data-theme="dark"] .chat-topbar,html[data-theme="dark"] .u,html[data-theme="dark"] .chips button,html[data-theme="dark"] .nav button:hover,html[data-theme="dark"] .hist button:hover{background:var(--hv);color:var(--tx)}
-html[data-theme="dark"] .btn.g{background:transparent;color:var(--tx);border-color:var(--ln)}
-html[data-theme="dark"] .btn.g:hover,html[data-theme="dark"] .ib:hover{background:var(--hv)}
-html[data-theme="dark"] .t2 p code,html[data-theme="dark"] .t2 li code{background:var(--hv);color:var(--tx)}
+html[data-theme="dark"] .newchat,
+html[data-theme="dark"] .nav .primary{background:var(--pr)!important;color:#fff!important}
+html[data-theme="dark"] .newchat:hover,
+html[data-theme="dark"] .nav .primary:hover{background:var(--pr2)!important}
+html[data-theme="dark"] .search input,
+html[data-theme="dark"] .fld,
+html[data-theme="dark"] input,
+html[data-theme="dark"] textarea,
+html[data-theme="dark"] select{
+  background:#1e293b!important;
+  color:var(--tx)!important;
+  border-color:var(--ln)!important;
+  color-scheme:dark!important;
+}
+html[data-theme="dark"] .search input::placeholder,
+html[data-theme="dark"] input::placeholder,
+html[data-theme="dark"] textarea::placeholder{color:#94a3b8!important}
+html[data-theme="dark"] .search input:focus,
+html[data-theme="dark"] .fld:focus{border-color:var(--ac)!important}
+html[data-theme="dark"] .pop,
+html[data-theme="dark"] .card,
+html[data-theme="dark"] .pane,
+html[data-theme="dark"] .exam-file-card,
+html[data-theme="dark"] .app-update-card,
+html[data-theme="dark"] .hist-actions,
+html[data-theme="dark"] .hist-inline-editor,
+html[data-theme="dark"] .hist-share-panel,
+html[data-theme="dark"] #screenSharePreview,
+html[data-theme="dark"] .advisor-date-dialog{
+  background:var(--sf)!important;
+  border-color:var(--ln)!important;
+  color:var(--tx)!important;
+}
+html[data-theme="dark"] .nav button:hover,
+html[data-theme="dark"] .hist button:hover,
+html[data-theme="dark"] .hist-item:hover,
+html[data-theme="dark"] .hist-item.active,
+html[data-theme="dark"] .acct:hover,
+html[data-theme="dark"] .pop button:hover,
+html[data-theme="dark"] .pop a:hover,
+html[data-theme="dark"] .ib:hover,
+html[data-theme="dark"] .acts button:hover{
+  background:var(--hv)!important;
+  color:var(--tx)!important;
+}
+html[data-theme="dark"] .hist-menu-trigger:hover,
+html[data-theme="dark"] .hist-menu-trigger[aria-expanded="true"]{background:var(--ln)!important;color:var(--tx)!important}
+html[data-theme="dark"] .hist-inline-editor input,
+html[data-theme="dark"] .hist-share-input{background:#0f172a!important;color:var(--tx)!important;border-color:var(--ln)!important}
+html[data-theme="dark"] .u,
+html[data-theme="dark"] .chat-topbar,
+html[data-theme="dark"] .chips button,
+html[data-theme="dark"] .nav button:hover,
+html[data-theme="dark"] .hist button:hover{
+  background:var(--hv);
+  color:var(--tx);
+}
+html[data-theme="dark"] .chips button{border-color:var(--ln)}
+html[data-theme="dark"] .chips button:hover{border-color:var(--ac)}
+html[data-theme="dark"] .box,
+html[data-theme="dark"] .exam-file-card,
+html[data-theme="dark"] .md-table-wrap,
+html[data-theme="dark"] .attachment-square,
+html[data-theme="dark"] .examPreview .preview-head,
+html[data-theme="dark"] #examPreviewBody,
+html[data-theme="dark"] .examPreview .preview-action{
+  background:var(--sf);
+  border-color:var(--ln);
+  color:var(--tx);
+}
+html[data-theme="dark"] #dock{background:linear-gradient(to top,#0b1120 70%,transparent)}
+html[data-theme="dark"] .exam-file-download-html,
+html[data-theme="dark"] #examPreview .preview-action{color:var(--tx);border-color:var(--ln)}
+html[data-theme="dark"] .exam-file-download-html:hover,
+html[data-theme="dark"] #examPreview .preview-action:hover{background:var(--hv);border-color:var(--ac)}
+html[data-theme="dark"] #examPreview .preview-action.primary{background:var(--pr);border-color:var(--pr);color:#fff}
+html[data-theme="dark"] #examPdfFrame{background:#0b1120}
+html[data-theme="dark"] .t2 p code,
+html[data-theme="dark"] .t2 li code,
+html[data-theme="dark"] .m{background:var(--hv);color:var(--tx)}
+html[data-theme="dark"] .t2 .source-list{background:var(--hv);border-color:var(--ln)}
+html[data-theme="dark"] .t2 .source-list a,
+html[data-theme="dark"] .exam-file-preview,
+html[data-theme="dark"] .exam-file-download-html{color:#93c5fd}
+html[data-theme="dark"] .t2 .md-table-wrap{background:var(--sf);border-color:var(--ln)}
+html[data-theme="dark"] .t2 .md-table th,
+html[data-theme="dark"] .t2 .md-table td{border-color:var(--ln)}
+html[data-theme="dark"] .t2 .md-table th{background:#1e293b;color:var(--tx)}
+html[data-theme="dark"] .t2 .md-table tbody tr:nth-child(even){background:rgba(51,136,255,.06)}
 html[data-theme="dark"] .question-figure figcaption{color:var(--mu)}
+html[data-theme="dark"] .acts button.active{color:#93c5fd;background:var(--hv)}
+html[data-theme="dark"] .dots .mini-m-loader .ghost{fill:#93c5fd;opacity:.12}
+html[data-theme="dark"] .dots .mini-m-loader .draw{stroke:#93c5fd}
+html[data-theme="dark"] .themes button{border-color:var(--ln);color:var(--tx)}
+html[data-theme="dark"] .themes button.on{border-color:var(--ac);box-shadow:0 0 0 3px rgba(51,136,255,.16)}
+html[data-theme="dark"] .themes i{border-color:var(--ln)}
+html[data-theme="dark"] .theme-option{background:var(--sf);border-color:var(--ln);color:var(--tx)}
+html[data-theme="dark"] .theme-option:hover,
+html[data-theme="dark"] .theme-option.is-active{background:rgba(51,136,255,.10);border-color:#60a5fa}
+html[data-theme="dark"] .theme-option-icon{background:rgba(51,136,255,.16);color:#93c5fd}
+html[data-theme="dark"] .theme-current{background:rgba(51,136,255,.16);color:#93c5fd}
+html[data-theme="dark"] .snav button.on{background:var(--hv);color:var(--tx)}
+html[data-theme="dark"] .snav button svg{color:var(--mu)}
+html[data-theme="dark"] .ai-provider-card,
+html[data-theme="dark"] .ai-live-panel{background:#111827;border-color:var(--ln)}
+html[data-theme="dark"] .ai-provider-mark,
+html[data-theme="dark"] .ai-provider-tag{background:#1e293b;border-color:var(--ln);color:var(--tx)}
+html[data-theme="dark"] .ai-model-item{background:#162033;border-color:var(--ln)}
+html[data-theme="dark"] .ai-live-card{background:#162033;border-color:var(--ln)}
+html[data-theme="dark"] .ai-live-top button{background:#1e293b;border-color:var(--ln);color:var(--tx)}
+html[data-theme="dark"] .ai-live-state{background:rgba(148,163,184,.12);color:#cbd5e1}
+html[data-theme="dark"] .ai-live-state.online{background:rgba(34,197,94,.12);color:#86efac}
+html[data-theme="dark"] .ai-live-state.offline{background:rgba(248,113,113,.12);color:#fca5a5}
+html[data-theme="dark"] .persona-option,
+html[data-theme="dark"] .advisor-record-choice,
+html[data-theme="dark"] .advisor-record-actions button,
+html[data-theme="dark"] .advisor-date-trigger,
+html[data-theme="dark"] .advisor-date-selects select{
+  background:#1e293b;
+  border-color:var(--ln);
+  color:var(--tx);
+  color-scheme:dark!important;
+}
+html[data-theme="dark"] .persona-option.selected,
+html[data-theme="dark"] .advisor-record-choice.active{background:rgba(51,136,255,.14);border-color:var(--ac)}
+html[data-theme="dark"] .persona-option.selected .persona-check{background:var(--ac);border-color:var(--ac)}
+html[data-theme="dark"] .advisor-record-panel{
+  background:var(--sf);
+  border-color:var(--ln);
+  color:var(--tx);
+}
+html[data-theme="dark"] .advisor-record-panel input,
+html[data-theme="dark"] .advisor-record-panel select,
+html[data-theme="dark"] .advisor-record-panel textarea{
+  background:#1e293b!important;
+  color:var(--tx)!important;
+  border-color:var(--ln)!important;
+  color-scheme:dark!important;
+}
+html[data-theme="dark"] .advisor-record-launch,
+html[data-theme="dark"] .advisor-date-footer button{background:var(--sf);border-color:var(--ln);color:var(--tx)}
+html[data-theme="dark"] .advisor-record-launch:hover,
+html[data-theme="dark"] .advisor-date-footer button:hover{background:var(--hv);border-color:var(--ac)}
+html[data-theme="dark"] .advisor-date-footer .confirm{background:var(--pr);border-color:var(--pr);color:#fff}
+html[data-theme="dark"] #modal{background:rgba(2,8,20,.72)}
+html[data-theme="dark"] #scrim{background:rgba(2,8,20,.64)}
+html[data-theme="dark"] .code-head{background:#1b2738;color:#dbeafe;border-color:#344154}
+html[data-theme="dark"] .t2 pre.code-block{background:#0f172a;border-color:#2b3b50;color:#e6edf7}
+html[data-theme="dark"] ::selection{background:rgba(51,136,255,.28);color:#fff}
+@media(prefers-reduced-motion:reduce){
+  html[data-theme="dark"] .theme-option{transition:none}
+}
 </style>
 </head>
 <body>
@@ -1040,8 +1218,20 @@ html[data-theme="dark"] .question-figure figcaption{color:var(--mu)}
       </div>
       <div class="pane" id="p-look">
         <h3>ظاهر</h3>
-        <div class="srow top2"><div><b>پوستهٔ ثابت REPLIK</b><small>کرمی و نارنجی، هماهنگ با هویت اصلی سایت</small></div></div>
-        <p class="persona-intro">ظاهر چت‌بات همیشه از هویت بصری REPLIK پیروی می‌کند و از تنظیمات پوستهٔ پنل مدیریت مستقل است.</p>
+        <div class="srow top2 theme-setting-heading"><div><b>حالت نمایش</b><small>رنگ‌بندی هماهنگ با صفحهٔ اصلی REPLIC</small></div><span class="theme-current" id="theme-current-label">روشن</span></div>
+        <div class="theme-options" role="group" aria-label="انتخاب پوستهٔ محیط چت">
+          <button type="button" class="theme-option" id="theme-light-btn" onclick="setTheme('light')" aria-pressed="true">
+            <span class="theme-option-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path></svg></span>
+            <span class="theme-option-copy"><b>روشن</b><small>حالت روشن و گرم</small></span>
+            <span class="theme-option-state" aria-hidden="true">✓</span>
+          </button>
+          <button type="button" class="theme-option" id="theme-dark-btn" onclick="setTheme('dark')" aria-pressed="false">
+            <span class="theme-option-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20.5 15.2A8.5 8.5 0 0 1 8.8 3.5 8.7 8.7 0 1 0 20.5 15.2Z"></path></svg></span>
+            <span class="theme-option-copy"><b>تاریک</b><small>سرمه‌ای و آبی، هماهنگ با صفحهٔ اصلی</small></span>
+            <span class="theme-option-state" aria-hidden="true">✓</span>
+          </button>
+        </div>
+        <p class="persona-intro theme-setting-note">انتخاب پوسته ذخیره می‌شود و در مراجعه‌های بعدی هم حفظ خواهد شد.</p>
         <div class="srow top2" style="margin-top:22px"><div><b>فونت صفحه</b><small>فونت دلخواهت را برای محیط چت‌بات انتخاب کن</small></div><select class="fld" id="chat-font-select" aria-label="فونت صفحه" onchange="setChatFont(this.value)"><option value="vazirmatn">وزیرمتن</option><option value="iransans">ایران‌سنس</option></select></div>
         <div class="srow top2"><div><b>جایگاه منو</b><small>سمت راست یا چپ صفحه</small></div></div>
         <div class="themes">
@@ -2415,6 +2605,21 @@ function setChatFont(font,note=true){
  if(select)select.value=value;
  if(note)toast(value==='iransans'?'فونت ایران‌سنس فعال شد':'فونت وزیرمتن فعال شد');
 }
+function syncThemeControls(theme){
+ const isDark=theme==='dark';
+ const lightButton=document.getElementById('theme-light-btn');
+ const darkButton=document.getElementById('theme-dark-btn');
+ if(lightButton){
+  lightButton.classList.toggle('is-active',!isDark);
+  lightButton.setAttribute('aria-pressed',String(!isDark));
+ }
+ if(darkButton){
+  darkButton.classList.toggle('is-active',isDark);
+  darkButton.setAttribute('aria-pressed',String(isDark));
+ }
+ const currentLabel=document.getElementById('theme-current-label');
+ if(currentLabel)currentLabel.textContent=isDark?'تاریک':'روشن';
+}
 function setTheme(m,note=true){
  const theme=m==='dark'?'dark':'light';
  document.documentElement.dataset.theme=theme;
@@ -2423,15 +2628,7 @@ function setTheme(m,note=true){
  document.body.classList.toggle('dark',theme==='dark');
  document.body.classList.toggle('dark-mode',theme==='dark');
  try{localStorage.setItem('replik-theme',theme)}catch(e){}
- const btn=document.getElementById('themeTop');
- if(btn){
-  btn.setAttribute('aria-pressed',theme==='dark'?'true':'false');
-  btn.setAttribute('aria-label',theme==='dark'?'فعال‌کردن تم روشن':'فعال‌کردن تم تاریک');
-  btn.title=theme==='dark'?'تم روشن':'تم تاریک';
-  const moon=btn.querySelector('.theme-moon'),sun=btn.querySelector('.theme-sun');
-  if(moon)moon.style.display=theme==='dark'?'none':'block';
-  if(sun)sun.style.display=theme==='dark'?'block':'none';
- }
+ syncThemeControls(theme);
  if(note)toast(theme==='dark'?'تم تاریک فعال شد':'تم روشن فعال شد');
 }
 let att=null;
@@ -3038,7 +3235,6 @@ let tt;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('sho
 })();
 </script>
 <script src="/Madar-F/js/madar-polish.js?v=20261116"></script>
-<!-- تم حذف دکمه تغییر تم از صفحه چت‌بات؛ پوسته این صفحه ثابت است. -->
 
 <script>
 (() => {
