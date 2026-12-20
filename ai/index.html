@@ -941,6 +941,97 @@ html[data-theme="dark"] ::selection{background:rgba(51,136,255,.28);color:#fff}
 @media(prefers-reduced-motion:reduce){
   html[data-theme="dark"] .theme-option{transition:none}
 }
+
+/* Final contrast pass: keep all first-screen content readable in dark mode. */
+html[data-theme="dark"] #welcome h1,
+html[data-theme="dark"] #sidebar .brand b,
+html[data-theme="dark"] #sidebar .nav button:not(.primary),
+html[data-theme="dark"] #sidebar .hist button,
+html[data-theme="dark"] #sidebar .hist .hist-open span,
+html[data-theme="dark"] #sidebar .lbl,
+html[data-theme="dark"] main>header .t,
+html[data-theme="dark"] #welcome p{
+ color:var(--tx)!important;
+}
+html[data-theme="dark"] #welcome p,
+html[data-theme="dark"] #sidebar .lbl,
+html[data-theme="dark"] main>header .t{color:var(--mu)!important}
+html[data-theme="dark"] #sidebar,
+html[data-theme="dark"] #sidebar .in{
+ background:#111827!important;
+ color:#f1f5f9!important;
+}
+html[data-theme="dark"] #sidebar .search input{
+ background:#1e293b!important;
+ color:#f1f5f9!important;
+ border-color:rgba(148,163,184,.25)!important;
+}
+html[data-theme="dark"] #sidebar .nav button:not(.primary),
+html[data-theme="dark"] #sidebar .hist button,
+html[data-theme="dark"] #sidebar .acct{
+ color:#cbd5e1!important;
+}
+html[data-theme="dark"] #sidebar .nav button svg,
+html[data-theme="dark"] #sidebar .acct svg{color:#94a3b8!important}
+html[data-theme="dark"] #sidebar .nav button:hover,
+html[data-theme="dark"] #sidebar .hist button:hover,
+html[data-theme="dark"] #sidebar .hist-item.active{
+ background:rgba(51,136,255,.16)!important;
+ color:#f8fafc!important;
+}
+html[data-theme="dark"] #sidebar .nav .primary,
+html[data-theme="dark"] #sidebar .newchat{
+ background:#0955c0!important;
+ color:#fff!important;
+ border-color:rgba(96,165,250,.18)!important;
+}
+html[data-theme="dark"] #sidebar .nav .primary:hover,
+html[data-theme="dark"] #sidebar .newchat:hover{background:#2563eb!important}
+html[data-theme="dark"] #box,
+html[data-theme="dark"] .box{
+ background:#162033!important;
+ color:#f1f5f9!important;
+ border-color:rgba(148,163,184,.24)!important;
+ box-shadow:0 12px 34px -22px rgba(0,0,0,.7)!important;
+}
+html[data-theme="dark"] #box textarea,
+html[data-theme="dark"] .box textarea{
+ background:transparent!important;
+ color:#f1f5f9!important;
+ caret-color:#60a5fa!important;
+}
+html[data-theme="dark"] #box textarea::placeholder,
+html[data-theme="dark"] .box textarea::placeholder{color:#94a3b8!important}
+html[data-theme="dark"] #box .bar,
+html[data-theme="dark"] #box .bar span,
+html[data-theme="dark"] #box .bar button{color:#cbd5e1!important}
+html[data-theme="dark"] #box .bar button:hover{background:rgba(51,136,255,.16)!important}
+html[data-theme="dark"] #welcome .chips button{
+ background:#162033!important;
+ color:#e2e8f0!important;
+ border-color:rgba(148,163,184,.22)!important;
+}
+html[data-theme="dark"] #welcome .chips button:hover{
+ background:#1e293b!important;
+ border-color:#3388ff!important;
+ color:#fff!important;
+}
+html[data-theme="dark"] #welcome .chips .madar-chip-icon{color:#60a5fa!important}
+html[data-theme="dark"] .model-trigger,
+html[data-theme="dark"] .tool-option,
+html[data-theme="dark"] .model-menu,
+html[data-theme="dark"] .model-submenu{
+ background:#162033!important;
+ color:#e2e8f0!important;
+ border-color:rgba(148,163,184,.22)!important;
+}
+html[data-theme="dark"] .model-menu button,
+html[data-theme="dark"] .model-submenu button{color:#e2e8f0!important}
+html[data-theme="dark"] .model-menu button:hover,
+html[data-theme="dark"] .model-submenu button:hover{background:rgba(51,136,255,.16)!important}
+html[data-theme="dark"] .model-menu small,
+html[data-theme="dark"] .model-caption{color:#94a3b8!important}
+html[data-theme="dark"] #toast{background:#e2e8f0!important;color:#0b1120!important}
 </style>
 </head>
 <body>
@@ -2625,8 +2716,32 @@ function syncThemeControls(theme){
  const currentLabel=document.getElementById('theme-current-label');
  if(currentLabel)currentLabel.textContent=isDark?'تاریک':'روشن';
 }
+const REPLIK_THEME_PALETTES={
+ light:{
+  '--loader-color':'#5689d8',
+  '--bg':'#f5f7fa','--sf':'#ffffff','--sb':'#eef3fa','--ln':'#dce3ec',
+  '--tx':'#202b3a','--mu':'#697586','--pr':'#202b3a','--pr2':'#34445b',
+  '--ac':'#5689d8','--hv':'#eaf2fd',
+  '--sh':'0 2px 5px rgba(32,43,58,.035),0 12px 32px -18px rgba(32,43,58,.16)'
+ },
+ dark:{
+  '--loader-color':'#3388ff',
+  '--bg':'#0b1120','--sf':'#162033','--sb':'#111827',
+  '--ln':'rgba(148,163,184,.20)','--tx':'#f1f5f9','--mu':'#94a3b8',
+  '--pr':'#0955c0','--pr2':'#2563eb','--ac':'#3388ff',
+  '--hv':'rgba(51,136,255,.16)',
+  '--sh':'0 2px 5px rgba(0,0,0,.22),0 12px 32px -18px rgba(0,0,0,.58)'
+ }
+};
+function applyThemePalette(theme){
+ const palette=REPLIK_THEME_PALETTES[theme]||REPLIK_THEME_PALETTES.light;
+ [document.documentElement,document.body].filter(Boolean).forEach(element=>{
+  Object.entries(palette).forEach(([name,value])=>element.style.setProperty(name,value));
+ });
+}
 function setTheme(m,note=true){
  const theme=m==='dark'?'dark':'light';
+ applyThemePalette(theme);
  document.documentElement.dataset.theme=theme;
  document.documentElement.style.colorScheme=theme;
  document.documentElement.classList.toggle('dark',theme==='dark');
