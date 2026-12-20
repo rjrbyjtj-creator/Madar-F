@@ -925,13 +925,25 @@ body.is-dark .quick-btn:hover{
 <script>
 const loginPanel = document.getElementById('panel-login');
 const regPanel = document.getElementById('panel-register');
+
+// حالت اولیه را به‌صورت قطعی روی ورود قرار بده؛ پنل ثبت‌نام نباید
+// حتی در صورت تداخل استایل‌ها فضایی در صفحه اشغال کند.
+regPanel.hidden = true;
+regPanel.style.display = 'none';
+loginPanel.hidden = false;
+loginPanel.style.display = 'flex';
+
 document.getElementById('toRegister').addEventListener('click', () => {
   loginPanel.hidden = true;
+  loginPanel.style.display = 'none';
   regPanel.hidden = false;
+  regPanel.style.display = 'flex';
 });
 document.getElementById('toLogin').addEventListener('click', () => {
   regPanel.hidden = true;
+  regPanel.style.display = 'none';
   loginPanel.hidden = false;
+  loginPanel.style.display = 'flex';
 });
 
 document.querySelectorAll('.eye-btn').forEach(btn => {
