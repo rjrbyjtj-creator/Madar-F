@@ -1064,32 +1064,67 @@ html[data-theme="dark"] #toast{background:#e2e8f0!important;color:#0b1120!import
 
 <div id="scrim" onclick="toggleSidebar()"></div>
 
-<aside id="sidebar"><div class="in">
+<aside id="sidebar" aria-label="منوی اصلی REPLIK"><div class="in">
   <div class="brand">
     <a class="replik-brand" onclick="resetChat()" aria-label="REPLIK AI">
       <img class="replik-wordmark" src="/Madar-F/assets/replik-wordmark.svg" alt="REPLIK">
     </a>
-    <button class="ib sm" onclick="toggleSidebar()" title="بستن منو" aria-label="بستن منو"><svg class="i pn"><use href="#pn"/></svg></button>
+    <button class="ib sm sidebar-close" onclick="toggleSidebar()" title="بستن منو" aria-label="بستن منو"><svg class="i pn"><use href="#pn"/></svg></button>
   </div>
-  <nav class="nav">
-    <button class="primary" onclick="resetChat()"><span class="pi"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="28" height="28" fill="none" stroke="currentColor" stroke-width="0.77" stroke-linecap="round" stroke-linejoin="round"><path d="M7.33 1.34H6C2.67 1.34 1.33 2.67 1.33 6v4c0 3.33 1.34 4.67 4.67 4.67h4c3.33 0 4.67-1.34 4.67-4.67V8.67"/><path d="M10.69 2.01 5.44 7.26c-.2.2-.4.6-.44.89l-.29 2c-.1.73.4 1.23 1.14 1.13l2-.28c.28-.04.67-.24.88-.44l5.25-5.26c.9-.9 1.34-1.95 0-3.29-1.33-1.33-2.38-.9-3.28 0Z"/><path d="M9.94 2.77c.45 1.59 1.7 2.84 3.3 3.29"/></svg></span>گفتگوی جدید</button>
-    <button class="advisor-nav" onclick="openAdvisorChat()"><svg class="i"><use href="#us"/></svg>مشاور تحصیلی من</button>
-    <button onclick="quick('plan')"><svg class="i"><use href="#cl"/></svg>برنامه‌ریزی درسی</button>
-    
-  </nav>
-  <div class="search"><svg class="i"><use href="#sr"/></svg><input id="q" oninput="renderHist(this.value)" placeholder="جستجو در گفتگوها"></div>
-  <div class="lbl">اخیر</div>
-  <div class="hist" id="hist"></div>
+
+  <section class="side-section side-start-section" aria-label="شروع گفتگو">
+    <div class="side-section-title"><span class="side-section-dot"></span>شروع گفتگو</div>
+    <nav class="nav primary-nav" aria-label="شروع گفتگو">
+      <button class="primary" type="button" onclick="resetChat()">
+        <span class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>
+        <span class="side-action-copy"><b>گفتگوی جدید</b><small>شروع یک گفتگوی تازه</small></span>
+        <span class="side-action-shortcut" aria-hidden="true">+</span>
+      </button>
+    </nav>
+  </section>
+
+  <section class="side-section" aria-label="ابزارهای آموزشی">
+    <div class="side-section-title"><span class="side-section-dot"></span>ابزارهای آموزشی</div>
+    <nav class="nav quick-nav" aria-label="ابزارهای آموزشی">
+      <button class="advisor-nav" type="button" onclick="openAdvisorChat()">
+        <span class="side-nav-icon"><svg class="i"><use href="#us"/></svg></span>
+        <span class="side-action-copy"><b>مشاور تحصیلی</b><small>راهنمایی و پیگیری مسیر درسی</small></span>
+        <svg class="side-nav-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+      </button>
+      <button type="button" onclick="quick('plan')">
+        <span class="side-nav-icon"><svg class="i"><use href="#cl"/></svg></span>
+        <span class="side-action-copy"><b>برنامه‌ریزی درسی</b><small>تنظیم برنامه و مدیریت مطالعه</small></span>
+        <svg class="side-nav-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+      </button>
+    </nav>
+  </section>
+
+  <section class="side-history" aria-label="تاریخچه گفتگوها">
+    <div class="search side-search">
+      <svg class="i"><use href="#sr"/></svg>
+      <input id="q" type="search" oninput="renderHist(this.value)" placeholder="جستجو در گفتگوها" aria-label="جستجو در گفتگوها">
+    </div>
+    <div class="side-history-heading">
+      <span>گفتگوها</span>
+      <small>تاریخچه</small>
+    </div>
+    <div class="hist" id="hist" aria-live="polite"></div>
+  </section>
+
   <div class="foot">
     <div class="pop" id="pop">
       <div class="hd"><b id="account-name">در حال دریافت اطلاعات…</b><p id="account-email">—</p></div>
-      <button onclick="openModal('profile')"><svg class="i"><use href="#us"/></svg>پروفایل تحصیلی</button>
-      <button onclick="openModal('look')"><svg class="i"><use href="#gr"/></svg>تنظیمات و ظاهر</button>
-      <button onclick="setSide(document.body.classList.contains('left')?'right':'left')"><svg class="i pn"><use href="#pn"/></svg>جابه‌جایی منو (چپ / راست)</button>
-      <button onclick="openModal('help')"><svg class="i"><use href="#hp"/></svg>راهنما</button>
+      <button type="button" onclick="openModal('profile')"><svg class="i"><use href="#us"/></svg>پروفایل تحصیلی</button>
+      <button type="button" onclick="openModal('look')"><svg class="i"><use href="#gr"/></svg>تنظیمات و ظاهر</button>
+      <button type="button" onclick="setSide(document.body.classList.contains('left')?'right':'left')"><svg class="i pn"><use href="#pn"/></svg>جابه‌جایی منو (چپ / راست)</button>
+      <button type="button" onclick="openModal('help')"><svg class="i"><use href="#hp"/></svg>راهنما</button>
       <a class="out" href="/Madar-F/" onclick="Auth.logout('/Madar-F/');return false;"><svg class="i"><use href="#rt"/></svg>خروج از حساب</a>
     </div>
-    <button class="acct" onclick="togglePop(event)"><span class="av"><svg class="i"><use href="#us"/></svg></span><b id="sidebar-account-name">در حال بارگذاری…</b><svg class="i chev"><use href="#cv"/></svg></button>
+    <button class="acct" type="button" onclick="togglePop(event)" aria-label="باز کردن منوی حساب کاربری">
+      <span class="av"><svg class="i"><use href="#us"/></svg></span>
+      <span class="acct-copy"><b id="sidebar-account-name">در حال بارگذاری…</b><small>حساب کاربری</small></span>
+      <svg class="i chev"><use href="#cv"/></svg>
+    </button>
   </div>
 </div></aside>
 
@@ -2441,27 +2476,82 @@ async function loadChat(id){
  }catch(error){toast(error.message||'بارگذاری گفتگو ناموفق بود.')}
 }
 function renderHist(f=''){
- $('hist').innerHTML='';
- chats.filter(c=>c.isAdvisor||(c.title||'').toLowerCase().includes(f.trim().toLowerCase()))
-  .sort((a,b)=>Number(!!b.isPinned)-Number(!!a.isPinned))
-  .forEach(c=>{
-   const row=document.createElement('div');row.className='hist-item'+(c._id===active?' active':'')+(c.isAdvisor?' advisor-history-item':'');
-   const open=document.createElement('button');open.type='button';open.className='hist-open';
-   open.innerHTML=(c.isPinned?'<svg class="pin-mark i"><use href="#pin"/></svg>':'')+'<span>'+esc(c.isAdvisor?'مشاور تحصیلی من':(c.title||'گفتگوی جدید'))+'</span>';
-   open.title=c.isAdvisor?'مشاور تحصیلی من':(c.title||'گفتگوی جدید');open.onclick=()=>loadChat(c._id);
-   if(c.isAdvisor){row.append(open);$('hist').appendChild(row);return;}
-   const trigger=document.createElement('button');trigger.type='button';trigger.className='hist-menu-trigger';trigger.setAttribute('aria-label','گزینه‌های گفتگو');trigger.setAttribute('aria-expanded','false');
-   trigger.innerHTML='<svg class="i"><use href="#more"/></svg>';trigger.onclick=e=>toggleChatMenu(e,c._id);
-   const menu=document.createElement('div');menu.className='hist-actions';menu.id='chat-menu-'+c._id;
+ const host=$('hist');
+ if(!host)return;
+ host.innerHTML='';
+ const query=(f||'').trim().toLowerCase();
+ const filtered=chats.filter(c=>{
+  const title=c.isAdvisor?'مشاور تحصیلی من':(c.title||'گفتگوی جدید');
+  return title.toLowerCase().includes(query);
+ });
+ const pinned=filtered.filter(c=>c.isPinned&&!c.isAdvisor);
+ const recent=filtered.filter(c=>!c.isPinned||c.isAdvisor);
+
+ function appendGroup(label,items){
+  if(!items.length)return;
+  const group=document.createElement('section');
+  group.className='hist-group';
+  const heading=document.createElement('div');
+  heading.className='hist-group-title';
+  heading.textContent=label;
+  const list=document.createElement('div');
+  list.className='hist-group-list';
+
+  items.forEach(c=>{
+   const title=c.isAdvisor?'مشاور تحصیلی من':(c.title||'گفتگوی جدید');
+   const row=document.createElement('div');
+   row.className='hist-item'+(c._id===active?' active':'')+(c.isAdvisor?' advisor-history-item':'');
+   const open=document.createElement('button');
+   open.type='button';
+   open.className='hist-open';
+   open.innerHTML=(c.isPinned?'<svg class="pin-mark i"><use href="#pin"/></svg>':'')+'<span>'+esc(title)+'</span>';
+   open.title=title;
+   open.onclick=()=>loadChat(c._id);
+
+   if(c.isAdvisor){
+    row.append(open);
+    list.appendChild(row);
+    return;
+   }
+
+   const trigger=document.createElement('button');
+   trigger.type='button';
+   trigger.className='hist-menu-trigger';
+   trigger.setAttribute('aria-label','گزینه‌های گفتگو');
+   trigger.setAttribute('aria-expanded','false');
+   trigger.innerHTML='<svg class="i"><use href="#more"/></svg>';
+   trigger.onclick=e=>toggleChatMenu(e,c._id);
+
+   const menu=document.createElement('div');
+   menu.className='hist-actions';
+   menu.id='chat-menu-'+c._id;
    menu.innerHTML=
     '<button type="button" data-action="/Madar-F/داشبورد/rename"><svg class="i"><use href="#edit"/></svg>ویرایش نام</button>'+
     '<button type="button" data-action="/Madar-F/داشبورد/pin"><svg class="i"><use href="#pin"/></svg>'+(c.isPinned?'برداشتن سنجاق':'پین کردن')+'</button>'+
     '<button type="button" data-action="/Madar-F/داشبورد/share"><svg class="i"><use href="#share"/></svg>لینک چت</button>'+
     '<div class="menu-sep"></div>'+
     '<button type="button" class="danger" data-action="/Madar-F/داشبورد/delete"><svg class="i"><use href="#trash"/></svg>حذف گفتگو</button>';
-   menu.querySelectorAll('button[data-action]').forEach(button=>button.addEventListener('click',e=>{e.stopPropagation();chatAction(c._id,button.dataset.action)}));
-   row.append(open,trigger,menu);$('hist').appendChild(row);
+   menu.querySelectorAll('button[data-action]').forEach(button=>button.addEventListener('click',e=>{
+    e.stopPropagation();
+    chatAction(c._id,button.dataset.action);
+   }));
+   row.append(open,trigger,menu);
+   list.appendChild(row);
   });
+
+  group.append(heading,list);
+  host.appendChild(group);
+ }
+
+ appendGroup('سنجاق‌شده',pinned);
+ appendGroup('گفتگوهای اخیر',recent);
+
+ if(!filtered.length){
+  const empty=document.createElement('div');
+  empty.className='history-empty';
+  empty.textContent=query?'گفتگویی با این عنوان پیدا نشد.':'هنوز گفتگویی در تاریخچه نیست.';
+  host.appendChild(empty);
+ }
 }
 function closeChatMenus(){
  document.querySelectorAll('.hist-actions.show').forEach(menu=>menu.classList.remove('show'));
@@ -3626,5 +3716,308 @@ let tt;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('sho
   });
 })();
 </script>
+<style id="replik-sidebar-redesign">
+/* Sidebar layout aligned with the REPLIC lobby */
+#sidebar{
+ width:280px!important;
+ flex:0 0 280px!important;
+ background:var(--sb)!important;
+ border-left:1px solid var(--ln)!important;
+ box-shadow:inset 1px 0 0 rgba(255,255,255,.12);
+}
+#sidebar .in{
+ width:280px!important;
+ height:100%;
+ display:flex;
+ flex-direction:column;
+ min-height:0;
+ padding:15px 13px 12px!important;
+ background:transparent!important;
+}
+body.closed #sidebar{width:0!important;flex-basis:0!important;border-left-color:transparent!important}
+.brand{
+ min-height:46px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ padding:0 5px 13px!important;
+ margin:0 0 16px;
+ border-bottom:1px solid var(--ln);
+}
+#sidebar .brand .replik-brand{min-width:0;display:flex;align-items:center;gap:0!important}
+#sidebar .brand .replik-wordmark{display:block;width:94px;height:30px;object-fit:contain;flex:none}
+#sidebar .brand .sidebar-close{width:30px;height:30px;border-radius:8px;color:var(--mu);background:transparent}
+#sidebar .brand .sidebar-close:hover{background:var(--hv);color:var(--tx)}
+.side-section{margin:17px 0 0}
+.side-start-section{margin-top:0}
+.side-section-title{
+ display:flex;
+ align-items:center;
+ gap:8px;
+ padding:0 8px 8px;
+ color:var(--mu);
+ font-size:10.5px;
+ font-weight:750;
+ letter-spacing:0;
+}
+.side-section-dot{width:6px;height:6px;border-radius:50%;background:var(--ac);opacity:.85;flex:none}
+#sidebar .nav{display:flex;flex-direction:column;gap:5px;padding:0!important}
+#sidebar .nav button{
+ width:100%;
+ min-height:43px;
+ display:flex;
+ align-items:center;
+ gap:10px;
+ padding:8px 9px;
+ border:1px solid transparent;
+ border-radius:10px;
+ background:transparent;
+ color:var(--tx);
+ text-align:right;
+ font-size:12px;
+ line-height:1.5;
+ transition:background .16s,border-color .16s,color .16s,transform .16s;
+}
+#sidebar .nav button:hover{background:var(--hv);border-color:color-mix(in srgb,var(--ac) 18%,var(--ln))}
+#sidebar .nav .primary{
+ min-height:49px;
+ padding:8px 10px;
+ background:var(--c2,#0955c0);
+ border-color:transparent;
+ color:#fff!important;
+ box-shadow:0 5px 14px -9px color-mix(in srgb,var(--c2,#0955c0) 65%,transparent);
+}
+#sidebar .nav .primary:hover{background:#176bd2;border-color:transparent;transform:translateY(-1px)}
+#sidebar .nav .primary .pi{
+ width:30px;height:30px;flex:0 0 30px;
+ display:grid;place-items:center;
+ border-radius:8px;
+ background:rgba(255,255,255,.14);
+}
+#sidebar .nav .primary .pi svg{width:17px;height:17px;color:#fff}
+.side-action-copy{display:flex;flex:1;min-width:0;flex-direction:column;align-items:flex-start;gap:1px}
+.side-action-copy b{font-size:12px;font-weight:700;line-height:1.6}
+.side-action-copy small{display:block;color:var(--mu);font-size:9.5px;font-weight:450;line-height:1.5;white-space:normal}
+#sidebar .nav .primary .side-action-copy small{color:rgba(255,255,255,.78)}
+.side-action-shortcut{
+ width:20px;height:20px;flex:0 0 20px;
+ display:grid;place-items:center;
+ border:1px solid rgba(255,255,255,.28);
+ border-radius:6px;
+ color:#fff;font-size:15px;line-height:1;
+}
+#sidebar .quick-nav button{min-height:49px;padding:7px 8px}
+#sidebar .quick-nav .side-nav-icon{
+ width:31px;height:31px;flex:0 0 31px;
+ display:grid;place-items:center;
+ border-radius:9px;
+ background:color-mix(in srgb,var(--ac) 10%,var(--sf));
+ color:var(--pr2);
+}
+#sidebar .quick-nav .side-nav-icon svg{width:17px;height:17px;color:var(--pr2)}
+#sidebar .quick-nav .side-action-copy b{font-size:11.5px}
+#sidebar .quick-nav .side-action-copy small{font-size:9px}
+#sidebar .quick-nav .side-nav-arrow{width:14px;height:14px;flex:0 0 14px;color:var(--mu);opacity:.55;transition:transform .16s,color .16s}
+#sidebar .quick-nav button:hover .side-nav-arrow{transform:translateX(-2px);color:var(--ac);opacity:1}
+.side-history{
+ flex:1 1 auto;
+ min-height:90px;
+ display:flex;
+ flex-direction:column;
+ margin-top:17px;
+ padding-top:14px;
+ border-top:1px solid var(--ln);
+ overflow:hidden;
+}
+#sidebar .side-search{position:relative;flex:none;margin:0 0 13px}
+#sidebar .side-search input{
+ width:100%;
+ height:36px;
+ padding:0 34px 0 10px;
+ border:1px solid var(--ln);
+ border-radius:9px;
+ outline:0;
+ background:var(--sf);
+ color:var(--tx);
+ font-size:10.5px;
+ transition:border-color .16s,box-shadow .16s,background .16s;
+}
+#sidebar .side-search input:focus{border-color:var(--ac);box-shadow:0 0 0 3px color-mix(in srgb,var(--ac) 12%,transparent)}
+#sidebar .side-search input::placeholder{color:var(--mu)}
+#sidebar .side-search svg{position:absolute;right:10px;top:10px;width:15px;height:15px;color:var(--mu);pointer-events:none}
+.side-history-heading{display:flex;align-items:center;justify-content:space-between;padding:0 7px 8px;color:var(--tx)}
+.side-history-heading span{font-size:11px;font-weight:750}
+.side-history-heading small{font-size:9px;color:var(--mu)}
+#sidebar .hist{
+ flex:1 1 auto;
+ min-height:0;
+ overflow-y:auto;
+ overflow-x:hidden;
+ display:flex;
+ flex-direction:column;
+ gap:13px;
+ padding:0 2px 4px;
+ scrollbar-width:thin;
+ scrollbar-color:var(--ln) transparent;
+}
+.hist-group{display:flex;flex-direction:column;gap:4px;min-width:0}
+.hist-group-title{
+ padding:0 7px 3px;
+ color:var(--mu);
+ font-size:9px;
+ font-weight:700;
+}
+.hist-group-list{display:flex;flex-direction:column;gap:3px;min-width:0}
+#sidebar .hist-item{
+ position:relative;
+ display:flex;
+ align-items:center;
+ gap:2px;
+ min-width:0;
+ min-height:34px;
+ padding:1px 2px;
+ border:1px solid transparent;
+ border-radius:9px;
+ background:transparent;
+ transition:background .16s,border-color .16s;
+}
+#sidebar .hist-item:hover{background:var(--hv)}
+#sidebar .hist-item.active{
+ background:color-mix(in srgb,var(--ac) 9%,var(--sf));
+ border-color:color-mix(in srgb,var(--ac) 24%,var(--ln));
+}
+#sidebar .hist-item .hist-open{
+ flex:1 1 auto!important;
+ width:auto!important;
+ min-width:0;
+ min-height:30px;
+ display:flex!important;
+ align-items:center;
+ justify-content:flex-start;
+ gap:7px;
+ padding:5px 7px!important;
+ border-radius:7px;
+ background:transparent;
+ color:var(--tx);
+ text-align:right;
+ font-size:10.5px;
+}
+#sidebar .hist-item .hist-open span{
+ display:block;
+ flex:1 1 auto;
+ min-width:0;
+ overflow:hidden;
+ color:var(--tx);
+ font-size:10.5px;
+ text-overflow:ellipsis;
+ white-space:nowrap;
+}
+#sidebar .hist-item.active .hist-open span{font-weight:700}
+#sidebar .hist-item .hist-open .pin-mark{width:12px;height:12px;color:var(--ac);flex:0 0 12px}
+#sidebar .hist-item .hist-menu-trigger{
+ width:25px!important;height:25px;flex:0 0 25px!important;
+ display:grid!important;place-items:center;
+ padding:0!important;
+ border-radius:7px;
+ color:var(--mu);
+ opacity:0;
+}
+#sidebar .hist-item:hover .hist-menu-trigger,
+#sidebar .hist-item.active .hist-menu-trigger,
+#sidebar .hist-item .hist-menu-trigger:focus-visible,
+#sidebar .hist-item .hist-menu-trigger[aria-expanded="true"]{opacity:1}
+#sidebar .hist-item .hist-menu-trigger:hover{background:var(--ln);color:var(--tx)}
+#sidebar .hist-item .hist-menu-trigger svg{width:15px;height:15px}
+#sidebar .hist-item .hist-actions{
+ position:absolute;
+ z-index:25;
+ top:calc(100% - 1px);
+ left:3px;
+ right:auto;
+ width:166px;
+ max-width:calc(100% - 8px);
+ padding:5px;
+ border:1px solid var(--ln);
+ border-radius:10px;
+ background:var(--sf);
+ box-shadow:var(--sh);
+}
+#sidebar .history-empty{
+ margin:6px 5px;
+ padding:14px 10px;
+ border:1px dashed var(--ln);
+ border-radius:9px;
+ color:var(--mu);
+ font-size:10px;
+ line-height:1.8;
+ text-align:center;
+}
+#sidebar .foot{
+ position:relative;
+ flex:none;
+ margin:10px 0 0;
+ padding:9px 0 0;
+ border:0;
+ border-top:1px solid var(--ln);
+ border-radius:0;
+ background:transparent;
+}
+#sidebar .acct{
+ width:100%;
+ min-height:43px;
+ display:flex;
+ align-items:center;
+ gap:9px;
+ padding:6px 7px;
+ border:1px solid transparent;
+ border-radius:10px;
+ background:transparent;
+ text-align:right;
+ transition:background .16s,border-color .16s;
+}
+#sidebar .acct:hover{background:var(--hv);border-color:var(--ln)}
+#sidebar .acct .av{
+ width:31px;height:31px;flex:0 0 31px;
+ display:grid;place-items:center;
+ border:1px solid color-mix(in srgb,var(--ac) 28%,var(--ln));
+ border-radius:9px;
+ background:color-mix(in srgb,var(--ac) 10%,var(--sf));
+ color:var(--pr2);
+}
+#sidebar .acct .av svg{width:17px;height:17px}
+#sidebar .acct .acct-copy{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+#sidebar .acct .acct-copy b{font-size:10.5px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#sidebar .acct .acct-copy small{font-size:9px;color:var(--mu)}
+#sidebar .acct .chev{width:15px;height:15px;color:var(--mu);transform:rotate(180deg)}
+#sidebar .foot .pop{
+ right:0;left:0;bottom:calc(100% + 8px);
+ padding:7px;
+ border:1px solid var(--ln);
+ border-radius:12px;
+ background:var(--sf);
+ box-shadow:var(--sh);
+}
+#sidebar .foot .pop .hd{padding:9px 10px 10px;margin-bottom:5px;border-bottom:1px solid var(--ln)}
+#sidebar .foot .pop button,#sidebar .foot .pop a{
+ min-height:34px;
+ display:flex;align-items:center;gap:9px;
+ padding:7px 9px;
+ border-radius:8px;
+ color:var(--tx);
+ font-size:10.5px;
+}
+#sidebar .foot .pop button:hover,#sidebar .foot .pop a:hover{background:var(--hv)}
+#sidebar .foot .pop .out,#sidebar .foot .pop .out svg{color:#dc6262}
+body.left #sidebar{border-left:0!important;border-right:1px solid var(--ln)!important}
+@media(max-width:899px){
+ #sidebar{width:min(280px,88vw)!important;flex-basis:min(280px,88vw)!important}
+ #sidebar .in{width:min(280px,88vw)!important;padding:15px 13px 12px!important}
+ body.closed #sidebar{width:0!important;flex-basis:0!important}
+ #sidebar .hist-item .hist-menu-trigger{opacity:.68}
+}
+@media(prefers-reduced-motion:reduce){
+ #sidebar .nav button,#sidebar .hist-item,#sidebar .acct{transition:none}
+}
+</style>
 </body>
 </html>
