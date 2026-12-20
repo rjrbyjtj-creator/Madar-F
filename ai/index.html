@@ -4356,8 +4356,8 @@ html[data-theme="dark"] .plugin-tool-row code{color:#93c5fd}
 
       if (status.lastMcpCallAt) {
         setPill("plugin-chatgpt-state", "connected", "فراخوانی ثبت شد");
-        const when = new Date(status.lastChatGPTCallAt).toLocaleString("fa-IR");
-        byId("plugin-chatgpt-detail").textContent = "آخرین فراخوانی MCP: " + when + (status.lastMcpTool ? " · " + status.lastChatGPTTool : "");
+        const when = new Date(status.lastMcpCallAt).toLocaleString("fa-IR");
+        byId("plugin-chatgpt-detail").textContent = "آخرین فراخوانی MCP: " + when + (status.lastMcpTool ? " · " + status.lastMcpTool : "");
       } else {
         setPill("plugin-chatgpt-state", "waiting", "منتظر اتصال");
         byId("plugin-chatgpt-detail").textContent = "هنوز فراخوانی ابزاری از MCP ثبت نشده است. در این نسخه هویت کلاینت فراخوان قابل تأیید نیست.";
