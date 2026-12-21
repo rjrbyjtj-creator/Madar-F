@@ -3165,6 +3165,47 @@ let liveUserTranscript='';
 let liveModelTranscript='';
 let liveFinalizeTimer=null;
 let liveSaving=false;
+let liveSessionId=null;
+let liveHeartbeatTimer=null;
+let liveHeartbeatInFlight=false;
+
+async function closeLiveSessionById(sessionId){
+ if(!sessionId)return;
+ try{
+  await fetch(API_BASE_URL+'/ai/voice/session/close',{
+   method:'POST',headers:{'Content-Type':'application/json',...Auth.headers()},
+   body:JSON.stringify({sessionId})
+  });
+ }catch(error){console.warn('Live session close could not be confirmed:',error)}
+}
+async function closeLiveSession(){
+ if(liveHeartbeatTimer){clearInterval(liveHeartbeatTimer);liveHeartbeatTimer=null}
+ const sessionId=liveSessionId;liveSessionId=null;
+ await closeLiveSessionById(sessionId);
+}
+async function heartbeatLiveSession(){
+ if(!liveSessionId||!liveCallActive||liveHeartbeatInFlight)return false;
+ liveHeartbeatInFlight=true;
+ try{
+  const response=await fetch(API_BASE_URL+'/ai/voice/session/heartbeat',{
+   method:'POST',headers:{'Content-Type':'application/json',...Auth.headers()},
+   body:JSON.stringify({sessionId:liveSessionId})
+  });
+  const data=await response.json().catch(()=>({}));
+  if(!response.ok||!data.success)throw new Error(data.message||'ثبت وضعیت اتصال صوتی ناموفق بود.');
+  return true;
+ }catch(error){
+  console.warn('Live session heartbeat failed:',error);
+  return false;
+ }finally{liveHeartbeatInFlight=false}
+}
+function startLiveSessionHeartbeat(){
+ if(liveHeartbeatTimer)clearInterval(liveHeartbeatTimer);
+ liveHeartbeatTimer=setInterval(async()=>{
+  const ok=await heartbeatLiveSession();
+  if(!ok&&liveCallActive)setLiveCallStatus('ارتباط با سرور ناپایدار است؛ در حال بررسی اتصال…');
+ },20000);
+}
 
 function setLiveCallStatus(status,hint){
  const statusEl=$('voiceStatusBar');
@@ -3334,9 +3375,10 @@ async function saveLiveTurn(){
  if(!userText||!modelText)return;
  liveSaving=true;
  try{
+  const sessionId=liveSessionId;
   const response=await fetch(API_BASE_URL+'/ai/voice/turn',{
    method:'POST',headers:{'Content-Type':'application/json',...Auth.headers()},
-   body:JSON.stringify({conversationId:conversationId||undefined,userText,modelText})
+   body:JSON.stringify({conversationId:conversationId||undefined,sessionId:sessionId||undefined,userText,modelText})
   });
   const data=await response.json().catch(()=>({}));
   if(!response.ok||!data.success)throw new Error(data.message||'ذخیره مکالمه صوتی انجام نشد.');
@@ -3380,8 +3422,9 @@ async function openLiveCall(){
   await liveOutputContext.resume();
   const tokenResponse=await fetch(API_BASE_URL+'/ai/voice/token',{method:'POST',headers:{'Content-Type':'application/json',...Auth.headers()},body:JSON.stringify({persona:assistantPersona,voiceName:selectedLiveVoice})});
   const tokenData=await tokenResponse.json().catch(()=>({}));
-  if(!tokenResponse.ok||!tokenData.success||!tokenData.token)throw new Error(tokenData.message||'گرفتن مجوز تماس صوتی از سرور ناموفق بود.');
-  if(!liveCallActive)return;
+  if(!tokenResponse.ok||!tokenData.success||!tokenData.token||!tokenData.sessionId)throw new Error(tokenData.message||'گرفتن مجوز تماس صوتی از سرور ناموفق بود.');
+  if(!liveCallActive){await closeLiveSessionById(tokenData.sessionId);return}
+  liveSessionId=tokenData.sessionId;
   const socketUrl='wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContentConstrained?access_token='+encodeURIComponent(tokenData.token);
   liveSocket=new WebSocket(socketUrl);
   liveSocket.onopen=()=>{
@@ -3409,6 +3452,8 @@ async function openLiveCall(){
      liveSocket.send(JSON.stringify({clientContent:{turns:prior.map(item=>({role:item.role,parts:[{text:item.content}]})),turnComplete:true}}));
      await startLiveMicrophone();
      if(!liveCallActive)return;
+     if(!await heartbeatLiveSession())throw new Error('ثبت اتصال گفتگوی صوتی ناموفق بود؛ دوباره تلاش کن.');
+     startLiveSessionHeartbeat();
      if(screenShareStream)startLiveScreenFrames();
      setLiveCallStatus('گفتگوی صوتی فعاله — برای پایان، دوباره روی دکمه موج صدا بزن.');
      updateLiveOrb('listening');
@@ -3455,30 +3500,30 @@ async function openLiveCall(){
   };
   liveSocket.onclose=event=>{
    stopLiveMicrophone();liveSetupReady=false;
-   if(!liveUserStopped&&liveCallActive){
-    liveCallActive=false;clearLivePlayback();
-    if(liveOutputContext){liveOutputContext.close().catch(()=>{});liveOutputContext=null}
-    $('liveBtn').classList.remove('recording');$('liveBtn').title='گفتگوی صوتی با روبو';
+   if(liveUserStopped||!liveCallActive){void closeLiveSession();return}
+   liveCallActive=false;clearLivePlayback();
+   if(liveOutputContext){liveOutputContext.close().catch(()=>{});liveOutputContext=null}
+   $('liveBtn').classList.remove('recording');$('liveBtn').title='گفتگوی صوتی با روبو';
+   (async()=>{
+    if(liveUserTranscript.trim()&&liveModelTranscript.trim())await saveLiveTurn();
+    await closeLiveSession();
+    if(liveUserStopped)return;
     if(liveReconnectAttempts<2&&Auth.get()&&selectedAIModel==='gemini'&&!att){
      liveReconnectAttempts++;
      const wait=1200*Math.pow(2,liveReconnectAttempts-1);
      setLiveCallStatus('ارتباط ناپایدار شد؛ روبو تا چند لحظه دیگر دوباره وصل می‌شود…');
      updateLiveOrb('connecting');
-     (async()=>{
-      if(liveUserTranscript.trim()&&liveModelTranscript.trim())await saveLiveTurn();
-      if(liveUserStopped)return;
-      liveReconnectTimer=setTimeout(async()=>{
-       liveReconnectTimer=null;
-       if(liveUserStopped||liveCallActive)return;
-       liveReconnecting=true;
-       try{await openLiveCall()}finally{liveReconnecting=false}
-      },wait);
-     })();
+     liveReconnectTimer=setTimeout(async()=>{
+      liveReconnectTimer=null;
+      if(liveUserStopped||liveCallActive)return;
+      liveReconnecting=true;
+      try{await openLiveCall()}finally{liveReconnecting=false}
+     },wait);
     }else{
      setLiveCallStatus('ارتباط صوتی قطع شد. اتصال اینترنت را بررسی کن و برای شروع دوباره دکمه موج صدا را بزن.');
      updateLiveOrb('idle');
     }
-   }
+   })();
   };
  }catch(error){
   console.error('Gemini Live connection error:',error);
@@ -3491,6 +3536,7 @@ function stopLiveCall(){
  liveReconnectAttempts=0;liveReconnecting=false;
  if(liveUserTranscript.trim()&&liveModelTranscript.trim())saveLiveTurn();
  liveUserStopped=true;liveCallActive=false;liveSetupReady=false;stopLiveScreenFrames();
+ void closeLiveSession();
  if(liveFinalizeTimer){clearTimeout(liveFinalizeTimer);liveFinalizeTimer=null}
  if(liveSocket){
   const socket=liveSocket;liveSocket=null;
