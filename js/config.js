@@ -6,7 +6,7 @@
 const API_BASE_URL = "https://madar-jmy5.onrender.com/api";
 
 /* سرویس ثبت‌نام و ارسال/تأیید کد ایمیل روی Railway */
-const AUTH_API_BASE_URL = "https://madar-railway-production.up.railway.app/api";
+const AUTH_API_BASE_URL = "https://madar-railway-production-04ec2fc5.up.railway.app/api";
 
 const API = Object.freeze({
   // Authentication
