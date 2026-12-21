@@ -3169,6 +3169,8 @@ let liveSessionId=null;
 let liveHeartbeatTimer=null;
 let liveHeartbeatInFlight=false;
 let liveSavePromise=null;
+let liveConnectTimer=null;
+let liveHeartbeatFailures=0;
 
 async function closeLiveSessionById(sessionId){
  if(!sessionId)return;
@@ -3187,11 +3189,14 @@ async function closeLiveSession(){
 }
 async function heartbeatLiveSession(){
  if(!liveSessionId||!liveCallActive||liveHeartbeatInFlight)return false;
+ const sessionId=liveSessionId;
  liveHeartbeatInFlight=true;
+ const controller=new AbortController();
+ const timeout=setTimeout(()=>controller.abort(),8000);
  try{
   const response=await fetch(API_BASE_URL+'/ai/voice/session/heartbeat',{
    method:'POST',headers:{'Content-Type':'application/json',...Auth.headers()},
-   body:JSON.stringify({sessionId:liveSessionId})
+   body:JSON.stringify({sessionId}),signal:controller.signal,cache:'no-store'
   });
   const data=await response.json().catch(()=>({}));
   if(response.status===429&&data.code==='LIVE_DAILY_QUOTA_EXCEEDED'){
@@ -3204,13 +3209,24 @@ async function heartbeatLiveSession(){
  }catch(error){
   console.warn('Live session heartbeat failed:',error);
   return false;
- }finally{liveHeartbeatInFlight=false}
+ }finally{
+  clearTimeout(timeout);
+  liveHeartbeatInFlight=false;
+ }
 }
 function startLiveSessionHeartbeat(){
  if(liveHeartbeatTimer)clearInterval(liveHeartbeatTimer);
+ liveHeartbeatFailures=0;
  liveHeartbeatTimer=setInterval(async()=>{
   const ok=await heartbeatLiveSession();
-  if(!ok&&liveCallActive)setLiveCallStatus('ارتباط با سرور ناپایدار است؛ در حال بررسی اتصال…');
+  if(ok){liveHeartbeatFailures=0;return}
+  if(!liveCallActive)return;
+  liveHeartbeatFailures++;
+  setLiveCallStatus('ارتباط با سرور ناپایدار است؛ در حال بررسی اتصال…');
+  if(liveHeartbeatFailures>=2&&liveSocket&&liveSocket.readyState===WebSocket.OPEN){
+   setLiveCallStatus('مسیر ارتباطی قطع شده؛ تماس در حال اتصال مجدد است…');
+   try{liveSocket.close(4001,'Live session heartbeat lost')}catch(error){console.warn('Live reconnect trigger failed:',error)}
+  }
  },20000);
 }
 
@@ -3343,20 +3359,29 @@ function startLiveScreenFrames(){
  if(liveVideoFrameTimer)clearInterval(liveVideoFrameTimer);
  if(!screenShareStream||!liveCallActive||!liveSetupReady)return;
  const sendFrame=()=>{
-  if(!screenShareStream||!liveCallActive||!liveSetupReady||!liveSocket||liveSocket.readyState!==WebSocket.OPEN)return;
+  const socket=liveSocket;
+  if(!screenShareStream||!liveCallActive||!liveSetupReady||!socket||socket.readyState!==WebSocket.OPEN)return;
+  // Screen frames share the Live socket with microphone audio. Keep their queue
+  // deliberately small so a slow uplink cannot make speech arrive late.
+  const queuedBytes=socket.bufferedAmount;
+  if(queuedBytes>96000)return;
   const video=$('screenShareVideo');
   if(!video||video.readyState<2||!video.videoWidth||!video.videoHeight)return;
-  const scale=Math.min(1,768/Math.max(video.videoWidth,video.videoHeight));
+  const constrained=queuedBytes>36000;
+  const maxDimension=constrained?480:720;
+  const scale=Math.min(1,maxDimension/Math.max(video.videoWidth,video.videoHeight));
   const canvas=document.createElement('canvas');
   canvas.width=Math.max(1,Math.round(video.videoWidth*scale));
   canvas.height=Math.max(1,Math.round(video.videoHeight*scale));
   const context=canvas.getContext('2d',{alpha:false});if(!context)return;
   context.drawImage(video,0,0,canvas.width,canvas.height);
-  if(liveSocket.bufferedAmount>350000)return;
-  const data=canvas.toDataURL('image/jpeg',0.42).split(',')[1];
-  if(data){try{liveSocket.send(JSON.stringify({realtimeInput:{video:{mimeType:'image/jpeg',data}}}))}catch(error){console.warn('Live screen frame send failed:',error)}}
+  const quality=constrained?0.26:0.38;
+  const data=canvas.toDataURL('image/jpeg',quality).split(',')[1];
+  if(!data||data.length>180000)return;
+  try{socket.send(JSON.stringify({realtimeInput:{video:{mimeType:'image/jpeg',data}}}))}
+  catch(error){console.warn('Live screen frame send failed:',error)}
  };
- sendFrame();liveVideoFrameTimer=setInterval(sendFrame,1000);
+ sendFrame();liveVideoFrameTimer=setInterval(sendFrame,1400);
 }
 function stopLiveScreenFrames(){if(liveVideoFrameTimer){clearInterval(liveVideoFrameTimer);liveVideoFrameTimer=null}}
 function stopLiveMicrophone(){
@@ -3427,22 +3452,36 @@ async function openLiveCall(){
  if(dictationActive)stopDictation();
  liveCallActive=true;liveUserStopped=false;liveSetupReady=false;
  liveUserTranscript='';liveModelTranscript='';livePlaybackChain=Promise.resolve();liveNextAudioTime=0;
- try{liveOutputContext=new (window.AudioContext||window.webkitAudioContext)();await liveOutputContext.resume()}catch(error){liveCallActive=false;throw error}
  $('liveBtn').classList.add('recording');$('liveBtn').title='پایان گفتگوی صوتی';
  setLiveCallStatus('در حال اتصال گفتگوی صوتی…');
  updateLiveOrb('connecting');
  try{
+  // Create exactly one output context per call. Replacing an earlier context
+  // without closing it leaked an audio device/context on repeated calls.
   liveOutputContext=new (window.AudioContext||window.webkitAudioContext)({sampleRate:24000});
   await liveOutputContext.resume();
-  const tokenResponse=await fetch(API_BASE_URL+'/ai/voice/token',{method:'POST',headers:{'Content-Type':'application/json',...Auth.headers()},body:JSON.stringify({persona:assistantPersona,voiceName:selectedLiveVoice})});
+  if(liveOutputContext.state!=='running')throw new Error('خروجی صوتی مرورگر آماده نشد؛ یک‌بار دیگر تماس را شروع کن.');
+  const tokenController=new AbortController();
+  const tokenTimeout=setTimeout(()=>tokenController.abort(),12000);
+  let tokenResponse;
+  try{
+   tokenResponse=await fetch(API_BASE_URL+'/ai/voice/token',{method:'POST',headers:{'Content-Type':'application/json',...Auth.headers()},body:JSON.stringify({persona:assistantPersona,voiceName:selectedLiveVoice}),signal:tokenController.signal,cache:'no-store'});
+  }finally{clearTimeout(tokenTimeout)}
   const tokenData=await tokenResponse.json().catch(()=>({}));
   if(!tokenResponse.ok||!tokenData.success||!tokenData.token||!tokenData.sessionId)throw new Error(tokenData.message||'گرفتن مجوز تماس صوتی از سرور ناموفق بود.');
   if(!liveCallActive){await closeLiveSessionById(tokenData.sessionId);return}
   liveSessionId=tokenData.sessionId;
   const socketUrl='wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContentConstrained?access_token='+encodeURIComponent(tokenData.token);
   liveSocket=new WebSocket(socketUrl);
-  liveSocket.onopen=()=>{
-   if(!liveCallActive)return;
+  const socket=liveSocket;
+  liveConnectTimer=setTimeout(()=>{
+   if(liveCallActive&&liveSocket===socket&&!liveSetupReady){
+    setLiveCallStatus('پاسخی از سرویس صوتی دریافت نشد؛ در حال تلاش برای اتصال مجدد…');
+    try{socket.close(4002,'Live setup timeout')}catch(error){console.warn('Live setup timeout close failed:',error)}
+   }
+  },18000);
+  socket.onopen=()=>{
+   if(!liveCallActive||liveSocket!==socket)return;
    const setup={
     setup:{
      model:'models/'+tokenData.model,
@@ -3453,15 +3492,17 @@ async function openLiveCall(){
      /* systemInstruction is fixed by the server's constrained ephemeral token */
     }
    };
-   liveSocket.send(JSON.stringify(setup));
+   socket.send(JSON.stringify(setup));
   };
-  liveSocket.onmessage=async event=>{
+  socket.onmessage=async event=>{
+   if(liveSocket!==socket)return;
    try{
     const raw=typeof event.data==='string'?event.data:await event.data.text();
     const message=JSON.parse(raw);
     if(message.error)throw new Error(message.error.message||'Gemini Live خطا برگرداند.');
     if(message.setupComplete){
-     liveSetupReady=true;liveReconnectAttempts=0;
+     if(liveConnectTimer){clearTimeout(liveConnectTimer);liveConnectTimer=null}
+     liveSetupReady=true;liveReconnectAttempts=0;liveHeartbeatFailures=0;
      const prior=(conversation||[]).slice(-20).filter(item=>item.content&&['user','model'].includes(item.role));
      liveSocket.send(JSON.stringify({clientContent:{turns:prior.map(item=>({role:item.role,parts:[{text:item.content}]})),turnComplete:true}}));
      await startLiveMicrophone();
@@ -3509,10 +3550,12 @@ async function openLiveCall(){
     if(liveCallActive){setLiveCallStatus('خطا در دریافت پاسخ',error.message||'ارتباط با Gemini دچار مشکل شد.');toast(error.message||'خطا در تماس صوتی');stopLiveCall()}
    }
   };
-  liveSocket.onerror=()=>{
-   if(liveCallActive){setLiveCallStatus('خطا در اتصال','ارتباط با Gemini برقرار نشد. دوباره تماس بگیر.');toast('اتصال تماس صوتی ناموفق بود.')}
+  socket.onerror=()=>{
+   if(liveCallActive&&liveSocket===socket){setLiveCallStatus('خطا در اتصال','ارتباط با Gemini برقرار نشد. در حال بررسی امکان اتصال مجدد…');}
   };
-  liveSocket.onclose=event=>{
+  socket.onclose=event=>{
+   if(liveConnectTimer){clearTimeout(liveConnectTimer);liveConnectTimer=null}
+   if(liveSocket===socket)liveSocket=null;
    stopLiveMicrophone();liveSetupReady=false;
    if(liveUserStopped||!liveCallActive)return
    liveCallActive=false;clearLivePlayback();
@@ -3547,6 +3590,7 @@ async function openLiveCall(){
 }
 async function stopLiveCall(){
  if(liveReconnectTimer){clearTimeout(liveReconnectTimer);liveReconnectTimer=null}
+ if(liveConnectTimer){clearTimeout(liveConnectTimer);liveConnectTimer=null}
  liveReconnectAttempts=0;liveReconnecting=false;
  const shouldSave=liveUserTranscript.trim()&&liveModelTranscript.trim();
  liveUserStopped=true;liveCallActive=false;liveSetupReady=false;stopLiveScreenFrames();
@@ -3566,6 +3610,17 @@ async function stopLiveCall(){
  liveUserTranscript='';liveModelTranscript='';
 }
 window.addEventListener('beforeunload',()=>{if(liveCallActive)stopLiveCall()});
+window.addEventListener('pagehide',()=>{
+ const sessionId=liveSessionId;
+ if(!sessionId)return;
+ // keepalive lets the authenticated close request finish while the page exits.
+ try{
+  void fetch(API_BASE_URL+'/ai/voice/session/close',{
+   method:'POST',headers:{'Content-Type':'application/json',...Auth.headers()},
+   body:JSON.stringify({sessionId}),keepalive:true
+  });
+ }catch(error){console.warn('Live pagehide close could not be queued:',error)}
+});
 
 function setSide(v,note=true){
  document.body.classList.toggle('left',v==='left');
