@@ -3194,6 +3194,11 @@ async function heartbeatLiveSession(){
    body:JSON.stringify({sessionId:liveSessionId})
   });
   const data=await response.json().catch(()=>({}));
+  if(response.status===429&&data.code==='LIVE_DAILY_QUOTA_EXCEEDED'){
+   setLiveCallStatus('سهمیه روزانه گفتگوی زنده به پایان رسید؛ تماس در حال بسته‌شدن است.');
+   await stopLiveCall();
+   return false;
+  }
   if(!response.ok||!data.success)throw new Error(data.message||'ثبت وضعیت اتصال صوتی ناموفق بود.');
   return true;
  }catch(error){
