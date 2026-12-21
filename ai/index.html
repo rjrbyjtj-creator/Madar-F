@@ -4750,12 +4750,14 @@ html[data-theme="dark"] .orbit-permission-option{background:#0f172a;border-color
     try { await task(); }
     catch (error) { say(error?.message || "ثبت مجوزها انجام نشد؛ هیچ دسترسی تازه‌ای را فعال فرض نکن."); }
     finally {
+      const operationMessage = message.textContent;
       busy = false;
       connectButton.disabled = false;
       stopButton.disabled = false;
       screenBox.disabled = false;
       pointerBox.disabled = false;
       await refresh();
+      if (operationMessage) say(operationMessage);
     }
   }
   connectButton.addEventListener("click", () => withBusy(async () => {
