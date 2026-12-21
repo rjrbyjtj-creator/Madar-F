@@ -3181,6 +3181,7 @@ async function closeLiveSessionById(sessionId){
 }
 async function closeLiveSession(){
  if(liveHeartbeatTimer){clearInterval(liveHeartbeatTimer);liveHeartbeatTimer=null}
+ liveHeartbeatInFlight=false;
  const sessionId=liveSessionId;liveSessionId=null;
  await closeLiveSessionById(sessionId);
 }
@@ -3553,11 +3554,11 @@ async function stopLiveCall(){
  }
  stopLiveMicrophone();clearLivePlayback();
  if(liveOutputContext){liveOutputContext.close().catch(()=>{});liveOutputContext=null}
+ $('liveBtn').classList.remove('recording');$('liveBtn').title='گفتگوی صوتی با روبو';
+ setLiveCallStatus('');updateLiveOrb('idle');
  if(shouldSave||liveSaving)await saveLiveTurn();
  await closeLiveSession();
  liveUserTranscript='';liveModelTranscript='';
- $('liveBtn').classList.remove('recording');$('liveBtn').title='گفتگوی صوتی با روبو';
- setLiveCallStatus('');updateLiveOrb('idle');
 }
 window.addEventListener('beforeunload',()=>{if(liveCallActive)stopLiveCall()});
 
