@@ -1177,11 +1177,11 @@ html[data-theme="dark"] #toast{background:#e2e8f0!important;color:#0b1120!import
         <p class="orbit-connect-intro">برای اولین اتصال، خودت مشخص می‌کنی کدام دسترسی‌ها در این نشست مجاز باشند. هیچ دسترسی‌ای از قبل روشن نیست.</p>
         <label class="orbit-permission-option">
           <input type="checkbox" id="orbitScreenPermission">
-          <span><b>اجازهٔ پیش‌نمایش صفحه</b><small>فعلاً فقط انتخاب مجوز ثبت می‌شود؛ تا آماده‌شدن ماژول ضبط، هیچ تصویری دریافت یا ارسال نخواهد شد.</small></span>
+          <span><b>اجازهٔ پیش‌نمایش صفحه</b><small>پس از ثبت این مجوز، دکمهٔ اشتراک صفحه می‌تواند پنجرهٔ انتخاب سیستم را باز کند؛ دریافت تصویر فقط بعد از انتخاب صریح صفحه و تأیید سیستم شروع می‌شود.</small></span>
         </label>
         <label class="orbit-permission-option">
           <input type="checkbox" id="orbitPointerPermission">
-          <span><b>اجازهٔ کنترل نشانگر</b><small>فعلاً فقط انتخاب مجوز ثبت می‌شود؛ حرکت، کلیک و تایپ تا آماده‌شدن موتور بومی اجرا نمی‌شوند.</small></span>
+          <span><b>اجازهٔ کنترل نشانگر</b><small>این انتخاب فقط اجازهٔ داخلی را ثبت می‌کند؛ موتور بومی حرکت، کلیک و تایپ هنوز پیاده‌سازی و فعال نشده است.</small></span>
         </label>
         <div class="orbit-connect-foot">مجوزها مستقل‌اند، فقط برای نشست جاری‌اند و با بستن برنامه یا توقف اضطراری لغو می‌شوند.</div>
         <div class="orbit-connect-actions">
@@ -3108,6 +3108,17 @@ function captureScreenFrame(){
 }
 async function toggleScreenShare(){
  if(screenShareStream){stopScreenShare();return}
+ if(document.documentElement.classList.contains('tauri-desktop')){
+  const orbit=window.REPLIK_ORBIT;
+  if(!orbit){toast('پل ارتباطی ORBIT در دسترس نیست؛ اشتراک صفحه در نسخه دسکتاپ فعال نشد.');return}
+  try{
+   const permission=await orbit.getStatus();
+   if(!permission.session_active||!permission.screen_preview){
+    toast('برای اشتراک صفحه، ابتدا مجوز «پیش‌نمایش صفحه» را در کارت اتصال ORBIT فعال کن.');
+    return;
+   }
+  }catch(error){toast('وضعیت مجوز ORBIT بررسی نشد؛ اشتراک صفحه متوقف ماند.');return}
+ }
  if(!navigator.mediaDevices||!navigator.mediaDevices.getDisplayMedia){
   toast('اشتراک‌گذاری صفحه در این مرورگر پشتیبانی نمی‌شود.');return;
  }
@@ -4748,10 +4759,21 @@ html[data-theme="dark"] .orbit-permission-option{background:#0f172a;border-color
     }
   }
   connectButton.addEventListener("click", () => withBusy(async () => {
-    if (!status?.session_active) await api.startSession();
-    await api.setPermission("screen_preview", !!screenBox.checked);
-    await api.setPermission("pointer_control", !!pointerBox.checked);
-    say("انتخاب‌های این نشست ثبت شد. هنوز هیچ تصویری گرفته نمی‌شود و هیچ ورودی‌ای به ویندوز ارسال نمی‌شود.");
+    const previous = status ? { ...status } : null;
+    try {
+      if (!status?.session_active) await api.startSession();
+      await api.setPermission("screen_preview", !!screenBox.checked);
+      await api.setPermission("pointer_control", !!pointerBox.checked);
+      say("انتخاب‌های این نشست ثبت شد. برای تصویر صفحه، انتخاب جداگانه در پنجره سیستم لازم است؛ کنترل نشانگر هنوز عملیاتی نیست.");
+    } catch (error) {
+      if (!previous?.session_active) {
+        await api.stopAll().catch(() => {});
+      } else {
+        await api.setPermission("screen_preview", !!previous.screen_preview).catch(() => {});
+        await api.setPermission("pointer_control", !!previous.pointer_control).catch(() => {});
+      }
+      throw error;
+    }
   }));
   stopButton.addEventListener("click", () => withBusy(async () => {
     await api.stopAll();
