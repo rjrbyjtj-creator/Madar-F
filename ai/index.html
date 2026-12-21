@@ -3525,7 +3525,9 @@ async function openLiveCall(){
      liveSetupReady=true;liveReconnectAttempts=0;liveHeartbeatFailures=0;
      const prior=(conversation||[]).slice(-20).filter(item=>item.content&&['user','model'].includes(item.role));
      // Seed context without asking the model to repeat the previous answer.
-     socket.send(JSON.stringify({clientContent:{turns:prior.map(item=>({role:item.role,parts:[{text:item.content}]})),turnComplete:false}}));
+     if(prior.length){
+      socket.send(JSON.stringify({clientContent:{turns:prior.map(item=>({role:item.role,parts:[{text:item.content}]})),turnComplete:false}}));
+     }
      await startLiveMicrophone();
      if(!liveCallActive)return;
      if(!await heartbeatLiveSession())throw new Error('ثبت اتصال گفتگوی صوتی ناموفق بود؛ دوباره تلاش کن.');
