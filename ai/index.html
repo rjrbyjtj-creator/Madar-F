@@ -3168,6 +3168,7 @@ let liveSaving=false;
 let liveSessionId=null;
 let liveHeartbeatTimer=null;
 let liveHeartbeatInFlight=false;
+let liveSavePromise=null;
 
 async function closeLiveSessionById(sessionId){
  if(!sessionId)return;
@@ -3369,39 +3370,46 @@ function updateLiveOrb(mode){
  if(mode==='idle')box.style.setProperty('--voice-level','0');
 }
 async function saveLiveTurn(){
- if(liveSaving)return;
+ if(liveSaving)return liveSavePromise;
  const userText=liveUserTranscript.trim(),modelText=liveModelTranscript.trim();
  liveUserTranscript='';liveModelTranscript='';
  if(!userText||!modelText)return;
  liveSaving=true;
- try{
-  const sessionId=liveSessionId;
-  const response=await fetch(API_BASE_URL+'/ai/voice/turn',{
-   method:'POST',headers:{'Content-Type':'application/json',...Auth.headers()},
-   body:JSON.stringify({conversationId:conversationId||undefined,sessionId:sessionId||undefined,userText,modelText})
-  });
-  const data=await response.json().catch(()=>({}));
-  if(!response.ok||!data.success)throw new Error(data.message||'ذخیره مکالمه صوتی انجام نشد.');
-  conversationId=data.conversationId;active=conversationId;
-  conversation.push({role:'user',content:userText},{role:'model',content:modelText});
-  const existing=chats.findIndex(item=>item._id===conversationId);
-  if(existing>=0)chats.splice(existing,1);
-  chats.unshift({_id:conversationId,title:data.title||userText.slice(0,72),updatedAt:new Date().toISOString()});
-  renderHist($('q').value);
-  if($('welcome').style.display!=='none')layoutChat();
-  addUser(userText);addAI(modelText,false);
- }catch(error){
-  toast(error.message||'ذخیره متن تماس ناموفق بود.');
-  if($('welcome').style.display!=='none')layoutChat();
-  addUser(userText);addAI(modelText,false);
- }finally{liveSaving=false}
+ const sessionId=liveSessionId;
+ const task=(async()=>{
+  try{
+   const response=await fetch(API_BASE_URL+'/ai/voice/turn',{
+    method:'POST',headers:{'Content-Type':'application/json',...Auth.headers()},
+    body:JSON.stringify({conversationId:conversationId||undefined,sessionId:sessionId||undefined,userText,modelText})
+   });
+   const data=await response.json().catch(()=>({}));
+   if(!response.ok||!data.success)throw new Error(data.message||'ذخیره مکالمه صوتی انجام نشد.');
+   conversationId=data.conversationId;active=conversationId;
+   conversation.push({role:'user',content:userText},{role:'model',content:modelText});
+   const existing=chats.findIndex(item=>item._id===conversationId);
+   if(existing>=0)chats.splice(existing,1);
+   chats.unshift({_id:conversationId,title:data.title||userText.slice(0,72),updatedAt:new Date().toISOString()});
+   renderHist($('q').value);
+   if($('welcome').style.display!=='none')layoutChat();
+   addUser(userText);addAI(modelText,false);
+  }catch(error){
+   toast(error.message||'ذخیره متن تماس ناموفق بود.');
+   if($('welcome').style.display!=='none')layoutChat();
+   addUser(userText);addAI(modelText,false);
+  }finally{liveSaving=false;liveSavePromise=null}
+ })();
+ liveSavePromise=task;
+ return task;
 }
 function scheduleLiveTurnSave(){
  if(liveFinalizeTimer)clearTimeout(liveFinalizeTimer);
  liveFinalizeTimer=setTimeout(()=>{liveFinalizeTimer=null;saveLiveTurn()},450);
 }
 async function openLiveCall(){
- if(liveReconnectTimer&&!liveReconnecting){clearTimeout(liveReconnectTimer);liveReconnectTimer=null;liveReconnectAttempts=0}
+ if(liveReconnectTimer&&!liveReconnecting){
+  clearTimeout(liveReconnectTimer);liveReconnectTimer=null;liveReconnectAttempts=0;
+  liveUserStopped=true;void closeLiveSession();setLiveCallStatus('تماس صوتی متوقف شد.');updateLiveOrb('idle');return;
+ }
  if(liveCallActive){stopLiveCall();return}
  if(selectedAIModel!=='gemini'){
   toast('این مدل قابلیت گفتگوی صوتی ندارد. برای استفاده از گفتگوی صوتی، Gemini را انتخاب کن.');
@@ -3500,7 +3508,7 @@ async function openLiveCall(){
   };
   liveSocket.onclose=event=>{
    stopLiveMicrophone();liveSetupReady=false;
-   if(liveUserStopped||!liveCallActive){void closeLiveSession();return}
+   if(liveUserStopped||!liveCallActive)return
    liveCallActive=false;clearLivePlayback();
    if(liveOutputContext){liveOutputContext.close().catch(()=>{});liveOutputContext=null}
    $('liveBtn').classList.remove('recording');$('liveBtn').title='گفتگوی صوتی با روبو';
@@ -3531,12 +3539,11 @@ async function openLiveCall(){
   stopLiveCall();
  }
 }
-function stopLiveCall(){
+async function stopLiveCall(){
  if(liveReconnectTimer){clearTimeout(liveReconnectTimer);liveReconnectTimer=null}
  liveReconnectAttempts=0;liveReconnecting=false;
- if(liveUserTranscript.trim()&&liveModelTranscript.trim())saveLiveTurn();
+ const shouldSave=liveUserTranscript.trim()&&liveModelTranscript.trim();
  liveUserStopped=true;liveCallActive=false;liveSetupReady=false;stopLiveScreenFrames();
- void closeLiveSession();
  if(liveFinalizeTimer){clearTimeout(liveFinalizeTimer);liveFinalizeTimer=null}
  if(liveSocket){
   const socket=liveSocket;liveSocket=null;
@@ -3546,6 +3553,8 @@ function stopLiveCall(){
  }
  stopLiveMicrophone();clearLivePlayback();
  if(liveOutputContext){liveOutputContext.close().catch(()=>{});liveOutputContext=null}
+ if(shouldSave||liveSaving)await saveLiveTurn();
+ await closeLiveSession();
  liveUserTranscript='';liveModelTranscript='';
  $('liveBtn').classList.remove('recording');$('liveBtn').title='گفتگوی صوتی با روبو';
  setLiveCallStatus('');updateLiveOrb('idle');
