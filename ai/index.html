@@ -1168,6 +1168,28 @@ html[data-theme="dark"] #toast{background:#e2e8f0!important;color:#0b1120!import
         <button onclick="quick('exam')">آمادگی آزمون و کنکور</button>
         <button onclick="quick('focus')">مشاوره تحصیلی</button>
       </div>
+      <section id="orbitConnectCard" class="orbit-connect-card" hidden aria-labelledby="orbitConnectTitle">
+        <div class="orbit-connect-head">
+          <span class="orbit-connect-mark" aria-hidden="true">O</span>
+          <div><b id="orbitConnectTitle">اتصال امن ORBIT</b><small>مجوزها را جداگانه و با انتخاب خودت ثبت کن</small></div>
+          <span class="orbit-connect-state" id="orbitConnectState">قطع</span>
+        </div>
+        <p class="orbit-connect-intro">برای اولین اتصال، خودت مشخص می‌کنی کدام دسترسی‌ها در این نشست مجاز باشند. هیچ دسترسی‌ای از قبل روشن نیست.</p>
+        <label class="orbit-permission-option">
+          <input type="checkbox" id="orbitScreenPermission">
+          <span><b>اجازهٔ پیش‌نمایش صفحه</b><small>پس از ثبت این مجوز، دکمهٔ اشتراک صفحه می‌تواند پنجرهٔ انتخاب سیستم را باز کند؛ دریافت تصویر فقط بعد از انتخاب صریح صفحه و تأیید سیستم شروع می‌شود.</small></span>
+        </label>
+        <label class="orbit-permission-option">
+          <input type="checkbox" id="orbitPointerPermission">
+          <span><b>اجازهٔ کنترل نشانگر</b><small>این انتخاب فعلاً فقط اجازهٔ داخلی را ثبت می‌کند؛ موتور بومی حرکت، کلیک و تایپ هنوز فعال نشده است. در نسخهٔ عملیاتی، حرکت دستی موس فوراً کنترل را به تو می‌دهد و پس از مکث قابل تنظیم، ORBIT دوباره کنترل را می‌گیرد.</small></span>
+        </label>
+        <div class="orbit-connect-foot">مجوزها مستقل‌اند، فقط برای نشست جاری‌اند و با بستن برنامه یا توقف اضطراری لغو می‌شوند.</div>
+        <div class="orbit-connect-actions">
+          <button type="button" id="orbitConnectButton">اتصال و ثبت انتخاب‌ها</button>
+          <button type="button" id="orbitStopButton" hidden>توقف اضطراری و لغو همهٔ مجوزها</button>
+        </div>
+        <p id="orbitConnectMessage" class="orbit-connect-message" role="status" aria-live="polite"></p>
+      </section>
     </div></div>
     <div id="chat" class="col"></div>
   </div>
@@ -3086,6 +3108,17 @@ function captureScreenFrame(){
 }
 async function toggleScreenShare(){
  if(screenShareStream){stopScreenShare();return}
+ if(document.documentElement.classList.contains('tauri-desktop')){
+  const orbit=window.REPLIK_ORBIT;
+  if(!orbit){toast('پل ارتباطی ORBIT در دسترس نیست؛ اشتراک صفحه در نسخه دسکتاپ فعال نشد.');return}
+  try{
+   const permission=await orbit.getStatus();
+   if(!permission.session_active||!permission.screen_preview){
+    toast('برای اشتراک صفحه، ابتدا مجوز «پیش‌نمایش صفحه» را در کارت اتصال ORBIT فعال کن.');
+    return;
+   }
+  }catch(error){toast('وضعیت مجوز ORBIT بررسی نشد؛ اشتراک صفحه متوقف ماند.');return}
+ }
  if(!navigator.mediaDevices||!navigator.mediaDevices.getDisplayMedia){
   toast('اشتراک‌گذاری صفحه در این مرورگر پشتیبانی نمی‌شود.');return;
  }
@@ -4635,6 +4668,143 @@ html.tauri-desktop body>main{
 }
 html.tauri-desktop body>#scrim{display:none!important}
 </style>
+
+
+<style id="replik-orbit-consent">
+.orbit-connect-card{width:min(100%,620px);margin:26px auto 0;padding:17px 18px;border:1px solid var(--ln);border-radius:16px;background:color-mix(in srgb,var(--sf) 94%,var(--ac) 6%);box-shadow:var(--sh);text-align:right}
+.orbit-connect-card[hidden]{display:none!important}
+.orbit-connect-head{display:flex;align-items:center;gap:10px}
+.orbit-connect-mark{width:34px;height:34px;display:grid;place-items:center;border-radius:10px;background:var(--pr);color:#fff;font-weight:800;font-size:17px}
+.orbit-connect-head>div{min-width:0;flex:1}
+.orbit-connect-head b{display:block;font-size:13px;color:var(--tx)}
+.orbit-connect-head small{display:block;margin-top:2px;font-size:10px;color:var(--mu)}
+.orbit-connect-state{padding:4px 9px;border-radius:999px;background:var(--hv);color:var(--mu);font-size:10px}
+.orbit-connect-state.is-active{background:rgba(34,145,92,.12);color:#21845a}
+.orbit-connect-intro{margin:12px 0!important;color:var(--mu);font-size:11.5px;line-height:1.9}
+.orbit-permission-option{display:flex;align-items:flex-start;gap:10px;padding:11px 10px;margin-top:7px;border:1px solid var(--ln);border-radius:11px;background:var(--bg);cursor:pointer}
+.orbit-permission-option input{width:17px;height:17px;flex:0 0 17px;margin:2px 0 0;accent-color:var(--ac)}
+.orbit-permission-option span{min-width:0}
+.orbit-permission-option b{display:block;font-size:11.5px;color:var(--tx)}
+.orbit-permission-option small{display:block;margin-top:3px;font-size:10px;line-height:1.8;color:var(--mu)}
+.orbit-connect-foot{margin-top:10px;color:var(--mu);font-size:9.5px;line-height:1.8}
+.orbit-connect-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:12px}
+.orbit-connect-actions button{min-height:34px;padding:7px 12px;border:1px solid var(--ln);border-radius:9px;background:var(--bg);color:var(--tx);font:inherit;font-size:10.5px;cursor:pointer}
+.orbit-connect-actions #orbitConnectButton{background:var(--pr);border-color:var(--pr);color:#fff}
+.orbit-connect-actions button:disabled{opacity:.55;cursor:wait}
+.orbit-connect-actions #orbitStopButton{border-color:rgba(190,65,65,.35);color:#b33c43}
+.orbit-connect-message{min-height:18px;margin:8px 0 0!important;color:var(--mu);font-size:10px;line-height:1.7}
+html[data-theme="dark"] .orbit-connect-card{background:var(--sf);border-color:var(--ln)}
+html[data-theme="dark"] .orbit-permission-option{background:#0f172a;border-color:var(--ln)}
+@media(max-width:650px){.orbit-connect-card{margin-top:18px;padding:14px}.orbit-connect-actions{align-items:stretch}.orbit-connect-actions button{width:100%}}
+</style>
+
+
+<script id="replik-orbit-chat-consent">
+(() => {
+  "use strict";
+  const card = document.getElementById("orbitConnectCard");
+  if (!card || !document.documentElement.classList.contains("tauri-desktop")) return;
+  const chat = document.getElementById("chat");
+  const welcome = document.querySelector("#welcome .wrap");
+  const screenBox = document.getElementById("orbitScreenPermission");
+  const pointerBox = document.getElementById("orbitPointerPermission");
+  const connectButton = document.getElementById("orbitConnectButton");
+  const stopButton = document.getElementById("orbitStopButton");
+  const stateLabel = document.getElementById("orbitConnectState");
+  const message = document.getElementById("orbitConnectMessage");
+  const api = window.REPLIK_ORBIT;
+  if (!api) {
+    card.hidden = false;
+    message.textContent = "پل ارتباطی ORBIT در این نسخه در دسترس نیست؛ برنامه دسکتاپ را به‌روزرسانی کن.";
+    connectButton.disabled = true;
+    return;
+  }
+  let status = null;
+  let busy = false;
+  const say = text => { message.textContent = text || ""; };
+  function render(next) {
+    status = next;
+    const active = !!next?.session_active;
+    stateLabel.textContent = active ? "نشست فعال" : "قطع";
+    stateLabel.classList.toggle("is-active", active);
+    screenBox.checked = !!next?.screen_preview;
+    pointerBox.checked = !!next?.pointer_control;
+    connectButton.textContent = active ? "ثبت تغییرات مجوزها" : "اتصال و ثبت انتخاب‌ها";
+    stopButton.hidden = !active;
+    card.hidden = false;
+    say(active
+      ? "نشست برقرار است. فقط مجوزهای انتخاب‌شده ثبت شده‌اند؛ ماژول‌های عملیاتی هنوز فعال نشده‌اند."
+      : "برای شروع، مجوزهای دلخواه را انتخاب کن. انتخاب هر دو گزینه هم اختیاری است.");
+  }
+  async function refresh() {
+    try { render(await api.getStatus()); }
+    catch (error) { card.hidden = false; say(error?.message || "خواندن وضعیت ORBIT ناموفق بود."); }
+  }
+  async function withBusy(task) {
+    if (busy) return;
+    busy = true;
+    connectButton.disabled = true;
+    stopButton.disabled = true;
+    screenBox.disabled = true;
+    pointerBox.disabled = true;
+    try { await task(); }
+    catch (error) { say(error?.message || "ثبت مجوزها انجام نشد؛ هیچ دسترسی تازه‌ای را فعال فرض نکن."); }
+    finally {
+      const operationMessage = message.textContent;
+      busy = false;
+      connectButton.disabled = false;
+      stopButton.disabled = false;
+      screenBox.disabled = false;
+      pointerBox.disabled = false;
+      await refresh();
+      if (operationMessage) say(operationMessage);
+    }
+  }
+  connectButton.addEventListener("click", () => withBusy(async () => {
+    const previous = status ? { ...status } : null;
+    try {
+      if (!status?.session_active) await api.startSession();
+      await api.setPermission("screen_preview", !!screenBox.checked);
+      await api.setPermission("pointer_control", !!pointerBox.checked);
+      if (!screenBox.checked && typeof window.stopScreenShare === "function") window.stopScreenShare();
+      say("انتخاب‌های این نشست ثبت شد. برای تصویر صفحه، انتخاب جداگانه در پنجره سیستم لازم است؛ کنترل نشانگر هنوز عملیاتی نیست.");
+    } catch (error) {
+      if (!previous?.session_active) {
+        await api.stopAll().catch(() => {});
+      } else {
+        await api.setPermission("screen_preview", !!previous.screen_preview).catch(() => {});
+        await api.setPermission("pointer_control", !!previous.pointer_control).catch(() => {});
+      }
+      throw error;
+    }
+  }));
+  stopButton.addEventListener("click", () => withBusy(async () => {
+    await api.stopAll();
+    if (typeof window.stopScreenShare === "function") window.stopScreenShare();
+    screenBox.checked = false;
+    pointerBox.checked = false;
+    say("نشست متوقف شد، اشتراک صفحه قطع شد و تمام مجوزهای ORBIT لغو شدند.");
+  }));
+  const originalLayoutChat = window.layoutChat;
+  if (typeof originalLayoutChat === "function") {
+    window.layoutChat = function (...args) {
+      const result = originalLayoutChat.apply(this, args);
+      if (card.parentElement !== chat) chat.prepend(card);
+      return result;
+    };
+  }
+  const originalResetChat = window.resetChat;
+  if (typeof originalResetChat === "function") {
+    window.resetChat = function (...args) {
+      const result = originalResetChat.apply(this, args);
+      if (card.parentElement !== welcome) welcome.append(card);
+      return result;
+    };
+  }
+  card.hidden = false;
+  void refresh();
+})();
+</script>
 
 </body>
 </html>
