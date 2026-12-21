@@ -3170,6 +3170,7 @@ let liveHeartbeatTimer=null;
 let liveHeartbeatInFlight=false;
 let liveSavePromise=null;
 let liveConnectTimer=null;
+let liveGoAwayTimer=null;
 let liveHeartbeatFailures=0;
 
 async function closeLiveSessionById(sessionId){
@@ -3500,11 +3501,31 @@ async function openLiveCall(){
     const raw=typeof event.data==='string'?event.data:await event.data.text();
     const message=JSON.parse(raw);
     if(message.error)throw new Error(message.error.message||'Gemini Live خطا برگرداند.');
+    if(message.goAway){
+     const rawTime=message.goAway.timeLeft;
+     let remainingMs=Number.NaN;
+     if(typeof rawTime==='number')remainingMs=rawTime;
+     else if(typeof rawTime==='string'){
+      const value=parseFloat(rawTime);
+      if(Number.isFinite(value))remainingMs=/ms\s*$/i.test(rawTime)?value:value*1000;
+     }
+     const waitMs=Number.isFinite(remainingMs)?Math.max(1000,remainingMs-2500):8000;
+     if(liveGoAwayTimer)clearTimeout(liveGoAwayTimer);
+     setLiveCallStatus('اتصال در حال نوسازی امن است؛ مکالمه ادامه پیدا می‌کند…');
+     liveGoAwayTimer=setTimeout(()=>{
+      liveGoAwayTimer=null;
+      if(liveCallActive&&liveSocket===socket&&socket.readyState===WebSocket.OPEN){
+       try{socket.close(4003,'Gemini Live GoAway rollover')}
+       catch(error){console.warn('Live GoAway rollover failed:',error)}
+      }
+     },Math.min(waitMs,55000));
+    }
     if(message.setupComplete){
      if(liveConnectTimer){clearTimeout(liveConnectTimer);liveConnectTimer=null}
      liveSetupReady=true;liveReconnectAttempts=0;liveHeartbeatFailures=0;
      const prior=(conversation||[]).slice(-20).filter(item=>item.content&&['user','model'].includes(item.role));
-     liveSocket.send(JSON.stringify({clientContent:{turns:prior.map(item=>({role:item.role,parts:[{text:item.content}]})),turnComplete:true}}));
+     // Seed context without asking the model to repeat the previous answer.
+     socket.send(JSON.stringify({clientContent:{turns:prior.map(item=>({role:item.role,parts:[{text:item.content}]})),turnComplete:false}}));
      await startLiveMicrophone();
      if(!liveCallActive)return;
      if(!await heartbeatLiveSession())throw new Error('ثبت اتصال گفتگوی صوتی ناموفق بود؛ دوباره تلاش کن.');
@@ -3555,6 +3576,7 @@ async function openLiveCall(){
   };
   socket.onclose=event=>{
    if(liveConnectTimer){clearTimeout(liveConnectTimer);liveConnectTimer=null}
+   if(liveGoAwayTimer){clearTimeout(liveGoAwayTimer);liveGoAwayTimer=null}
    if(liveSocket===socket)liveSocket=null;
    stopLiveMicrophone();liveSetupReady=false;
    if(liveUserStopped||!liveCallActive)return
@@ -3591,12 +3613,16 @@ async function openLiveCall(){
 async function stopLiveCall(){
  if(liveReconnectTimer){clearTimeout(liveReconnectTimer);liveReconnectTimer=null}
  if(liveConnectTimer){clearTimeout(liveConnectTimer);liveConnectTimer=null}
+ if(liveGoAwayTimer){clearTimeout(liveGoAwayTimer);liveGoAwayTimer=null}
  liveReconnectAttempts=0;liveReconnecting=false;
  const shouldSave=liveUserTranscript.trim()&&liveModelTranscript.trim();
  liveUserStopped=true;liveCallActive=false;liveSetupReady=false;stopLiveScreenFrames();
  if(liveFinalizeTimer){clearTimeout(liveFinalizeTimer);liveFinalizeTimer=null}
  if(liveSocket){
   const socket=liveSocket;liveSocket=null;
+  if(socket.readyState===WebSocket.OPEN){
+   try{socket.send(JSON.stringify({realtimeInput:{audioStreamEnd:true}}))}catch(error){console.warn('Live audio stream finalization failed:',error)}
+  }
   if(socket.readyState===WebSocket.OPEN||socket.readyState===WebSocket.CONNECTING){
    try{socket.close(1000,'User ended call')}catch(e){}
   }
