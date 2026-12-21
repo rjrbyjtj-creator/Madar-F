@@ -4764,6 +4764,7 @@ html[data-theme="dark"] .orbit-permission-option{background:#0f172a;border-color
       if (!status?.session_active) await api.startSession();
       await api.setPermission("screen_preview", !!screenBox.checked);
       await api.setPermission("pointer_control", !!pointerBox.checked);
+      if (!screenBox.checked && typeof window.stopScreenShare === "function") window.stopScreenShare();
       say("انتخاب‌های این نشست ثبت شد. برای تصویر صفحه، انتخاب جداگانه در پنجره سیستم لازم است؛ کنترل نشانگر هنوز عملیاتی نیست.");
     } catch (error) {
       if (!previous?.session_active) {
@@ -4777,9 +4778,10 @@ html[data-theme="dark"] .orbit-permission-option{background:#0f172a;border-color
   }));
   stopButton.addEventListener("click", () => withBusy(async () => {
     await api.stopAll();
+    if (typeof window.stopScreenShare === "function") window.stopScreenShare();
     screenBox.checked = false;
     pointerBox.checked = false;
-    say("نشست متوقف شد و تمام مجوزهای ORBIT لغو شدند.");
+    say("نشست متوقف شد، اشتراک صفحه قطع شد و تمام مجوزهای ORBIT لغو شدند.");
   }));
   const originalLayoutChat = window.layoutChat;
   if (typeof originalLayoutChat === "function") {
