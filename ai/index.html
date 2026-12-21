@@ -4,6 +4,11 @@
 <meta name="description" content="فضای گفت‌وگو با دستیار هوشمند REPLIK برای یادگیری، حل تمرین و کمک در پروژه‌ها."><meta property="og:type" content="website"><meta property="og:title" content="REPLIK AI | دستیار هوشمند"><meta property="og:description" content="فضای گفت‌وگو با دستیار هوشمند REPLIK برای یادگیری، حل تمرین و کمک در پروژه‌ها."><meta property="og:url" content="https://rjrbyjtj-creator.github.io/Madar-F/ai/"><link rel="canonical" href="https://rjrbyjtj-creator.github.io/Madar-F/ai/">
 
 <meta charset="UTF-8">
+<script>
+/* Detect the native Tauri WebView before layout styles are evaluated. */
+if (window.__TAURI_INTERNALS__) document.documentElement.classList.add('tauri-desktop');
+</script>
+
 
 <link rel="icon" type="image/svg+xml" href="/Madar-F/assets/replik-mark.svg?v=20261220">
 <link rel="apple-touch-icon" href="/Madar-F/assets/replik-mark.svg?v=20261220">
@@ -4600,6 +4605,36 @@ html[data-theme="dark"] .plugin-tool-row code{color:#93c5fd}
   });
 })();
 </script>
+
+
+<style id="replik-tauri-desktop-layout-fix">
+/* Native desktop must use the same two-column desktop layout as the website,
+   even when Windows DPI scaling makes the WebView report a narrow CSS viewport. */
+html.tauri-desktop,html.tauri-desktop body{
+  width:100%!important;min-width:760px!important;height:100%!important;
+  min-height:100%!important;overflow:hidden!important;
+}
+html.tauri-desktop body{
+  display:flex!important;flex-direction:row!important;direction:rtl!important;
+  align-items:stretch!important;justify-content:flex-start!important;
+}
+html.tauri-desktop body>#sidebar{
+  position:relative!important;inset:auto!important;top:auto!important;right:auto!important;
+  bottom:auto!important;left:auto!important;transform:none!important;
+  width:280px!important;min-width:0!important;max-width:280px!important;
+  height:100%!important;flex:0 0 280px!important;z-index:2!important;
+  visibility:visible!important;
+}
+html.tauri-desktop body.closed>#sidebar{
+  width:0!important;max-width:0!important;flex-basis:0!important;border-width:0!important;
+}
+html.tauri-desktop body>main{
+  position:relative!important;display:flex!important;flex:1 1 0!important;
+  width:auto!important;min-width:0!important;max-width:none!important;
+  height:100%!important;margin:0!important;padding:0!important;
+}
+html.tauri-desktop body>#scrim{display:none!important}
+</style>
 
 </body>
 </html>
