@@ -1568,12 +1568,12 @@ html[data-theme="dark"] #toast{background:#e2e8f0!important;color:#0b1120!import
         <div class="ai-catalog-note">نکته: کیفیت، سرعت و در دسترس‌بودن هر مدل به ارائه‌دهنده و محدودیت‌های حساب Hugging Face بستگی دارد. دو مدل Vision در این فهرست قابل انتخاب‌اند، اما ارسال واقعی تصویر از رابط پیوست چت هنوز به این مسیر متصل نشده است. گفتگوی صوتی زنده در REPLIK همچنان از Gemini استفاده می‌کند و انتخاب مدل متنی آن را تغییر نمی‌دهد.</div>
       </div>
       <div class="pane" id="p-updates">
-        <h3>به‌روزرسانی مدار روبو</h3>
+        <h3>به‌روزرسانی REPLIK</h3>
         <p class="persona-intro">از این بخش می‌توانی نسخهٔ برنامه را بررسی کنی و در صورت انتشار نسخهٔ جدید، آن را مستقیم دریافت کنی.</p>
         <section class="app-update-card">
           <div class="app-update-top">
             <div class="app-update-symbol"><svg class="i" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 17v3h16v-3"/></svg></div>
-            <div class="app-update-heading"><b>به‌روزرسانی نرم‌افزار</b><small>نسخهٔ رسمی مدار | روبو</small></div>
+            <div class="app-update-heading"><b>به‌روزرسانی نرم‌افزار</b><small>نسخهٔ رسمی REPLIK | ORBIT</small></div>
             <span class="app-update-status" id="app-update-status">آمادهٔ بررسی</span>
           </div>
           <div class="app-update-version-row"><span>نسخهٔ نصب‌شده</span><b id="app-current-version">در حال دریافت…</b></div>
@@ -2216,7 +2216,7 @@ function layoutChat(){
  if(window.matchMedia('(max-width: 899px)').matches)document.body.classList.remove('m-open');
 }
 async function confirmPlanDeletionProposal(proposal,button){
- if(!proposal||pendingPlanDeletionProposal!==proposal){toast('این درخواست حذف دیگر فعال نیست؛ دوباره از مدار بخواه.');return}
+ if(!proposal||pendingPlanDeletionProposal!==proposal){toast('این درخواست حذف دیگر فعال نیست؛ دوباره از ORBIT بخواه.');return}
  if(!Auth.get()){toast('برای حذف برنامه ابتدا وارد حساب دانش‌آموزی شو.');return}
  if(button){button.disabled=true;button.textContent='در حال حذف…'}
  const removed=[];
@@ -2243,7 +2243,7 @@ async function confirmPlanDeletionProposal(proposal,button){
 }
 
 async function confirmPlanProposal(proposal,button){
- if(!proposal||pendingPlanProposal!==proposal){toast('این پیشنهاد دیگر فعال نیست؛ دوباره از مدار برنامه بخواه.');return}
+ if(!proposal||pendingPlanProposal!==proposal){toast('این پیشنهاد دیگر فعال نیست؛ دوباره از ORBIT برنامه بخواه.');return}
  if(!Auth.get()){toast('برای ثبت برنامه ابتدا وارد حساب دانش‌آموزی شو.');return}
  if(button){button.disabled=true;button.textContent='در حال ذخیره…'}
  try{
@@ -2759,7 +2759,7 @@ function togglePop(e){e.stopPropagation();$('pop').classList.toggle('show')}
 function renderAccount(user){
  const roleLabels={student:"دانش‌آموز",teacher:"دبیر",admin:"مدیر"};
  const set=(id,value)=>{const el=$(id);if(el)el.textContent=value||"ثبت نشده"};
- const fullName=user.name||"کاربر مدار";
+ const fullName=user.name||"کاربر REPLIK";
  set("account-name",fullName);set("account-email",user.email||"ایمیل ثبت نشده");
  set("sidebar-account-name",fullName);set("profile-name",fullName);
  set("profile-email",user.email);set("profile-phone",user.phone);
@@ -2846,7 +2846,7 @@ async function loadAppVersion(){
  if(appVersionLoaded)return;
  const versionEl=$('app-current-version');
  try{
-  if(!window.__TAURI__||!window.__TAURI__.core||!window.__TAURI__.core.invoke)throw new Error('این قابلیت فقط در نسخهٔ دسکتاپ مدار روبو در دسترس است.');
+  if(!window.__TAURI__||!window.__TAURI__.core||!window.__TAURI__.core.invoke)throw new Error('این قابلیت فقط در نسخهٔ دسکتاپ REPLIK در دسترس است.');
   const version=await window.__TAURI__.core.invoke('get_app_version');
   versionEl.textContent='v'+version;appVersionLoaded=true;
  }catch(error){versionEl.textContent='نسخهٔ دسکتاپ';appVersionLoaded=true;}
@@ -2854,7 +2854,7 @@ async function loadAppVersion(){
 function appUpdateErrorText(error){return typeof error==='string'?error:(error&&error.message?error.message:String(error));}
 async function checkAppUpdate(){
  const check=$('app-check-update'),install=$('app-install-update'),status=$('app-update-status'),message=$('app-update-message');
- check.disabled=true;install.hidden=true;status.className='app-update-status';status.textContent='در حال بررسی…';message.textContent='در حال ارتباط با سرور انتشار مدار…';
+ check.disabled=true;install.hidden=true;status.className='app-update-status';status.textContent='در حال بررسی…';message.textContent='در حال ارتباط با سرور انتشار REPLIK…';
  try{
   const update=await window.__TAURI__.core.invoke('check_for_update');
   if(update){
@@ -2870,7 +2870,7 @@ async function checkAppUpdate(){
 }
 async function installAppUpdate(){
  const install=$('app-install-update'),message=$('app-update-message');
- install.disabled=true;install.textContent='در حال دریافت و نصب…';message.textContent='لطفاً برنامه را نبند. پس از نصب، مدار روبو خودکار راه‌اندازی می‌شود.';
+ install.disabled=true;install.textContent='در حال دریافت و نصب…';message.textContent='لطفاً برنامه را نبند. پس از نصب، REPLIK خودکار راه‌اندازی می‌شود.';
  try{await window.__TAURI__.core.invoke('install_update');}
  catch(error){message.textContent=appUpdateErrorText(error)||'نصب به‌روزرسانی انجام نشد.';install.disabled=false;install.textContent='تلاش دوباره برای نصب';}
 }
