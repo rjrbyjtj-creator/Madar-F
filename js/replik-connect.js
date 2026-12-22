@@ -1,10 +1,10 @@
-/* MADAR CONNECT — resilient API transport for the existing Render backend.
+/* REPLIK CONNECT — resilient API transport for the existing Render backend.
  * This improves transient network failures and slow/cold starts. It does not bypass
  * ISP blocking or create availability when the origin itself is unreachable.
  */
 (function () {
   "use strict";
-  if (window.MadarConnect && window.MadarConnect.installed) return;
+  if (window.REPLIKConnect && window.REPLIKConnect.installed) return;
 
   var API_ORIGIN = "https://madar-jmy5.onrender.com";
   var HEALTH_URL = API_ORIGIN + "/health";
@@ -22,7 +22,7 @@
 
   function emit() {
     try {
-      window.dispatchEvent(new CustomEvent("madar:connection", { detail: Object.assign({}, state) }));
+      window.dispatchEvent(new CustomEvent("replik:connection", { detail: Object.assign({}, state) }));
     } catch (e) {}
   }
 
@@ -31,7 +31,7 @@
     emit();
   }
 
-  function isMadarApi(input) {
+  function isREPLIKApi(input) {
     try {
       var raw = input && typeof input === "object" && "url" in input ? input.url : input;
       var url = new URL(String(raw), window.location.href);
@@ -77,7 +77,7 @@
   function makeAbortError() {
     var error = new Error("درخواست به‌دلیل طولانی‌شدن زمان پاسخ متوقف شد.");
     error.name = "TimeoutError";
-    error.code = "MADAR_REQUEST_TIMEOUT";
+    error.code = "REPLIK_REQUEST_TIMEOUT";
     return error;
   }
 
@@ -111,7 +111,7 @@
   }
 
   async function connectedFetch(input, init) {
-    if (!isMadarApi(input)) return nativeFetch(input, init);
+    if (!isREPLIKApi(input)) return nativeFetch(input, init);
 
     var method = getMethod(input, init);
     var safeToRetry = method === "GET" || method === "HEAD";
@@ -182,11 +182,11 @@
         await wait(Math.min(2400, 350 * Math.pow(2, attempt)));
       }
     }
-    throw lastError || new Error("MADAR_CONNECTION_FAILED");
+    throw lastError || new Error("REPLIK_CONNECTION_FAILED");
   }
 
   window.fetch = connectedFetch;
-  window.MadarConnect = Object.freeze({
+  window.REPLIKConnect = Object.freeze({
     installed: true,
     request: connectedFetch,
     warmup: warmup,
@@ -194,9 +194,9 @@
     onChange: function (callback) {
       if (typeof callback !== "function") return function () {};
       var handler = function (event) { callback(event.detail); };
-      window.addEventListener("madar:connection", handler);
+      window.addEventListener("replik:connection", handler);
       callback(Object.assign({}, state));
-      return function () { window.removeEventListener("madar:connection", handler); };
+      return function () { window.removeEventListener("replik:connection", handler); };
     }
   });
 

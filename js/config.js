@@ -1,5 +1,5 @@
 /* =================================
-   MADAR - FRONTEND CONFIGURATION
+   REPLIK - FRONTEND CONFIGURATION
 ================================= */
 
 /* آدرس بک‌اند عمومی سایت */
@@ -47,7 +47,7 @@ const API = Object.freeze({
   dashboard: "../داشبورد/رستا _ فضای کار (1).html",
 
   // پنل مدیریت — بعد از ورود با نقش admin
-  adminDashboard: "https://rjrbyjtj-creator.github.io/Madar-F/admin/",
+  adminDashboard: "https://rjrbyjtj-creator.github.io/REPLIK-F/admin/",
 });
 
 const API_CONFIG = Object.freeze({
@@ -59,8 +59,8 @@ const API_CONFIG = Object.freeze({
 (function () {
   /* صفحات با پوستهٔ مستقل نباید بستهٔ تم سراسری/سروری را دریافت کنند. */
   if (document.documentElement && document.documentElement.hasAttribute("data-theme-lock")) return;
-  if (window.__madarThemeLoaded) return;
-  window.__madarThemeLoaded = true;
+  if (window.__replikThemeLoaded) return;
+  window.__replikThemeLoaded = true;
   var src = "../js/theme.js";
   try {
     var scripts = document.getElementsByTagName("script");

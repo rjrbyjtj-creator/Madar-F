@@ -13,9 +13,9 @@ if (window.__TAURI_INTERNALS__) document.documentElement.classList.add('tauri-de
 <link rel="icon" type="image/svg+xml" href="/Madar-F/assets/replik-mark.svg?v=20261220">
 <link rel="apple-touch-icon" href="/Madar-F/assets/replik-mark.svg?v=20261220">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link id="madar-page-loader-css" rel="stylesheet" href="/Madar-F/css/page-loader.css">
+<link id="replik-page-loader-css" rel="stylesheet" href="/Madar-F/css/page-loader.css">
 <script src="/Madar-F/js/page-loader.js"></script>
-<script src="/Madar-F/js/madar-connect.js?v=connect-20261114"></script>
+<script src="/Madar-F/js/replik-connect.js?v=connect-20261114"></script>
 <!-- REPLIK chatbot uses its own fixed brand palette; global server theme is intentionally not loaded. -->
 <title>REPLIK AI | دستیار هوشمند</title>
 
@@ -158,7 +158,7 @@ body.closed #openBtn,body.closed #newTop{display:flex}
 .acts .more-menu[hidden]{display:none}
 .acts .more-menu button{width:100%;height:34px;display:flex;justify-content:flex-start;gap:8px;padding:0 9px;font-size:12px;white-space:nowrap}
 .acts .more-menu button svg{width:15px;height:15px}
-.dots{display:flex;align-items:center;justify-content:flex-start;flex-direction:row;direction:rtl;gap:10px;padding:9px 0;min-height:38px;width:100%;overflow:visible}.dots .mini-m-loader{width:25px;height:25px;flex:0 0 25px;display:block;overflow:visible}.dots .mini-m-loader svg{display:block;width:100%;height:100%;overflow:visible}.dots .mini-m-loader .ghost{fill:#C5CAD2;opacity:.12}.dots .mini-m-loader .draw{fill:none;stroke:#C5CAD2;stroke-width:110;stroke-linejoin:round;stroke-linecap:butt;stroke-dasharray:1 1;stroke-dashoffset:1;animation:2.8s infinite}.dots .mini-m-loader .draw.outer{animation-name:madar-draw-outer}.dots .mini-m-loader .draw.inner{animation-name:madar-draw-inner}.thinking-copy{display:flex;align-items:center;gap:7px;min-width:0;font-size:12px;color:var(--mu);line-height:1.5;direction:rtl}.thinking-label{font-size:13px;font-weight:500;color:var(--mu);direction:ltr;unicode-bidi:isolate}.thinking-stage{color:var(--mu);font-weight:400;white-space:nowrap;display:inline-block;min-height:1.5em}.thinking-stage .thinking-word{display:inline-block;direction:rtl;unicode-bidi:isolate;opacity:0;transform:translate3d(0,4px,0);filter:blur(2px);animation:thinking-char-in .42s cubic-bezier(.2,.75,.25,1) forwards;animation-delay:calc(var(--word-index)*85ms);will-change:opacity,transform,filter}@keyframes thinking-char-in{0%{opacity:0;transform:translate3d(0,4px,0);filter:blur(2px)}65%{opacity:1;filter:blur(0)}100%{opacity:1;transform:translate3d(0,0,0);filter:blur(0)}}@media(prefers-reduced-motion:reduce){.thinking-stage .thinking-word{animation:none;opacity:1;transform:none;filter:none}}.thinking-sep{opacity:.45}
+.dots{display:flex;align-items:center;justify-content:flex-start;flex-direction:row;direction:rtl;gap:10px;padding:9px 0;min-height:38px;width:100%;overflow:visible}.dots .mini-m-loader{width:25px;height:25px;flex:0 0 25px;display:block;overflow:visible}.dots .mini-m-loader svg{display:block;width:100%;height:100%;overflow:visible}.dots .mini-m-loader .ghost{fill:#C5CAD2;opacity:.12}.dots .mini-m-loader .draw{fill:none;stroke:#C5CAD2;stroke-width:110;stroke-linejoin:round;stroke-linecap:butt;stroke-dasharray:1 1;stroke-dashoffset:1;animation:2.8s infinite}.dots .mini-m-loader .draw.outer{animation-name:replik-draw-outer}.dots .mini-m-loader .draw.inner{animation-name:replik-draw-inner}.thinking-copy{display:flex;align-items:center;gap:7px;min-width:0;font-size:12px;color:var(--mu);line-height:1.5;direction:rtl}.thinking-label{font-size:13px;font-weight:500;color:var(--mu);direction:ltr;unicode-bidi:isolate}.thinking-stage{color:var(--mu);font-weight:400;white-space:nowrap;display:inline-block;min-height:1.5em}.thinking-stage .thinking-word{display:inline-block;direction:rtl;unicode-bidi:isolate;opacity:0;transform:translate3d(0,4px,0);filter:blur(2px);animation:thinking-char-in .42s cubic-bezier(.2,.75,.25,1) forwards;animation-delay:calc(var(--word-index)*85ms);will-change:opacity,transform,filter}@keyframes thinking-char-in{0%{opacity:0;transform:translate3d(0,4px,0);filter:blur(2px)}65%{opacity:1;filter:blur(0)}100%{opacity:1;transform:translate3d(0,0,0);filter:blur(0)}}@media(prefers-reduced-motion:reduce){.thinking-stage .thinking-word{animation:none;opacity:1;transform:none;filter:none}}.thinking-sep{opacity:.45}
 @keyframes up{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 #dock{display:none;padding:6px 22px 14px;background:linear-gradient(to top,var(--bg) 70%,transparent)}
 #dock .col{padding:0}
@@ -531,8 +531,8 @@ body.exam-preview-open #examPreview .preview-shell{opacity:1;transform:translate
 #examPreviewLoader svg{display:block;width:100%;height:auto;overflow:visible}
 #examPreviewLoader .ghost{fill:var(--sf);opacity:.12}
 #examPreviewLoader .draw{fill:none;stroke:var(--sf);stroke-width:110;stroke-linejoin:round;stroke-linecap:butt;stroke-dasharray:1 1;stroke-dashoffset:1;animation:2.8s infinite}
-#examPreviewLoader .draw.outer{animation-name:madar-draw-outer}
-#examPreviewLoader .draw.inner{animation-name:madar-draw-inner}
+#examPreviewLoader .draw.outer{animation-name:replik-draw-outer}
+#examPreviewLoader .draw.inner{animation-name:replik-draw-inner}
 @media(prefers-reduced-motion:reduce){#examPreviewLoader .draw{animation:none;stroke-dashoffset:0}}
 #examPreviewLoader p{margin:0}
 body.exam-preview-fullscreen #examPreview{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;padding:12px!important;z-index:90!important;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(8px)}
@@ -1021,7 +1021,7 @@ html[data-theme="dark"] #welcome .chips button:hover{
  border-color:#3388ff!important;
  color:#fff!important;
 }
-html[data-theme="dark"] #welcome .chips .madar-chip-icon{color:#60a5fa!important}
+html[data-theme="dark"] #welcome .chips .replik-chip-icon{color:#60a5fa!important}
 html[data-theme="dark"] .model-trigger,
 html[data-theme="dark"] .tool-option,
 html[data-theme="dark"] .model-menu,
@@ -1260,7 +1260,7 @@ html[data-theme="dark"] #toast{background:#e2e8f0!important;color:#0b1120!import
     <div class="plugin-endpoint-row">
       <div class="plugin-endpoint-copy">
         <span>آدرس اتصال افزونه در ChatGPT</span>
-        <code id="plugin-endpoint-value" dir="ltr">https://madar-railway-production.up.railway.app/mcp</code>
+        <code id="plugin-endpoint-value" dir="ltr">https://replik-railway-production.up.railway.app/mcp</code>
       </div>
       <button type="button" class="plugin-copy-btn" onclick="copyPluginEndpoint()"><svg class="i"><use href="#cp"/></svg>کپی آدرس</button>
     </div>
@@ -1319,7 +1319,7 @@ html[data-theme="dark"] #toast{background:#e2e8f0!important;color:#0b1120!import
       <button type="button" class="ib" onclick="closeExamPreview()" title="بستن پیش‌نمایش" aria-label="بستن پیش‌نمایش"><svg class="i"><use href="#x"/></svg></button>
     </div>
     <div id="examPreviewBody">
-      <div id="examPreviewLoader" role="status"><div class="mpl-stage"><svg viewBox="0 0 675 603" xmlns="http://www.w3.org/2000/svg" aria-label="در حال بارگذاری"><defs><clipPath id="exam-madar-clip-outer"><path d="M653 126L543 27 530 21 522 21 521 20 520 21 512 21 506 23 496 29 342 167 333 167 176 27 163 21 145 21 135 25 128 30 24 123 20 129 20 494 21 496 28 503 122 576 136 582 154 583 162 581 175 574 262 498 270 489 270 484 268 480 232 439 228 436 222 436 216 440 151 498 141 498 124 484 101 467 94 460 93 457 93 163 94 160 107 147 150 109 158 109 318 252 329 258 334 259 346 258 354 254 517 109 525 109 571 150 580 159 582 163 582 457 580 461 575 466 534 498 524 498 455 437 447 436 440 442 406 481 405 490 408 494 504 577 510 580 521 583 534 583 545 580 551 577 649 501 655 493 655 130Z"/></clipPath><clipPath id="exam-madar-clip-inner"><path d="M166 220L166 314 168 318 328 465 333 467 342 467 348 464 507 318 509 313 509 220 506 220 342 370 333 370 169 220Z"/></clipPath></defs><path class="ghost" d="M653 126L543 27 530 21 522 21 521 20 520 21 512 21 506 23 496 29 342 167 333 167 176 27 163 21 145 21 135 25 128 30 24 123 20 129 20 494 21 496 28 503 122 576 136 582 154 583 162 581 175 574 262 498 270 489 270 484 268 480 232 439 228 436 222 436 216 440 151 498 141 498 124 484 101 467 94 460 93 457 93 163 94 160 107 147 150 109 158 109 318 252 329 258 334 259 346 258 354 254 517 109 525 109 571 150 580 159 582 163 582 457 580 461 575 466 534 498 524 498 455 437 447 436 440 442 406 481 405 490 408 494 504 577 510 580 521 583 534 583 545 580 551 577 649 501 655 493 655 130Z"/><path class="ghost" d="M166 220L166 314 168 318 328 465 333 467 342 467 348 464 507 318 509 313 509 220 506 220 342 370 333 370 169 220Z"/><g clip-path="url(#exam-madar-clip-outer)"><path class="draw outer" pathLength="1" d="M277 439L154 547L56 459L56 144L154 56L337 220L520 56L618 144L618 459L520 547L397 439"/></g><g clip-path="url(#exam-madar-clip-inner)"><path class="draw inner" pathLength="1" d="M117 221L337 424L557 221"/></g></svg></div><p>در حال آماده‌سازی برگه آزمون…</p></div>
+      <div id="examPreviewLoader" role="status"><div class="mpl-stage"><svg viewBox="0 0 675 603" xmlns="http://www.w3.org/2000/svg" aria-label="در حال بارگذاری"><defs><clipPath id="exam-replik-clip-outer"><path d="M653 126L543 27 530 21 522 21 521 20 520 21 512 21 506 23 496 29 342 167 333 167 176 27 163 21 145 21 135 25 128 30 24 123 20 129 20 494 21 496 28 503 122 576 136 582 154 583 162 581 175 574 262 498 270 489 270 484 268 480 232 439 228 436 222 436 216 440 151 498 141 498 124 484 101 467 94 460 93 457 93 163 94 160 107 147 150 109 158 109 318 252 329 258 334 259 346 258 354 254 517 109 525 109 571 150 580 159 582 163 582 457 580 461 575 466 534 498 524 498 455 437 447 436 440 442 406 481 405 490 408 494 504 577 510 580 521 583 534 583 545 580 551 577 649 501 655 493 655 130Z"/></clipPath><clipPath id="exam-replik-clip-inner"><path d="M166 220L166 314 168 318 328 465 333 467 342 467 348 464 507 318 509 313 509 220 506 220 342 370 333 370 169 220Z"/></clipPath></defs><path class="ghost" d="M653 126L543 27 530 21 522 21 521 20 520 21 512 21 506 23 496 29 342 167 333 167 176 27 163 21 145 21 135 25 128 30 24 123 20 129 20 494 21 496 28 503 122 576 136 582 154 583 162 581 175 574 262 498 270 489 270 484 268 480 232 439 228 436 222 436 216 440 151 498 141 498 124 484 101 467 94 460 93 457 93 163 94 160 107 147 150 109 158 109 318 252 329 258 334 259 346 258 354 254 517 109 525 109 571 150 580 159 582 163 582 457 580 461 575 466 534 498 524 498 455 437 447 436 440 442 406 481 405 490 408 494 504 577 510 580 521 583 534 583 545 580 551 577 649 501 655 493 655 130Z"/><path class="ghost" d="M166 220L166 314 168 318 328 465 333 467 342 467 348 464 507 318 509 313 509 220 506 220 342 370 333 370 169 220Z"/><g clip-path="url(#exam-replik-clip-outer)"><path class="draw outer" pathLength="1" d="M277 439L154 547L56 459L56 144L154 56L337 220L520 56L618 144L618 459L520 547L397 439"/></g><g clip-path="url(#exam-replik-clip-inner)"><path class="draw inner" pathLength="1" d="M117 221L337 424L557 221"/></g></svg></div><p>در حال آماده‌سازی برگه آزمون…</p></div>
       <iframe id="examPdfFrame" title="پیش‌نمایش فایل PDF آزمون" hidden></iframe>
     </div>
   </div>
@@ -1665,20 +1665,20 @@ const HUGGINGFACE_MODELS=[
 ];
 let selectedHuggingFaceModel=HUGGINGFACE_MODELS[0].id;
 try{
- const savedProvider=localStorage.getItem('madar-ai-model');
+ const savedProvider=localStorage.getItem('replik-ai-model');
  if(['groq','gemini','openrouter','cloudflare','huggingface','coarena'].includes(savedProvider))selectedAIModel=savedProvider==='huggingface'?'gemini':savedProvider;
- if(savedProvider==='huggingface')localStorage.setItem('madar-ai-model','gemini');
- const savedGemini=localStorage.getItem('madar-gemini-model');
+ if(savedProvider==='huggingface')localStorage.setItem('replik-ai-model','gemini');
+ const savedGemini=localStorage.getItem('replik-gemini-model');
  if(GEMINI_MODELS.some(item=>item.id===savedGemini))selectedGeminiModel=savedGemini;
- const savedGroq=localStorage.getItem('madar-groq-model');
+ const savedGroq=localStorage.getItem('replik-groq-model');
  if(GROQ_MODELS.some(item=>item.id===savedGroq))selectedGroqModel=savedGroq;
- const savedCloudflare=localStorage.getItem('madar-cloudflare-model');
+ const savedCloudflare=localStorage.getItem('replik-cloudflare-model');
  if(CLOUDFLARE_MODELS.some(item=>item.id===savedCloudflare))selectedCloudflareModel=savedCloudflare;
- const savedOpenRouter=localStorage.getItem('madar-openrouter-model');
+ const savedOpenRouter=localStorage.getItem('replik-openrouter-model');
  if(OPENROUTER_MODELS.some(item=>item.id===savedOpenRouter))selectedOpenRouterModel=savedOpenRouter;
- const savedCoarena=localStorage.getItem('madar-coarena-model');
+ const savedCoarena=localStorage.getItem('replik-coarena-model');
  if(savedCoarena)selectedCoarenaModel=savedCoarena;
- const savedHuggingFace=localStorage.getItem('madar-huggingface-model');
+ const savedHuggingFace=localStorage.getItem('replik-huggingface-model');
  if(HUGGINGFACE_MODELS.some(item=>item.id===savedHuggingFace))selectedHuggingFaceModel=savedHuggingFace;
 }catch(error){}
 function updateModelMenu(){
@@ -1743,10 +1743,10 @@ function setProviderSubmenu(submenuId,entryId,open){
  function toggleOpenRouterModels(){showOpenRouterModels(!$('openRouterModels').classList.contains('open'))}
 function showGeminiModels(open){setProviderSubmenu('geminiModels','geminiEntry',open)}
  function toggleGeminiModels(){showGeminiModels(!$('geminiModels').classList.contains('open'))}
-function selectGeminiModel(modelId){if(!GEMINI_MODELS.some(item=>item.id===modelId))return;selectedGeminiModel=modelId;selectedAIModel='gemini';try{localStorage.setItem('madar-ai-model','gemini');localStorage.setItem('madar-gemini-model',modelId)}catch(error){}updateModelMenu();toggleModelMenu(false);toast((GEMINI_MODELS.find(item=>item.id===modelId)?.name||'Gemini')+' انتخاب شد.')}
+function selectGeminiModel(modelId){if(!GEMINI_MODELS.some(item=>item.id===modelId))return;selectedGeminiModel=modelId;selectedAIModel='gemini';try{localStorage.setItem('replik-ai-model','gemini');localStorage.setItem('replik-gemini-model',modelId)}catch(error){}updateModelMenu();toggleModelMenu(false);toast((GEMINI_MODELS.find(item=>item.id===modelId)?.name||'Gemini')+' انتخاب شد.')}
 function showGroqModels(open){setProviderSubmenu('groqModels','groqEntry',open)}
  function toggleGroqModels(){showGroqModels(!$('groqModels').classList.contains('open'))}
-function selectGroqModel(modelId){if(!GROQ_MODELS.some(item=>item.id===modelId))return;selectedGroqModel=modelId;selectedAIModel='groq';try{localStorage.setItem('madar-ai-model','groq');localStorage.setItem('madar-groq-model',modelId)}catch(error){}updateModelMenu();toggleModelMenu(false);toast('مدل '+(GROQ_MODELS.find(item=>item.id===modelId)?.name||'Groq')+' انتخاب شد.')}
+function selectGroqModel(modelId){if(!GROQ_MODELS.some(item=>item.id===modelId))return;selectedGroqModel=modelId;selectedAIModel='groq';try{localStorage.setItem('replik-ai-model','groq');localStorage.setItem('replik-groq-model',modelId)}catch(error){}updateModelMenu();toggleModelMenu(false);toast('مدل '+(GROQ_MODELS.find(item=>item.id===modelId)?.name||'Groq')+' انتخاب شد.')}
 function showCloudflareModels(open){setProviderSubmenu('cloudflareModels','cloudflareEntry',open)}
  function toggleCloudflareModels(){showCloudflareModels(!$('cloudflareModels').classList.contains('open'))}
 function showHuggingFaceModels(open){setProviderSubmenu('huggingFaceModels','huggingFaceEntry',open)}
@@ -1755,14 +1755,14 @@ function selectAIModel(model){if(model!=='gemini')return;selectGeminiModel(selec
 function selectCloudflareModel(modelId){
  if(!CLOUDFLARE_MODELS.some(item=>item.id===modelId))return;
  selectedCloudflareModel=modelId;selectedAIModel='cloudflare';
- try{localStorage.setItem('madar-ai-model','cloudflare');localStorage.setItem('madar-cloudflare-model',modelId)}catch(error){}
+ try{localStorage.setItem('replik-ai-model','cloudflare');localStorage.setItem('replik-cloudflare-model',modelId)}catch(error){}
  updateModelMenu();toggleModelMenu(false);
  toast('مدل '+(CLOUDFLARE_MODELS.find(item=>item.id===modelId)?.name||'Cloudflare')+' انتخاب شد.');
 }
 function selectOpenRouterModel(modelId){
  if(!OPENROUTER_MODELS.some(item=>item.id===modelId))return;
  selectedOpenRouterModel=modelId;selectedAIModel='openrouter';
- try{localStorage.setItem('madar-ai-model','openrouter');localStorage.setItem('madar-openrouter-model',modelId)}catch(error){}
+ try{localStorage.setItem('replik-ai-model','openrouter');localStorage.setItem('replik-openrouter-model',modelId)}catch(error){}
  updateModelMenu();toggleModelMenu(false);
  toast('مدل '+(OPENROUTER_MODELS.find(item=>item.id===modelId)?.name||'OpenRouter')+' انتخاب شد.');
 }
@@ -1770,7 +1770,7 @@ function selectHuggingFaceModel(modelId){
  return; // Hugging Face موقتاً غیرفعال است.
  if(!HUGGINGFACE_MODELS.some(item=>item.id===modelId))return;
  selectedHuggingFaceModel=modelId;selectedAIModel='huggingface';
- try{localStorage.setItem('madar-ai-model','huggingface');localStorage.setItem('madar-huggingface-model',modelId)}catch(error){}
+ try{localStorage.setItem('replik-ai-model','huggingface');localStorage.setItem('replik-huggingface-model',modelId)}catch(error){}
  updateModelMenu();toggleModelMenu(false);
  toast('مدل '+(HUGGINGFACE_MODELS.find(item=>item.id===modelId)?.name||'Hugging Face')+' انتخاب شد.');
 }
@@ -1779,7 +1779,7 @@ function showCoarenaModels(open){setProviderSubmenu('coarenaModels','coarenaEntr
 function selectCoarenaModel(modelId){
  if(!COARENA_MODELS.some(item=>item.id===modelId))return;
  selectedCoarenaModel=modelId;selectedAIModel='coarena';
- try{localStorage.setItem('madar-ai-model','coarena');localStorage.setItem('madar-coarena-model',modelId)}catch(error){}
+ try{localStorage.setItem('replik-ai-model','coarena');localStorage.setItem('replik-coarena-model',modelId)}catch(error){}
  updateModelMenu();toggleModelMenu(false);
  toast('مدل Coarena انتخاب شد.');
 }
@@ -1793,7 +1793,7 @@ async function loadCoarenaModels(){
   COARENA_MODELS=data.models.map(id=>({id,name:coarenaNames[id]||id}));
   if(!COARENA_MODELS.some(item=>item.id===selectedCoarenaModel)){
    selectedCoarenaModel=COARENA_MODELS[0].id;
-   try{localStorage.setItem('madar-coarena-model',selectedCoarenaModel)}catch(error){}
+   try{localStorage.setItem('replik-coarena-model',selectedCoarenaModel)}catch(error){}
   }
   const submenu=$('coarenaModels');
   submenu.querySelectorAll('button[data-coarena-model]').forEach(button=>button.remove());
@@ -2042,10 +2042,10 @@ function toggleExamPreviewFullscreen(){
  const stop=event=>{
   if(!drag||event.pointerId!==drag.pointerId)return;
   drag=null;handle.classList.remove('dragging');
-  try{localStorage.setItem('madar-exam-preview-width',Math.round(panel.getBoundingClientRect().width)+'px')}catch(error){}
+  try{localStorage.setItem('replik-exam-preview-width',Math.round(panel.getBoundingClientRect().width)+'px')}catch(error){}
  };
  handle.addEventListener('pointerup',stop);handle.addEventListener('pointercancel',stop);
- try{const saved=localStorage.getItem('madar-exam-preview-width');if(saved&&/^\d+(?:\.\d+)?px$/.test(saved))document.documentElement.style.setProperty('--exam-preview-width',saved)}catch(error){}
+ try{const saved=localStorage.getItem('replik-exam-preview-width');if(saved&&/^\d+(?:\.\d+)?px$/.test(saved))document.documentElement.style.setProperty('--exam-preview-width',saved)}catch(error){}
 })();
 function closeExamPreview(){
  examPreviewToken++;
@@ -2060,7 +2060,7 @@ function prepareExamForPrint(examPaper){
  const frame=$('examPdfFrame'),doc=frame.contentDocument;
  if(!doc)throw new Error('preview document unavailable');
  const paper=doc.querySelector('.sheet')||doc.querySelector('.paper')||doc.body;
- const styleId='madar-native-print-style';
+ const styleId='replik-native-print-style';
  doc.getElementById(styleId)?.remove();
  const style=doc.createElement('style');
  style.id=styleId;
@@ -2089,7 +2089,7 @@ function prepareExamForPrint(examPaper){
  paper.style.overflow='visible';
  const list=doc.querySelector('#L');
  if(list)list.style.overflow='visible';
- const filename=(examPaper?.filename||'madar-exam.html').replace(/\.html$/i,'');
+ const filename=(examPaper?.filename||'replik-exam.html').replace(/\.html$/i,'');
  doc.title=filename;
  return doc;
 }
@@ -2098,7 +2098,7 @@ function printExamPreview(){
  try{
   const doc=frame.contentDocument;
   if(!doc)throw new Error('preview document unavailable');
-  prepareExamForPrint({filename:doc.title||'madar-exam.html'});
+  prepareExamForPrint({filename:doc.title||'replik-exam.html'});
   frame.contentWindow.focus();
   frame.contentWindow.print();
   $('examPreviewStatus').textContent='پنجره چاپ باز شد · برای دریافت فایل، مقصد «ذخیره به‌صورت PDF» را انتخاب کن.';
@@ -2154,7 +2154,7 @@ function downloadExamHtml(examPaper,button){
  if(button?.dataset.busy==='1')return;
  if(button){button.dataset.busy='1';button.disabled=true}
  try{
-  const safeName=String(examPaper.filename||'madar-exam.html').split(/[\\/]/).pop().replace(/[^\p{L}\p{N}._-]+/gu,'-').replace(/\.html$/i,'')||'madar-exam';
+  const safeName=String(examPaper.filename||'replik-exam.html').split(/[\\/]/).pop().replace(/[^\p{L}\p{N}._-]+/gu,'-').replace(/\.html$/i,'')||'replik-exam';
   const blob=new Blob(['\uFEFF',examPaper.html],{type:'text/html;charset=utf-8'});
   const url=URL.createObjectURL(blob),link=document.createElement('a');
   link.href=url;link.download=safeName+'.html';link.hidden=true;
@@ -2308,7 +2308,7 @@ async function send(text){
  layoutChat();addUser(t,sentAttachment);if(sentAttachment){att=null;renderAttachmentPreview();$('file').value='';}inp.value='';inp.style.height='auto';sync();
  if(!active)$('ttl').textContent=t.length>40?t.slice(0,40)+'…':t;
  conversation.push({role:'user',content:t});
- const d=document.createElement('div');d.className='dots';d.innerHTML="<div class=\"mini-m-loader\" role=\"status\" aria-label=\"Thinking\"><svg viewBox=\"0 0 675 603\" xmlns=\"http://www.w3.org/2000/svg\"><defs><clipPath id=\"madar-mini-clip-outer\"><path d=\"M653 126L543 27 530 21 522 21 521 20 520 21 512 21 506 23 496 29 342 167 333 167 176 27 163 21 145 21 135 25 128 30 24 123 20 129 20 494 21 496 28 503 122 576 136 582 154 583 162 581 175 574 262 498 270 489 270 484 268 480 232 439 228 436 222 436 216 440 151 498 141 498 124 484 101 467 94 460 93 457 93 163 94 160 107 147 150 109 158 109 318 252 329 258 334 259 346 258 354 254 517 109 525 109 571 150 580 159 582 163 582 457 580 461 575 466 534 498 524 498 455 437 447 436 440 442 406 481 405 490 408 494 504 577 510 580 521 583 534 583 545 580 551 577 649 501 655 493 655 130Z\"/></clipPath><clipPath id=\"madar-mini-clip-inner\"><path d=\"M166 220L166 314 168 318 328 465 333 467 342 467 348 464 507 318 509 313 509 220 506 220 342 370 333 370 169 220Z\"/></clipPath></defs><path class=\"ghost\" d=\"M653 126L543 27 530 21 522 21 521 20 520 21 512 21 506 23 496 29 342 167 333 167 176 27 163 21 145 21 135 25 128 30 24 123 20 129 20 494 21 496 28 503 122 576 136 582 154 583 162 581 175 574 262 498 270 489 270 484 268 480 232 439 228 436 222 436 216 440 151 498 141 498 124 484 101 467 94 460 93 457 93 163 94 160 107 147 150 109 158 109 318 252 329 258 334 259 346 258 354 254 517 109 525 109 571 150 580 159 582 163 582 457 580 461 575 466 534 498 524 498 455 437 447 436 440 442 406 481 405 490 408 494 504 577 510 580 521 583 534 583 545 580 551 577 649 501 655 493 655 130Z\"/><path class=\"ghost\" d=\"M166 220L166 314 168 318 328 465 333 467 342 467 348 464 507 318 509 313 509 220 506 220 342 370 333 370 169 220Z\"/><g clip-path=\"url(#madar-mini-clip-outer)\"><path class=\"draw outer\" pathLength=\"1\" d=\"M277 439L154 547L56 459L56 144L154 56L337 220L520 56L618 144L618 459L520 547L397 439\"/></g><g clip-path=\"url(#madar-mini-clip-inner)\"><path class=\"draw inner\" pathLength=\"1\" d=\"M117 221L337 424L557 221\"/></g></svg></div>"+'<div class="thinking-copy"><span class="thinking-stage">در حال تحلیل درخواست</span></div>';const stageEl=d.querySelector('.thinking-stage'),stages=['در حال تحلیل درخواست','در حال بررسی اطلاعات','در حال پردازش پرسش','در حال آماده‌سازی پاسخ'];let stageIndex=0;let jobProgressMode=false;const animateThinkingText=(value)=>{const text=String(value||'').trim();stageEl.replaceChildren();const words=text.split(/\s+/);words.forEach((word,i)=>{if(i)stageEl.appendChild(document.createTextNode(' '));const span=document.createElement('span');span.className='thinking-word';span.textContent=word;span.style.setProperty('--word-index',i);stageEl.appendChild(span)})};const updateThinking=()=>{if(jobProgressMode)return;const next=Math.floor((Date.now()-startedAt)/4000)%stages.length;if(next!==stageIndex){stageIndex=next;animateThinkingText(stages[stageIndex])}};const startedAt=Date.now();animateThinkingText(stages[0]);updateThinking();const thinkingTimer=setInterval(updateThinking,1000);$('chat').appendChild(d);scrollDown();
+ const d=document.createElement('div');d.className='dots';d.innerHTML="<div class=\"mini-m-loader\" role=\"status\" aria-label=\"Thinking\"><svg viewBox=\"0 0 675 603\" xmlns=\"http://www.w3.org/2000/svg\"><defs><clipPath id=\"replik-mini-clip-outer\"><path d=\"M653 126L543 27 530 21 522 21 521 20 520 21 512 21 506 23 496 29 342 167 333 167 176 27 163 21 145 21 135 25 128 30 24 123 20 129 20 494 21 496 28 503 122 576 136 582 154 583 162 581 175 574 262 498 270 489 270 484 268 480 232 439 228 436 222 436 216 440 151 498 141 498 124 484 101 467 94 460 93 457 93 163 94 160 107 147 150 109 158 109 318 252 329 258 334 259 346 258 354 254 517 109 525 109 571 150 580 159 582 163 582 457 580 461 575 466 534 498 524 498 455 437 447 436 440 442 406 481 405 490 408 494 504 577 510 580 521 583 534 583 545 580 551 577 649 501 655 493 655 130Z\"/></clipPath><clipPath id=\"replik-mini-clip-inner\"><path d=\"M166 220L166 314 168 318 328 465 333 467 342 467 348 464 507 318 509 313 509 220 506 220 342 370 333 370 169 220Z\"/></clipPath></defs><path class=\"ghost\" d=\"M653 126L543 27 530 21 522 21 521 20 520 21 512 21 506 23 496 29 342 167 333 167 176 27 163 21 145 21 135 25 128 30 24 123 20 129 20 494 21 496 28 503 122 576 136 582 154 583 162 581 175 574 262 498 270 489 270 484 268 480 232 439 228 436 222 436 216 440 151 498 141 498 124 484 101 467 94 460 93 457 93 163 94 160 107 147 150 109 158 109 318 252 329 258 334 259 346 258 354 254 517 109 525 109 571 150 580 159 582 163 582 457 580 461 575 466 534 498 524 498 455 437 447 436 440 442 406 481 405 490 408 494 504 577 510 580 521 583 534 583 545 580 551 577 649 501 655 493 655 130Z\"/><path class=\"ghost\" d=\"M166 220L166 314 168 318 328 465 333 467 342 467 348 464 507 318 509 313 509 220 506 220 342 370 333 370 169 220Z\"/><g clip-path=\"url(#replik-mini-clip-outer)\"><path class=\"draw outer\" pathLength=\"1\" d=\"M277 439L154 547L56 459L56 144L154 56L337 220L520 56L618 144L618 459L520 547L397 439\"/></g><g clip-path=\"url(#replik-mini-clip-inner)\"><path class=\"draw inner\" pathLength=\"1\" d=\"M117 221L337 424L557 221\"/></g></svg></div>"+'<div class="thinking-copy"><span class="thinking-stage">در حال تحلیل درخواست</span></div>';const stageEl=d.querySelector('.thinking-stage'),stages=['در حال تحلیل درخواست','در حال بررسی اطلاعات','در حال پردازش پرسش','در حال آماده‌سازی پاسخ'];let stageIndex=0;let jobProgressMode=false;const animateThinkingText=(value)=>{const text=String(value||'').trim();stageEl.replaceChildren();const words=text.split(/\s+/);words.forEach((word,i)=>{if(i)stageEl.appendChild(document.createTextNode(' '));const span=document.createElement('span');span.className='thinking-word';span.textContent=word;span.style.setProperty('--word-index',i);stageEl.appendChild(span)})};const updateThinking=()=>{if(jobProgressMode)return;const next=Math.floor((Date.now()-startedAt)/4000)%stages.length;if(next!==stageIndex){stageIndex=next;animateThinkingText(stages[stageIndex])}};const startedAt=Date.now();animateThinkingText(stages[0]);updateThinking();const thinkingTimer=setInterval(updateThinking,1000);$('chat').appendChild(d);scrollDown();
  chatBusy=true;userRequestedStop=false;
  const controller=new AbortController();activeChatController=controller;setSendButtonBusy(true);
  const hasExamArtifact=/(آزمون|امتحان|آزمونک|برگه\s*(?:امتحان|آزمون|تشریحی|تستی|سوال|سؤال)|نمونه\s*سؤال|نمونه\s*سوال|سوال(?:ات)?|سؤال(?:ات)?|پرسش)/i.test(t);const directExamDeliverable=/(?:برگه\s*(?:امتحان(?:ی)?|آزمون)|نمونه\s*سؤال?|آزمون|امتحان)\s*(?:رو\s*)?(?:(?:به\s*من|بهم|برام|واسم)\s*)?(?:بده|بفرست|ارائه\s*کن)/i.test(t);const hasExplicitExamCreation=directExamDeliverable||/(?:طراحی\s*(?:کن|بکن|کنی|کنید)|بساز(?:م|ی|ید)?|تهیه\s*(?:کن|بکن|کنی|کنید)|تولید\s*(?:کن|بکن|کنی|کنید)|آماده\s*(?:کن|بکن|کنی|کنید)|درست\s*کن|ایجاد\s*کن|امتحان\s*بگیر|آزمون\s*بگیر)/i.test(t);const hasNaturalExamWant=/(?:می[\s‌]*(?:خواهم|خوام|خواستم|خوامش)|لازم\s*دارم|نیاز\s*دارم)/i.test(t)&&(/(?:\d{1,2}|یک|دو|سه|چهار|پنج|شش|هفت|هشت|نه|ده|یازده|دوازده|سیزده|چهارده|پانزده|شانزده|هفده|هجده|نوزده|بیست)\s*(?:تا\s*)?(?:سوال|سؤال|پرسش)/i.test(t)||/(?:نمونه\s*سؤال|نمونه\s*سوال|برگه\s*(?:امتحان|آزمون|تشریحی|تستی)|سوال(?:ات)?\s*(?:تشریحی|تستی|چهارگزینه)|سؤال(?:ات)?\s*(?:تشریحی|تستی|چهارگزینه))/i.test(t)||/(?:از\s*(?:کتاب|فصل|مبحث|درس)).{0,50}(?:سوال|سؤال|پرسش|آزمون|امتحان)/i.test(t));const hasExamCreation=hasExplicitExamCreation||hasNaturalExamWant;const isQuestionSolvingIntent=/(?:حل\s*(?:کن|کنی|کنید)|حلش\s*کن|جواب\s*(?:بده|بدی|بدید)|پاسخ\s*(?:بده|بدی|بدید)|(?:سوال|سؤال|تمرین|مسئله).{0,24}(?:حل\s*(?:کن|بکن)|جواب\s*(?:بده|بدی)|پاسخ\s*(?:بده|بدی)|توضیح\s*(?:بده|بگو)|شرح\s*(?:بده|بگو)|تشریح\s*کن|بررسی\s*(?:کن|بکن)|تحلیل\s*(?:کن|بکن)|بخوان|بخون|ببین)|(?:حل|جواب|پاسخ|توضیح|شرح|بررسی|تحلیل).{0,24}(?:سوال|سؤال|تمرین|مسئله))/i.test(t);const isNumberedQuestionRequest=/(?:تعداد\s*)?(?:\d{1,2}|یک|دو|سه|چهار|پنج|شش|هفت|هشت|نه|ده|یازده|دوازده|سیزده|چهارده|پانزده|شانزده|هفده|هجده|نوزده|بیست)\s*(?:تا\s*)?(?:سوال|سؤال|پرسش)/i.test(t)&&/(?:بساز|طراحی|تهیه|تولید|آماده|ارائه\s*کن|بده)/i.test(t)&&!/(?:جواب|پاسخ).{0,40}(?:بده|بدهی|بدی|بدید|بگو|بگویی)|حل\s*کن/i.test(t);const hasPriorExamRequest=conversation.some(m=>m.role==='user'&&/(آزمون|امتحان|آزمونک|برگه\s*(?:امتحان|آزمون|تشریحی|تستی|سوال|سؤال)|نمونه\s*سؤال|نمونه\s*سوال|سوال(?:ات)?|سؤال(?:ات)?|پرسش)/i.test(m.content));const isExamFollowup=hasPriorExamRequest&&/(?:همون|همان|همینو|همین\s*رو|اونو|اون\s*رو).{0,35}(?:بساز|طراحی\s*(?:کن|بکن)|تهیه\s*کن|آماده\s*کن|درست\s*کن)/i.test(t);const isExamRequest=(!isQuestionSolvingIntent||hasExplicitExamCreation)&&((hasExamArtifact&&hasExamCreation)||isNumberedQuestionRequest)||isExamFollowup;const timeoutId=setTimeout(()=>controller.abort(),isExamRequest?600000:75000);
@@ -2881,11 +2881,11 @@ const PERSONAS={
  witty:{label:'شوخ‌طبع و بانمک',note:'گاهی چاشنی شوخی ملایم هم اضافه می‌کنم؛ ولی جواب درست همچنان اولویته.'}
 };
 let assistantPersona='buddy';
-try{const saved=localStorage.getItem('madar-ai-persona');if(PERSONAS[saved])assistantPersona=saved==='balanced'?'buddy':saved}catch(e){}
+try{const saved=localStorage.getItem('replik-ai-persona');if(PERSONAS[saved])assistantPersona=saved==='balanced'?'buddy':saved}catch(e){}
 function setPersona(value){
  if(!PERSONAS[value])return;
  assistantPersona=value;
- try{localStorage.setItem('madar-ai-persona',value)}catch(e){}
+ try{localStorage.setItem('replik-ai-persona',value)}catch(e){}
  document.querySelectorAll('.persona-option').forEach(button=>button.classList.toggle('selected',button.dataset.persona===value));
  $('persona-note').textContent=PERSONAS[value].note;
  toast('لحن دستیار روی «'+PERSONAS[value].label+'» تنظیم شد.');
@@ -2901,7 +2901,7 @@ function setChatFont(font,note=true){
  const value=font==='iransans'?'iransans':'vazirmatn';
  const family=value==='iransans'?'IranSansDN':'Vazirmatn';
  document.documentElement.style.setProperty('--chat-font',"'"+family+"'");
- try{localStorage.setItem('madar-chat-font',value)}catch(e){}
+ try{localStorage.setItem('replik-chat-font',value)}catch(e){}
  const select=document.getElementById('chat-font-select');
  if(select)select.value=value;
  if(note)toast(value==='iransans'?'فونت ایران‌سنس فعال شد':'فونت وزیرمتن فعال شد');
@@ -3055,7 +3055,7 @@ async function attach(source){
  if(att&&att.previewUrl)URL.revokeObjectURL(att.previewUrl);
  att={name:f.name,mime,uploading:true,progress:0,previewUrl:mime.startsWith('image/')?URL.createObjectURL(f):null};
  renderAttachmentPreview();sync();
- selectedAIModel='gemini';try{localStorage.setItem('madar-ai-model','gemini')}catch(error){}updateModelMenu();
+ selectedAIModel='gemini';try{localStorage.setItem('replik-ai-model','gemini')}catch(error){}updateModelMenu();
  const query=conversationId?'?conversationId='+encodeURIComponent(conversationId):'';
  try{
   const data=await new Promise((resolve,reject)=>{
@@ -3169,14 +3169,14 @@ let liveMicStream=null;
 const LIVE_VOICES=[{id:'Algieba',label:'پسر جوان · نرم و طبیعی'},{id:'Kore',label:'دختر جوان · روشن و صمیمی'}];
 let selectedLiveVoice='Algieba';
 try{
- const savedVoice=localStorage.getItem('madar-live-voice');
+ const savedVoice=localStorage.getItem('replik-live-voice');
  if(LIVE_VOICES.some(v=>v.id===savedVoice))selectedLiveVoice=savedVoice;
- else localStorage.setItem('madar-live-voice','Algieba');
+ else localStorage.setItem('replik-live-voice','Algieba');
 }catch(e){}
 function setLiveVoice(value){
  if(!LIVE_VOICES.some(v=>v.id===value))return;
  selectedLiveVoice=value;
- try{localStorage.setItem('madar-live-voice',value)}catch(e){}
+ try{localStorage.setItem('replik-live-voice',value)}catch(e){}
  toast(liveCallActive?'صدا برای تماس بعدی ذخیره شد.':'صدای روبو تغییر کرد.');
 }
 function testLiveVoice(){
@@ -3690,7 +3690,7 @@ window.addEventListener('pagehide',()=>{
 
 function setSide(v,note=true){
  document.body.classList.toggle('left',v==='left');
- try{localStorage.setItem('madar-side',v)}catch(e){}
+ try{localStorage.setItem('replik-side',v)}catch(e){}
  $('sd-right').classList.toggle('on',v!=='left');$('sd-left').classList.toggle('on',v==='left');
  if(note)toast(v==='left'?'منو در سمت چپ قرار گرفت':'منو در سمت راست قرار گرفت');
 }
@@ -3701,12 +3701,12 @@ let tt;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('sho
  setTheme(savedTheme,false);
  window.addEventListener('storage',event=>{if(event.key==='replik-theme')setTheme(event.newValue==='dark'?'dark':'light',false)});
  let chatFont='iransans';try{
-  const fontVersion=localStorage.getItem('madar-chat-font-version');
-  if(fontVersion==='2')chatFont=localStorage.getItem('madar-chat-font')||'iransans';
-  else{localStorage.setItem('madar-chat-font','iransans');localStorage.setItem('madar-chat-font-version','2')}
+  const fontVersion=localStorage.getItem('replik-chat-font-version');
+  if(fontVersion==='2')chatFont=localStorage.getItem('replik-chat-font')||'iransans';
+  else{localStorage.setItem('replik-chat-font','iransans');localStorage.setItem('replik-chat-font-version','2')}
  }catch(e){}
  setChatFont(chatFont,false);
- let sd='right';try{sd=localStorage.getItem('madar-side')||'right'}catch(e){}
+ let sd='right';try{sd=localStorage.getItem('replik-side')||'right'}catch(e){}
  setSide(sd,false);$('live-voice-select').value=selectedLiveVoice;$('inp').addEventListener('input',sync);
  $('slotW').appendChild($('box'));renderHist();
  const sharedToken=new URLSearchParams(location.search).get('share');
@@ -3714,7 +3714,7 @@ let tt;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('sho
  initPersona();loadAccount();loadCoarenaModels();
 })();
 </script>
-<script src="/Madar-F/js/madar-polish.js?v=20261116"></script>
+<script src="/Madar-F/js/replik-polish.js?v=20261116"></script>
 
 <script>
 (() => {
@@ -4433,7 +4433,7 @@ html[data-theme="dark"] .plugin-tool-row code{color:#93c5fd}
 </style>
 <script id="replik-plugin-test-client">
 (() => {
-  const PLUGIN_BASE_URL = "https://madar-railway-production.up.railway.app";
+  const PLUGIN_BASE_URL = "https://replik-railway-production.up.railway.app";
   const PLUGIN_STATUS_URL = PLUGIN_BASE_URL + "/plugin/status";
   const PLUGIN_TEST_URL = PLUGIN_BASE_URL + "/plugin/test";
   const MCP_ENDPOINT = PLUGIN_BASE_URL + "/mcp";

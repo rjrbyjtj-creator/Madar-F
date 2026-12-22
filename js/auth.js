@@ -1,5 +1,5 @@
 /* =================================
-   MADAR - AUTH HELPER
+   REPLIK - AUTH HELPER
    بعد از config.js لود شود.
    توکن ورود را نگه می‌دارد؛ در صفحه‌های محافظت‌شده (مثل داشبورد) استفاده کن:
 
@@ -9,11 +9,22 @@
 ================================= */
 
 const Auth = (() => {
-  const KEY = "madar_token";
-  const LOGIN_PAGE = "https://rjrbyjtj-creator.github.io/Madar-F/";
+  const KEY = "replik_token";
+  const LEGACY_KEY = "madar_token";
+  const LOGIN_PAGE = "https://rjrbyjtj-creator.github.io/REPLIK-F/";
 
   function read(store) {
-    try { return store.getItem(KEY); } catch { return null; }
+    try {
+      const current = store.getItem(KEY);
+      if (current) return current;
+      const legacy = store.getItem(LEGACY_KEY);
+      if (legacy) {
+        store.setItem(KEY, legacy);
+        store.removeItem(LEGACY_KEY);
+        return legacy;
+      }
+      return null;
+    } catch { return null; }
   }
 
   function get() {
@@ -21,8 +32,8 @@ const Auth = (() => {
   }
 
   function clear() {
-    try { localStorage.removeItem(KEY); } catch {}
-    try { sessionStorage.removeItem(KEY); } catch {}
+    try { localStorage.removeItem(KEY); localStorage.removeItem(LEGACY_KEY); } catch {}
+    try { sessionStorage.removeItem(KEY); sessionStorage.removeItem(LEGACY_KEY); } catch {}
   }
 
   /** remember = true → بعد از بستن مرورگر هم می‌ماند؛ false → فقط تا بستن تب. */

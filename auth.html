@@ -1256,7 +1256,7 @@ window.toggleLunoTheme = function(){
 <script>
 (() => {
   const API = 'https://madar-jmy5.onrender.com/api';
-  const RAILWAY = 'https://madar-railway-production.up.railway.app/api';
+  const RAILWAY = 'https://replik-railway-production.up.railway.app/api';
   const $ = (id) => document.getElementById(id);
   const loginForm = $('panel-login').querySelector('form');
   const registerForm = $('panel-register').querySelector('form');
@@ -1290,17 +1290,20 @@ window.toggleLunoTheme = function(){
   function finish(data) {
     if (!data?.token) throw new Error('توکن ورود از سرور دریافت نشد.');
     try {
+      localStorage.removeItem('replik_token');
+      sessionStorage.removeItem('replik_token');
       localStorage.removeItem('madar_token');
       sessionStorage.removeItem('madar_token');
-      (remember() ? localStorage : sessionStorage).setItem('madar_token', data.token);
-      if (data.user) localStorage.setItem('madar_user', JSON.stringify(data.user));
+      (remember() ? localStorage : sessionStorage).setItem('replik_token', data.token);
+      if (data.user) localStorage.setItem('replik_user', JSON.stringify(data.user));
+      localStorage.removeItem('madar_user');
     } catch (_) {}
     location.href = '/Madar-F/ai/';
   }
   function openDialog(title, description, fields, onSubmit) {
-    document.getElementById('madar-auth-dialog')?.remove();
+    document.getElementById('replik-auth-dialog')?.remove();
     const overlay = document.createElement('div');
-    overlay.id = 'madar-auth-dialog';
+    overlay.id = 'replik-auth-dialog';
     overlay.style.cssText = 'position:fixed;inset:0;z-index:99999;background:rgba(5,12,24,.72);backdrop-filter:blur(8px);display:grid;place-items:center;padding:20px';
     const panel = document.createElement('section');
     panel.dir = 'rtl';
@@ -1382,7 +1385,7 @@ window.toggleLunoTheme = function(){
         ov.remove(); finish(data);
       });
     });
-    const dialog=$('madar-auth-dialog');
+    const dialog=$('replik-auth-dialog');
     const form=dialog?.querySelector('form');
     if(form&&!form.querySelector('[data-channel]')){
       const label=document.createElement('label');label.style.cssText='display:grid;gap:7px;font-size:13px';
@@ -1411,7 +1414,7 @@ window.toggleLunoTheme = function(){
         ov.remove();finish(data);
       });
     });
-    const forgotDialog=$('madar-auth-dialog');
+    const forgotDialog=$('replik-auth-dialog');
     const forgotForm=forgotDialog?.querySelector('form');
     if(forgotForm&&!forgotForm.querySelector('[data-channel]')){
       const label=document.createElement('label');label.style.cssText='display:grid;gap:7px;font-size:13px';
