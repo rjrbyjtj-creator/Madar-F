@@ -11,7 +11,7 @@
 const Auth = (() => {
   const KEY = "replik_token";
   const LEGACY_KEY = "madar_token";
-  const LOGIN_PAGE = "https://rjrbyjtj-creator.github.io/REPLIK-F/";
+  const LOGIN_PAGE = "https://rjrbyjtj-creator.github.io/Madar-F/";
 
   function read(store) {
     try {

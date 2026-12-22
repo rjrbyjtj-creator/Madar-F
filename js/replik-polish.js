@@ -1,4 +1,4 @@
-/* لایه زیباسازی مستقل چت مدار؛ بدون تغییر در منطق چت و بک‌اند */
+/* لایه زیباسازی مستقل چت REPLIK؛ بدون تغییر در منطق چت و بک‌اند */
 (function(){
 'use strict';
 if(document.getElementById('replik-polish'))return;
