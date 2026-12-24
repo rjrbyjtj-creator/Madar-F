@@ -2080,7 +2080,20 @@
           host.appendChild(button);
         });
       }
+      let historyLoadInFlight = false;
+      let historyAuthWaitAttempts = 0;
       async function loadReplikHistory() {
+        // Auth can finish initializing after the chat runtime. Wait for it
+        // instead of making the first history request before credentials exist.
+        if (typeof Auth === 'undefined' || typeof Auth.get !== 'function' || !Auth.get()) {
+          if (historyAuthWaitAttempts < 80) {
+            historyAuthWaitAttempts += 1;
+            setTimeout(() => { void loadReplikHistory(); }, 250);
+          }
+          return;
+        }
+        if (historyLoadInFlight) return;
+        historyLoadInFlight = true;
         try {
           const base = replikApi();
           const response = await fetch(base + '/ai/conversations', { headers: Auth.headers(), cache: 'no-store' });
@@ -2105,6 +2118,8 @@
           }
         } catch (error) {
           if (error.message !== 'ورود به حساب لازم است.') showToast(error.message || 'تاریخچه گفتگوها دریافت نشد.');
+        } finally {
+          historyLoadInFlight = false;
         }
       }
       async function loadReplikConversation(id, options = {}) {
