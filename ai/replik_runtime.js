@@ -95,6 +95,13 @@
         ]}
       ];
       const el = (id) => document.getElementById(id);
+      function syncModelLabels() {
+        const name = state.modelLabel || modelCatalog[state.model]?.label || 'Gemini 3.8 Flash';
+        const effort = state.effort || modelCatalog[state.model]?.provider || 'Google';
+        ['modelName', 'activeModelName'].forEach(id => { const node = el(id); if (node) node.textContent = name; });
+        ['modelEffort', 'activeModelEffort'].forEach(id => { const node = el(id); if (node) node.textContent = effort; });
+      }
+      syncModelLabels();
       const sidebar = el('sidebar');
       const mainArea = el('mainArea');
       const emptyHero = el('emptyHero');
@@ -395,6 +402,7 @@
       toggleDropdown('brandMenuBtn', 'brandDropdown');
       toggleDropdown('notifBtn', 'notifDropdown');
       toggleDropdown('modelBtn', 'modelDropdown');
+      toggleDropdown('activeModelBtn', 'modelDropdown');
 
       el('attachBtn').addEventListener('click', (e) => {
         e.stopPropagation();
@@ -550,8 +558,7 @@
         state.modelId = provider === 'custom' ? state.customModelId : (btn.getAttribute('data-model-id') || modelCatalog[provider].id);
         state.modelLabel = btn.getAttribute('data-model-label') || modelCatalog[provider].label;
         state.effort = btn.getAttribute('data-effort') || btn.getAttribute('data-provider-label') || modelCatalog[provider].provider;
-        el('modelName').textContent = state.modelLabel;
-        el('modelEffort').textContent = state.effort;
+        syncModelLabels();
         modelDropdownHost.querySelectorAll('[data-model]').forEach(item => item.setAttribute('aria-pressed', String(item === btn)));
         savePrefs();
         closeAllDropdowns();
@@ -2642,7 +2649,7 @@
         }
         if ((attachments.length || replikConversationAttachmentId || orbitScreenStream) && state.model !== 'gemini') {
           state.model = 'gemini'; state.modelId = modelCatalog.gemini.id; state.modelLabel = modelCatalog.gemini.label; state.effort = modelCatalog.gemini.provider;
-          el('modelName').textContent = state.modelLabel; el('modelEffort').textContent = state.effort; savePrefs();
+          syncModelLabels(); savePrefs();
           showToast('برای تحلیل فایل و اشتراک صفحه، مدل به Gemini تغییر کرد.');
         }
         if (replikBusy) return;
@@ -3310,8 +3317,7 @@
           state.modelId = savedProvider === 'custom' ? state.customModelId : (typeof parsed.modelId === 'string' && parsed.modelId.trim() ? parsed.modelId.trim() : modelCatalog[savedProvider].id);
           state.modelLabel = typeof parsed.modelLabel === 'string' && parsed.modelLabel.trim() ? parsed.modelLabel : modelCatalog[savedProvider].label;
           state.effort = typeof parsed.effort === 'string' && parsed.effort.trim() ? parsed.effort : modelCatalog[savedProvider].provider;
-          el('modelName').textContent = state.modelLabel;
-          el('modelEffort').textContent = state.effort;
+          syncModelLabels();
           if (parsed.approval) {
             state.approval = parsed.approval;
             el('approvalLabel').textContent = state.approval;
@@ -3702,8 +3708,7 @@
             state.modelLabel = modelCatalog.gemini.label;
             state.effort = modelCatalog.gemini.provider;
             state.approval = 'Ask for approval';
-            el('modelName').textContent = state.modelLabel;
-            el('modelEffort').textContent = state.effort;
+            syncModelLabels();
             el('approvalLabel').textContent = state.approval;
             renderSettingsBody();
             showToast('Settings restored to defaults');
@@ -3995,8 +4000,7 @@
           state.modelId = provider === 'custom' ? state.customModelId : modelCatalog[provider].id;
           state.modelLabel = modelCatalog[provider].label;
           state.effort = modelCatalog[provider].provider;
-          el('modelName').textContent = state.modelLabel;
-          el('modelEffort').textContent = state.effort;
+          syncModelLabels();
           savePrefs();
         });
 
@@ -4037,7 +4041,7 @@
         const mEffort = el('modalEffortSelect');
         if (mEffort) mEffort.addEventListener('change', () => {
           state.effort = mEffort.value;
-          el('modelEffort').textContent = state.effort;
+          syncModelLabels();
           savePrefs();
         });
 
