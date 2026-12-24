@@ -572,7 +572,7 @@ html.light .codex-theme-btn .ic-sun{display:none}
   <main id="replik-auth-codex-design" class="auth-stage" aria-label="ورود و ثبت‌نام کدکس">
   <!-- دکمه بازگشت و تغییر تم شناور گوشه بالا-چپ -->
   <div class="floating-top-left">
-    <button type="button" class="codex-theme-btn" id="codexThemeBtn" aria-label="تغییر تم روشن و تاریک" aria-pressed="false">
+    <button type="button" class="codex-theme-btn" id="replikThemeBtn" aria-label="تغییر تم روشن و تاریک" aria-pressed="false">
       <svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <circle cx="12" cy="12" r="4"></circle>
         <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
@@ -580,7 +580,7 @@ html.light .codex-theme-btn .ic-sun{display:none}
       <svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
       </svg>
-      <span id="codexThemeLabel">حالت روشن</span>
+      <span id="replikThemeLabel">حالت روشن</span>
     </button>
 
     <a class="back-home-link" href="/Madar-F/ai/">
@@ -755,8 +755,8 @@ html.light .codex-theme-btn .ic-sun{display:none}
     const light = mode === 'Light';
     document.documentElement.classList.toggle('light', light);
     document.documentElement.classList.toggle('dark', !light);
-    const button = $('codexThemeBtn');
-    const label = $('codexThemeLabel');
+    const button = $('replikThemeBtn');
+    const label = $('replikThemeLabel');
     if (button) button.setAttribute('aria-pressed', light ? 'true' : 'false');
     if (label) label.textContent = light ? 'حالت تیره' : 'حالت روشن';
     if (persist) {
@@ -771,7 +771,7 @@ html.light .codex-theme-btn .ic-sun{display:none}
   const prefs = readPrefs();
   const savedMode = prefs.settings?.colorMode === 'Light' ? 'Light' : 'Dark';
   applyMode(savedMode);
-  $('codexThemeBtn')?.addEventListener('click', () => {
+  $('replikThemeBtn')?.addEventListener('click', () => {
     applyMode(document.documentElement.classList.contains('light') ? 'Dark' : 'Light', true);
   });
 
