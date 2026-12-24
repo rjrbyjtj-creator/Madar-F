@@ -2082,42 +2082,64 @@
       }
       let historyLoadInFlight = false;
       let historyAuthWaitAttempts = 0;
+      let historyRetryAttempts = 0;
+      let historyRetryTimer = null;
+      function scheduleReplikHistoryRetry() {
+        if (historyRetryTimer || historyRestoreAttempted) return;
+        if (historyRetryAttempts >= 36) {
+          showToast('بارگذاری تاریخچه فعلاً انجام نشد؛ اتصال سرور را بررسی کن.');
+          return;
+        }
+        historyRetryAttempts += 1;
+        // Retry transient failures (including a sleeping Render instance) without
+        // requiring the user to send a message or start another conversation.
+        historyRetryTimer = setTimeout(() => {
+          historyRetryTimer = null;
+          void loadReplikHistory();
+        }, 2500);
+      }
       async function loadReplikHistory() {
-        // Auth can finish initializing after the chat runtime. Wait for it
-        // instead of making the first history request before credentials exist.
+        // Auth is loaded before this runtime, but allow a short wait if its
+        // token is populated asynchronously by the login flow.
         if (typeof Auth === 'undefined' || typeof Auth.get !== 'function' || !Auth.get()) {
-          if (historyAuthWaitAttempts < 80) {
+          if (historyAuthWaitAttempts < 120) {
             historyAuthWaitAttempts += 1;
             setTimeout(() => { void loadReplikHistory(); }, 250);
+          } else {
+            scheduleReplikHistoryRetry();
           }
           return;
         }
-        if (historyLoadInFlight) return;
+        if (historyLoadInFlight || historyRestoreAttempted) return;
         historyLoadInFlight = true;
         try {
           const base = replikApi();
-          const response = await fetch(base + '/ai/conversations', { headers: Auth.headers(), cache: 'no-store' });
+          const response = await fetch(base + '/ai/conversations', {
+            headers: Auth.headers(),
+            cache: 'no-store'
+          });
           const data = await response.json().catch(() => ({}));
           if (!response.ok) throw new Error(data.message || 'بارگذاری تاریخچه گفتگوها ناموفق بود.');
-          const conversations = data.conversations || [];
+          const conversations = Array.isArray(data.conversations) ? data.conversations : [];
           renderReplikRecents(conversations);
+          historyRetryAttempts = 0;
 
           // Restore the last opened thread after authentication. A deliberate
           // "New chat" choice is persisted as a sentinel so it stays empty.
-          if (!historyRestoreAttempted) {
-            historyRestoreAttempted = true;
-            const savedId = readLastConversation();
-            if (savedId !== REPLIK_NEW_CHAT_SENTINEL) {
-              let restored = savedId ? await loadReplikConversation(savedId, { silent: true }) : false;
-              if (!restored && conversations.length) {
-                const latestId = conversations[0]._id;
-                if (latestId) restored = await loadReplikConversation(latestId, { silent: true });
-              }
-              if (!restored && !savedId && !conversations.length) persistLastConversation(null);
+          historyRestoreAttempted = true;
+          const savedId = readLastConversation();
+          if (savedId !== REPLIK_NEW_CHAT_SENTINEL) {
+            let restored = savedId ? await loadReplikConversation(savedId, { silent: true }) : false;
+            if (!restored && conversations.length) {
+              const latestId = conversations[0]._id;
+              if (latestId) restored = await loadReplikConversation(latestId, { silent: true });
             }
+            if (!restored && !savedId && !conversations.length) persistLastConversation(null);
           }
         } catch (error) {
-          if (error.message !== 'ورود به حساب لازم است.') showToast(error.message || 'تاریخچه گفتگوها دریافت نشد.');
+          console.warn('REPLIK initial conversation history load failed; will retry:', error);
+          if (error.message !== 'ورود به حساب لازم است.') scheduleReplikHistoryRetry();
+          else scheduleReplikHistoryRetry();
         } finally {
           historyLoadInFlight = false;
         }
