@@ -69,40 +69,12 @@
       const sendIconWave = el('sendIconWave');
       const sendIconArrow = el('sendIconArrow');
       const sendBtn = el('sendBtn');
-      // One primary composer control: microphone when empty, send when text exists.
-      if (sendBtn && sendIconWave && sendIconArrow) {
-        const composerActionStyles = document.createElement('style');
-        composerActionStyles.id = 'replik-composer-single-action';
-        composerActionStyles.textContent = `
-          #sendBtn{position:relative;isolation:isolate;overflow:hidden;transition:background .22s ease,border-color .22s ease,box-shadow .22s ease,transform .22s cubic-bezier(.2,.8,.2,1)}
-          #sendBtn svg{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(.72) rotate(-18deg);opacity:0;transition:opacity .2s ease,transform .28s cubic-bezier(.2,.8,.2,1);pointer-events:none}
-          #sendBtn svg.is-current{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(0)}
-          #sendBtn.voice-active{background:rgba(239,68,68,.16);border-color:rgba(248,113,113,.55);box-shadow:0 0 0 4px rgba(239,68,68,.08),0 0 22px rgba(239,68,68,.16)}
-          #sendBtn.voice-active:after{content:"";position:absolute;inset:-3px;border:1px solid rgba(248,113,113,.55);border-radius:50%;animation:replikVoicePulse 1.8s ease-out infinite;pointer-events:none}
-          #sendBtn:active{transform:scale(.94)}
-          @keyframes replikVoicePulse{0%{transform:scale(.82);opacity:.7}100%{transform:scale(1.55);opacity:0}}
-          @media(prefers-reduced-motion:reduce){#sendBtn,#sendBtn svg{transition:none!important}#sendBtn.voice-active:after{animation:none!important}}
-        `;
-        if (!document.getElementById(composerActionStyles.id)) document.head.appendChild(composerActionStyles);
-        sendIconWave.innerHTML = '<path d="M12 2a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v1a7 7 0 0 1-14 0v-1M12 18v4m-4 0h8"/>';
-        sendIconWave.setAttribute('viewBox','0 0 24 24');
-        sendIconWave.setAttribute('fill','none');
-        sendIconWave.setAttribute('stroke','currentColor');
-        sendIconWave.setAttribute('stroke-width','1.9');
-        sendIconWave.setAttribute('stroke-linecap','round');
-        sendIconWave.setAttribute('stroke-linejoin','round');
-        [sendIconWave,sendIconArrow].forEach(icon=>{icon.removeAttribute('hidden');icon.classList.add('composer-mode-icon');});
-        sendIconWave.classList.add('is-current');
-        el('micBtn')?.remove();
-      }
+      // Preserve the original animated voice/send icon morph from the page stylesheet.
       function syncComposerPrimaryAction() {
         if (!sendBtn || !sendIconWave || !sendIconArrow) return;
-        sendIconWave.hidden = false;
-        sendIconArrow.hidden = false;
         const hasText = Boolean(composerInput?.value.trim()) || state.attachments.length > 0;
         const voiceActive = Boolean(orbitLiveCallActive);
-        sendIconWave.classList.toggle('is-current', !hasText);
-        sendIconArrow.classList.toggle('is-current', hasText);
+        sendBtn.classList.toggle('is-send', hasText);
         sendBtn.classList.toggle('voice-active', voiceActive);
         sendBtn.setAttribute('aria-label', hasText ? 'Send message' : (voiceActive ? 'End voice call' : 'Start voice call'));
         sendBtn.title = hasText ? 'Send message' : (voiceActive ? 'End Gemini Live call' : 'Start Gemini Live call');
@@ -2069,13 +2041,16 @@
         content.textContent = text;
         content.dir = /[\\u0600-\\u06FF]/.test(text) ? 'rtl' : 'auto';
         if (isUser) {
+          const group = document.createElement('div');
+          group.className = 'msg-user-group';
           node.appendChild(content);
           const actions = document.createElement('div');
           actions.className = 'msg-actions';
           actions.dir = 'ltr';
           actions.innerHTML = '<button class="msg-action-btn" type="button" data-msg-act="copy-user" title="Copy message" aria-label="Copy message"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>';
           actions.querySelector('[data-msg-act="copy-user"]').addEventListener('click', () => navigator.clipboard?.writeText(text).then(() => showToast('Copied to clipboard')).catch(() => showToast('Clipboard unavailable')));
-          chatThread.append(node, actions);
+          group.append(node, actions);
+          chatThread.appendChild(group);
         } else {
           const avatar = document.createElement('div');
           avatar.className = 'msg-avatar';
