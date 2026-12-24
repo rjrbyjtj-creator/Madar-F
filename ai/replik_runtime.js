@@ -56,6 +56,44 @@
         coarena: { id: 'gemini-3-8-flash', label: 'Gemini 3.8 Flash', provider: 'CoArena' },
         custom: { id: 'local-model', label: 'Custom Model', provider: 'Custom API' }
       };
+      const modelProviderCatalog = [
+        { id: 'gemini', label: 'Google Gemini', models: [
+          ['gemini-3.8-flash', 'Gemini 3.8 Flash'],
+          ['gemini-3.5-flash-lite', 'Gemini 3.5 Flash Lite']
+        ]},
+        { id: 'groq', label: 'Groq', models: [
+          ['openai/gpt-oss-120b', 'GPT-OSS 120B'],
+          ['openai/gpt-oss-20b', 'GPT-OSS 20B']
+        ]},
+        { id: 'openrouter', label: 'OpenRouter', models: [
+          ['nvidia/nemotron-3-ultra-550b-a55b:free', 'Nemotron 3 Ultra · Free'],
+          ['nvidia/nemotron-3.5-lightning:free', 'Nemotron 3.5 Lightning · Free'],
+          ['baidu/ernie-5.5-flash-preview:free', 'ERNIE 5.5 Flash · Free'],
+          ['cohere/north-mini-code:free', 'North Mini Code · Free'],
+          ['google/gemma-4-31b-it:free', 'Gemma 4 31B · Free'],
+          ['openrouter/free', 'OpenRouter Free Router']
+        ]},
+        { id: 'cloudflare', label: 'Cloudflare Workers AI', models: [
+          ['@cf/zai-org/glm-4.7-flash', 'GLM 4.7 Flash'],
+          ['@cf/ibm-granite/granite-4.0-h-micro', 'Granite 4.0 H Micro'],
+          ['@cf/google/gemma-4-26b-a4b-it', 'Gemma 4 26B'],
+          ['@cf/meta/llama-3.3-70b-instruct-fp8-fast', 'Llama 3.3 70B'],
+          ['@cf/mistralai/mistral-small-3.1-24b-instruct', 'Mistral Small 3.1']
+        ]},
+        { id: 'huggingface', label: 'Hugging Face', models: [
+          ['meta-llama/Llama-3.3-70B-Instruct', 'Llama 3.3 70B'],
+          ['deepseek-ai/DeepSeek-R1', 'DeepSeek R1'],
+          ['Qwen/Qwen2.5-72B-Instruct', 'Qwen 2.5 72B'],
+          ['mistralai/Mistral-7B-Instruct-v0.3', 'Mistral 7B Instruct'],
+          ['meta-llama/Llama-3.2-11B-Vision-Instruct', 'Llama 3.2 11B Vision'],
+          ['Qwen/Qwen2-VL-7B-Instruct', 'Qwen2 VL 7B']
+        ]},
+        { id: 'coarena', label: 'Coarena', models: [
+          ['gpt-6-luna', 'GPT-6 Luna'],
+          ['gemini-3-8-flash', 'Gemini 3.8 Flash'],
+          ['deepseek-v4-1-flash-1017', 'DeepSeek V4.1 Flash']
+        ]}
+      ];
       const el = (id) => document.getElementById(id);
       const sidebar = el('sidebar');
       const mainArea = el('mainArea');
@@ -351,6 +389,7 @@
           const wasHidden = menu.hidden;
           closeAllDropdowns();
           menu.hidden = !wasHidden;
+          if (menuId === 'modelDropdown' && !wasHidden) void refreshAIModelStatus();
         });
       }
       toggleDropdown('brandMenuBtn', 'brandDropdown');
@@ -504,18 +543,19 @@
       const modelDropdownHost = el('modelDropdown');
       modelDropdownHost?.addEventListener('click', (event) => {
         const btn = event.target.closest('[data-model]');
-        if (!btn) return;
-          const provider = btn.getAttribute('data-model');
-          if (!modelCatalog[provider]) return;
-          state.model = provider;
-          state.modelId = provider === 'custom' ? state.customModelId : (btn.getAttribute('data-model-id') || modelCatalog[provider].id);
-          state.modelLabel = btn.getAttribute('data-model-label') || modelCatalog[provider].label;
-          state.effort = btn.getAttribute('data-effort') || btn.getAttribute('data-provider-label') || modelCatalog[provider].provider;
-          el('modelName').textContent = state.modelLabel;
-          el('modelEffort').textContent = state.effort;
-          savePrefs();
-          closeAllDropdowns();
-        });
+        if (!btn || btn.disabled) return;
+        const provider = btn.getAttribute('data-model');
+        if (!modelCatalog[provider]) return;
+        state.model = provider;
+        state.modelId = provider === 'custom' ? state.customModelId : (btn.getAttribute('data-model-id') || modelCatalog[provider].id);
+        state.modelLabel = btn.getAttribute('data-model-label') || modelCatalog[provider].label;
+        state.effort = btn.getAttribute('data-effort') || btn.getAttribute('data-provider-label') || modelCatalog[provider].provider;
+        el('modelName').textContent = state.modelLabel;
+        el('modelEffort').textContent = state.effort;
+        modelDropdownHost.querySelectorAll('[data-model]').forEach(item => item.setAttribute('aria-pressed', String(item === btn)));
+        savePrefs();
+        closeAllDropdowns();
+      });
 
       // Theme switcher (Dark/Light color mode + 4 accent palettes)
       const themes = {
@@ -2801,29 +2841,96 @@
         }
       });
 
+      function renderModelOptions(statusData = null) {
+        if (!modelDropdownHost) return;
+        const providers = new Map((Array.isArray(statusData?.providers) ? statusData.providers : []).map(item => [item.id, item]));
+        modelDropdownHost.replaceChildren();
+        let rendered = 0;
+        for (const definition of modelProviderCatalog) {
+          const provider = providers.get(definition.id);
+          const rows = Array.isArray(provider?.models) && provider.models.length
+            ? provider.models.map(item => ({ id: item.id, status: item.status || provider.status }))
+            : definition.models.map(([id]) => ({ id, status: 'unknown' }));
+          const allowedRows = rows.filter(row => definition.id !== 'coarena' ||
+            ['gpt-6-luna', 'gemini-3-8-flash', 'deepseek-v4-1-flash-1017'].includes(row.id));
+          if (!allowedRows.length) continue;
+          const heading = document.createElement('div');
+          heading.className = 'model-provider-heading';
+          heading.textContent = definition.label;
+          modelDropdownHost.appendChild(heading);
+          for (const row of allowedRows) {
+            const fallback = definition.models.find(item => item[0] === row.id);
+            const modelLabel = fallback?.[1] || row.id;
+            const status = row.status || provider?.status || 'unknown';
+            const statusLabel = status === 'online' ? 'متصل' :
+              status === 'unconfigured' ? 'تنظیم‌نشده' :
+              status === 'offline' ? 'قطع' : 'نامشخص';
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.className = 'popover-item';
+            button.dataset.model = definition.id;
+            button.dataset.modelId = row.id;
+            button.dataset.modelLabel = modelLabel;
+            button.dataset.providerLabel = definition.label;
+            button.dataset.providerStatus = status;
+            button.disabled = status === 'offline' || status === 'unconfigured' || !provider;
+            button.title = provider?.message || definition.label;
+            button.setAttribute('aria-pressed', String(state.model === definition.id && state.modelId === row.id));
+            const name = document.createElement('span');
+            name.textContent = modelLabel;
+            const sub = document.createElement('span');
+            sub.className = 'popover-item-sub';
+            sub.textContent = statusLabel;
+            button.append(name, sub);
+            modelDropdownHost.appendChild(button);
+            rendered += 1;
+          }
+        }
+        const custom = document.createElement('button');
+        custom.type = 'button';
+        custom.className = 'popover-item';
+        custom.dataset.model = 'custom';
+        custom.dataset.modelId = state.customModelId;
+        custom.dataset.modelLabel = 'Custom Model';
+        custom.dataset.providerLabel = 'Custom API';
+        custom.setAttribute('aria-pressed', String(state.model === 'custom'));
+        const customName = document.createElement('span');
+        customName.textContent = 'Custom API';
+        const customSub = document.createElement('span');
+        customSub.className = 'popover-item-sub';
+        customSub.textContent = 'تنظیم از بخش Models';
+        custom.append(customName, customSub);
+        modelDropdownHost.appendChild(custom);
+        if (!rendered) {
+          const note = document.createElement('div');
+          note.className = 'model-menu-loading';
+          note.textContent = 'برای دریافت وضعیت واقعی مدل‌ها وارد حساب شو و دوباره فهرست را باز کن.';
+          modelDropdownHost.prepend(note);
+        }
+      }
+
       async function refreshAIModelStatus() {
-        if (typeof API_BASE_URL === 'undefined' || typeof Auth === 'undefined' || !Auth.get()) return;
+        if (typeof API_BASE_URL === 'undefined' || typeof Auth === 'undefined' || !Auth.get()) {
+          renderModelOptions(null);
+          return;
+        }
         try {
           const response = await fetch(API_BASE_URL + '/ai/model-status', { headers: Auth.headers(), cache: 'no-store' });
           const data = await response.json().catch(() => ({}));
-          if (!response.ok || !Array.isArray(data.providers)) return;
-          const providers = new Map(data.providers.map(item => [item.id, item]));
-          document.querySelectorAll('[data-model]').forEach(button => {
-            const provider = providers.get(button.getAttribute('data-model'));
-            if (!provider) return;
-            const status = provider.status;
-            const sub = button.querySelector('.popover-item-sub');
-            if (sub) sub.textContent = status === 'online' ? 'متصل' : status === 'unconfigured' ? 'تنظیم‌نشده' : status === 'offline' ? 'قطع' : 'نامشخص';
-            button.title = provider.message || provider.name;
-            button.dataset.providerStatus = status;
-          });
+          if (!response.ok || !Array.isArray(data.providers)) throw new Error(data.message || 'Model status unavailable');
+          renderModelOptions(data);
           window.REPLIK_MODEL_STATUS = data;
-        } catch (error) { console.warn('AI model status refresh failed:', error); }
+        } catch (error) {
+          console.warn('AI model status refresh failed:', error);
+          renderModelOptions(null);
+        }
       }
       window.REPLIK_REFRESH_MODEL_STATUS = refreshAIModelStatus;
 
       // Load real REPLIK conversation history after the authenticated desktop page is ready.\n      setTimeout(loadReplikHistory, 0);
+      renderModelOptions(null);
       setTimeout(refreshAIModelStatus, 250);
+      setTimeout(refreshAIModelStatus, 1800);
 
       // The composer voice call is independent from the ORBIT automation HUD and controls.
       async function handleComposerPrimaryAction() {
