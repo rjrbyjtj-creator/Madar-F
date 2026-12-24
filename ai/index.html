@@ -3797,7 +3797,7 @@ function setSide(v,note=true){
 let tt;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2400)}
 
 (function init(){
- let savedTheme='light';try{savedTheme=localStorage.getItem('replik-theme')==='dark'?'dark':'light'}catch(e){}
+ let savedTheme='dark';try{savedTheme=localStorage.getItem('replik-theme')==='dark'?'dark':'light'}catch(e){}
  setTheme(savedTheme,false);
  window.addEventListener('storage',event=>{if(event.key==='replik-theme')setTheme(event.newValue==='dark'?'dark':'light',false)});
  let chatFont='iransans';try{
@@ -3806,7 +3806,7 @@ let tt;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('sho
   else{localStorage.setItem('replik-chat-font','iransans');localStorage.setItem('replik-chat-font-version','2')}
  }catch(e){}
  setChatFont(chatFont,false);
- let sd='right';try{sd=localStorage.getItem('replik-side')||'right'}catch(e){}
+ let sd='left';try{sd=localStorage.getItem('replik-side')||'left'}catch(e){}
  setSide(sd,false);$('live-voice-select').value=selectedLiveVoice;$('inp').addEventListener('input',sync);
  $('slotW').appendChild($('box'));renderHist();
  const sharedToken=new URLSearchParams(location.search).get('share');
@@ -4905,6 +4905,236 @@ html[data-theme="dark"] .orbit-permission-option{background:#0f172a;border-color
   void refresh();
 })();
 </script>
+
+
+<style id="replik-codex-workspace-final">
+/* Codex Workspace reference adaptation — web chat UI only. */
+:root{
+  --ui-bg:#f4f6f9;--ui-sidebar:#ebeff5;--ui-surface:#fafbfd;--ui-surface-2:#f1f4f8;
+  --ui-hover:#e5e9f0;--ui-composer:#fafbfd;--ui-line:rgba(15,23,42,.09);
+  --ui-line-strong:rgba(15,23,42,.15);--ui-text:#18212f;--ui-muted:#64748b;
+  --ui-accent:#d97757;--ui-accent-soft:rgba(217,119,87,.12);
+}
+html.dark{
+  --ui-bg:#262624;--ui-sidebar:#1f1f1d;--ui-surface:#2c2c2a;--ui-surface-2:#30302e;
+  --ui-hover:#363633;--ui-composer:#30302e;--ui-line:rgba(255,255,255,.065);
+  --ui-line-strong:rgba(255,255,255,.13);--ui-text:#f0eee9;--ui-muted:#a6a39b;
+  --ui-accent:#d97757;--ui-accent-soft:rgba(217,119,87,.13);
+}
+html:not(.tauri-desktop),html:not(.tauri-desktop) body{background:var(--ui-bg)!important;color:var(--ui-text)!important}
+html:not(.tauri-desktop) body{font-family:var(--chat-font,'Vazirmatn'),Inter,sans-serif!important}
+html:not(.tauri-desktop) body.left{flex-direction:row-reverse!important}
+html:not(.tauri-desktop) #sidebar{
+  width:244px!important;flex:0 0 244px!important;min-width:0!important;
+  background:var(--ui-sidebar)!important;border-left:0!important;border-right:1px solid var(--ui-line)!important;
+  box-shadow:none!important;position:relative!important;transform:none;
+}
+html:not(.tauri-desktop) #sidebar .in{
+  width:244px!important;padding:10px 9px 10px!important;background:transparent!important;
+  direction:rtl;text-align:right;
+}
+html:not(.tauri-desktop) body.closed #sidebar{width:0!important;flex-basis:0!important;border-width:0!important}
+html:not(.tauri-desktop) .brand{padding:5px 5px 17px!important}
+html:not(.tauri-desktop) .brand .replik-wordmark{width:104px!important;height:28px!important;object-fit:contain}
+html:not(.tauri-desktop) .side-section{margin-top:9px!important}
+html:not(.tauri-desktop) .side-section-title,
+html:not(.tauri-desktop) .side-history-heading,
+html:not(.tauri-desktop) .acct small{color:var(--ui-muted)!important}
+html:not(.tauri-desktop) .side-section-title{font-size:10px!important;font-weight:600!important;letter-spacing:.02em}
+html:not(.tauri-desktop) .nav button,
+html:not(.tauri-desktop) .hist button,
+html:not(.tauri-desktop) .acct{color:var(--ui-text)!important;border-radius:9px!important}
+html:not(.tauri-desktop) .nav button:hover,
+html:not(.tauri-desktop) .hist button:hover,
+html:not(.tauri-desktop) .hist button.on,
+html:not(.tauri-desktop) .acct:hover{background:var(--ui-hover)!important}
+html:not(.tauri-desktop) .nav button.primary,
+html:not(.tauri-desktop) .side-start-section .primary{
+  background:var(--ui-surface-2)!important;color:var(--ui-text)!important;
+  border:1px solid var(--ui-line)!important;border-radius:11px!important;box-shadow:none!important;
+}
+html:not(.tauri-desktop) .nav button.primary:hover{background:var(--ui-hover)!important}
+html:not(.tauri-desktop) .side-history{border-top:1px solid var(--ui-line)!important}
+html:not(.tauri-desktop) .side-search input,
+html:not(.tauri-desktop) .search input{
+  background:var(--ui-surface)!important;color:var(--ui-text)!important;
+  border:1px solid var(--ui-line)!important;border-radius:10px!important;
+}
+html:not(.tauri-desktop) .foot{border:1px solid var(--ui-line)!important;background:transparent!important}
+html:not(.tauri-desktop) .pop{
+  background:var(--ui-surface)!important;border-color:var(--ui-line)!important;
+  color:var(--ui-text)!important;box-shadow:0 14px 38px rgba(0,0,0,.2)!important;
+}
+html:not(.tauri-desktop) .pop .hd{border-color:var(--ui-line)!important}
+html:not(.tauri-desktop) .pop button:hover,
+html:not(.tauri-desktop) .pop a:hover{background:var(--ui-hover)!important}
+html:not(.tauri-desktop) main{
+  min-width:0!important;min-height:0!important;flex:1 1 auto!important;
+  background:var(--ui-bg)!important;color:var(--ui-text)!important;
+  border-top-right-radius:18px!important;overflow:hidden!important;
+}
+html:not(.tauri-desktop) main>header{
+  height:46px!important;min-height:46px!important;flex:0 0 46px!important;
+  padding:0 16px!important;border-bottom:1px solid var(--ui-line)!important;
+  background:var(--ui-bg)!important;direction:rtl!important;
+}
+html:not(.tauri-desktop) header .t{color:var(--ui-muted)!important;font-size:12px!important}
+html:not(.tauri-desktop) .ib{color:var(--ui-muted)!important;border-radius:9px!important}
+html:not(.tauri-desktop) .ib:hover{background:var(--ui-hover)!important;color:var(--ui-text)!important}
+html:not(.tauri-desktop) #scroll{
+  min-height:0!important;flex:1 1 auto!important;background:var(--ui-bg)!important;
+  scrollbar-color:var(--ui-hover) transparent;
+}
+html:not(.tauri-desktop) .col{max-width:780px!important}
+html:not(.tauri-desktop) #welcome{
+  width:100%!important;max-width:860px!important;min-height:100%!important;
+  padding:28px 26px 34px!important;display:flex!important;align-items:center!important;justify-content:center!important;
+}
+html:not(.tauri-desktop) #welcome .wrap{
+  width:100%!important;max-width:720px!important;display:grid!important;
+  grid-template-columns:38px minmax(0,1fr)!important;align-items:center!important;
+  column-gap:13px!important;row-gap:3px!important;text-align:right!important;
+}
+html:not(.tauri-desktop) #welcome .mark{
+  grid-column:1!important;grid-row:1 / span 2!important;
+  width:36px!important;height:36px!important;margin:0!important;border-radius:11px!important;
+  background:var(--ui-surface)!important;border:1px solid var(--ui-line)!important;box-shadow:none!important;
+}
+html:not(.tauri-desktop) #welcome .mark img{width:24px!important;height:24px!important;object-fit:contain}
+html:not(.tauri-desktop) #welcome h1{
+  grid-column:2!important;grid-row:1!important;margin:0!important;
+  font-size:clamp(21px,2.3vw,27px)!important;font-weight:550!important;
+  letter-spacing:-.025em!important;color:var(--ui-text)!important;text-align:right!important;
+}
+html:not(.tauri-desktop) #welcome p{
+  grid-column:2!important;grid-row:2!important;margin:2px 0 0!important;
+  font-size:12.5px!important;color:var(--ui-muted)!important;text-align:right!important;
+}
+html:not(.tauri-desktop) #welcome #slotW{
+  grid-column:1 / -1!important;width:100%!important;margin-top:24px!important;
+}
+html:not(.tauri-desktop) .chips{
+  grid-column:1 / -1!important;justify-content:center!important;gap:8px!important;margin-top:14px!important;
+}
+html:not(.tauri-desktop) .chips button{
+  background:var(--ui-surface)!important;border:1px solid var(--ui-line)!important;
+  color:var(--ui-muted)!important;border-radius:999px!important;padding:7px 12px!important;
+}
+html:not(.tauri-desktop) .chips button:hover{
+  background:var(--ui-hover)!important;color:var(--ui-text)!important;border-color:var(--ui-line-strong)!important;
+}
+html:not(.tauri-desktop) #chat{gap:24px!important;padding:24px 24px 34px!important}
+html:not(.tauri-desktop) .u{
+  background:var(--ui-surface-2)!important;border:1px solid var(--ui-line)!important;
+  color:var(--ui-text)!important;border-radius:16px 16px 5px 16px!important;
+  padding:11px 15px!important;box-shadow:none!important;
+}
+html:not(.tauri-desktop) .a .mark{background:var(--ui-surface)!important;border:1px solid var(--ui-line)!important}
+html:not(.tauri-desktop) .t2{color:var(--ui-text)!important;font-size:14px!important;line-height:1.9!important}
+html:not(.tauri-desktop) .t2 a{color:var(--ui-accent)!important}
+html:not(.tauri-desktop) .t2 blockquote{border-right:3px solid var(--ui-accent)!important;background:var(--ui-surface-2)!important}
+html:not(.tauri-desktop) #dock{
+  background:linear-gradient(180deg,transparent 0%,var(--ui-bg) 22%)!important;
+  padding:13px 18px 12px!important;border:0!important;
+}
+html:not(.tauri-desktop) #dock>.col{max-width:780px!important}
+html:not(.tauri-desktop) #box,
+html:not(.tauri-desktop) .box{
+  background:var(--ui-composer)!important;border:1px solid var(--ui-line-strong)!important;
+  border-radius:16px!important;box-shadow:0 8px 26px rgba(0,0,0,.07)!important;
+  padding:12px 14px 9px!important;transition:border-color .18s,box-shadow .18s!important;
+}
+html:not(.tauri-desktop) #box:focus-within,
+html:not(.tauri-desktop) .box:focus-within{
+  border-color:rgba(217,119,87,.55)!important;
+  box-shadow:0 0 0 3px var(--ui-accent-soft),0 8px 26px rgba(0,0,0,.07)!important;
+}
+html:not(.tauri-desktop) #inp{
+  background:transparent!important;color:var(--ui-text)!important;
+  font-size:14px!important;line-height:1.9!important;min-height:48px!important;max-height:160px!important;
+}
+html:not(.tauri-desktop) #inp::placeholder{color:var(--ui-muted)!important;opacity:.9}
+html:not(.tauri-desktop) #box .bar{border-top:1px solid var(--ui-line)!important;padding-top:8px!important;margin-top:7px!important}
+html:not(.tauri-desktop) #box .ib{background:transparent!important}
+html:not(.tauri-desktop) #box .ib:hover{background:var(--ui-hover)!important}
+html:not(.tauri-desktop) .model-trigger,
+html:not(.tauri-desktop) .composer-pill-btn,
+html:not(.tauri-desktop) .chip{
+  background:var(--ui-surface-2)!important;color:var(--ui-text)!important;
+  border:1px solid var(--ui-line)!important;border-radius:9px!important;
+}
+html:not(.tauri-desktop) .model-menu,
+html:not(.tauri-desktop) .model-submenu,
+html:not(.tauri-desktop) #composerTools{
+  background:var(--ui-surface)!important;color:var(--ui-text)!important;
+  border:1px solid var(--ui-line)!important;box-shadow:0 14px 38px rgba(0,0,0,.2)!important;
+}
+html:not(.tauri-desktop) .model-menu button,
+html:not(.tauri-desktop) .model-submenu button,
+html:not(.tauri-desktop) .tool-option{color:var(--ui-text)!important}
+html:not(.tauri-desktop) .model-menu button:hover,
+html:not(.tauri-desktop) .model-submenu button:hover,
+html:not(.tauri-desktop) .tool-option:hover{background:var(--ui-hover)!important}
+html:not(.tauri-desktop) #sb,
+html:not(.tauri-desktop) #sendBtn,
+html:not(.tauri-desktop) .send-btn{background:var(--ui-accent)!important;color:#fff!important;border-radius:10px!important}
+html:not(.tauri-desktop) #sb:hover,
+html:not(.tauri-desktop) #sendBtn:hover,
+html:not(.tauri-desktop) .send-btn:hover{filter:brightness(1.06)!important}
+html:not(.tauri-desktop) #voiceStatusBar,
+html:not(.tauri-desktop) #dock small{color:var(--ui-muted)!important}
+html:not(.tauri-desktop) #modal .card,
+html:not(.tauri-desktop) .settings-modal{
+  background:var(--ui-surface)!important;color:var(--ui-text)!important;
+  border:1px solid var(--ui-line)!important;box-shadow:0 14px 38px rgba(0,0,0,.2)!important;
+}
+html:not(.tauri-desktop) #modal .top,
+html:not(.tauri-desktop) #modal .sb2,
+html:not(.tauri-desktop) #modal .snav,
+html:not(.tauri-desktop) #modal .sbody{border-color:var(--ui-line)!important}
+html:not(.tauri-desktop) #modal .snav button{color:var(--ui-muted)!important}
+html:not(.tauri-desktop) #modal .snav button:hover,
+html:not(.tauri-desktop) #modal .snav button.active{background:var(--ui-hover)!important;color:var(--ui-text)!important}
+html:not(.tauri-desktop) #modal .srow,
+html:not(.tauri-desktop) #modal .pane{border-color:var(--ui-line)!important}
+html:not(.tauri-desktop) #modal input,
+html:not(.tauri-desktop) #modal select,
+html:not(.tauri-desktop) #modal textarea,
+html:not(.tauri-desktop) .fld{
+  background:var(--ui-surface-2)!important;color:var(--ui-text)!important;border-color:var(--ui-line)!important;
+}
+html:not(.tauri-desktop) #toast{
+  background:var(--ui-surface)!important;color:var(--ui-text)!important;
+  border:1px solid var(--ui-line)!important;box-shadow:0 14px 38px rgba(0,0,0,.2)!important;
+}
+html:not(.tauri-desktop) #scrim{background:rgba(0,0,0,.48)!important}
+@media(max-width:899px){
+  html:not(.tauri-desktop) #sidebar{
+    position:fixed!important;inset:0 auto 0 0!important;width:min(300px,88vw)!important;
+    max-width:min(300px,88vw)!important;height:100dvh!important;z-index:100!important;
+    box-shadow:0 18px 48px rgba(0,0,0,.28)!important;
+  }
+  html:not(.tauri-desktop) #sidebar .in{width:min(300px,88vw)!important}
+  html:not(.tauri-desktop) body.left #sidebar{transform:translateX(-100%)!important}
+  html:not(.tauri-desktop) body.left.m-open #sidebar{transform:translateX(0)!important}
+  html:not(.tauri-desktop) main>header{height:52px!important;min-height:52px!important;flex-basis:52px!important;padding:0 13px!important}
+  html:not(.tauri-desktop) #welcome{padding:22px 15px 28px!important}
+  html:not(.tauri-desktop) #welcome .wrap{grid-template-columns:1fr!important;text-align:center!important;justify-items:center!important}
+  html:not(.tauri-desktop) #welcome .mark{grid-column:1!important;grid-row:auto!important;margin:0 auto 9px!important}
+  html:not(.tauri-desktop) #welcome h1,
+  html:not(.tauri-desktop) #welcome p{grid-column:1!important;grid-row:auto!important;text-align:center!important}
+  html:not(.tauri-desktop) #welcome h1{font-size:22px!important}
+  html:not(.tauri-desktop) #welcome #slotW,
+  html:not(.tauri-desktop) .chips{grid-column:1!important}
+  html:not(.tauri-desktop) #chat{padding:18px 13px 25px!important}
+  html:not(.tauri-desktop) #dock{padding:9px 11px calc(9px + env(safe-area-inset-bottom))!important}
+  html:not(.tauri-desktop) #box,
+  html:not(.tauri-desktop) .box{border-radius:15px!important;padding:10px!important}
+  html:not(.tauri-desktop) #inp{font-size:13.5px!important}
+  html:not(.tauri-desktop) .chips{gap:7px!important}
+  html:not(.tauri-desktop) .chips button{font-size:11px!important;padding:7px 10px!important}
+}
+</style>
 
 </body>
 </html>
