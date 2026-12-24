@@ -6893,7 +6893,32 @@
     .main-area.is-empty-chat {
       overflow-y: hidden !important;
     }
-  </style>
+  
+    /* Compact, theme-aware scrollbar for the settings panel only. */
+    .settings-body {
+      scrollbar-width: thin;
+      scrollbar-color: var(--border-strong) transparent;
+      scrollbar-gutter: stable;
+    }
+    .settings-body::-webkit-scrollbar {
+      width: 3px;
+      height: 3px;
+    }
+    .settings-body::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .settings-body::-webkit-scrollbar-thumb {
+      background: var(--border-strong);
+      border-radius: 999px;
+      min-height: 24px;
+    }
+    .settings-body::-webkit-scrollbar-thumb:hover {
+      background: var(--text-muted);
+    }
+    .settings-body::-webkit-scrollbar-corner {
+      background: transparent;
+    }
+</style>
 </head>
 <body>
   <!-- =========================================================================
