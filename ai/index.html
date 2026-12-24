@@ -7284,6 +7284,33 @@ html::-webkit-scrollbar,body::-webkit-scrollbar,.app-shell::-webkit-scrollbar,#m
 .settings-body::-webkit-scrollbar-thumb:hover{background:var(--text-muted)}
 .ais-list{scrollbar-width:none}
 .ais-list::-webkit-scrollbar{display:none}
+
+/* Keep chat overflow inside the center stage; hide its scrollbar chrome. */
+#mainArea > .center-stage {
+  flex: 1 1 0;
+  min-height: 0;
+  max-height: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+}
+#mainArea > .center-stage::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+#mainArea .chat-thread {
+  flex: 0 0 auto;
+  min-height: 0;
+  overflow: visible;
+}
+#mainArea .ai-status-wrap {
+  flex: 0 0 auto;
+  min-width: 0;
+  max-width: 100%;
+  contain: layout;
+}
 </style>
 </head>
 <body>
