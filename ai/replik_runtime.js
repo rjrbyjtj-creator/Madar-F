@@ -368,7 +368,8 @@
             !e.target.closest('#attachBtn') &&
             !e.target.closest('#chooseProjectBtn') &&
             !e.target.closest('#approvalBtn') &&
-            !e.target.closest('#modelBtn')) {
+            !e.target.closest('#modelBtn') &&
+            !e.target.closest('#activeModelBtn')) {
           closeAllDropdowns();
         }
       });
