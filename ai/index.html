@@ -7,6 +7,17 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;family=Vazirmatn:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
   <style data-stitch-css-vh="d9fb1b6d4f30f732===
     *, *::before, *::after { box-sizing: border-box; }
+
+    /* Hide scrollbars globally while preserving scroll */
+    * {
+      scrollbar-width: none !important;
+      -ms-overflow-style: none !important;
+    }
+    *::-webkit-scrollbar {
+      display: none !important;
+      width: 0 !important;
+      height: 0 !important;
+    }
     [hidden] { display: none !important; }
 
     :root {
