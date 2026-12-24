@@ -99,7 +99,7 @@
         if (!sendBtn || !sendIconWave || !sendIconArrow) return;
         sendIconWave.hidden = false;
         sendIconArrow.hidden = false;
-        const hasText = Boolean(composerInput?.value.trim());
+        const hasText = Boolean(composerInput?.value.trim()) || state.attachments.length > 0;
         const voiceActive = Boolean(orbitLiveCallActive);
         sendIconWave.classList.toggle('is-current', !hasText);
         sendIconArrow.classList.toggle('is-current', hasText);
@@ -442,6 +442,7 @@
         rec.file = file;
         state.attachments.push(rec);
         renderChips();
+        syncComposerPrimaryAction();
 
         if (isImage) {
           const reader = new FileReader();
@@ -480,6 +481,7 @@
           btn.addEventListener('click', () => {
             state.attachments.splice(Number(btn.getAttribute('data-rm-chip')), 1);
             renderChips();
+            syncComposerPrimaryAction();
           });
         });
       }
