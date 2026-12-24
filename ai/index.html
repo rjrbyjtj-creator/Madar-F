@@ -7317,6 +7317,62 @@ html::-webkit-scrollbar,body::-webkit-scrollbar,.app-shell::-webkit-scrollbar,#m
   max-width: 100%;
   contain: layout;
 }
+
+/* Attachment / approval / project drawer follows the active workspace theme. */
+#composerCurtain {
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  border-color: var(--border-strong);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.14);
+}
+#composerCurtain .curtain-header {
+  color: var(--text-muted);
+}
+#composerCurtain .curtain-item {
+  background: var(--bg-composer);
+  border-color: var(--border-subtle);
+  color: var(--text-primary);
+}
+#composerCurtain .curtain-item:hover {
+  background: var(--bg-surface-hover);
+  border-color: var(--border-strong);
+  color: var(--text-primary);
+}
+#composerCurtain .curtain-item.active {
+  background: var(--accent-glow);
+  border-color: var(--accent-blue);
+  color: var(--text-primary);
+}
+#composerCurtain .curtain-item-left svg {
+  color: var(--accent-blue);
+}
+#composerCurtain #curtainCloseBtn {
+  color: var(--text-secondary);
+}
+#composerCurtain #curtainCloseBtn:hover {
+  background: var(--bg-surface-hover);
+  color: var(--text-primary);
+}
+html.light #composerCurtain {
+  background: var(--bg-surface);
+  border-color: var(--border-strong);
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.10);
+}
+html.light #composerCurtain .curtain-item {
+  background: var(--bg-composer);
+  border-color: var(--border-subtle);
+  color: var(--text-primary);
+}
+html.light #composerCurtain .curtain-item:hover {
+  background: var(--bg-surface-hover);
+  border-color: var(--border-strong);
+  color: var(--text-primary);
+}
+html.light #composerCurtain .curtain-item.active {
+  background: var(--accent-glow);
+  border-color: var(--accent-blue);
+  color: var(--text-primary);
+}
 </style>
 </head>
 <body>
