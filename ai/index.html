@@ -7373,6 +7373,25 @@ html.light #composerCurtain .curtain-item.active {
   border-color: var(--accent-blue);
   color: var(--text-primary);
 }
+
+
+    /* Empty lobby: keep the start composer centered and remove prompt suggestions. */
+    #mainArea.is-empty-chat > .center-stage {
+      flex: 0 0 auto;
+      justify-content: flex-end;
+      margin-top: auto;
+      padding-bottom: 14px;
+      overflow-y: visible;
+    }
+    #mainArea.is-empty-chat > .composer-dock {
+      margin-top: 0;
+      margin-bottom: auto;
+      padding-bottom: 0;
+    }
+    #mainArea.is-empty-chat #heroSuggestions,
+    #mainArea.is-empty-chat .hero-suggestions {
+      display: none !important;
+    }
 </style>
 </head>
 <body>
