@@ -570,8 +570,25 @@
       const modelModelsTitle = el('modelModelsTitle');
       const modelBackBtn = el('modelBackBtn');
       let activeModelProvider = null;
+      function positionModelSubmenu() {
+        if (!modelDropdownHost || !modelModelsDropdown || modelModelsDropdown.hidden) return;
+        const parent = modelDropdownHost.getBoundingClientRect();
+        const width = Math.min(320, window.innerWidth - 24);
+        const canRight = parent.right + width + 10 <= window.innerWidth - 8;
+        const canLeft = parent.left - width - 10 >= 8;
+        const overlay = !canRight && !canLeft;
+        modelModelsDropdown.style.position = 'fixed';
+        modelModelsDropdown.style.top = (overlay ? parent.top + 8 : Math.max(12, Math.min(parent.top, window.innerHeight - Math.min(430, window.innerHeight - 24) - 12))) + 'px';
+        modelModelsDropdown.style.left = canRight ? (parent.right + 10) + 'px' : (overlay ? (parent.left + 8) + 'px' : 'auto');
+        modelModelsDropdown.style.right = canRight || overlay ? 'auto' : (window.innerWidth - parent.left + 10) + 'px';
+        modelModelsDropdown.style.width = (overlay ? Math.max(220, parent.width - 16) : width) + 'px';
+        modelModelsDropdown.style.maxHeight = (overlay ? Math.max(180, parent.height - 16) : Math.min(430, window.innerHeight - 24)) + 'px';
+      }
+      window.addEventListener('resize', () => {
+        if (!el('modelDropdown')?.hidden) { placeModelDropdown(modelDropdownTrigger, el('modelDropdown')); positionModelSubmenu(); }
+      });
       function closeModelSubmenu() {
-        if (modelModelsDropdown) modelModelsDropdown.hidden = true;
+        if (modelModelsDropdown) { modelModelsDropdown.hidden = true; modelModelsDropdown.style.position = ''; modelModelsDropdown.style.left = ''; modelModelsDropdown.style.right = ''; modelModelsDropdown.style.top = ''; modelModelsDropdown.style.width = ''; modelModelsDropdown.style.maxHeight = ''; }
         modelProviderList?.querySelectorAll('[data-provider]').forEach(item => item.setAttribute('aria-expanded', 'false'));
         activeModelProvider = null;
       }
@@ -603,6 +620,7 @@
           renderProviderModels(definition, window.REPLIK_MODEL_STATUS || null);
           modelModelsTitle.textContent = definition.label;
           modelModelsDropdown.hidden = false;
+          requestAnimationFrame(positionModelSubmenu);
           return;
         }
         const btn = event.target.closest('[data-model]');
