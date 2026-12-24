@@ -1544,14 +1544,26 @@
       gap: 4px;
     }
     .msg-user {
-      background: #232326;
-      border: 1px solid var(--border-subtle);
-      color: #f4f4f5;
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.22), rgba(14, 165, 233, 0.12));
+      border: 1px solid rgba(96, 165, 250, 0.32);
+      color: var(--text-primary);
       padding: 10px 14px;
-      border-radius: 14px;
+      border-radius: 16px 16px 4px 16px;
+      width: fit-content;
       max-width: 100%;
       font-size: 13.5px;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.07), 0 5px 18px rgba(2, 8, 23, .10);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      overflow-wrap: anywhere;
     }
+    html.light .msg-user {
+      background: linear-gradient(135deg, rgba(59, 130, 246, .13), rgba(14, 165, 233, .08));
+      border-color: rgba(37, 99, 235, .22);
+      color: #172554;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.72), 0 5px 18px rgba(37, 99, 235, .06);
+    }
+    .msg-user-group .msg-actions { align-self: flex-end; }
     .msg-user-actions {
       display: flex;
       align-items: center;
