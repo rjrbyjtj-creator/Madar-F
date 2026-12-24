@@ -1175,29 +1175,15 @@
         await sendMessage({ silentVoice: true, prompt: command });
       }
       async function finishOrbitLiveTurn() {
-        const userText = orbitLiveUserTranscript.trim();
-        const modelText = orbitLiveModelTranscript.trim();
         orbitLiveUserTranscript = '';
         orbitLiveModelTranscript = '';
-        if (!userText) { orbitLiveSuppressOutput = false; return; }
-        const command = orbitLiveExtractCommand(userText);
-        if (command) {
-          orbitLiveSuppressOutput = false;
-
-          await submitOrbitVoiceCommand(command);
-          return;
-        }
         orbitLiveSuppressOutput = false;
-        // Keep the live voice exchange audio-first: never mirror speech transcripts
-        // into the visible chat thread. Gemini audio is already played live.
-
       }
       async function stopGeminiLiveCall() {
         const sessionId = orbitLiveSessionId;
         const socket = orbitLiveSocket;
         const wasActive = orbitLiveCallActive || orbitLivePhase !== 'idle';
         orbitLiveCallActive = false;
-        orbitWakeActive = false;
         orbitLiveSetupReady = false;
         if (wasActive) setOrbitLivePhase('stopping');
         orbitLiveGeneration += 1;
@@ -1214,7 +1200,7 @@
         stopOrbitLiveScreenFrames();
         if (socket && socket.readyState === WebSocket.OPEN) {
           try { socket.send(JSON.stringify({ realtimeInput: { audioStreamEnd: true } })); } catch (_) {}
-          try { socket.close(1000, 'User ended ORBIT Gemini Live call'); } catch (_) {}
+          try { socket.close(1000, 'User ended Gemini Live call'); } catch (_) {}
         } else if (socket && socket.readyState === WebSocket.CONNECTING) {
           try { socket.close(); } catch (_) {}
         }
@@ -1325,94 +1311,6 @@
 
       window.addEventListener('pagehide', shutdownOrbitPageResources, { once: true });
 
-      function shutdownOrbitPageResources() {
-        const sessionId = orbitLiveSessionId;
-        const liveSocket = orbitLiveSocket;
-
-        orbitLiveCallActive = false;
-        orbitWakeActive = false;
-        orbitLiveSetupReady = false;
-        orbitLiveGeneration += 1;
-        orbitWakeGeneration += 1;
-        orbitLiveHeartbeatRequestId += 1;
-        orbitLiveHeartbeatInFlight = false;
-        orbitLiveSessionId = null;
-        orbitLiveSocket = null;
-
-        if (orbitLiveConnectTimer) clearTimeout(orbitLiveConnectTimer);
-        orbitLiveConnectTimer = null;
-        if (orbitLiveHeartbeatTimer) clearInterval(orbitLiveHeartbeatTimer);
-        orbitLiveHeartbeatTimer = null;
-        stopOrbitLiveAudioFlush();
-        stopOrbitLiveScreenFrames();
-
-        if (liveSocket && (liveSocket.readyState === WebSocket.OPEN || liveSocket.readyState === WebSocket.CONNECTING)) {
-          if (liveSocket.readyState === WebSocket.OPEN) {
-            try { liveSocket.send(JSON.stringify({ realtimeInput: { audioStreamEnd: true } })); } catch (_) {}
-          }
-          try { liveSocket.close(1000, 'REPLIK application is closing'); } catch (_) {}
-        }
-
-        stopOrbitLiveMicrophone();
-        for (const stream of [orbitVoiceStream, orbitWakeStream, orbitScreenStream]) {
-          if (stream) stream.getTracks().forEach(track => { try { track.stop(); } catch (_) {} });
-        }
-        orbitVoiceStream = null;
-        orbitWakeStream = null;
-        orbitScreenStream = null;
-        orbitScreenCaptureSurface = null;
-        orbitMicPermissionGranted = false;
-        orbitVoiceDiscard = true;
-
-        for (const recorder of [orbitVoiceRecorder, orbitWakeRecorder]) {
-          if (recorder && recorder.state !== 'inactive') {
-            try { recorder.stop(); } catch (_) {}
-          }
-        }
-        orbitVoiceRecorder = null;
-        orbitWakeRecorder = null;
-        orbitVoiceChunks = [];
-        if (orbitWakeTimer) clearInterval(orbitWakeTimer);
-        orbitWakeTimer = null;
-
-        const previewVideo = el('orbitScreenPreviewVideo');
-        if (previewVideo) {
-          try { previewVideo.pause(); } catch (_) {}
-          previewVideo.srcObject = null;
-          previewVideo.hidden = true;
-        }
-
-        orbitLiveClearPlayback();
-        if (orbitLiveOutputContext) {
-          const outputContext = orbitLiveOutputContext;
-          orbitLiveOutputContext = null;
-          try { void outputContext.close().catch(() => {}); } catch (_) {}
-        }
-        if (window.speechSynthesis) {
-          try { window.speechSynthesis.cancel(); } catch (_) {}
-        }
-
-        if (sessionId && typeof API_BASE_URL !== 'undefined' && typeof Auth !== 'undefined' && Auth.get()) {
-          try {
-            const closeHeaders = { 'Content-Type': 'application/json', ...Auth.headers() };
-            void fetch(API_BASE_URL + '/ai/voice/session/close', {
-              method: 'POST',
-              headers: closeHeaders,
-              body: JSON.stringify({ sessionId }),
-              keepalive: true
-            }).catch(() => {});
-          } catch (_) {}
-        }
-
-        // Do not await this during pagehide. Rust owns the final guaranteed cleanup.
-        try {
-          const stopPromise = window.REPLIK_ORBIT?.stopAll();
-          if (stopPromise && typeof stopPromise.catch === 'function') void stopPromise.catch(() => {});
-        } catch (_) {}
-      }
-
-      window.addEventListener('pagehide', shutdownOrbitPageResources, { once: true });
-
       async function startGeminiLiveCall() {
         if (orbitLiveCallActive) return;
         if (orbitLivePhase === 'stopping') {
@@ -1425,7 +1323,6 @@
         const AudioContextClass = window.AudioContext || window.webkitAudioContext;
         if (!AudioContextClass) throw new Error('خروجی صوتی در این محیط پشتیبانی نمی‌شود.');
         orbitLiveCallActive = true;
-        orbitWakeActive = true;
         setOrbitLivePhase('requesting_permissions');
         orbitLiveSetupReady = false;
         orbitLiveUserTranscript = '';
@@ -1436,13 +1333,9 @@
         orbitLiveDroppedAudioFrames = 0;
         orbitLiveGeneration += 1;
         const generation = orbitLiveGeneration;
-        const voiceButton = document.getElementById('orbitVoiceWakeBtn');
-        const voiceStatus = document.getElementById('orbitVoiceStatus');
-        if (voiceButton) voiceButton.textContent = state.settings.language === 'Persian' ? 'در حال اتصال…' : 'Connecting…';
         sendBtn?.classList.add('mic-listening','voice-active');
         if (sendBtn) sendBtn.title = 'Gemini Live call · Connecting';
         syncComposerPrimaryAction();
-        if (voiceStatus) voiceStatus.textContent = state.settings.language === 'Persian' ? 'در حال اتصال به Gemini Live' : 'Connecting to Gemini Live';
         try {
           // Resume output directly from the user's click before network work starts.
           orbitLiveOutputContext = new AudioContextClass({ sampleRate: 24000 });
@@ -1503,7 +1396,7 @@
                 typeof event.data?.text === 'function' ? await event.data.text() : new TextDecoder().decode(event.data);
               const packet = JSON.parse(raw);
               if (packet.error) throw new Error(packet.error.message || 'Gemini Live خطا برگرداند.');
-              if (packet.goAway) window.REPLIK_ORBIT_HUD?.('اتصال Gemini Live به‌زودی نوسازی می‌شود؛ در صورت قطع، تماس را دوباره شروع کن.');
+              if (packet.goAway) showToast('اتصال Gemini Live در حال نوسازی است.');
               if (packet.setupComplete) {
                 clearTimeout(connectTimer);
                 if (orbitLiveConnectTimer === connectTimer) orbitLiveConnectTimer = null;
@@ -1529,8 +1422,6 @@
                 orbitLiveHeartbeatTimer = setInterval(() => { void orbitLiveHeartbeat(); }, 20000);
                 startOrbitLiveScreenFrames();
                 setOrbitLivePhase('ready');
-                if (voiceButton) voiceButton.textContent = state.settings.language === 'Persian' ? 'پایان تماس زنده Gemini' : 'End Gemini Live voice';
-                if (voiceStatus) voiceStatus.textContent = state.settings.language === 'Persian' ? 'تماس زنده فعال است؛ صحبت کن.' : 'Live call connected';
 
                 return;
               }
@@ -1556,8 +1447,7 @@
               }
               if (content.turnComplete) {
                 await finishOrbitLiveTurn();
-                if (orbitLiveCallActive && voiceStatus) voiceStatus.textContent = state.settings.language === 'Persian' ? 'تماس زنده فعال است؛ ادامه بده.' : 'Live call connected';
-                if (orbitLiveCallActive) window.REPLIK_ORBIT_HUD?.('Gemini Live آماده دریافت فرمان بعدی است.');
+
               }
             } catch (error) {
               console.error('ORBIT Gemini Live message failed:', error);
@@ -1566,7 +1456,7 @@
             }
           };
           socket.onerror = () => {
-            if (orbitLiveCallActive && orbitLiveSocket === socket) window.REPLIK_ORBIT_HUD?.('ارتباط WebSocket با Gemini Live برقرار نشد.');
+            
           };
           socket.onclose = () => {
             clearTimeout(connectTimer);
