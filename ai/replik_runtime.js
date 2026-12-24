@@ -389,7 +389,7 @@
           const wasHidden = menu.hidden;
           closeAllDropdowns();
           menu.hidden = !wasHidden;
-          if (menuId === 'modelDropdown' && !wasHidden) void refreshAIModelStatus();
+          if (menuId === 'modelDropdown' && wasHidden) void refreshAIModelStatus();
         });
       }
       toggleDropdown('brandMenuBtn', 'brandDropdown');
@@ -2834,6 +2834,77 @@
 
       window.REPLIK_RUNTIME_SEND = (options) => sendMessage(options || {});
       el('sendBtn').addEventListener('click', handleComposerPrimaryAction);
+
+      // The small microphone button is dictation; the main send button starts Gemini Live.
+      const composerMicBtn = el('micBtn');
+      const SpeechRecognitionClass = window.SpeechRecognition || window.webkitSpeechRecognition;
+      let composerDictation = null;
+      let composerDictationBase = '';
+      let composerDictationFinal = '';
+      if (composerMicBtn) {
+        if (!SpeechRecognitionClass) {
+          composerMicBtn.title = 'تشخیص گفتار در این مرورگر پشتیبانی نمی‌شود';
+          composerMicBtn.setAttribute('aria-label', 'Voice input unavailable');
+        } else {
+          composerMicBtn.addEventListener('click', () => {
+            if (orbitLiveCallActive) {
+              showToast('تماس زنده در حال شنیدن است؛ برای دیکته، ابتدا تماس را پایان بده.');
+              return;
+            }
+            if (composerDictation) {
+              composerDictation.stop();
+              return;
+            }
+            try {
+              const recognition = new SpeechRecognitionClass();
+              composerDictation = recognition;
+              composerDictationBase = composerInput.value.trim();
+              composerDictationFinal = '';
+              recognition.lang = state.settings.language === 'Persian' ? 'fa-IR' : 'en-US';
+              recognition.continuous = false;
+              recognition.interimResults = true;
+              recognition.maxAlternatives = 1;
+              composerMicBtn.classList.add('mic-listening');
+              composerMicBtn.title = 'توقف ورود صوتی';
+              composerMicBtn.setAttribute('aria-label', 'Stop voice input');
+              recognition.onresult = (event) => {
+                let interim = '';
+                for (let index = event.resultIndex; index < event.results.length; index += 1) {
+                  const transcript = event.results[index][0]?.transcript || '';
+                  if (event.results[index].isFinal) composerDictationFinal += transcript;
+                  else interim += transcript;
+                }
+                const spoken = (composerDictationFinal + ' ' + interim).trim();
+                composerInput.value = [composerDictationBase, spoken].filter(Boolean).join(composerDictationBase ? ' ' : '');
+                composerInput.dispatchEvent(new Event('input', { bubbles: true }));
+              };
+              recognition.onerror = (event) => {
+                const message = event.error === 'not-allowed' || event.error === 'service-not-allowed'
+                  ? 'اجازه استفاده از میکروفون داده نشد.'
+                  : event.error === 'no-speech' ? 'صدایی تشخیص داده نشد.' : 'ورود صوتی ناموفق بود.';
+                if (event.error !== 'no-speech') showToast(message);
+              };
+              recognition.onend = () => {
+                if (composerDictation === recognition) composerDictation = null;
+                composerMicBtn.classList.remove('mic-listening');
+                composerMicBtn.title = 'Voice input';
+                composerMicBtn.setAttribute('aria-label', 'Voice input');
+                composerInput.focus();
+              };
+              recognition.start();
+            } catch (error) {
+              composerDictation = null;
+              composerMicBtn.classList.remove('mic-listening');
+              composerMicBtn.title = 'Voice input';
+              showToast(error?.message || 'ورود صوتی شروع نشد.');
+            }
+          });
+        }
+      }
+      window.addEventListener('pagehide', () => {
+        try { composerDictation?.stop(); } catch (_) {}
+      }, { once: true });
+
       composerInput.addEventListener('keydown', (e) => {
         if (e.key === 'Enter' && !e.shiftKey) {
           e.preventDefault();
