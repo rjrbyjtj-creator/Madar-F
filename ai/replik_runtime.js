@@ -1475,14 +1475,8 @@
           throw error;
         }
       }
-      function stopOrbitWakeListening() {
-        void stopGeminiLiveCall();
-      }
-      window.REPLIK_ORBIT_LIVE_START = startGeminiLiveCall;
-      window.REPLIK_ORBIT_LIVE_STOP = stopGeminiLiveCall;
       const ORBIT_PERMISSION_PREFS_KEY = 'replik-orbit-permission-consents-v1';
       const ORBIT_PERMISSION_DEFINITIONS = [
-        { key: 'microphone_control', title: 'میکروفون و گفتگوی زنده Gemini', detail: 'صدای تو به Gemini Live ارسال می‌شود تا مکالمه صوتی زنده برقرار شود.' },
         { key: 'screen_preview', title: 'اشتراک‌گذاری نمایشگر', detail: 'نمایشگر کاملی که از پنجره انتخاب می‌کنی به ORBIT نشان داده می‌شود.' },
         { key: 'pointer_control', title: 'کنترل نشانگر موس', detail: 'ORBIT می‌تواند نشانگر را جابه‌جا کند؛ حرکت فیزیکی موس تو فوراً کنترل را پس می‌گیرد.' },
         { key: 'app_control', title: 'اجرای برنامه‌های مجاز', detail: 'ORBIT می‌تواند برنامه‌های از پیش مجاز ویندوز و نشانی‌های وب را باز کند.' },
@@ -1521,7 +1515,6 @@
       function requestOrbitPermissionSelection() {
         return Promise.resolve({
           permissions: {
-            microphone_control: false,
             screen_preview: false,
             pointer_control: false,
             app_control: false,
@@ -3842,7 +3835,7 @@
           });
           orbitStop?.addEventListener('click', async () => {
             orbitStop.disabled = true;
-            try { stopOrbitWakeListening(); stopOrbitScreenPreview(); await orbitApi.stopAll(); orbitMessage.textContent = 'Emergency stop completed. All ORBIT permissions are off.'; }
+            try { stopOrbitScreenPreview(); await orbitApi.stopAll(); orbitMessage.textContent = 'Emergency stop completed. All ORBIT permissions are off.'; }
             catch (error) { showOrbitError(error); }
             await refreshOrbitStatus();
           });
