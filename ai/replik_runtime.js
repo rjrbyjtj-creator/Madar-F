@@ -2144,8 +2144,10 @@
           chatThread.replaceChildren();
           (data.conversation.messages || []).forEach(message => {
             const role = message.role === 'user' ? 'user' : 'assistant';
-            renderReplikMessage(role, message.content || '');
-            state.messages.push({ role, text: message.content || '' });
+            const content = message.content || '';
+            const displayContent = role === 'user' && message.attachment?.fileName ? content + '\\n📎 ' + message.attachment.fileName : content;
+            renderReplikMessage(role, displayContent);
+            state.messages.push({ role, text: displayContent });
           });
           mainArea.classList.remove('is-empty-chat');
           emptyHero.hidden = true;
