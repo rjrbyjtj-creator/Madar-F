@@ -7416,6 +7416,35 @@ html.light #mainArea .msg-avatar {
   color: var(--accent-blue);
   box-shadow: 0 1px 3px rgba(15, 23, 42, 0.07);
 }
+
+/* Live provider/model picker */
+#modelDropdown.model-provider-menu {
+  max-height: min(390px, calc(100vh - 170px));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+#modelDropdown .model-provider-heading {
+  padding: 9px 10px 4px;
+  color: var(--text-muted);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .04em;
+}
+#modelDropdown .model-menu-loading {
+  padding: 12px;
+  color: var(--text-muted);
+  font-size: 11px;
+}
+#modelDropdown .popover-item:disabled {
+  opacity: .48;
+  cursor: not-allowed;
+}
+#modelDropdown .popover-item[aria-pressed="true"] {
+  background: var(--accent-glow);
+  border-color: var(--accent-blue);
+}
 </style>
 </head>
 <body>
@@ -7825,19 +7854,8 @@ html.light #mainArea .msg-avatar {
                 <span id="modelEffort" class="effort">Medium</span>
               </button>
 
-              <div id="modelDropdown" class="popover-menu right-aligned" hidden>
-                <button class="popover-item" type="button" data-model="Sonnet 5.6" data-effort="Medium">
-                  <span>Sonnet 5.6 <span style="color:#a8a69e">Medium</span></span>
-                  <span class="popover-item-sub">Balanced</span>
-                </button>
-                <button class="popover-item" type="button" data-model="Opus 4.6" data-effort="High">
-                  <span>Opus 4.6 <span style="color:#a8a69e">High</span></span>
-                  <span class="popover-item-sub">Deep reasoning</span>
-                </button>
-                <button class="popover-item" type="button" data-model="Haiku 4.5" data-effort="Fast">
-                  <span>Haiku 4.5 <span style="color:#a8a69e">Fast</span></span>
-                  <span class="popover-item-sub">Quick</span>
-                </button>
+              <div id="modelDropdown" class="popover-menu right-aligned model-provider-menu" hidden>
+                <div class="model-menu-loading">در حال دریافت فهرست مدل‌ها و بررسی اتصال…</div>
               </div>
 
               <!-- Dictation Microphone Button -->
