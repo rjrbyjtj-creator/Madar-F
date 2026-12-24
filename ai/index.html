@@ -6868,6 +6868,32 @@
       height: 0 !important;
     }
   </style>
+  <style id="workspace-scrollbar-visibility-fix">
+    /* Keep workspace scrolling usable, but never show page-level scrollbars.
+       The recent-chat history list is intentionally excluded and unchanged. */
+    html,
+    body,
+    .app-shell,
+    #mainArea,
+    #mainArea .center-stage,
+    #mainArea .chat-thread {
+      scrollbar-width: none !important;
+      -ms-overflow-style: none !important;
+    }
+    html::-webkit-scrollbar,
+    body::-webkit-scrollbar,
+    .app-shell::-webkit-scrollbar,
+    #mainArea::-webkit-scrollbar,
+    #mainArea .center-stage::-webkit-scrollbar,
+    #mainArea .chat-thread::-webkit-scrollbar {
+      display: none !important;
+      width: 0 !important;
+      height: 0 !important;
+    }
+    .main-area.is-empty-chat {
+      overflow-y: hidden !important;
+    }
+  </style>
 </head>
 <body>
   <!-- =========================================================================
