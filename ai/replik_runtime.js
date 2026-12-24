@@ -328,11 +328,20 @@
         }
       });
 
-      // Toggle Sidebar with smooth animation
+      // Toggle Sidebar with smooth animation. Keep an always-visible reopen control in the workspace.
+      const sidebarToggleButtons = [el('toggleSidebarBtn'), el('reopenSidebarBtn')].filter(Boolean);
+      function syncSidebarToggle() {
+        const collapsed = sidebar.classList.contains('collapsed');
+        const reopenButton = el('reopenSidebarBtn');
+        if (reopenButton) reopenButton.hidden = !collapsed;
+        sidebarToggleButtons.forEach((button) => button.setAttribute('aria-expanded', String(!collapsed)));
+      }
       function toggleSidebar() {
         sidebar.classList.toggle('collapsed');
+        syncSidebarToggle();
       }
-      el('toggleSidebarBtn').addEventListener('click', toggleSidebar);
+      sidebarToggleButtons.forEach((button) => button.addEventListener('click', toggleSidebar));
+      syncSidebarToggle();
 
       // Dropdown toggles
       function toggleDropdown(btnId, menuId) {
