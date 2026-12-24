@@ -2762,7 +2762,9 @@
       window.REPLIK_REFRESH_MODEL_STATUS = refreshAIModelStatus;
 
       // Load real REPLIK conversation history after the authenticated desktop page is ready.\n      setTimeout(loadReplikHistory, 0);
-      setTimeout(refreshAIModelStatus, 250);\n\n      // The same composer button sends text or starts/stops the authenticated Gemini Live call.
+      setTimeout(refreshAIModelStatus, 250);
+
+      // The same composer button sends text or starts/stops the authenticated Gemini Live call.
       async function handleComposerPrimaryAction() {
         if (composerInput.value.trim() || state.attachments.length) {
           if (orbitLiveCallActive) {
@@ -2920,6 +2922,7 @@
           localStorage.setItem(PREFS_KEY, JSON.stringify({
             model: state.model,
             modelId: state.modelId,
+            customModelId: state.customModelId,
             modelLabel: state.modelLabel,
             effort: state.effort,
             approval: state.approval,
@@ -3065,9 +3068,9 @@
           const savedProvider = modelCatalog[parsed.model] ? parsed.model : 'gemini';
           state.model = savedProvider;
           state.customModelId = typeof parsed.customModelId === 'string' && parsed.customModelId.trim() ? parsed.customModelId.trim().slice(0, 160) : modelCatalog.custom.id;
-          state.modelId = savedProvider === 'custom' ? state.customModelId : modelCatalog[savedProvider].id;
-          state.modelLabel = modelCatalog[savedProvider].label;
-          state.effort = modelCatalog[savedProvider].provider;
+          state.modelId = savedProvider === 'custom' ? state.customModelId : (typeof parsed.modelId === 'string' && parsed.modelId.trim() ? parsed.modelId.trim() : modelCatalog[savedProvider].id);
+          state.modelLabel = typeof parsed.modelLabel === 'string' && parsed.modelLabel.trim() ? parsed.modelLabel : modelCatalog[savedProvider].label;
+          state.effort = typeof parsed.effort === 'string' && parsed.effort.trim() ? parsed.effort : modelCatalog[savedProvider].provider;
           el('modelName').textContent = state.modelLabel;
           el('modelEffort').textContent = state.effort;
           if (parsed.approval) {
