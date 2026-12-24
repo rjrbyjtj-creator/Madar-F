@@ -2066,7 +2066,12 @@
         chatThread.scrollTop = chatThread.scrollHeight;
       }
       function renderReplikRecents(items) {
-        state.chatRecords = items || [];
+        // The API sorts pinned conversations first. Keep ordinary user chats
+        // ahead of the pinned advisor thread in the visible recent-chat list.
+        state.chatRecords = (Array.isArray(items) ? items : []).slice().sort((a, b) => {
+          if (Boolean(a.isAdvisor) !== Boolean(b.isAdvisor)) return a.isAdvisor ? 1 : -1;
+          return new Date(b.updatedAt || b.createdAt || 0) - new Date(a.updatedAt || a.createdAt || 0);
+        });
         state.recents = state.chatRecords.slice(0, 8).map(item => item.title || 'گفتگوی جدید');
         const host = el('recentsList');
         if (!host) return;
@@ -2076,7 +2081,9 @@
           button.className = 'recent-item';
           button.type = 'button';
           button.textContent = item.title || 'گفتگوی جدید';
-          button.addEventListener('click', () => loadReplikConversation(item._id));
+          const conversationId = item._id || item.id;
+          if (!conversationId) { button.disabled = true; return; }
+          button.addEventListener('click', () => loadReplikConversation(conversationId));
           host.appendChild(button);
         });
       }
@@ -2130,9 +2137,23 @@
             historyRestoreAttempted = true;
             historyRetryAttempts = 0;
           } else {
-            let restored = savedId ? await loadReplikConversation(savedId, { silent: true }) : false;
+            let restored = false;
+            // Respect an explicitly selected conversation when it still exists.
+            const savedRecord = savedId
+              ? conversations.find(item => String(item._id || item.id || '') === String(savedId))
+              : null;
+            if (savedRecord && (savedRecord._id || savedRecord.id)) {
+              restored = await loadReplikConversation(savedRecord._id || savedRecord.id, { silent: true });
+            }
             if (!restored && conversations.length) {
-              const latestId = conversations[0]._id;
+              // The API puts pinned chats first; the advisor chat is pinned and
+              // often empty. Restore the newest normal user conversation instead.
+              const latestUserChat = conversations
+                .filter(item => !item.isAdvisor)
+                .slice()
+                .sort((a, b) => new Date(b.updatedAt || b.createdAt || 0) - new Date(a.updatedAt || a.createdAt || 0))[0];
+              const fallback = latestUserChat || conversations[0];
+              const latestId = fallback && (fallback._id || fallback.id);
               if (latestId) restored = await loadReplikConversation(latestId, { silent: true });
             }
             if (restored || (!savedId && !conversations.length)) {
