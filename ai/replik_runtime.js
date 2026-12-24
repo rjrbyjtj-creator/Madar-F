@@ -2142,7 +2142,8 @@
             const savedRecord = savedId
               ? conversations.find(item => String(item._id || item.id || '') === String(savedId))
               : null;
-            if (savedRecord && (savedRecord._id || savedRecord.id)) {
+            const hasUserChats = conversations.some(item => !item.isAdvisor);
+            if (savedRecord && (!savedRecord.isAdvisor || !hasUserChats) && (savedRecord._id || savedRecord.id)) {
               restored = await loadReplikConversation(savedRecord._id || savedRecord.id, { silent: true });
             }
             if (!restored && conversations.length) {
