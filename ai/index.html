@@ -6784,9 +6784,11 @@
   </style>
 
   <style id="sidebar-and-ai-status-scroll-fix">
-    /* Keep the sidebar shell and navigation fixed; only chat history scrolls. */
+    /* Sidebar: fixed navigation, independently scrollable recent chats. */
     #sidebar > .sidebar-top {
-      flex: 1 1 auto !important;
+      display: flex !important;
+      flex: 1 1 0 !important;
+      flex-direction: column !important;
       min-height: 0 !important;
       overflow: hidden !important;
     }
@@ -6806,22 +6808,42 @@
       flex: 0 0 auto !important;
     }
     #recentsList {
+      display: flex !important;
       flex: 1 1 0 !important;
+      flex-direction: column !important;
+      height: 0 !important;
       min-height: 0 !important;
       overflow-x: hidden !important;
       overflow-y: auto !important;
       overscroll-behavior: contain;
-      scrollbar-width: none !important;
-      -ms-overflow-style: none !important;
+      scrollbar-width: thin !important;
+      scrollbar-color: rgba(148,163,184,.42) transparent !important;
+      padding: 0 2px 8px 0;
     }
-    #recentsList::-webkit-scrollbar,
-    .ai-status-wrap .ais-list::-webkit-scrollbar {
-      display: none !important;
-      width: 0 !important;
-      height: 0 !important;
+    #recentsList::-webkit-scrollbar {
+      display: block !important;
+      width: 5px !important;
+    }
+    #recentsList::-webkit-scrollbar-track { background: transparent !important; }
+    #recentsList::-webkit-scrollbar-thumb {
+      background: rgba(148,163,184,.42) !important;
+      border-radius: 999px !important;
+    }
+    #recentsList::-webkit-scrollbar-thumb:hover {
+      background: rgba(148,163,184,.7) !important;
+    }
+    #recentsList > .recent-item {
+      display: block !important;
+      position: relative !important;
+      flex: 0 0 auto !important;
+      min-height: 32px !important;
+      height: auto !important;
+      margin-top: 0 !important;
+      margin-bottom: 0 !important;
+      line-height: 18px !important;
     }
 
-    /* Keep the expanded AI activity history inside its own compact viewport. */
+    /* AI activity list stays internally scrollable without a visible bar. */
     .ai-status-wrap .ais-panel {
       min-height: 0 !important;
       overflow: hidden !important;
@@ -6839,6 +6861,11 @@
       overscroll-behavior: contain;
       scrollbar-width: none !important;
       -ms-overflow-style: none !important;
+    }
+    .ai-status-wrap .ais-list::-webkit-scrollbar {
+      display: none !important;
+      width: 0 !important;
+      height: 0 !important;
     }
   </style>
 </head>
