@@ -61,6 +61,11 @@
       const mainArea = el('mainArea');
       const emptyHero = el('emptyHero');
       const chatThread = el('chatThread');
+      const chatScrollContainer = chatThread?.closest('.center-stage') || chatThread?.parentElement;
+      function scrollChatToBottom() {
+        if (!chatScrollContainer) return;
+        chatScrollContainer.scrollTo({ top: chatScrollContainer.scrollHeight, behavior: 'smooth' });
+      }
       const subviewPanel = el('subviewPanel');
       const composerDock = el('composerDock');
       const composerInput = el('composerInput');
@@ -2063,7 +2068,7 @@
           bindMsgActions(body, text, meta.prompt || state.messages.filter(m => m.role === 'user').at(-1)?.text || '', meta.attachments || []);
           chatThread.appendChild(node);
         }
-        chatThread.scrollTop = chatThread.scrollHeight;
+        scrollChatToBottom();
       }
       function renderReplikRecents(items) {
         // The API sorts pinned conversations first. Keep ordinary user chats
@@ -2507,13 +2512,13 @@
           card.appendChild(note2);
         }
         chatThread.appendChild(card);
-        chatThread.scrollTop = chatThread.scrollHeight;
+        scrollChatToBottom();
       }
 
       function createAIActivity(prompt) {
         const statusEngine = window.CodexAIStatus;
         if (statusEngine && typeof statusEngine.createRun === 'function') {
-          const run = statusEngine.createRun(chatThread);
+          const run = statusEngine.createRun(null);
           return {
             element: run.element,
             update(label, detail) {
@@ -2658,7 +2663,7 @@
         const pending = activity?.element || null;
         if (pending) {
           chatThread.appendChild(pending);
-          chatThread.scrollTop = chatThread.scrollHeight;
+          scrollChatToBottom();
         }
         el('sendBtn').disabled = true;
         try {
