@@ -549,7 +549,47 @@
       el('planModePill').addEventListener('click', togglePlanMode);
 
       const modelDropdownHost = el('modelDropdown');
+      const modelProviderList = el('modelProviderList');
+      const modelModelsDropdown = el('modelModelsDropdown');
+      const modelModelsList = el('modelModelsList');
+      const modelModelsTitle = el('modelModelsTitle');
+      const modelBackBtn = el('modelBackBtn');
+      let activeModelProvider = null;
+      function closeModelSubmenu() {
+        if (modelModelsDropdown) modelModelsDropdown.hidden = true;
+        modelProviderList?.querySelectorAll('[data-provider]').forEach(item => item.setAttribute('aria-expanded', 'false'));
+        activeModelProvider = null;
+      }
+      modelBackBtn?.addEventListener('click', (event) => {
+        event.stopPropagation();
+        closeModelSubmenu();
+      });
       modelDropdownHost?.addEventListener('click', (event) => {
+        const providerButton = event.target.closest('[data-provider]');
+        if (providerButton) {
+          event.stopPropagation();
+          const providerId = providerButton.getAttribute('data-provider');
+          if (providerId === 'custom') {
+            state.model = 'custom';
+            state.modelId = state.customModelId;
+            state.modelLabel = modelCatalog.custom.label;
+            state.effort = modelCatalog.custom.provider;
+            syncModelLabels();
+            savePrefs();
+            openSettingsTab('models');
+            closeAllDropdowns();
+            return;
+          }
+          const definition = modelProviderCatalog.find(item => item.id === providerId);
+          if (!definition) return;
+          activeModelProvider = providerId;
+          modelProviderList.querySelectorAll('[data-provider]').forEach(item =>
+            item.setAttribute('aria-expanded', String(item === providerButton)));
+          renderProviderModels(definition, window.REPLIK_MODEL_STATUS || null);
+          modelModelsTitle.textContent = definition.label;
+          modelModelsDropdown.hidden = false;
+          return;
+        }
         const btn = event.target.closest('[data-model]');
         if (!btn || btn.disabled) return;
         const provider = btn.getAttribute('data-model');
@@ -557,9 +597,9 @@
         state.model = provider;
         state.modelId = provider === 'custom' ? state.customModelId : (btn.getAttribute('data-model-id') || modelCatalog[provider].id);
         state.modelLabel = btn.getAttribute('data-model-label') || modelCatalog[provider].label;
-        state.effort = btn.getAttribute('data-effort') || btn.getAttribute('data-provider-label') || modelCatalog[provider].provider;
+        state.effort = btn.getAttribute('data-provider-label') || modelCatalog[provider].provider;
         syncModelLabels();
-        modelDropdownHost.querySelectorAll('[data-model]').forEach(item => item.setAttribute('aria-pressed', String(item === btn)));
+        modelModelsList?.querySelectorAll('[data-model]').forEach(item => item.setAttribute('aria-pressed', String(item === btn)));
         savePrefs();
         closeAllDropdowns();
       });
@@ -2919,74 +2959,107 @@
         }
       });
 
-      function renderModelOptions(statusData = null) {
-        if (!modelDropdownHost) return;
+      function modelStatusLabel(status) {
+        return status === 'online' ? 'متصل' : status === 'unconfigured' ? 'تنظیم‌نشده' :
+          status === 'offline' ? 'قطع' : 'نامشخص';
+      }
+      function getProviderRows(definition, statusData = null) {
         const providers = new Map((Array.isArray(statusData?.providers) ? statusData.providers : []).map(item => [item.id, item]));
-        modelDropdownHost.replaceChildren();
-        let rendered = 0;
+        const provider = providers.get(definition.id);
+        const rows = Array.isArray(provider?.models) && provider.models.length
+          ? provider.models.map(item => ({ id: item.id, status: item.status || provider.status }))
+          : definition.models.map(([id]) => ({ id, status: 'unknown' }));
+        return {
+          provider,
+          rows: rows.filter(row => definition.id !== 'coarena' ||
+            ['gpt-6-luna', 'gemini-3-8-flash', 'deepseek-v4-1-flash-1017'].includes(row.id))
+        };
+      }
+      function renderProviderModels(definition, statusData = null) {
+        if (!modelModelsList) return;
+        const { provider, rows } = getProviderRows(definition, statusData);
+        modelModelsList.replaceChildren();
+        if (!rows.length) {
+          const note = document.createElement('div');
+          note.className = 'model-menu-loading';
+          note.textContent = 'مدلی برای این سرویس در دسترس نیست.';
+          modelModelsList.appendChild(note);
+          return;
+        }
+        for (const row of rows) {
+          const fallback = definition.models.find(item => item[0] === row.id);
+          const modelLabel = fallback?.[1] || row.id;
+          const status = row.status || provider?.status || 'unknown';
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.className = 'model-model-option';
+          button.dataset.model = definition.id;
+          button.dataset.modelId = row.id;
+          button.dataset.modelLabel = modelLabel;
+          button.dataset.providerLabel = definition.label;
+          button.disabled = status === 'offline' || status === 'unconfigured' || !provider;
+          button.setAttribute('aria-pressed', String(state.model === definition.id && state.modelId === row.id));
+          const name = document.createElement('span');
+          name.textContent = modelLabel;
+          const sub = document.createElement('span');
+          sub.className = 'model-model-status';
+          sub.textContent = modelStatusLabel(status);
+          button.append(name, sub);
+          modelModelsList.appendChild(button);
+        }
+      }
+      function renderModelOptions(statusData = null) {
+        if (!modelProviderList) return;
+        modelProviderList.replaceChildren();
         for (const definition of modelProviderCatalog) {
-          const provider = providers.get(definition.id);
-          const rows = Array.isArray(provider?.models) && provider.models.length
-            ? provider.models.map(item => ({ id: item.id, status: item.status || provider.status }))
-            : definition.models.map(([id]) => ({ id, status: 'unknown' }));
-          const allowedRows = rows.filter(row => definition.id !== 'coarena' ||
-            ['gpt-6-luna', 'gemini-3-8-flash', 'deepseek-v4-1-flash-1017'].includes(row.id));
-          if (!allowedRows.length) continue;
-          const heading = document.createElement('div');
-          heading.className = 'model-provider-heading';
-          heading.textContent = definition.label;
-          modelDropdownHost.appendChild(heading);
-          for (const row of allowedRows) {
-            const fallback = definition.models.find(item => item[0] === row.id);
-            const modelLabel = fallback?.[1] || row.id;
-            const status = row.status || provider?.status || 'unknown';
-            const statusLabel = status === 'online' ? 'متصل' :
-              status === 'unconfigured' ? 'تنظیم‌نشده' :
-              status === 'offline' ? 'قطع' : 'نامشخص';
-            const button = document.createElement('button');
-            button.type = 'button';
-            button.className = 'popover-item';
-            button.dataset.model = definition.id;
-            button.dataset.modelId = row.id;
-            button.dataset.modelLabel = modelLabel;
-            button.dataset.providerLabel = definition.label;
-            button.dataset.providerStatus = status;
-            button.disabled = status === 'offline' || status === 'unconfigured' || !provider;
-            button.title = provider?.message || definition.label;
-            button.setAttribute('aria-pressed', String(state.model === definition.id && state.modelId === row.id));
-            const name = document.createElement('span');
-            name.textContent = modelLabel;
-            const sub = document.createElement('span');
-            sub.className = 'popover-item-sub';
-            sub.textContent = statusLabel;
-            button.append(name, sub);
-            modelDropdownHost.appendChild(button);
-            rendered += 1;
-          }
+          const { provider, rows } = getProviderRows(definition, statusData);
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.className = 'model-provider-card';
+          button.dataset.provider = definition.id;
+          button.setAttribute('aria-expanded', String(activeModelProvider === definition.id));
+          const mark = document.createElement('span');
+          mark.className = 'model-provider-mark';
+          mark.textContent = definition.label.split(/\\s+/).map(word => word[0]).join('').slice(0, 2).toUpperCase();
+          const copy = document.createElement('span');
+          copy.className = 'model-provider-copy';
+          const name = document.createElement('span');
+          name.className = 'model-provider-name';
+          name.textContent = definition.label;
+          const meta = document.createElement('span');
+          meta.className = 'model-provider-meta';
+          const available = rows.filter(row => row.status === 'online').length;
+          const configured = Boolean(provider);
+          meta.textContent = configured ? (available + ' مدل متصل از ' + rows.length) : (rows.length + ' مدل · وضعیت نامشخص');
+          copy.append(name, meta);
+          const arrow = document.createElement('span');
+          arrow.className = 'model-provider-chevron';
+          arrow.textContent = '›';
+          button.append(mark, copy, arrow);
+          modelProviderList.appendChild(button);
         }
         const custom = document.createElement('button');
         custom.type = 'button';
-        custom.className = 'popover-item';
-        custom.dataset.model = 'custom';
-        custom.dataset.modelId = state.customModelId;
-        custom.dataset.modelLabel = 'Custom Model';
-        custom.dataset.providerLabel = 'Custom API';
-        custom.setAttribute('aria-pressed', String(state.model === 'custom'));
+        custom.className = 'model-provider-card';
+        custom.dataset.provider = 'custom';
+        const customMark = document.createElement('span');
+        customMark.className = 'model-provider-mark';
+        customMark.textContent = 'API';
+        const customCopy = document.createElement('span');
+        customCopy.className = 'model-provider-copy';
         const customName = document.createElement('span');
+        customName.className = 'model-provider-name';
         customName.textContent = 'Custom API';
-        const customSub = document.createElement('span');
-        customSub.className = 'popover-item-sub';
-        customSub.textContent = 'تنظیم از بخش Models';
-        custom.append(customName, customSub);
-        modelDropdownHost.appendChild(custom);
-        if (!rendered) {
-          const note = document.createElement('div');
-          note.className = 'model-menu-loading';
-          note.textContent = 'برای دریافت وضعیت واقعی مدل‌ها وارد حساب شو و دوباره فهرست را باز کن.';
-          modelDropdownHost.prepend(note);
-        }
+        const customMeta = document.createElement('span');
+        customMeta.className = 'model-provider-meta';
+        customMeta.textContent = 'مدل دلخواه · تنظیمات';
+        customCopy.append(customName, customMeta);
+        const customArrow = document.createElement('span');
+        customArrow.className = 'model-provider-chevron';
+        customArrow.textContent = '›';
+        custom.append(customMark, customCopy, customArrow);
+        modelProviderList.appendChild(custom);
       }
-
       async function refreshAIModelStatus() {
         if (typeof API_BASE_URL === 'undefined' || typeof Auth === 'undefined' || !Auth.get()) {
           renderModelOptions(null);
