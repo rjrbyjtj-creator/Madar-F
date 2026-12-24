@@ -7392,6 +7392,30 @@ html.light #composerCurtain .curtain-item.active {
     #mainArea.is-empty-chat .hero-suggestions {
       display: none !important;
     }
+
+/* Compact assistant avatar, themed for both workspace modes. */
+#mainArea .msg-avatar {
+  width: 22px;
+  height: 22px;
+  min-width: 22px;
+  border-radius: 7px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  color: var(--accent-blue);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+#mainArea .msg-avatar svg {
+  width: 17px;
+  height: 17px;
+  display: block;
+  flex: 0 0 17px;
+}
+html.light #mainArea .msg-avatar {
+  background: var(--bg-surface);
+  border-color: var(--border-subtle);
+  color: var(--accent-blue);
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.07);
+}
 </style>
 </head>
 <body>
