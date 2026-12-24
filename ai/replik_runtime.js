@@ -2126,15 +2126,24 @@
 
           // Restore the last opened thread after authentication. A deliberate
           // "New chat" choice is persisted as a sentinel so it stays empty.
-          historyRestoreAttempted = true;
           const savedId = readLastConversation();
-          if (savedId !== REPLIK_NEW_CHAT_SENTINEL) {
+          if (savedId === REPLIK_NEW_CHAT_SENTINEL) {
+            historyRestoreAttempted = true;
+          } else {
             let restored = savedId ? await loadReplikConversation(savedId, { silent: true }) : false;
             if (!restored && conversations.length) {
               const latestId = conversations[0]._id;
               if (latestId) restored = await loadReplikConversation(latestId, { silent: true });
             }
-            if (!restored && !savedId && !conversations.length) persistLastConversation(null);
+            if (restored || (!savedId && !conversations.length)) {
+              historyRestoreAttempted = true;
+              if (!savedId && !conversations.length) persistLastConversation(null);
+            } else {
+              // The list endpoint may recover before the conversation endpoint.
+              // Keep retrying both so a transient detail-request failure cannot
+              // leave the user on an empty page until their next message.
+              scheduleReplikHistoryRetry();
+            }
           }
         } catch (error) {
           console.warn('REPLIK initial conversation history load failed; will retry:', error);
