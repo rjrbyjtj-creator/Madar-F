@@ -2148,8 +2148,7 @@
           }
         } catch (error) {
           console.warn('REPLIK initial conversation history load failed; will retry:', error);
-          if (error.message !== 'ورود به حساب لازم است.') scheduleReplikHistoryRetry();
-          else scheduleReplikHistoryRetry();
+          scheduleReplikHistoryRetry();
         } finally {
           historyLoadInFlight = false;
         }
