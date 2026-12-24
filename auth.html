@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="fa" dir="rtl" class="dark"><head>
+<!DOCTYPE html><html lang="fa" dir="rtl" class="dark" data-theme-lock><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Codex — ورود و ثبت‌نام</title>
@@ -628,7 +628,7 @@ html.light .codex-theme-btn .ic-sun{display:none}
 
         <div class="remember-row">
           <label class="remember-label">
-            <input type="checkbox" checked>
+            <input id="remember-me" type="checkbox" checked>
             <span>مرا به خاطر بسپار</span>
           </label>
         </div>
@@ -695,7 +695,7 @@ html.light .codex-theme-btn .ic-sun{display:none}
 
         <div class="field-group">
           <div class="field-top">
-            <label class="field-label" for="reg-email">ایمیل یا شماره موبایل</label>
+            <label class="field-label" for="reg-email">ایمیل</label>
           </div>
           <div class="dark-field">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>
@@ -729,41 +729,6 @@ html.light .codex-theme-btn .ic-sun{display:none}
 </main>
 
 <script>
-const loginPanel = document.getElementById('panel-login');
-const regPanel = document.getElementById('panel-register');
-document.getElementById('toRegister').addEventListener('click', () => {
-  loginPanel.hidden = true;
-  regPanel.hidden = false;
-});
-document.getElementById('toLogin').addEventListener('click', () => {
-  regPanel.hidden = true;
-  loginPanel.hidden = false;
-});
-if (window.location.hash === '#register') {
-  loginPanel.hidden = true;
-  regPanel.hidden = false;
-}
-
-document.querySelectorAll('.eye-btn').forEach(btn => {
-  btn.addEventListener('click', () => {
-    const input = document.getElementById(btn.dataset.toggle);
-    if (input) input.type = input.type === 'password' ? 'text' : 'password';
-  });
-});
-
-const workspaceNavLink = document.getElementById('workspaceNavLink');
-document.getElementById('loginForm').addEventListener('submit', e => {
-  e.preventDefault();
-  workspaceNavLink.click();
-});
-document.getElementById('registerForm').addEventListener('submit', e => {
-  e.preventDefault();
-  workspaceNavLink.click();
-});
-document.querySelectorAll('.quick-btn').forEach(btn => {
-  btn.addEventListener('click', () => workspaceNavLink.click());
-});
-
 (() => {
   const svg = document.getElementById('blueprintSvg');
   if (!svg) return;
@@ -1090,6 +1055,7 @@ document.querySelectorAll('.quick-btn').forEach(btn => {
   }
 })();
 </script>
-
-
+<script src="js/config.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/auth-page.js"></script>
 </body></html>

@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en" class="dark"><head>
+<!DOCTYPE html><html lang="en" class="dark" data-theme-lock><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Codex — What should we build?</title>
@@ -6757,6 +6757,7 @@
     .main-area.is-empty-chat {
       overflow-y: auto;
     }
+    #modelDropdown.model-menu-scroll{max-height:min(70vh,560px);overflow-y:auto;overscroll-behavior:contain}
   </style>
 </head>
 <body>
@@ -7075,8 +7076,8 @@
 
         <div class="composer-box">
           <div id="composerChips" class="composer-chips" hidden></div>
-          <input id="fileAttachInput" type="file" multiple hidden>
-          <input id="imageAttachInput" type="file" accept="image/*" multiple hidden>
+          <input id="fileAttachInput" type="file" accept=".pdf,application/pdf,image/jpeg,image/png,image/webp" hidden>
+          <input id="imageAttachInput" type="file" accept="image/jpeg,image/png,image/webp" hidden>
           <!-- Prompt Textarea: auto-resizes, Enter submits (Shift+Enter = newline),
                updates #sendBtn between Voice Mode (.is-send=false) and Send (.is-send=true) -->
           <textarea id="composerInput" class="composer-input" rows="1" placeholder="How can I help you today?" aria-label="Prompt input"></textarea>
@@ -7103,28 +7104,58 @@
             <div class="toolbar-right">
               <!-- Model & Reasoning Effort Selector (#modelBtn opens #modelDropdown) -->
               <button id="modelBtn" class="model-btn" type="button">
-                <span id="modelName">GPT-6 Astra</span>
+                <span id="modelName">Gemini 3.8 Flash</span>
                 <span id="modelEffort" class="effort">Medium</span>
                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
               </button>
 
-              <div id="modelDropdown" class="popover-menu right-aligned" hidden>
-                <button class="popover-item" type="button" data-model="GPT-6 Astra" data-effort="Low">
-                  <span>GPT-6 Astra <span style="color:#71717a">Low</span></span>
-                  <span class="popover-item-sub">Fast</span>
-                </button>
-                <button class="popover-item" type="button" data-model="GPT-6 Astra" data-effort="Medium">
-                  <span>GPT-6 Astra <span style="color:#71717a">Medium</span></span>
-                  <span class="popover-item-sub">Balanced</span>
-                </button>
-                <button class="popover-item" type="button" data-model="GPT-6 Astra" data-effort="High">
-                  <span>GPT-6 Astra <span style="color:#71717a">High</span></span>
-                  <span class="popover-item-sub">Deep reasoning</span>
-                </button>
-                <button class="popover-item" type="button" data-model="Codex-1" data-effort="Standard">
-                  <span>Codex-1 <span style="color:#71717a">Standard</span></span>
-                  <span class="popover-item-sub">Agentic</span>
-                </button>
+              <div id="modelDropdown" class="popover-menu right-aligned model-menu-scroll" hidden>
+                <button class="popover-item" type="button" data-model="gemini" data-model-id="gemini-3.8-flash" data-model-label="Gemini 3.8 Flash" data-provider-label="Google Gemini"><span>Gemini 3.8 Flash</span><span class="popover-item-sub">Google Gemini</span></button>
+                <button class="popover-item" type="button" data-model="gemini" data-model-id="gemini-3.5-flash-lite" data-model-label="Gemini 3.5 Flash Lite" data-provider-label="Google Gemini"><span>Gemini 3.5 Flash Lite</span><span class="popover-item-sub">Google Gemini</span></button>
+                <button class="popover-item" type="button" data-model="groq" data-model-id="openai/gpt-oss-120b" data-model-label="GPT-OSS 120B" data-provider-label="Groq"><span>GPT-OSS 120B</span><span class="popover-item-sub">Groq</span></button>
+                <button class="popover-item" type="button" data-model="groq" data-model-id="openai/gpt-oss-20b" data-model-label="GPT-OSS 20B" data-provider-label="Groq"><span>GPT-OSS 20B</span><span class="popover-item-sub">Groq</span></button>
+                <button class="popover-item" type="button" data-model="openrouter" data-model-id="nvidia/nemotron-3-ultra-550b-a55b:free" data-model-label="Nemotron 3 Ultra" data-provider-label="OpenRouter"><span>Nemotron 3 Ultra</span><span class="popover-item-sub">OpenRouter</span></button>
+                <button class="popover-item" type="button" data-model="openrouter" data-model-id="nvidia/nemotron-3.5-lightning:free" data-model-label="Nemotron 3.5 Lightning" data-provider-label="OpenRouter"><span>Nemotron 3.5 Lightning</span><span class="popover-item-sub">OpenRouter</span></button>
+                <button class="popover-item" type="button" data-model="openrouter" data-model-id="baidu/ernie-5.5-flash-preview:free" data-model-label="ERNIE 5.5 Flash" data-provider-label="OpenRouter"><span>ERNIE 5.5 Flash</span><span class="popover-item-sub">OpenRouter</span></button>
+                <button class="popover-item" type="button" data-model="openrouter" data-model-id="cohere/north-mini-code:free" data-model-label="North Mini Code" data-provider-label="OpenRouter"><span>North Mini Code</span><span class="popover-item-sub">OpenRouter</span></button>
+                <button class="popover-item" type="button" data-model="openrouter" data-model-id="google/gemma-4-31b-it:free" data-model-label="Gemma 4 31B" data-provider-label="OpenRouter"><span>Gemma 4 31B</span><span class="popover-item-sub">OpenRouter</span></button>
+                <button class="popover-item" type="button" data-model="openrouter" data-model-id="openrouter/free" data-model-label="OpenRouter Free" data-provider-label="OpenRouter"><span>OpenRouter Free</span><span class="popover-item-sub">OpenRouter</span></button>
+                <button class="popover-item" type="button" data-model="cloudflare" data-model-id="@cf/zai-org/glm-4.7-flash" data-model-label="GLM 4.7 Flash" data-provider-label="Cloudflare"><span>GLM 4.7 Flash</span><span class="popover-item-sub">Cloudflare</span></button>
+                <button class="popover-item" type="button" data-model="cloudflare" data-model-id="@cf/ibm-granite/granite-4.0-h-micro" data-model-label="Granite 4.0 Micro" data-provider-label="Cloudflare"><span>Granite 4.0 Micro</span><span class="popover-item-sub">Cloudflare</span></button>
+                <button class="popover-item" type="button" data-model="cloudflare" data-model-id="@cf/google/gemma-4-26b-a4b-it" data-model-label="Gemma 4 26B" data-provider-label="Cloudflare"><span>Gemma 4 26B</span><span class="popover-item-sub">Cloudflare</span></button>
+                <button class="popover-item" type="button" data-model="cloudflare" data-model-id="@cf/meta/llama-3.3-70b-instruct-fp8-fast" data-model-label="Llama 3.3 70B" data-provider-label="Cloudflare"><span>Llama 3.3 70B</span><span class="popover-item-sub">Cloudflare</span></button>
+                <button class="popover-item" type="button" data-model="cloudflare" data-model-id="@cf/mistralai/mistral-small-3.1-24b-instruct" data-model-label="Mistral Small 3.1" data-provider-label="Cloudflare"><span>Mistral Small 3.1</span><span class="popover-item-sub">Cloudflare</span></button>
+                <button class="popover-item" type="button" data-model="huggingface" data-model-id="meta-llama/Llama-3.3-70B-Instruct" data-model-label="Llama 3.3 70B" data-provider-label="Hugging Face"><span>Llama 3.3 70B</span><span class="popover-item-sub">Hugging Face</span></button>
+                <button class="popover-item" type="button" data-model="huggingface" data-model-id="deepseek-ai/DeepSeek-R1" data-model-label="DeepSeek R1" data-provider-label="Hugging Face"><span>DeepSeek R1</span><span class="popover-item-sub">Hugging Face</span></button>
+                <button class="popover-item" type="button" data-model="huggingface" data-model-id="Qwen/Qwen2.5-72B-Instruct" data-model-label="Qwen 2.5 72B" data-provider-label="Hugging Face"><span>Qwen 2.5 72B</span><span class="popover-item-sub">Hugging Face</span></button>
+                <button class="popover-item" type="button" data-model="huggingface" data-model-id="mistralai/Mistral-7B-Instruct-v0.3" data-model-label="Mistral 7B" data-provider-label="Hugging Face"><span>Mistral 7B</span><span class="popover-item-sub">Hugging Face</span></button>
+                <button class="popover-item" type="button" data-model="huggingface" data-model-id="meta-llama/Llama-3.2-11B-Vision-Instruct" data-model-label="Llama 3.2 Vision 11B" data-provider-label="Hugging Face"><span>Llama 3.2 Vision 11B</span><span class="popover-item-sub">Hugging Face</span></button>
+                <button class="popover-item" type="button" data-model="huggingface" data-model-id="Qwen/Qwen2-VL-7B-Instruct" data-model-label="Qwen2 VL 7B" data-provider-label="Hugging Face"><span>Qwen2 VL 7B</span><span class="popover-item-sub">Hugging Face</span></button>
+                <button class="popover-item" type="button" data-model="coarena" data-model-id="claude-fable-5" data-model-label="claude-fable-5" data-provider-label="CoArena"><span>claude-fable-5</span><span class="popover-item-sub">CoArena</span></button>
+                <button class="popover-item" type="button" data-model="coarena" data-model-id="claude-fable-5-1" data-model-label="claude-fable-5-1" data-provider-label="CoArena"><span>claude-fable-5-1</span><span class="popover-item-sub">CoArena</span></button>
+                <button class="popover-item" type="button" data-model="coarena" data-model-id="claude-fable-5-2" data-model-label="claude-fable-5-2" data-provider-label="CoArena"><span>claude-fable-5-2</span><span class="popover-item-sub">CoArena</span></button>
+                <button class="popover-item" type="button" data-model="coarena" data-model-id="claude-haiku-5-5" data-model-label="claude-haiku-5-5" data-provider-label="CoArena"><span>claude-haiku-5-5</span><span class="popover-item-sub">CoArena</span></button>
+                <button class="popover-item" type="button" data-model="coarena" data-model-id="claude-opus-5-5" data-model-label="claude-opus-5-5" data-provider-label="CoArena"><span>claude-opus-5-5</span><span class="popover-item-sub">CoArena</span></button>
+                <button class="popover-item" type="button" data-model="coarena" data-model-id="claude-sonnet-5-5" data-model-label="claude-sonnet-5-5" data-provider-label="CoArena"><span>claude-sonnet-5-5</span><span class="popover-item-sub">CoArena</span></button>
+                <button class="popover-item" type="button" data-model="coarena" data-model-id="deepseek-v4-1-flash-1017" data-model-label="deepseek-v4-1-flash-1017" data-provider-label="CoArena"><span>deepseek-v4-1-flash-1017</span><span class="popover-item-sub">CoArena</span></button>
+                <button class="popover-item" type="button" data-model="coarena" data-model-id="gemini-3-8-flash" data-model-label="gemini-3-8-flash" data-provider-label="CoArena"><span>gemini-3-8-flash</span><span class="popover-item-sub">CoArena</span></button>
+                <button class="popover-item" type="button" data-model="coarena" data-model-id="gemini-4-argon" data-model-label="gemini-4-argon" data-provider-label="CoArena"><span>gemini-4-argon</span><span class="popover-item-sub">CoArena</span></button>
+                <button class="popover-item" type="button" data-model="coarena" data-model-id="gemini-4-carbon" data-model-label="gemini-4-carbon" data-provider-label="CoArena"><span>gemini-4-carbon</span><span class="popover-item-sub">CoArena</span></button>
+                <button class="popover-item" type="button" data-model="coarena" data-model-id="glm-5-3-flash" data-model-label="glm-5-3-flash" data-provider-label="CoArena"><span>glm-5-3-flash</span><span class="popover-item-sub">CoArena</span></button>
+                <button class="popover-item" type="button" data-model="coarena" data-model-id="gpt-6-1-sol" data-model-label="GPT-6.1 Sol" data-provider-label="CoArena"><span>GPT-6.1 Sol</span><span class="popover-item-sub">CoArena</span></button>
+                <button class="popover-item" type="button" data-model="coarena" data-model-id="gpt-6-1-terra" data-model-label="GPT-6.1 Terra" data-provider-label="CoArena"><span>GPT-6.1 Terra</span><span class="popover-item-sub">CoArena</span></button>
+                <button class="popover-item" type="button" data-model="coarena" data-model-id="gpt-6-2-astra" data-model-label="GPT-6.2 Astra" data-provider-label="CoArena"><span>GPT-6.2 Astra</span><span class="popover-item-sub">CoArena</span></button>
+                <button class="popover-item" type="button" data-model="coarena" data-model-id="gpt-6-2-sol" data-model-label="GPT-6.2 Sol" data-provider-label="CoArena"><span>GPT-6.2 Sol</span><span class="popover-item-sub">CoArena</span></button>
+                <button class="popover-item" type="button" data-model="coarena" data-model-id="gpt-6-astra" data-model-label="GPT-6 Astra" data-provider-label="CoArena"><span>GPT-6 Astra</span><span class="popover-item-sub">CoArena</span></button>
+                <button class="popover-item" type="button" data-model="coarena" data-model-id="gpt-6-luna" data-model-label="GPT-6 Luna" data-provider-label="CoArena"><span>GPT-6 Luna</span><span class="popover-item-sub">CoArena</span></button>
+                <button class="popover-item" type="button" data-model="coarena" data-model-id="grok-4-7" data-model-label="grok-4-7" data-provider-label="CoArena"><span>grok-4-7</span><span class="popover-item-sub">CoArena</span></button>
+                <button class="popover-item" type="button" data-model="coarena" data-model-id="hy4" data-model-label="hy4" data-provider-label="CoArena"><span>hy4</span><span class="popover-item-sub">CoArena</span></button>
+                <button class="popover-item" type="button" data-model="coarena" data-model-id="kimi-k3" data-model-label="kimi-k3" data-provider-label="CoArena"><span>kimi-k3</span><span class="popover-item-sub">CoArena</span></button>
+                <button class="popover-item" type="button" data-model="coarena" data-model-id="kimi-k3-1-pro" data-model-label="kimi-k3-1-pro" data-provider-label="CoArena"><span>kimi-k3-1-pro</span><span class="popover-item-sub">CoArena</span></button>
+                <button class="popover-item" type="button" data-model="coarena" data-model-id="mimo-v2-6-pro" data-model-label="mimo-v2-6-pro" data-provider-label="CoArena"><span>mimo-v2-6-pro</span><span class="popover-item-sub">CoArena</span></button>
+                <button class="popover-item" type="button" data-model="coarena" data-model-id="minimax-m3-1-flash" data-model-label="minimax-m3-1-flash" data-provider-label="CoArena"><span>minimax-m3-1-flash</span><span class="popover-item-sub">CoArena</span></button>
+                <button class="popover-item" type="button" data-model="coarena" data-model-id="qwen3-8-2-4t-a95b" data-model-label="qwen3-8-2-4t-a95b" data-provider-label="CoArena"><span>qwen3-8-2-4t-a95b</span><span class="popover-item-sub">CoArena</span></button>
+                <button class="popover-item" type="button" data-model="custom" data-model-id="local-model" data-model-label="مدل سفارشی" data-provider-label="Railway · Custom API"><span>مدل سفارشی</span><span class="popover-item-sub">Railway · Custom API</span></button>
               </div>
 
               <!-- Dictation Microphone Button -->
@@ -7308,8 +7339,8 @@
         activeNav: 'chat',
         selectedProject: '',
         approval: 'Ask for approval',
-        model: 'GPT-6 Astra',
-        effort: 'Medium',
+        model: 'gemini',
+        effort: 'Google Gemini',
         planMode: false,
         micListening: false,
         skydiveActive: false,
@@ -7587,49 +7618,7 @@
         }
       });
 
-      // Toggle Sidebar with smooth animation
-      function toggleSidebar() {
-        sidebar.classList.toggle('collapsed');
-      }
-      el('toggleSidebarBtn').addEventListener('click', toggleSidebar);
-
-      // Dropdown toggles
-      function toggleDropdown(btnId, menuId) {
-        el(btnId).addEventListener('click', (e) => {
-          e.stopPropagation();
-          const menu = el(menuId);
-          const wasHidden = menu.hidden;
-          closeAllDropdowns();
-          menu.hidden = !wasHidden;
-        });
-      }
-      toggleDropdown('brandMenuBtn', 'brandDropdown');
-      toggleDropdown('notifBtn', 'notifDropdown');
-      toggleDropdown('modelBtn', 'modelDropdown');
-
-      el('attachBtn').addEventListener('click', (e) => {
-        e.stopPropagation();
-        openCurtain('attach');
-      });
-      el('approvalBtn').addEventListener('click', (e) => {
-        e.stopPropagation();
-        openCurtain('approval');
-      });
-      el('chooseProjectBtn').addEventListener('click', (e) => {
-        e.stopPropagation();
-        openCurtain('project');
-      });
-      el('curtainCloseBtn').addEventListener('click', (e) => {
-        e.stopPropagation();
-        closeCurtain();
-      });
-
-      // Notifications mark read
-      el('markNotifReadBtn').addEventListener('click', (e) => {
-        e.stopPropagation();
-        el('notifList').innerHTML = '<div class="empty-muted" style="padding:8px 9px;">All caught up</div>';
-        showToast('Notifications marked as read');
-      });
+      // Sidebar, menus, attachments and approval controls are wired by replik_runtime.js.
 
       // Artifact / File Registry & Right-Side Split Panel
       const fileRegistry = new Map();
@@ -7719,44 +7708,7 @@
         });
       }
 
-      fileAttachInput.addEventListener('change', () => {
-        Array.from(fileAttachInput.files || []).forEach((f) => {
-          attachLocalFile(f, f.type && f.type.startsWith('image/'));
-        });
-        fileAttachInput.value = '';
-      });
-
-      el('imageAttachInput').addEventListener('change', () => {
-        Array.from(el('imageAttachInput').files || []).forEach((f) => {
-          attachLocalFile(f, true);
-        });
-        el('imageAttachInput').value = '';
-      });
-
-      document.querySelectorAll('[data-suggest]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          composerInput.value = btn.getAttribute('data-suggest');
-          composerInput.dispatchEvent(new Event('input'));
-          sendMessage();
-        });
-      });
-
-      function togglePlanMode() {
-        state.planMode = !state.planMode;
-        el('planModePill').hidden = !state.planMode;
-        showToast(state.planMode ? 'Plan mode enabled' : 'Plan mode disabled');
-      }
-      el('planModePill').addEventListener('click', togglePlanMode);
-
-      document.querySelectorAll('[data-model]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          state.model = btn.getAttribute('data-model');
-          state.effort = btn.getAttribute('data-effort');
-          el('modelName').textContent = state.model;
-          el('modelEffort').textContent = state.effort;
-          closeAllDropdowns();
-        });
-      });
+      // File inputs, suggestions, plan mode and model selection are wired by replik_runtime.js.
 
       // Theme switcher (Dark/Light color mode + 4 accent palettes)
       const themes = {
@@ -9304,190 +9256,10 @@
       })();
       window.CodexAIStatus = AI_STATUS_ENGINE;
 
-      function sendMessage() {
-        const text = composerInput.value.trim();
-        const currentAttachments = state.attachments.slice();
-        if (!text && currentAttachments.length === 0) {
-          showToast('Voice mode ready — speak your prompt');
-          return;
-        }
-        const promptLabel = text || (currentAttachments.length + ' attached file(s)');
-        state.messages.push({ role: 'user', text: promptLabel });
-        if (!state.recents.includes(promptLabel)) {
-          state.recents.unshift(promptLabel);
-          const recentsList = el('recentsList');
-          recentsList.innerHTML = state.recents.slice(0, 6).map((r) =>
-            '<button class="recent-item" type="button">' + r.replace(/</g, '&lt;') + '</button>'
-          ).join('');
-          recentsList.querySelectorAll('.recent-item').forEach((item) => {
-            item.addEventListener('click', () => switchView('chat'));
-          });
-        }
-
-        mainArea.classList.remove('is-empty-chat');
-        emptyHero.hidden = true;
-        chatThread.hidden = false;
-
-        let currentPromptText = text;
-
-        const userGroup = document.createElement('div');
-        userGroup.className = 'msg-user-group';
-
-        const userMsg = document.createElement('div');
-        userMsg.className = 'msg-user';
-        if (/[\u0600-\u06FF]/.test(currentPromptText)) userMsg.dir = 'rtl';
-        userMsg.innerHTML =
-          (currentPromptText ? '<div class="msg-user-text">' + currentPromptText.replace(/</g, '&lt;') + '</div>' : '') +
-          renderFileCardsHtml(currentAttachments);
-        bindFileCards(userMsg);
-
-        const userActions = document.createElement('div');
-        userActions.className = 'msg-user-actions';
-        userActions.setAttribute('dir', 'ltr');
-        userActions.innerHTML =
-          '<button class="msg-action-btn" type="button" data-user-act="edit" title="ویرایش پیام" aria-label="Edit message">' +
-            '<svg width="13.5" height="13.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>' +
-          '</button>' +
-          '<button class="msg-action-btn" type="button" data-user-act="copy" title="کپی پیام" aria-label="Copy message">' +
-            '<svg width="13.5" height="13.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>' +
-          '</button>';
-
-        userGroup.appendChild(userMsg);
-        userGroup.appendChild(userActions);
-        chatThread.appendChild(userGroup);
-
-        const aiMsg = document.createElement('div');
-        aiMsg.className = 'msg-assistant';
-        aiMsg.innerHTML =
-          '<div class="msg-avatar">' + codexAvatarSvg + '</div>' +
-          '<div class="msg-body">' +
-            '<div class="msg-reply-slot"></div>' +
-          '</div>';
-        chatThread.appendChild(aiMsg);
-
-        const bodyEl = aiMsg.querySelector('.msg-body');
-        const replySlot = aiMsg.querySelector('.msg-reply-slot');
-        const centerStage = document.querySelector('.center-stage');
-        if (centerStage) centerStage.scrollTop = centerStage.scrollHeight;
-
-        function runAssistantForPrompt(promptStr) {
-          const prevStatus = bodyEl.querySelector('.ai-status-wrap, .ai-simple-typing');
-          if (prevStatus) prevStatus.remove();
-          replySlot.innerHTML = '';
-
-          // [INTEGRATION POINT]: Replace buildDynamicSteps() + buildSampleReply() below
-          // with your real backend fetch / EventSource (SSE) / WebSocket stream.
-          // Emit real model status updates via window.CodexAIStatus.emit({ state, label })
-          // BEFORE each model action, then stream the final response into replySlot.
-          const dynamicSteps = AI_STATUS_ENGINE.buildDynamicSteps(promptStr, currentAttachments);
-          const reply = buildSampleReply(promptStr, currentAttachments);
-
-          function renderFinalReply() {
-            if (!replySlot) return;
-            replySlot.dir = reply.dir;
-            replySlot.innerHTML =
-              '<div class="msg-reply-text">' + reply.text + '</div>' +
-              renderFileCardsHtml(reply.files) +
-              msgActionsHtml;
-            bindFileCards(replySlot);
-            bindMsgActions(replySlot, reply.text, promptStr, currentAttachments);
-            if (centerStage) centerStage.scrollTop = centerStage.scrollHeight;
-          }
-
-          if (!dynamicSteps || dynamicSteps.length === 0) {
-            const simpleEl = AI_STATUS_ENGINE.createSimpleTyping(bodyEl);
-            if (centerStage) centerStage.scrollTop = centerStage.scrollHeight;
-            setTimeout(() => {
-              if (simpleEl) simpleEl.remove();
-              renderFinalReply();
-            }, 850);
-          } else {
-            const statusRun = AI_STATUS_ENGINE.createRun(bodyEl);
-            let stepIdx = 0;
-
-            function runNextStep() {
-              if (stepIdx < dynamicSteps.length) {
-                const st = dynamicSteps[stepIdx++];
-                statusRun.push(st.state, st.label);
-                if (centerStage) centerStage.scrollTop = centerStage.scrollHeight;
-                setTimeout(runNextStep, 1250);
-              } else {
-                statusRun.finish('پاسخ آماده شد');
-                renderFinalReply();
-              }
-            }
-            runNextStep();
-          }
-        }
-
-        const userCopyBtn = userActions.querySelector('[data-user-act="copy"]');
-        const userEditBtn = userActions.querySelector('[data-user-act="edit"]');
-        if (userCopyBtn) {
-          userCopyBtn.addEventListener('click', () => {
-            if (navigator.clipboard && navigator.clipboard.writeText) {
-              navigator.clipboard.writeText(currentPromptText).catch(() => {});
-            }
-            showToast('پیام کپی شد');
-          });
-        }
-        if (userEditBtn) {
-          userEditBtn.addEventListener('click', () => {
-            if (userMsg.querySelector('.msg-user-edit-box')) return;
-            userMsg.dir = /[\u0600-\u06FF]/.test(currentPromptText) ? 'rtl' : 'ltr';
-            userMsg.innerHTML =
-              '<div class="msg-user-edit-box">' +
-                '<textarea class="msg-user-edit-input">' + currentPromptText.replace(/</g, '&lt;') + '</textarea>' +
-                '<div class="msg-user-edit-btns">' +
-                  '<button type="button" class="msg-user-edit-btn" data-edit-cancel>انصراف</button>' +
-                  '<button type="button" class="msg-user-edit-btn primary" data-edit-save>ارسال مجدد</button>' +
-                '</div>' +
-              '</div>';
-            const editInput = userMsg.querySelector('.msg-user-edit-input');
-            editInput.focus();
-            editInput.setSelectionRange(editInput.value.length, editInput.value.length);
-
-            const restoreUserBubble = () => {
-              userMsg.dir = /[\u0600-\u06FF]/.test(currentPromptText) ? 'rtl' : 'ltr';
-              userMsg.innerHTML =
-                (currentPromptText ? '<div class="msg-user-text">' + currentPromptText.replace(/</g, '&lt;') + '</div>' : '') +
-                renderFileCardsHtml(currentAttachments);
-              bindFileCards(userMsg);
-            };
-
-            userMsg.querySelector('[data-edit-cancel]').addEventListener('click', restoreUserBubble);
-            userMsg.querySelector('[data-edit-save]').addEventListener('click', () => {
-              const nextVal = editInput.value.trim();
-              if (!nextVal) return;
-              currentPromptText = nextVal;
-              restoreUserBubble();
-              runAssistantForPrompt(currentPromptText);
-            });
-          });
-        }
-
-        runAssistantForPrompt(currentPromptText);
-
-        composerInput.value = '';
-        composerInput.style.height = 'auto';
-        state.attachments = [];
-        renderChips();
-        syncSendButtonState();
+      function sendMessage(options) {
+        if (window.REPLIK_RUNTIME_SEND) return window.REPLIK_RUNTIME_SEND(options || {});
+        showToast('سرویس چت هنوز آماده نشده است.');
       }
-
-      el('sendBtn').addEventListener('click', sendMessage);
-      composerInput.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' && !e.shiftKey) {
-          e.preventDefault();
-          sendMessage();
-        }
-      });
-
-      // Mic toggle
-      el('micBtn').addEventListener('click', () => {
-        state.micListening = !state.micListening;
-        el('micBtn').classList.toggle('mic-listening', state.micListening);
-        showToast(state.micListening ? 'Listening for voice prompt...' : 'Microphone stopped');
-      });
 
       // Search Command Palette (Chats, Files, Settings Tabs, Projects, Commands)
       let searchActiveIdx = 0;
@@ -10267,6 +10039,7 @@
       });
     })();
   </script>
-
-
+<script src="../js/config.js"></script>
+<script src="../js/auth.js"></script>
+<script src="./replik_runtime.js"></script>
 </body></html>
