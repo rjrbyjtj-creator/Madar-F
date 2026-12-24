@@ -704,6 +704,12 @@
       z-index: 2;
     }
 
+    .sidebar-reopen-btn {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+    }
+
     .topbar-left {
       position: absolute;
       left: 16px;
@@ -7591,6 +7597,13 @@ html::-webkit-scrollbar,body::-webkit-scrollbar,.app-shell::-webkit-scrollbar,#m
            - #toggleSidebarBtn  : Collapses/expands #sidebar -->
       <header class="main-topbar">
         <div class="topbar-left">
+          <button id="reopenSidebarBtn" class="icon-btn sidebar-reopen-btn" type="button" title="Open sidebar" aria-label="Open sidebar" hidden>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="2.5" width="12" height="11" rx="2"></rect>
+              <line x1="6" y1="2.5" x2="6" y2="13.5"></line>
+              <path d="M9 8h3M10.5 6.5 12 8l-1.5 1.5"></path>
+            </svg>
+          </button>
           <span id="activeProjectPill" class="topbar-pill" hidden>
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
             <span id="activeProjectPillName"></span>
