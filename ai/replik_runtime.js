@@ -390,14 +390,28 @@
       syncSidebarToggle();
 
       // Dropdown toggles
+      let modelDropdownTrigger = null;
+      function placeModelDropdown(trigger, menu) {
+        if (!trigger || !menu) return;
+        const rect = trigger.getBoundingClientRect();
+        const width = Math.min(460, window.innerWidth - 24);
+        const height = Math.min(500, window.innerHeight - 28);
+        const left = Math.max(12, Math.min(window.innerWidth - width - 12, rect.right - width));
+        const above = rect.top - height - 10;
+        const top = above >= 12 ? above : Math.max(12, Math.min(window.innerHeight - height - 12, rect.bottom + 10));
+        menu.style.left = left + 'px'; menu.style.top = top + 'px';
+        menu.style.right = 'auto'; menu.style.bottom = 'auto'; menu.style.transform = 'none';
+      }
       function toggleDropdown(btnId, menuId) {
         el(btnId).addEventListener('click', (e) => {
           e.stopPropagation();
-          const menu = el(menuId);
-          const wasHidden = menu.hidden;
-          closeAllDropdowns();
-          menu.hidden = !wasHidden;
-          if (menuId === 'modelDropdown' && wasHidden) void refreshAIModelStatus();
+          const menu = el(menuId); const wasHidden = menu.hidden;
+          closeAllDropdowns(); menu.hidden = !wasHidden;
+          if (menuId === 'modelDropdown' && wasHidden) {
+            modelDropdownTrigger = el(btnId);
+            placeModelDropdown(modelDropdownTrigger, menu);
+            void refreshAIModelStatus();
+          }
         });
       }
       toggleDropdown('brandMenuBtn', 'brandDropdown');
