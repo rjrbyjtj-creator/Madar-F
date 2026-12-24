@@ -257,7 +257,7 @@
       { name: 'identifier', label: 'ایمیل یا نام کاربری تلگرام', placeholder: 'name@example.com یا @username' }
     ], async (values, status, submit, overlay) => {
       const channel = overlay.querySelector('[data-channel]')?.value || 'email';
-      const base = channel === 'email' ? RAILWAY : API;
+      const base = channel === 'email' ? RAILWAY_ROOT : API_ROOT;
       await request(base + '/auth/forgot-password/send-code', { identifier: values.identifier, channel });
       overlay.remove();
       openDialog('تأیید کد بازیابی', 'کد ارسال‌شده را وارد کن و رمز جدیدت را تعیین کن.', [
