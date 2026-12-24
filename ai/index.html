@@ -6782,6 +6782,65 @@
     }
     #modelDropdown.model-menu-scroll{max-height:min(70vh,560px);overflow-y:auto;overscroll-behavior:contain}
   </style>
+
+  <style id="sidebar-and-ai-status-scroll-fix">
+    /* Keep the sidebar shell and navigation fixed; only chat history scrolls. */
+    #sidebar > .sidebar-top {
+      flex: 1 1 auto !important;
+      min-height: 0 !important;
+      overflow: hidden !important;
+    }
+    #sidebar > .sidebar-top > .sidebar-header,
+    #sidebar > .sidebar-top > .nav-list,
+    #sidebar > .sidebar-top > .sidebar-section:first-of-type {
+      flex: 0 0 auto !important;
+    }
+    #sidebar > .sidebar-top > .sidebar-section:last-child {
+      display: flex !important;
+      flex: 1 1 0 !important;
+      flex-direction: column !important;
+      min-height: 0 !important;
+      overflow: hidden !important;
+    }
+    #sidebar > .sidebar-top > .sidebar-section:last-child > .section-header {
+      flex: 0 0 auto !important;
+    }
+    #recentsList {
+      flex: 1 1 0 !important;
+      min-height: 0 !important;
+      overflow-x: hidden !important;
+      overflow-y: auto !important;
+      overscroll-behavior: contain;
+      scrollbar-width: none !important;
+      -ms-overflow-style: none !important;
+    }
+    #recentsList::-webkit-scrollbar,
+    .ai-status-wrap .ais-list::-webkit-scrollbar {
+      display: none !important;
+      width: 0 !important;
+      height: 0 !important;
+    }
+
+    /* Keep the expanded AI activity history inside its own compact viewport. */
+    .ai-status-wrap .ais-panel {
+      min-height: 0 !important;
+      overflow: hidden !important;
+    }
+    .ai-status-wrap .ais-panel > div {
+      min-height: 0 !important;
+      max-height: 180px !important;
+      overflow: hidden !important;
+    }
+    .ai-status-wrap .ais-list {
+      max-height: 180px !important;
+      min-height: 0 !important;
+      overflow-x: hidden !important;
+      overflow-y: auto !important;
+      overscroll-behavior: contain;
+      scrollbar-width: none !important;
+      -ms-overflow-style: none !important;
+    }
+  </style>
 </head>
 <body>
   <!-- =========================================================================
