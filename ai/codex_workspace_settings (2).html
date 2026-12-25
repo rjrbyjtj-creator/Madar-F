@@ -10669,34 +10669,6 @@
                   </div>
                 </div>
 
-                <div class="model-group" data-model-group="openrouter">
-                  <button class="popover-item model-group-trigger" type="button" aria-haspopup="true">
-                    <span class="model-group-main">
-                      <span class="model-active-dot" aria-hidden="true"></span>
-                      <span>OpenRouter</span>
-                    </span>
-                    <span class="popover-item-sub">
-                      <span>Free tier</span>
-                      <svg class="model-chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
-                    </span>
-                  </button>
-                  <div class="model-submenu" role="menu" aria-label="OpenRouter models">
-                    <div class="model-submenu-header">OpenRouter</div>
-                    <button class="popover-item" type="button" data-provider="openrouter" data-model-id="nvidia/nemotron-3-ultra-550b-a55b:free" data-model="Nemotron 550B" data-effort="OpenRouter">
-                      <span>nemotron-3-ultra-550b</span>
-                      <span class="popover-item-sub">Free <svg class="model-check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
-                    </button>
-                    <button class="popover-item" type="button" data-provider="openrouter" data-model-id="google/gemma-4-31b-it:free" data-model="Gemma 4 31B" data-effort="OpenRouter">
-                      <span>google/gemma-4-31b-it</span>
-                      <span class="popover-item-sub">Free <svg class="model-check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
-                    </button>
-                    <button class="popover-item" type="button" data-provider="openrouter" data-model-id="openrouter/free" data-model="OpenRouter Auto" data-effort="OpenRouter">
-                      <span>openrouter/free</span>
-                      <span class="popover-item-sub">Auto <svg class="model-check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
-                    </button>
-                  </div>
-                </div>
-
                 <div class="model-group" data-model-group="cloudflare">
                   <button class="popover-item model-group-trigger" type="button" aria-haspopup="true">
                     <span class="model-group-main">
@@ -13614,7 +13586,6 @@
         function mapProvider(modelName) {
           const m = String(modelName || '').toLowerCase();
           if (m.includes('groq')) return 'groq';
-          if (m.includes('openrouter')) return 'openrouter';
           if (m.includes('cloudflare')) return 'cloudflare';
           if (m.includes('coarena')) return 'coarena';
           return 'gemini';
@@ -13894,7 +13865,6 @@
             const providerLabels = {
               gemini: 'Gemini',
               groq: 'Groq',
-              openrouter: 'OpenRouter',
               cloudflare: 'Cloudflare',
               coarena: 'Coarena',
             };
