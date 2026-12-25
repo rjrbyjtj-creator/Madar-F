@@ -2763,7 +2763,7 @@
           syncComposerPrimaryAction();
         }
         const activity = silentVoice ? null : createAIActivity(prompt);
-        const activityId = silentVoice ? null : (window.crypto?.randomUUID?.() || ('act-' + Date.now() + '-' + Math.random().toString(36).slice(2)));
+        const activityId = silentVoice ? null : (window.crypto?.randomUUID?.() || 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, (ch) => { const n = Math.random() * 16 | 0; return (ch === 'x' ? n : (n & 3 | 8)).toString(16); }));
         let activityStream = null;
         const pending = activity?.element || null;
         if (pending) {
