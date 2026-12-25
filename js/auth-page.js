@@ -8,9 +8,6 @@
   const loginForm = loginPanel.querySelector('form');
   const registerForm = registerPanel.querySelector('form');
   const quickOtp = loginPanel.querySelector('.quick-btn');
-  if (new URLSearchParams(location.search).get('from') === 'mobile') {
-    document.querySelector('.back-home-link')?.setAttribute('href', '/Madar-F/mobile/');
-  }
   const remember = () => $('remember-me')?.checked !== false;
   const PREFS_KEY = 'replik_workspace_prefs_v2';
 
