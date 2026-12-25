@@ -2560,63 +2560,56 @@
 
       function createAIActivity(prompt) {
         const statusEngine = window.CodexAIStatus;
-        if (statusEngine && typeof statusEngine.createRun === 'function') {
-          const run = statusEngine.createRun(null);
-          return {
-            element: run.element,
-            update(label, detail) {
-              const text = String(detail || label || 'در حال پردازش درخواست');
-              const key = /فایل|بارگذاری|پیوست/.test(text) ? 'files' : /تصویر|صفحه|نمایشگر/.test(text) ? 'image' : /وظیفه|فرایند/.test(text) ? 'run' : /مدل|ارسال درخواست/.test(text) ? 'tool' : 'think';
-              run.push(key, text);
-            },
-            finish(label = 'پاسخ آماده شد') { run.finish(label); },
-            fail(label = 'پردازش ناموفق بود') { run.push('tool', label); run.finish('پردازش ناموفق بود'); }
-          };
+        let run = null;
+        let simple = statusEngine?.createSimpleTyping(null) || null;
+        if (!simple) {
+          simple = document.createElement('div');
+          simple.className = 'ai-simple-typing';
+          simple.setAttribute('role', 'status');
+          simple.innerHTML = '<span class="ai-simple-dots" aria-hidden="true"><span></span><span></span><span></span></span>';
         }
 
-        const card = document.createElement('section');
-        card.className = 'ai-activity';
-        card.dataset.state = 'working';
-        card.setAttribute('aria-live', 'polite');
-        const steps = document.createElement('ol');
-        steps.className = 'ai-activity-steps';
-        const head = document.createElement('div');
-        head.className = 'ai-activity-head';
-        const icon = document.createElement('span');
-        icon.className = 'ai-activity-icon';
-        icon.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1m0-12.8-2.1 2.1m-8.6 8.6-2.1 2.1"/><circle cx="12" cy="12" r="4"/></svg>';
-        const copy = document.createElement('div'); copy.className = 'ai-activity-copy';
-        const title = document.createElement('div'); title.className = 'ai-activity-title'; title.textContent = 'در حال تحلیل درخواست';
-        const subtitle = document.createElement('div'); subtitle.className = 'ai-activity-subtitle'; subtitle.textContent = prompt ? 'در حال آماده‌سازی پاسخ متناسب با درخواست شما' : 'در حال آماده‌سازی';
-        copy.append(title, subtitle);
-        const pulse = document.createElement('span'); pulse.className = 'ai-activity-pulse'; pulse.innerHTML = '<i></i><i></i><i></i>';
-        head.append(icon, copy, pulse); card.append(head, steps);
-        const history = [];
-        const addStep = (label, state = 'active') => {
-          const previous = history[history.length - 1];
-          if (previous && previous.dataset.state === 'active') previous.dataset.state = 'done';
-          const item = document.createElement('li'); item.className = 'ai-activity-step'; item.dataset.state = state; item.textContent = label;
-          steps.appendChild(item); history.push(item);
-        };
-        addStep('تحلیل پیام و آماده‌سازی درخواست');
+        function promoteToActivity() {
+          if (run) return run;
+          if (!statusEngine || typeof statusEngine.createRun !== 'function') return null;
+          run = statusEngine.getActiveRun?.() || statusEngine.createRun(null);
+          if (simple?.parentNode) simple.replaceWith(run.element);
+          simple = null;
+          return run;
+        }
+
         return {
-          element: card,
+          element: simple,
           update(label, detail) {
-            if (label) title.textContent = String(label).slice(0, 120);
-            if (detail) subtitle.textContent = String(detail).slice(0, 180);
-            if (label || detail) addStep(detail || label);
+            const text = String(detail || label || '').trim();
+            if (!text) return;
+            if (/آماده.?سازی درخواست|بررسی اتصال|آماده.?سازی پیام|ارسال درخواست به مدل|درخواست به ارائه.?دهنده.*ارسال شد|پیام به سرویس/i.test(text + ' ' + String(label || ''))) return;
+            const key = /جست.?وجو|وب|search|web/i.test(text) ? 'search'
+              : /خواندن|بازکردن صفحه|مطالعه|read page/i.test(text) ? 'read'
+              : /فایل|بارگذار|پیوست|upload/i.test(text) ? 'files'
+              : /تصویر|image|عکس/i.test(text) ? 'image'
+              : /کد|code/i.test(text) ? 'code'
+              : /تست|آزمایش|اجرا|run|test/i.test(text) ? 'run'
+              : /داده|آمار|تحلیل داده/i.test(text) ? 'data'
+              : /ترجمه|translate/i.test(text) ? 'translate'
+              : 'tool';
+            const activity = promoteToActivity();
+            if (activity) activity.push(key, text);
           },
-          finish(label = 'پاسخ آماده شد') {
-            if (history.length) history[history.length - 1].dataset.state = 'done';
-            title.textContent = label; subtitle.textContent = 'پردازش این درخواست به پایان رسید';
-            card.dataset.state = 'done';
-            pulse.hidden = true;
+          finish() {
+            if (simple?.parentNode) simple.remove();
+            simple = null;
+            const active = run || statusEngine?.getActiveRun?.();
+            if (active) active.finish();
           },
-          fail(label = 'پردازش ناموفق بود') {
-            title.textContent = label; subtitle.textContent = 'برای جزئیات بیشتر پیام خطا را بررسی کنید';
-            card.dataset.state = 'error';
-            if (history.length) history[history.length - 1].dataset.state = 'active';
-            pulse.hidden = true;
+          fail(label = 'اجرای عملیات ناموفق بود') {
+            if (simple?.parentNode) simple.remove();
+            simple = null;
+            const active = run || statusEngine?.getActiveRun?.();
+            if (active) {
+              active.push('tool', label);
+              active.finish();
+            }
           }
         };
       }
