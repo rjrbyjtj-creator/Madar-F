@@ -3267,9 +3267,8 @@
             hudFadeTimer = setTimeout(() => { hud.style.display = 'none'; }, 200);
           }, duration);
         };
-        window.REPLIK_ORBIT_HUD(isFa
-          ? (orbitWakeActive ? 'میکروفون فعال است؛ بگو «اوربیت».' : 'ORBIT آماده است؛ برای فعال‌کردن میکروفون از تنظیمات استفاده کن.')
-          : (orbitWakeActive ? 'Microphone active. Say “ORBIT”.' : 'ORBIT is ready. Enable microphone access from Settings.'));
+        // Keep the floating HUD hidden until a real ORBIT event or user action occurs.
+        window.REPLIK_ORBIT_HUD('', false);
       }
 
       function loadPrefs() {
