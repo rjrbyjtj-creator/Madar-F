@@ -8332,52 +8332,8 @@ const AI_STATUS_ENGINE = (() => {
           return (words.slice(0, 3).join(' ') || clean.slice(0, 24));
         }
 
-        function buildDynamicSteps(text, attachments) {
-          const low = (text || '').toLowerCase();
-          const topic = extractTopic(text);
-
-          if (attachments && attachments.length > 0) {
-            return [
-              { state: 'files', label: `در حال بررسی ${attachments.length} فایل پیوست‌شده...` },
-              { state: 'read', label: `در حال خواندن ساختار و محتوای ${attachments[0].name}...` },
-              { state: 'analyze', label: `در حال تحلیل جزئیات مرتبط با «${topic}»...` },
-              { state: 'write', label: 'در حال آماده‌سازی پاسخ و خروجی...' }
-            ];
-          }
-          if (/گوشی|موبایل|آیفون|سامسونگ|شیائومی|سرچ|جستجو|جست‌وجو|وب|سایت|قیمت|search|web|phone/.test(low)) {
-            return [
-              { state: 'think', label: `در حال بررسی درخواست شما درباره «${topic}»...` },
-              { state: 'search', label: `دارم درباره «${topic}» در ۱۴ سایت و منبع وب سرچ می‌کنم...` },
-              { state: 'read', label: `در حال خواندن و مقایسه مشخصات در ۵ صفحه معتبر...` },
-              { state: 'apps', label: 'در حال دسته‌بندی اطلاعات و نتایج به‌دست‌آمده...' },
-              { state: 'write', label: `در حال نوشتن جمع‌بندی نهایی درباره «${topic}»...` }
-            ];
-          }
-          if (/امنیت|توکن|پسورد|کلید|security|auth|audit|jwt|xss/.test(low)) {
-            return [
-              { state: 'lock', label: `در حال بررسی امنیت و کنترل دسترسی‌های «${topic}»...` },
-              { state: 'files', label: 'در حال اسکن فایل‌ها و مسیرهای احراز هویت...' },
-              { state: 'analyze', label: 'در حال ارزیابی ریسک‌ها و موارد نیازمند اصلاح...' },
-              { state: 'write', label: 'در حال تدوین گزارش امنیتی و راه‌حل‌ها...' }
-            ];
-          }
-          if (/داده|نمودار|جدول|آمار|فروش|data|chart|sql|csv/.test(low)) {
-            return [
-              { state: 'think', label: `در حال درک ساختار داده‌های «${topic}»...` },
-              { state: 'data', label: `در حال تحلیل شاخص‌ها و الگوهای آماری «${topic}»...` },
-              { state: 'run', label: 'در حال اجرای محاسبات و اعتبارسنجی خروجی...' },
-              { state: 'write', label: 'در حال نوشتن تحلیل و نتیجه‌گیری نهایی...' }
-            ];
-          }
-          if (/کد|برنامه|باگ|خطا|صفحه|داشبورد|فایل|code|ui|bug|react|html|css/.test(low)) {
-            return [
-              { state: 'think', label: `در حال تحلیل معماری و نیازهای «${topic}»...` },
-              { state: 'files', label: 'در حال بررسی فایل‌های مرتبط در فضای کاری...' },
-              { state: 'code', label: `در حال نوشتن و بهینه‌سازی کد برای «${topic}»...` },
-              { state: 'run', label: 'در حال تست و بررسی صحت عملکرد...' },
-              { state: 'write', label: 'در حال آماده‌سازی توضیحات و فایل‌های خروجی...' }
-            ];
-          }
+        // Activity is never inferred from the user's prompt. Only live runtime events may create steps.
+        function buildDynamicSteps() {
           return null;
         }
 
