@@ -114,7 +114,7 @@
         curtainMode = null;
         composerCurtain.classList.remove('open');
         composerCurtain.setAttribute('aria-hidden', 'true');
-        ['attachBtn', 'approvalBtn', 'chooseProjectBtn'].forEach((id) => {
+        ['attachBtn', 'approvalBtn'].forEach((id) => {
           const b = el(id);
           if (b) b.setAttribute('aria-expanded', 'false');
         });
@@ -158,10 +158,6 @@
           curtainTitle.textContent = 'Approval policy';
           curtainGrid.innerHTML = '<div class="empty-muted" style="padding:10px 8px;">موتور اجرای فرمان و sandbox به این صفحه متصل نیست؛ در نتیجه سیاست تأیید قابل اجرا یا ذخیره در بک‌اند نیست.</div>';
           el('approvalBtn').setAttribute('aria-expanded', 'true');
-        } else if (mode === 'project') {
-          curtainTitle.textContent = 'Projects';
-          curtainGrid.innerHTML = '<div class="empty-muted" style="padding:10px 8px;">سرویس پروژه‌ها در بک‌اند فعلی وجود ندارد؛ هیچ پروژه نمونه‌ای نمایش داده نمی‌شود.</div>';
-          el('chooseProjectBtn').setAttribute('aria-expanded', 'true');
         }
 
         curtainGrid.querySelectorAll('[data-curtain-act]').forEach((btn) => {
@@ -236,7 +232,6 @@
             !e.target.closest('#brandMenuBtn') &&
             !e.target.closest('#notifBtn') &&
             !e.target.closest('#attachBtn') &&
-            !e.target.closest('#chooseProjectBtn') &&
             !e.target.closest('#approvalBtn') &&
             !e.target.closest('#modelBtn') &&
             !e.target.closest('#activeModelBtn')) {
@@ -297,10 +292,6 @@
       el('approvalBtn').addEventListener('click', (e) => {
         e.stopPropagation();
         openCurtain('approval');
-      });
-      el('chooseProjectBtn').addEventListener('click', (e) => {
-        e.stopPropagation();
-        openCurtain('project');
       });
       el('curtainCloseBtn').addEventListener('click', (e) => {
         e.stopPropagation();
@@ -1673,8 +1664,8 @@
             }
           };
           loadStudentPlans();
-        } else if (nav === 'orbit') {
-          emptyState('محیط کدنویسی', 'موتور اجرای کد و sandbox به بک‌اند فعلی متصل نیست؛ این بخش تا اتصال سرویس واقعی، هیچ اجرای آزمایشی یا خروجی ساختگی نشان نمی‌دهد.');
+        } else if (nav === 'orbit' || nav === 'code') {
+          subviewPanel.innerHTML = header('محیط کدنویسی') + '<div class="subview-card"><div class="subview-card-title">محیط کدنویسی متصل نیست</div><div class="subview-card-desc">موتور اجرای کد و sandbox به بک‌اند فعلی متصل نیست؛ هیچ اجرای آزمایشی یا خروجی ساختگی نمایش داده نمی‌شود.</div></div>';
         } else if (nav === 'plugins') {
           emptyState('افزونه‌ها و اتصال‌ها', 'هیچ اتصال خارجی در این بخش به حساب Madar متصل نشده است. وضعیت اتصال‌ها فقط پس از راه‌اندازی سرویس واقعی نمایش داده خواهد شد.');
         } else if (nav === 'explore') {
@@ -1734,20 +1725,17 @@
         });
       });
 
-      document.querySelectorAll('[data-workspace-mode]').forEach(button => {
-        button.addEventListener('click', () => {
-          const mode = button.getAttribute('data-workspace-mode');
-          if (mode === 'cowork') {
-            showToast('حالت Cowork هنوز به سرویس واقعی بک‌اند متصل نشده است.');
-            return;
-          }
-          document.querySelectorAll('[data-workspace-mode]').forEach(item => {
-            const active = item.getAttribute('data-workspace-mode') === 'chat';
-            item.classList.toggle('active', active);
-            item.setAttribute('aria-selected', String(active));
-          });
-        });
+      document.querySelectorAll('[data-workspace-mode="cowork"]').forEach(button => {
+        button.title = 'Cowork هنوز به سرویس بک‌اند متصل نشده است.';
+        button.setAttribute('aria-description', 'این حالت فعلاً در دسترس نیست.');
       });
+      document.addEventListener('click', event => {
+        const coworkButton = event.target.closest('[data-workspace-mode="cowork"]');
+        if (!coworkButton) return;
+        event.preventDefault();
+        event.stopPropagation();
+        showToast('حالت Cowork هنوز به سرویس واقعی بک‌اند متصل نشده است.');
+      }, true);
 
       // Right-Side Split-Screen Artifact / File Panel Controller
       const artifactPanel = el('artifactPanel');
