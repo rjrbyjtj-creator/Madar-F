@@ -10576,8 +10576,8 @@
 
             <div class="toolbar-right">
               <!-- REPLIK label stays in the original toolbar model-button position. -->
-              <button id="modelBtn" class="model-btn" type="button" aria-label="REPLIK 0.1 Nexus">
-                <span id="modelName">REPLIK 0.1 Nexus</span>
+              <button id="modelBtn" class="model-btn" type="button" aria-label="replik 0.1">
+                <span id="modelName">replik 0.1</span>
               </button>
 
               <div id="modelDropdown" class="popover-menu right-aligned" hidden>
@@ -10781,9 +10781,9 @@
         </div>
 
         <div class="composer-active-footer">
-          <span class="composer-disclaimer">REPLIK may make mistakes. Please double-check important responses.</span>
-          <button id="activeModelBtn" class="active-model-btn" type="button" title="REPLIK 0.1 Nexus" aria-label="REPLIK 0.1 Nexus">
-            <span id="activeModelName">REPLIK 0.1 Nexus</span>
+          <span class="composer-disclaimer">replik may make mistakes. Please double-check important responses.</span>
+          <button id="activeModelBtn" class="active-model-btn" type="button" title="replik 0.1" aria-label="replik 0.1">
+            <span id="activeModelName">replik 0.1</span>
           </button>
         </div>
 
@@ -10993,7 +10993,7 @@
         activeNav: 'chat',
         selectedProject: '',
         approval: 'Ask for approval',
-        model: 'REPLIK 0.1 Nexus',
+        model: 'replik 0.1',
         effort: 'REPLIK',
         provider: 'replik',
         modelId: '',
@@ -14595,7 +14595,7 @@
           const parsed = JSON.parse(raw);
           // Ignore legacy saved model choices; REPLIK is always selected.
           state.provider = 'replik';
-          state.model = 'REPLIK 0.1 Nexus';
+          state.model = 'replik 0.1';
           state.effort = 'REPLIK';
           state.modelId = '';
           if (el('modelName')) el('modelName').textContent = state.model;
