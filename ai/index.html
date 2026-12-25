@@ -12097,45 +12097,6 @@
               renderSubview('scheduled');
             });
           });
-        } else if (nav === 'explore') {
-          const templates = [
-            { tag: 'Full-stack', meta: 'Next.js 15 · Prisma · Auth', title: 'Next.js App Router + Auth Starter', desc: 'Scaffold protected routes, session cookies, and typed Postgres schema.', prompt: 'Scaffold a Next.js App Router starter with session auth and Postgres schema' },
-            { tag: 'Code Review', meta: 'GitHub · Diff Analysis', title: 'Automated PR Diff Reviewer', desc: 'Audit changed files for race conditions, missing edge-case tests, and regressions.', prompt: 'Review my latest pull request for edge cases, race conditions, and missing tests' },
-            { tag: 'Security', meta: 'Read-only · OWASP Top 10', title: 'Workspace Security & Secrets Audit', desc: 'Scan routes, auth checks, and environment handling with remediation steps.', prompt: 'Run a read-only Codex Security scan on this workspace and list findings' },
-            { tag: 'Backend', meta: 'Redis · Sliding Window', title: 'API Rate Limiter & Cache Layer', desc: 'Add per-tenant rate limiting, retry headers, and graceful fallback.', prompt: 'Design and implement a Redis sliding-window rate limiter for our REST API' },
-            { tag: 'Testing', meta: 'Playwright · E2E', title: 'End-to-End Checkout & Auth Suite', desc: 'Generate deterministic Playwright specs with network mocking and CI config.', prompt: 'Write a Playwright E2E test suite covering login, workspace creation, and settings' },
-            { tag: 'Database', meta: 'PostgreSQL · EXPLAIN', title: 'SQL Query & Index Optimizer', desc: 'Analyze slow queries, propose composite indexes, and verify zero-downtime migrations.', prompt: 'Analyze our slow PostgreSQL queries and recommend safe composite indexes' }
-          ];
-          subviewPanel.innerHTML = `
-            <div class="dir-topbar">
-              <h2 class="dir-title">Explore</h2>
-              <button class="composer-pill-btn" type="button" id="backToChatBtn">Back to chat</button>
-            </div>
-            <div class="dir-popular-grid">
-              ${templates.map((t) => `
-                <div class="dir-row" style="cursor:pointer;" data-use-tpl="${t.prompt}">
-                  <div class="dir-row-left">
-                    <span class="dir-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg></span>
-                    <div class="dir-info">
-                      <div class="dir-name-line">
-                        <span class="dir-name">${t.title}</span>
-                        <span class="status-chip">${t.tag}</span>
-                      </div>
-                      <div class="dir-desc">${t.desc}</div>
-                      <div class="dir-sub">${t.meta}</div>
-                    </div>
-                  </div>
-                </div>
-              `).join('')}
-            </div>`;
-          subviewPanel.querySelectorAll('[data-use-tpl]').forEach((b) => {
-            b.addEventListener('click', () => {
-              switchView('chat');
-              composerInput.value = b.getAttribute('data-use-tpl');
-              composerInput.dispatchEvent(new Event('input'));
-              composerInput.focus();
-            });
-          });
         } else if (nav === 'orbit') {
           if (!state.orbitTab) state.orbitTab = 'overview';
           if (!state.orbitMicMuted) state.orbitMicMuted = false;
