@@ -6,7 +6,6 @@
         approval: 'Ask for approval',
         model: 'gemini',
         modelId: 'gemini-3.8-flash',
-        customModelId: '',
         modelLabel: 'Gemini 3.8 Flash',
         effort: 'Google',
         planMode: false,
@@ -44,7 +43,6 @@
         cloudflare: { id: '@cf/zai-org/glm-4.7-flash', label: 'GLM 4.7 Flash', provider: 'Cloudflare' },
         huggingface: { id: 'meta-llama/Llama-3.3-70B-Instruct', label: 'Llama 3.3 70B', provider: 'Hugging Face' },
         coarena: { id: 'gemini-3-8-flash', label: 'Gemini 3.8 Flash', provider: 'CoArena' },
-        custom: { id: '', label: 'Custom Model', provider: 'Custom API' }
       };
       const modelProviderCatalog = [
         { id: 'gemini', label: 'Google Gemini', models: [
@@ -204,21 +202,11 @@
           el('attachBtn').setAttribute('aria-expanded', 'true');
         } else if (mode === 'approval') {
           curtainTitle.textContent = 'Approval policy';
-          const policies = [
-            { val: 'Ask for approval', sub: 'Default' },
-            { val: 'Auto-approve edits', sub: 'Files only' },
-            { val: 'Full Auto', sub: 'Sandboxed' }
-          ];
-          curtainGrid.innerHTML = policies.map((p) => `
-            <button class="curtain-item ${state.approval === p.val ? 'active' : ''}" type="button" data-curtain-approval="${p.val}">
-              <span>${p.val}</span>
-              <span class="popover-item-sub">${p.sub}</span>
-            </button>
-          `).join('');
+          curtainGrid.innerHTML = '<div class="empty-muted" style="padding:10px 8px;">موتور اجرای فرمان و sandbox به این صفحه متصل نیست؛ در نتیجه سیاست تأیید قابل اجرا یا ذخیره در بک‌اند نیست.</div>';
           el('approvalBtn').setAttribute('aria-expanded', 'true');
         } else if (mode === 'project') {
-          curtainTitle.textContent = 'Choose project';
-          curtainGrid.innerHTML = `<div class="empty-muted" style="padding:10px 8px;">اتصال پروژه‌ها هنوز در بک‌اند فعال نیست.</div><button class="curtain-item ${state.selectedProject ? '' : 'active'}" type="button" data-curtain-project=""><span class="curtain-item-left"><span>بدون پروژه</span></span><span class="popover-item-sub">پیش‌فرض</span></button>`;
+          curtainTitle.textContent = 'Projects';
+          curtainGrid.innerHTML = '<div class="empty-muted" style="padding:10px 8px;">سرویس پروژه‌ها در بک‌اند فعلی وجود ندارد؛ هیچ پروژه نمونه‌ای نمایش داده نمی‌شود.</div>';
           el('chooseProjectBtn').setAttribute('aria-expanded', 'true');
         }
 
@@ -386,13 +374,6 @@
         closeCurtain();
       });
 
-      // Notifications mark read
-      el('markNotifReadBtn').addEventListener('click', (e) => {
-        e.stopPropagation();
-        el('notifList').innerHTML = '<div class="empty-muted" style="padding:8px 9px;">All caught up</div>';
-        showToast('Notifications marked as read');
-      });
-
       // Artifact / File Registry & Right-Side Split Panel
       const fileRegistry = new Map();
       let fileSeq = 1;
@@ -551,17 +532,6 @@
         if (providerButton) {
           event.stopPropagation();
           const providerId = providerButton.getAttribute('data-provider');
-          if (providerId === 'custom') {
-            state.model = 'custom';
-            state.modelId = state.customModelId;
-            state.modelLabel = modelCatalog.custom.label;
-            state.effort = modelCatalog.custom.provider;
-            syncModelLabels();
-            savePrefs();
-            openSettingsTab('models');
-            closeAllDropdowns();
-            return;
-          }
           const definition = modelProviderCatalog.find(item => item.id === providerId);
           if (!definition) return;
           activeModelProvider = providerId;
@@ -578,7 +548,7 @@
         const provider = btn.getAttribute('data-model');
         if (!modelCatalog[provider]) return;
         state.model = provider;
-        state.modelId = provider === 'custom' ? state.customModelId : (btn.getAttribute('data-model-id') || modelCatalog[provider].id);
+        state.modelId = btn.getAttribute('data-model-id') || modelCatalog[provider].id;
         state.modelLabel = btn.getAttribute('data-model-label') || modelCatalog[provider].label;
         state.effort = btn.getAttribute('data-provider-label') || modelCatalog[provider].provider;
         syncModelLabels();
@@ -2002,26 +1972,141 @@
         }
         scrollChatToBottom();
       }
+      let activeRecentMenu = null;
+      function closeRecentMenu() {
+        if (activeRecentMenu) {
+          activeRecentMenu.remove();
+          activeRecentMenu = null;
+        }
+      }
+      async function refreshReplikRecents() {
+        if (typeof Auth === 'undefined' || !Auth.get()) return [];
+        try {
+          const response = await fetch(replikApi() + '/ai/conversations', { headers: Auth.headers(), cache: 'no-store' });
+          const data = await response.json().catch(() => ({}));
+          if (!response.ok || !Array.isArray(data.conversations)) throw new Error(data.message || 'دریافت تاریخچه گفتگوها ناموفق بود.');
+          renderReplikRecents(data.conversations);
+          return data.conversations;
+        } catch (error) {
+          console.warn('REPLIK conversation refresh failed:', error);
+          showToast(error?.message || 'به‌روزرسانی گفتگوها انجام نشد.');
+          return [];
+        }
+      }
+      async function applyConversationAction(action, item) {
+        const id = String(item._id || item.id || '');
+        if (!id) return;
+        const base = replikApi();
+        let response;
+        if (action === 'rename') {
+          const title = window.prompt('نام جدید گفتگو را وارد کن:', item.title || '');
+          if (title === null) return;
+          if (!title.trim()) { showToast('نام گفتگو نمی‌تواند خالی باشد.'); return; }
+          response = await fetch(base + '/ai/conversations/' + encodeURIComponent(id) + '/title', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', ...Auth.headers() },
+            body: JSON.stringify({ title: title.trim().slice(0, 80) })
+          });
+        } else if (action === 'pin') {
+          response = await fetch(base + '/ai/conversations/' + encodeURIComponent(id) + '/pin', {
+            method: 'POST', headers: Auth.headers()
+          });
+        } else if (action === 'delete') {
+          if (item.isAdvisor) { showToast('گفتگوی مشاور قابل حذف نیست.'); return; }
+          if (!window.confirm('این گفتگو از حساب کاربری حذف شود؟')) return;
+          response = await fetch(base + '/ai/conversations/' + encodeURIComponent(id), {
+            method: 'DELETE', headers: Auth.headers()
+          });
+        } else return;
+        const data = await response.json().catch(() => ({}));
+        if (!response.ok || data.ok === false) throw new Error(data.message || 'عملیات گفتگو انجام نشد.');
+        if (action === 'delete' && String(replikConversationId || '') === id) {
+          replikConversationId = null;
+          replikConversationAttachmentId = null;
+          persistLastConversation(REPLIK_NEW_CHAT_SENTINEL);
+          state.messages = [];
+          chatThread.replaceChildren();
+          mainArea.classList.add('is-empty-chat');
+          emptyHero.hidden = false;
+          chatThread.hidden = true;
+          closeArtifactPanel();
+          switchView('chat');
+        }
+        await refreshReplikRecents();
+        showToast(action === 'rename' ? 'نام گفتگو به‌روزرسانی شد.' : action === 'pin' ? (data.isPinned ? 'گفتگو سنجاق شد.' : 'سنجاق گفتگو برداشته شد.') : 'گفتگو حذف شد.');
+      }
+      function openRecentMenu(item, anchor) {
+        closeRecentMenu();
+        const menu = document.createElement('div');
+        menu.className = 'recent-ctx-menu';
+        menu.setAttribute('role', 'menu');
+        const actions = [
+          { id: 'rename', label: 'تغییر نام' },
+          { id: 'pin', label: item.isPinned ? 'برداشتن سنجاق' : 'سنجاق گفتگو' },
+          ...(!item.isAdvisor ? [{ id: 'delete', label: 'حذف گفتگو', danger: true }] : [])
+        ];
+        actions.forEach(action => {
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.className = 'recent-ctx-item' + (action.danger ? ' danger' : '');
+          button.textContent = action.label;
+          button.addEventListener('click', async () => {
+            closeRecentMenu();
+            try { await applyConversationAction(action.id, item); }
+            catch (error) { showToast(error?.message || 'عملیات گفتگو انجام نشد.'); }
+          });
+          menu.appendChild(button);
+        });
+        menu.addEventListener('click', event => event.stopPropagation());
+        document.body.appendChild(menu);
+        const rect = anchor.getBoundingClientRect();
+        const menuWidth = Math.max(172, menu.offsetWidth || 172);
+        const menuHeight = menu.offsetHeight || 120;
+        menu.style.left = Math.max(8, Math.min(window.innerWidth - menuWidth - 8, rect.right - menuWidth)) + 'px';
+        menu.style.top = Math.max(8, Math.min(window.innerHeight - menuHeight - 8, rect.bottom + 4)) + 'px';
+        activeRecentMenu = menu;
+        setTimeout(() => document.addEventListener('pointerdown', closeRecentMenu, { once: true }), 0);
+      }
       function renderReplikRecents(items) {
-        // The API sorts pinned conversations first. Keep ordinary user chats
-        // ahead of the pinned advisor thread in the visible recent-chat list.
         state.chatRecords = (Array.isArray(items) ? items : []).slice().sort((a, b) => {
           if (Boolean(a.isAdvisor) !== Boolean(b.isAdvisor)) return a.isAdvisor ? 1 : -1;
+          if (Boolean(a.isPinned) !== Boolean(b.isPinned)) return a.isPinned ? -1 : 1;
           return new Date(b.updatedAt || b.createdAt || 0) - new Date(a.updatedAt || a.createdAt || 0);
         });
-        state.recents = state.chatRecords.slice(0, 8).map(item => item.title || 'گفتگوی جدید');
+        state.recents = state.chatRecords.map(item => item.title || 'گفتگوی جدید');
         const host = el('recentsList');
         if (!host) return;
         host.replaceChildren();
-        state.chatRecords.slice(0, 8).forEach(item => {
+        if (!state.chatRecords.length) {
+          const empty = document.createElement('div');
+          empty.className = 'empty-muted';
+          empty.textContent = 'هنوز گفتگویی در حساب ذخیره نشده است.';
+          host.appendChild(empty);
+          return;
+        }
+        state.chatRecords.forEach(item => {
+          const conversationId = item._id || item.id;
+          if (!conversationId) return;
+          const row = document.createElement('div');
+          row.className = 'recent-row' + (item.isPinned ? ' is-starred' : '');
           const button = document.createElement('button');
           button.className = 'recent-item';
           button.type = 'button';
+          button.title = item.title || 'گفتگوی جدید';
           button.textContent = item.title || 'گفتگوی جدید';
-          const conversationId = item._id || item.id;
-          if (!conversationId) { button.disabled = true; return; }
           button.addEventListener('click', () => loadReplikConversation(conversationId));
-          host.appendChild(button);
+          const more = document.createElement('button');
+          more.className = 'recent-more-btn';
+          more.type = 'button';
+          more.title = 'گزینه‌های گفتگو';
+          more.setAttribute('aria-label', 'گزینه‌های گفتگو');
+          more.textContent = '⋯';
+          more.addEventListener('click', event => {
+            event.stopPropagation();
+            openRecentMenu(item, more);
+          });
+          row.append(button, more);
+          host.appendChild(row);
         });
       }
       let historyLoadInFlight = false;
@@ -2702,7 +2787,7 @@
               if (replikConversationId) persistLastConversation(replikConversationId);
             }
           }
-          const chatBase = state.model === 'custom' && typeof AUTH_API_BASE_URL !== 'undefined' ? AUTH_API_BASE_URL : base;
+          const chatBase = base;
           if (activityId) {
             activityStream = openAIActivityStream(chatBase, activityId);
             await activityStream.ready;
@@ -2723,7 +2808,6 @@
               persona: 'buddy',
               model: state.model,
               modelId: state.modelId,
-            customModelId: state.customModelId,
               localDate: new Date().toISOString().slice(0, 10),
               timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC'
             })
@@ -2754,7 +2838,7 @@
             activity?.finish();
             renderReplikMessage('assistant', data.reply, { prompt, attachments });
             if (data.orbitActionProposal) renderOrbitActionProposal(data.orbitActionProposal);
-            await loadReplikHistory();
+            await refreshReplikRecents();
             composerInput.focus();
           } else {
             activity?.finish();
@@ -2884,8 +2968,7 @@
           return;
         }
         for (const row of rows) {
-          const fallback = definition.models.find(item => item[0] === row.id);
-          const modelLabel = fallback?.[1] || row.id;
+          const modelLabel = row.id;
           const status = row.status || provider?.status || 'unknown';
           const button = document.createElement('button');
           button.type = 'button';
@@ -2908,8 +2991,20 @@
       function renderModelOptions(statusData = null) {
         if (!modelProviderList) return;
         modelProviderList.replaceChildren();
-        for (const definition of modelProviderCatalog) {
-          const { provider, rows } = getProviderRows(definition, statusData);
+        const providers = Array.isArray(statusData?.providers) ? statusData.providers : null;
+        if (!providers) {
+          const note = document.createElement('div');
+          note.className = 'model-menu-loading';
+          note.textContent = Auth?.get?.()
+            ? 'در حال دریافت وضعیت واقعی ارائه‌دهنده‌ها از سرور…'
+            : 'برای دریافت فهرست واقعی مدل‌ها ابتدا وارد حساب شو.';
+          modelProviderList.appendChild(note);
+          return;
+        }
+        const providerMap = new Map(providers.map(item => [item.id, item]));
+        modelProviderCatalog.filter(definition => providerMap.has(definition.id)).forEach(definition => {
+          const provider = providerMap.get(definition.id);
+          const rows = Array.isArray(provider.models) ? provider.models : [];
           const button = document.createElement('button');
           button.type = 'button';
           button.className = 'model-provider-card';
@@ -2922,38 +3017,23 @@
           copy.className = 'model-provider-copy';
           const name = document.createElement('span');
           name.className = 'model-provider-name';
-          name.textContent = definition.label;
+          name.textContent = provider.name || definition.label;
           const meta = document.createElement('span');
           meta.className = 'model-provider-meta';
-          meta.textContent = !statusData?.providers ? 'در انتظار دریافت وضعیت واقعی از سرور' : provider ? (modelStatusLabel(provider.status || 'unknown') + ' · ' + rows.length + ' مدل گزارش‌شده') : 'در پاسخ سرور گزارش نشده';
+          meta.textContent = modelStatusLabel(provider.status || 'unknown') + ' · ' + rows.length + ' مدل از سرور';
           copy.append(name, meta);
           const arrow = document.createElement('span');
           arrow.className = 'model-provider-chevron';
           arrow.textContent = '›';
           button.append(mark, copy, arrow);
           modelProviderList.appendChild(button);
+        });
+        if (!modelProviderList.childElementCount) {
+          const note = document.createElement('div');
+          note.className = 'model-menu-loading';
+          note.textContent = 'هیچ ارائه‌دهنده‌ای از بک‌اند گزارش نشد.';
+          modelProviderList.appendChild(note);
         }
-        const custom = document.createElement('button');
-        custom.type = 'button';
-        custom.className = 'model-provider-card';
-        custom.dataset.provider = 'custom';
-        const customMark = document.createElement('span');
-        customMark.className = 'model-provider-mark';
-        customMark.textContent = 'API';
-        const customCopy = document.createElement('span');
-        customCopy.className = 'model-provider-copy';
-        const customName = document.createElement('span');
-        customName.className = 'model-provider-name';
-        customName.textContent = 'Custom API';
-        const customMeta = document.createElement('span');
-        customMeta.className = 'model-provider-meta';
-        customMeta.textContent = 'مدل دلخواه · تنظیمات';
-        customCopy.append(customName, customMeta);
-        const customArrow = document.createElement('span');
-        customArrow.className = 'model-provider-chevron';
-        customArrow.textContent = '›';
-        custom.append(customMark, customCopy, customArrow);
-        modelProviderList.appendChild(custom);
       }
       async function refreshAIModelStatus() {
         if (typeof API_BASE_URL === 'undefined' || typeof Auth === 'undefined' || !Auth.get()) {
@@ -3276,10 +3356,9 @@
           const raw = localStorage.getItem(PREFS_KEY);
           if (!raw) return;
           const parsed = JSON.parse(raw);
-          const savedProvider = modelCatalog[parsed.model] ? parsed.model : 'gemini';
+          const savedProvider = modelCatalog[parsed.model] && parsed.model !== 'custom' ? parsed.model : 'gemini';
           state.model = savedProvider;
-          state.customModelId = typeof parsed.customModelId === 'string' && parsed.customModelId.trim() ? parsed.customModelId.trim().slice(0, 160) : modelCatalog.custom.id;
-          state.modelId = savedProvider === 'custom' ? state.customModelId : (typeof parsed.modelId === 'string' && parsed.modelId.trim() ? parsed.modelId.trim() : modelCatalog[savedProvider].id);
+          state.modelId = typeof parsed.modelId === 'string' && parsed.modelId.trim() && savedProvider !== 'gemini' ? parsed.modelId.trim() : modelCatalog[savedProvider].id;
           state.modelLabel = typeof parsed.modelLabel === 'string' && parsed.modelLabel.trim() ? parsed.modelLabel : modelCatalog[savedProvider].label;
           state.effort = typeof parsed.effort === 'string' && parsed.effort.trim() ? parsed.effort : modelCatalog[savedProvider].provider;
           syncModelLabels();
@@ -3306,8 +3385,13 @@
         if (typeof Auth === 'undefined' || !Auth.get() || typeof Auth.me !== 'function') return;
         try {
           const user = await Auth.me();
-          if (!user) return;
-          const displayName = String(user.name || user.email || 'کاربر Madar').trim();
+          if (!user) {
+            document.querySelectorAll('.profile-name, .profile-popover-name').forEach(node => { node.textContent = 'حساب کاربری'; });
+            document.querySelectorAll('.avatar-green').forEach(node => { node.textContent = 'م'; });
+            document.querySelectorAll('.user-plan-tag, .profile-popover-plan').forEach(node => { node.textContent = ''; node.hidden = true; });
+            return;
+          }
+          const displayName = String(user.name || user.email || 'حساب کاربری').trim();
           const initial = Array.from(displayName)[0] || 'م';
           document.querySelectorAll('.profile-name, .profile-popover-name').forEach(node => { node.textContent = displayName; });
           document.querySelectorAll('.avatar-green').forEach(node => { node.textContent = initial; });
@@ -3462,25 +3546,50 @@
         } else if (tab === 'models') {
           settingsBody.innerHTML = `
             <div class="setting-row">
-              <div><div class="setting-label">Default AI provider</div><div class="setting-desc">The selected provider and model ID are sent to the REPLIK AI service.</div></div>
-              <select class="setting-select" id="modalModelSelect">
-                <option value="gemini" ${state.model === 'gemini' ? 'selected' : ''}>Google Gemini · 3.8 Flash</option>
-                <option value="groq" ${state.model === 'groq' ? 'selected' : ''}>Groq · GPT-OSS 120B</option>
-                <option value="openrouter" ${state.model === 'openrouter' ? 'selected' : ''}>OpenRouter · Nemotron 3 Ultra</option>
-                <option value="cloudflare" ${state.model === 'cloudflare' ? 'selected' : ''}>Cloudflare · GLM 4.7 Flash</option>
-                <option value="huggingface" ${state.model === 'huggingface' ? 'selected' : ''}>Hugging Face · Llama 3.3 70B</option>
-                <option value="custom" ${state.model === 'custom' ? 'selected' : ''}>Custom / Self-hosted API</option>
-                <option value="coarena" ${state.model === 'coarena' ? 'selected' : ''}>CoArena · Gemini 3.8 Flash</option>
-              </select>
+              <div><div class="setting-label">مدل‌ها و ارائه‌دهنده‌ها</div><div class="setting-desc">فهرست زیر مستقیماً از وضعیت سرویس‌های پیکربندی‌شده در بک‌اند دریافت می‌شود؛ انتخاب مدل از منوی مدل کنار کادر پیام انجام می‌شود.</div></div>
+              <button class="connector-btn" type="button" id="refreshSettingsModelStatusBtn">به‌روزرسانی</button>
             </div>
-            <div class="setting-row" style="flex-direction:column;align-items:stretch;">
-              <div><div class="setting-label">Custom model ID</div><div class="setting-desc">نام دقیق مدل روی سرور سازگار با OpenAI API؛ آدرس و کلید دسترسی فقط در تنظیمات سرور قرار می‌گیرند.</div></div>
-              <input class="setting-select" id="customModelIdInput" type="text" maxlength="160" value="${state.customModelId.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')}" placeholder="مثلاً Qwen3-235B-A22B-Instruct" />
-            </div>
-            <div class="setting-row">
-              <div><div class="setting-label">Provider availability</div><div class="setting-desc">Test the server-configured API and the selected model ID. API credentials stay private on the backend.</div></div>
-              <button class="status-chip" id="testCustomModelBtn" type="button" style="cursor:pointer;">Test connection</button>
-            </div>`;
+            <div id="settingsProviderStatusList" class="subview-grid"><div class="subview-card">در حال دریافت وضعیت واقعی سرویس‌ها…</div></div>`;
+          const renderSettingsProviders = () => {
+            const host = el('settingsProviderStatusList');
+            if (!host) return;
+            const providers = window.REPLIK_MODEL_STATUS?.providers;
+            host.replaceChildren();
+            if (!Array.isArray(providers)) {
+              const note = document.createElement('div');
+              note.className = 'subview-card';
+              note.textContent = 'وضعیت واقعی ارائه‌دهنده‌ها هنوز از سرور دریافت نشده است.';
+              host.appendChild(note);
+              return;
+            }
+            providers.forEach(provider => {
+              const card = document.createElement('article');
+              card.className = 'subview-card';
+              const title = document.createElement('div');
+              title.className = 'subview-card-title';
+              title.textContent = provider.name || provider.id;
+              const status = document.createElement('span');
+              status.className = 'status-chip';
+              status.textContent = modelStatusLabel(provider.status || 'unknown');
+              const detail = document.createElement('div');
+              detail.className = 'subview-card-desc';
+              detail.textContent = provider.message || 'توضیحی از سرور دریافت نشد.';
+              const count = document.createElement('div');
+              count.className = 'subview-card-desc';
+              count.textContent = (Array.isArray(provider.models) ? provider.models.length : 0) + ' مدل گزارش‌شده';
+              card.append(title, status, detail, count);
+              host.appendChild(card);
+            });
+          };
+          el('refreshSettingsModelStatusBtn')?.addEventListener('click', async () => {
+            const button = el('refreshSettingsModelStatusBtn');
+            if (button) button.disabled = true;
+            await refreshAIModelStatus();
+            renderSettingsProviders();
+            if (button) button.disabled = false;
+          });
+          if (window.REPLIK_MODEL_STATUS) renderSettingsProviders();
+          else void refreshAIModelStatus().then(renderSettingsProviders);
         } else if (tab === 'approval') {
           settingsBody.innerHTML = `<div class="setting-row"><div><div class="setting-label">موتور اجرای فرمان متصل نیست</div><div class="setting-desc">این صفحه در حال حاضر سرویس اجرای shell یا sandbox کد ندارد. سیاست تأیید، دسترسی شبکه و اجرای فرمان تا اتصال موتور واقعی غیرفعال‌اند.</div></div><span class="status-chip">Unavailable</span></div>`;
         } else if (tab === 'connectors') {
@@ -3578,16 +3687,16 @@
               <div><div class="setting-label">Email</div><div class="setting-desc" id="accountUserEmail">—</div></div>
             </div>
             <div class="setting-row">
-              <div><div class="setting-label">Plan management</div><div class="setting-desc" id="accountPlanStatus">Subscription and billing management are not connected to this workspace yet.</div></div>
-              <span class="status-chip">Unavailable</span>
+              <div><div class="setting-label">Plan</div><div class="setting-desc" id="accountPlanStatus">در حال دریافت اطلاعات حساب…</div></div>
+              <span class="status-chip" id="accountPlanBadge" hidden></span>
             </div>
             <div class="setting-row">
               <div><div class="setting-label">Refresh account</div><div class="setting-desc">Load the latest account details from REPLIK.</div></div>
               <button class="connector-btn" type="button" id="accountRefreshBtn">Refresh</button>
             </div>
             <div class="setting-row">
-              <div><div class="setting-label">Clear recent chats</div><div class="setting-desc">Remove conversation history from sidebar</div></div>
-              <button class="connector-btn" type="button" id="clearRecentsBtn">Clear</button>
+              <div><div class="setting-label">گفتگوهای اخیر</div><div class="setting-desc">دریافت دوباره فهرست گفتگوها از بک‌اند</div></div>
+              <button class="connector-btn" type="button" id="refreshRecentsBtn">به‌روزرسانی</button>
             </div>
             <div class="setting-row">
               <div><div class="setting-label">Reset settings to defaults</div><div class="setting-desc">Restore default theme, model, and sandbox preferences</div></div>
@@ -3636,9 +3745,13 @@
               if (typeof Auth === 'undefined' || typeof Auth.me !== 'function') throw new Error('Account service is unavailable.');
               const user = await Auth.me();
               if (!user) throw new Error('No active sign-in was found. Sign in again to load your profile.');
-              name.textContent = user.name || 'REPLIK user';
-              email.textContent = user.email || 'No email on file';
-              role.textContent = user.role || 'Account';
+              name.textContent = user.name || 'حساب کاربری';
+              email.textContent = user.email || '—';
+              role.textContent = user.role || '—';
+              const plan = el('accountPlanStatus');
+              const planBadge = el('accountPlanBadge');
+              if (plan) plan.textContent = typeof user.plan === 'string' && user.plan.trim() ? user.plan.trim() : 'اطلاعات طرح در حساب ثبت نشده است.';
+              if (planBadge) { planBadge.textContent = typeof user.plan === 'string' ? user.plan : ''; planBadge.hidden = !(typeof user.plan === 'string' && user.plan.trim()); }
               status.textContent = user.isEmailVerified ? 'Account connected · email verified' : 'Account connected';
             } catch (error) {
               status.textContent = error?.message || 'Could not load the account profile.';
@@ -3650,10 +3763,11 @@
             if (typeof Auth !== 'undefined' && typeof Auth.logout === 'function') Auth.logout();
             else showToast('Sign-out is unavailable in this runtime.');
           });
-          el('clearRecentsBtn')?.addEventListener('click', () => {
-            state.recents = [];
-            el('recentsList').innerHTML = '';
-            showToast('Recent chats cleared');
+          el('refreshRecentsBtn')?.addEventListener('click', async () => {
+            const button = el('refreshRecentsBtn');
+            if (button) button.disabled = true;
+            await refreshReplikRecents();
+            if (button) button.disabled = false;
           });
           el('resetSettingsBtn')?.addEventListener('click', () => {
             try { localStorage.removeItem(PREFS_KEY); } catch (_) {}
@@ -3899,61 +4013,6 @@
             savePrefs();
             renderSettingsBody();
           });
-        });
-
-        settingsBody.querySelectorAll('[data-conn]').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            const c = btn.getAttribute('data-conn');
-            s.connectors[c] = !s.connectors[c];
-            savePrefs();
-            renderSettingsBody();
-            showToast(c + (s.connectors[c] ? ' enabled' : ' disabled'));
-          });
-        });
-
-        const mModel = el('modalModelSelect');
-        if (mModel) mModel.addEventListener('change', () => {
-          const provider = modelCatalog[mModel.value] ? mModel.value : 'gemini';
-          state.model = provider;
-          state.modelId = provider === 'custom' ? state.customModelId : modelCatalog[provider].id;
-          state.modelLabel = modelCatalog[provider].label;
-          state.effort = modelCatalog[provider].provider;
-          syncModelLabels();
-          savePrefs();
-        });
-
-        const customModelInput = el('customModelIdInput');
-        if (customModelInput) customModelInput.addEventListener('change', () => {
-          const modelId = customModelInput.value.trim().slice(0, 160);
-          if (!modelId || /[\r\n]/.test(modelId)) { showToast('Custom model ID is invalid'); return; }
-          state.customModelId = modelId;
-          if (state.model === 'custom') state.modelId = modelId;
-          savePrefs();
-        });
-
-        const testCustomModelBtn = el('testCustomModelBtn');
-        if (testCustomModelBtn) testCustomModelBtn.addEventListener('click', async () => {
-          if (testCustomModelBtn.disabled) return;
-          const modelId = (customModelInput ? customModelInput.value : state.customModelId).trim().slice(0, 160);
-          if (!modelId || /[\r\n]/.test(modelId)) { showToast('Custom model ID is invalid'); return; }
-          testCustomModelBtn.disabled = true;
-          testCustomModelBtn.textContent = 'Testing…';
-          try {
-            const response = await fetch((typeof AUTH_API_BASE_URL !== 'undefined' ? AUTH_API_BASE_URL : replikApi()) + '/ai/custom-model/test', {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json', ...Auth.headers() },
-              body: JSON.stringify({ modelId })
-            });
-            const data = await response.json().catch(() => ({}));
-            if (!response.ok || !data.ok) throw new Error(data.message || 'Custom model connection failed.');
-            showToast('Connected · ' + (data.model || modelId));
-            testCustomModelBtn.textContent = 'Connected';
-          } catch (error) {
-            showToast(error && error.message ? error.message : 'Custom model connection failed.');
-            testCustomModelBtn.textContent = 'Test connection';
-          } finally {
-            testCustomModelBtn.disabled = false;
-          }
         });
 
         const mEffort = el('modalEffortSelect');
