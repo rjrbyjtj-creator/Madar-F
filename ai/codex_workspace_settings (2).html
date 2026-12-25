@@ -12178,39 +12178,77 @@
           elNode.innerHTML = '<span class="ais-ico" aria-hidden="true"></span><span role="status"></span>';
           const [ico, textEl] = elNode.children;
           const ease = 'cubic-bezier(.2,.7,.2,1)';
-          let token = 0;
+          // Serialize header transitions. Rapid backend events must never
+          // overlap icon/text animations or leave multiple SVGs in the header.
+          let transition = Promise.resolve();
+
           return {
-            async show(name, label) {
+            show(name, label) {
               const s = STATES[name];
-              if (!s) return;
-              const my = ++token;
-              const out = [...textEl.children].map((c, i) =>
-                c.animate({ opacity: 0, transform: 'translateY(-7px)', filter: 'blur(5px)' }, { duration: 280, delay: i * 10, easing: 'ease-in', fill: 'forwards' }).finished
-              );
-              [...ico.children].forEach((o) =>
-                o.animate({ opacity: 0, transform: 'scale(.6) rotate(-25deg)', filter: 'blur(4px)' }, { duration: 340, easing: ease, fill: 'forwards' }).finished.then(() => o.remove())
-              );
-              const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-              svg.setAttribute('viewBox', `0 0 ${s[2] || 24} ${s[2] || 24}`);
-              svg.innerHTML = s[1].replace('id="g"', `id="ais-g-${my}"`).replace('url(#g)', `url(#ais-g-${my})`);
-              ico.append(svg);
-              if (svg.getAnimations) {
-                svg.getAnimations({ subtree: true }).forEach((a) => { a.playbackRate = 2.1; });
-              }
-              svg.animate([{ opacity: 0, transform: 'scale(.6) rotate(25deg)', filter: 'blur(4px)' }, { opacity: 1, transform: 'none', filter: 'blur(0)' }], { duration: 480, delay: 100, easing: ease, fill: 'backwards' });
-              await Promise.all(out);
-              if (my !== token) return;
-              const str = label || s[0];
-              textEl.setAttribute('aria-label', str);
-              textEl.replaceChildren(...letters(str).map((t, i) => {
-                const c = document.createElement('span');
-                c.className = 'ch';
-                c.textContent = t;
-                c.style.setProperty('--i', i);
-                c.setAttribute('aria-hidden', 'true');
-                c.animate([{ opacity: 0, transform: 'translateY(8px)', filter: 'blur(6px)' }, { opacity: 1, transform: 'none', filter: 'blur(0)' }], { duration: 580, delay: i * 26, easing: ease, fill: 'backwards' });
-                return c;
-              }));
+              if (!s) return transition;
+
+              transition = transition.then(async () => {
+                const oldText = [...textEl.children];
+                const oldIcons = [...ico.children];
+
+                const textOut = oldText.map((node, i) =>
+                  node.animate(
+                    { opacity: 0, transform: 'translateY(-7px)', filter: 'blur(5px)' },
+                    { duration: 220, delay: i * 8, easing: 'ease-in', fill: 'forwards' }
+                  ).finished.catch(() => {})
+                );
+                const iconOut = oldIcons.map((node) =>
+                  node.animate(
+                    { opacity: 0, transform: 'scale(.6) rotate(-25deg)', filter: 'blur(4px)' },
+                    { duration: 260, easing: ease, fill: 'forwards' }
+                  ).finished.catch(() => {})
+                );
+
+                await Promise.all([...textOut, ...iconOut]);
+                oldIcons.forEach((node) => node.remove());
+                textEl.replaceChildren();
+
+                const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+                svg.setAttribute('viewBox', `0 0 ${s[2] || 24} ${s[2] || 24}`);
+                const uniqueId = 'ais-header-' + (++uid);
+                svg.innerHTML = s[1].replace(/id="g"/g, `id="${uniqueId}"`).replace(/url\(#g\)/g, `url(#${uniqueId})`);
+                ico.append(svg);
+
+                if (svg.getAnimations) {
+                  svg.getAnimations({ subtree: true }).forEach((animation) => {
+                    animation.playbackRate = 2.1;
+                  });
+                }
+                svg.animate(
+                  [
+                    { opacity: 0, transform: 'scale(.6) rotate(25deg)', filter: 'blur(4px)' },
+                    { opacity: 1, transform: 'none', filter: 'blur(0)' }
+                  ],
+                  { duration: 420, delay: 60, easing: ease, fill: 'backwards' }
+                );
+
+                const str = label || s[0];
+                textEl.setAttribute('aria-label', str);
+                textEl.replaceChildren(...letters(str).map((t, i) => {
+                  const node = document.createElement('span');
+                  node.className = 'ch';
+                  node.textContent = t;
+                  node.style.setProperty('--i', i);
+                  node.setAttribute('aria-hidden', 'true');
+                  node.animate(
+                    [
+                      { opacity: 0, transform: 'translateY(8px)', filter: 'blur(6px)' },
+                      { opacity: 1, transform: 'none', filter: 'blur(0)' }
+                    ],
+                    { duration: 480, delay: i * 22, easing: ease, fill: 'backwards' }
+                  );
+                  return node;
+                }));
+              }).catch((error) => {
+                console.warn('[AI status] Header animation failed:', error);
+              });
+
+              return transition;
             }
           };
         }
@@ -12223,6 +12261,7 @@
               }
             });
           }
+
           const wrap = document.createElement('div');
           wrap.className = 'ai-status-wrap';
           wrap.innerHTML = `
@@ -12238,18 +12277,23 @@
 
           const rise = [{ opacity: 0, transform: 'translateY(-7px)', filter: 'blur(5px)' }, { opacity: 1, transform: 'none', filter: 'blur(0)' }];
           const soft = { duration: 420, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' };
+          let finished = false;
+
+          // The compact header starts in one stable state. Tool/activity events
+          // are rendered only in the expandable timeline underneath it.
+          aiCtrl.show('think', 'در حال فکر کردن');
 
           function toggle() {
             const open = wrap.classList.toggle('open');
             aisBtn.setAttribute('aria-expanded', open);
             if (!open) return;
             list.scrollTop = list.scrollHeight;
-            [...list.children].slice(-10).forEach((r, k) => r.animate(rise, { ...soft, delay: k * 45 }));
+            [...list.children].slice(-10).forEach((row, index) => row.animate(rise, { ...soft, delay: index * 45 }));
           }
           aisBtn.addEventListener('click', toggle);
-          aisBtn.addEventListener('keydown', (e) => {
-            if (e.key === 'Enter' || e.key === ' ') {
-              e.preventDefault();
+          aisBtn.addEventListener('keydown', (event) => {
+            if (event.key === 'Enter' || event.key === ' ') {
+              event.preventDefault();
               toggle();
             }
           });
@@ -12257,30 +12301,33 @@
           const run = {
             element: wrap,
             push(stateName, customLabel) {
-              const def = STATES[stateName] || STATES.think;
+              if (finished) return;
+
+              // Backend commonly sends "thinking"; the UI state key is "think".
+              const normalizedState = stateName === 'thinking' ? 'think' : stateName;
+              const def = STATES[normalizedState] || STATES.think;
               const label = customLabel || def[0];
               const size = def[2] || 24;
               const id = 'ais-c-' + (++uid);
-              wrap.classList.toggle('is-done', stateName === 'done');
+
               list.lastElementChild?.classList.add('past');
               const row = document.createElement('div');
-              row.className = 'ais-step' + (stateName === 'done' ? ' past' : '');
-              row.innerHTML = `<span class="ais-ico" aria-hidden="true"><svg viewBox="0 0 ${size} ${size}">${def[1].replace('id="g"', `id="${id}"`).replace('url(#g)', `url(#${id})`)}</svg></span><span class="t">${label}</span>`;
+              row.className = 'ais-step' + (normalizedState === 'done' ? ' past' : '');
+              row.innerHTML = `<span class="ais-ico" aria-hidden="true"><svg viewBox="0 0 ${size} ${size}">${def[1].replace(/id="g"/g, `id="${id}"`).replace(/url\(#g\)/g, `url(#${id})`)}</svg></span><span class="t"></span>`;
+              row.querySelector('.t').textContent = label;
               list.append(row);
               if (list.children.length > 40) list.firstElementChild.remove();
               row.animate(rise, soft);
               list.scrollTo({ top: list.scrollHeight, behavior: 'smooth' });
-
-              // Keep the compact header stable while individual work steps
-              // are appended to the expandable timeline below it.
-              if (list.children.length === 1) {
-                aiCtrl.show('think', 'در حال فکر کردن');
-              }
             },
             finish(finalLabel) {
+              if (finished) return;
               const completedLabel = finalLabel || 'تحلیل و پاسخ کامل شد';
               run.push('done', completedLabel);
+              finished = true;
+              wrap.classList.add('is-done');
               aiCtrl.show('done', completedLabel);
+              if (activeRun === run) activeRun = null;
             }
           };
 
