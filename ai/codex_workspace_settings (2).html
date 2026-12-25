@@ -12262,10 +12262,17 @@
               if (list.children.length > 40) list.firstElementChild.remove();
               row.animate(rise, soft);
               list.scrollTo({ top: list.scrollHeight, behavior: 'smooth' });
-              aiCtrl.show(stateName, label);
+
+              // Keep the compact header stable while individual work steps
+              // are appended to the expandable timeline below it.
+              if (list.children.length === 1) {
+                aiCtrl.show('think', 'در حال فکر کردن');
+              }
             },
             finish(finalLabel) {
-              run.push('done', finalLabel || 'تحلیل و پاسخ کامل شد');
+              const completedLabel = finalLabel || 'تحلیل و پاسخ کامل شد';
+              run.push('done', completedLabel);
+              aiCtrl.show('done', completedLabel);
             }
           };
 
