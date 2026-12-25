@@ -11147,6 +11147,7 @@
 
       // Gemini Live two-way voice call. This is intentionally independent from Orbit/Skydive.
       let liveVoiceStarting = false;
+      let liveVoiceStartCancelled = false;
       let liveVoiceSession = null;
       let liveVoiceSessionId = null;
       let liveVoiceMicStream = null;
@@ -11261,6 +11262,7 @@
 
       async function stopLiveVoice(showMessage = true) {
         if (liveVoiceStopping) return;
+        if (liveVoiceStarting) liveVoiceStartCancelled = true;
         liveVoiceStopping = true;
         const session = liveVoiceSession;
         const sessionId = liveVoiceSessionId;
@@ -11314,6 +11316,7 @@
           return;
         }
         liveVoiceMuted = !liveVoiceMuted;
+        state.orbitMicMuted = liveVoiceMuted;
         liveVoiceMicStream.getAudioTracks().forEach((track) => { track.enabled = !liveVoiceMuted; });
         if (el('liveVoiceMuteBtn')) {
           el('liveVoiceMuteBtn').setAttribute('aria-label', liveVoiceMuted ? 'فعال کردن میکروفون' : 'بی‌صدا کردن میکروفون');
@@ -11367,7 +11370,11 @@
       }
 
       async function startLiveVoice() {
-        if (liveVoiceStarting || liveVoiceSession) return;
+        if (liveVoiceStarting) {
+          await stopLiveVoice(true);
+          return;
+        }
+        if (liveVoiceSession) return;
         if (!MADAR_BACKEND.isConnected()) {
           showToast('برای تماس صوتی ابتدا وارد حساب REPLIK شو');
           return;
@@ -11377,12 +11384,20 @@
           return;
         }
         liveVoiceStarting = true;
+        liveVoiceStartCancelled = false;
+        liveVoiceMuted = false;
+        state.orbitMicMuted = false;
         if (el('liveVoiceHud')) el('liveVoiceHud').hidden = false;
         setLiveVoiceStatus('در حال آماده‌سازی میکروفون…');
         try {
           liveVoiceMicStream = await navigator.mediaDevices.getUserMedia({
             audio: { channelCount: 1, echoCancellation: true, noiseSuppression: true, autoGainControl: true },
           });
+          if (liveVoiceStartCancelled) {
+            liveVoiceMicStream.getTracks().forEach((track) => track.stop());
+            liveVoiceMicStream = null;
+            return;
+          }
           const AudioContextClass = window.AudioContext || window.webkitAudioContext;
           if (!AudioContextClass) throw new Error('مرورگر از پردازش صوت زنده پشتیبانی نمی‌کند.');
           liveVoiceAudioContext = new AudioContextClass();
@@ -11391,7 +11406,17 @@
           setLiveVoiceStatus('در حال دریافت مجوز امن Gemini Live…');
           const tokenData = await MADAR_BACKEND.createLiveVoiceToken({ persona: 'friendly', voiceName: 'Algieba' });
           liveVoiceSessionId = tokenData.sessionId;
+          if (liveVoiceStartCancelled) {
+            await MADAR_BACKEND.closeLiveVoiceSession(liveVoiceSessionId).catch(() => {});
+            liveVoiceSessionId = null;
+            return;
+          }
           const sdk = await loadGeminiLiveSdk();
+          if (liveVoiceStartCancelled) {
+            await MADAR_BACKEND.closeLiveVoiceSession(liveVoiceSessionId).catch(() => {});
+            liveVoiceSessionId = null;
+            return;
+          }
           const ai = new sdk.GoogleGenAI({
             apiKey: tokenData.token,
             httpOptions: { apiVersion: 'v1alpha' },
@@ -11420,6 +11445,10 @@
             },
           });
           liveVoiceSession = session;
+          if (liveVoiceStartCancelled) {
+            await stopLiveVoice(false);
+            return;
+          }
           liveVoiceMicStream.getAudioTracks().forEach((track) => { track.enabled = !liveVoiceMuted; });
           const inputSource = liveVoiceAudioContext.createMediaStreamSource(liveVoiceMicStream);
           liveVoiceProcessor = liveVoiceAudioContext.createScriptProcessor(4096, 1, 1);
@@ -11456,11 +11485,13 @@
           showToast('تماس دوطرفه Gemini Live وصل شد');
         } catch (error) {
           console.error('[REPLIK] Gemini Live call failed:', error);
+          const wasCancelled = liveVoiceStartCancelled;
           const message = error?.message || 'اتصال تماس صوتی ناموفق بود.';
           await stopLiveVoice(false);
-          showToast(message);
+          if (!wasCancelled) showToast(message);
         } finally {
           liveVoiceStarting = false;
+          liveVoiceStartCancelled = false;
         }
       }
 
@@ -12168,9 +12199,10 @@
             });
           }
           if (el('orbitStartVoiceBtn')) {
-            el('orbitStartVoiceBtn').addEventListener('click', () => {
-              if (liveVoiceSession) stopLiveVoice(true);
-              else startLiveVoice();
+            el('orbitStartVoiceBtn').addEventListener('click', async () => {
+              if (liveVoiceSession || liveVoiceStarting) await stopLiveVoice(true);
+              else await startLiveVoice();
+              renderSubview('orbit');
             });
           }
           if (el('orbitMuteMicBtn')) {
