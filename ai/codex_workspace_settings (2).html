@@ -10221,20 +10221,7 @@
         skydiveTier: 'Default',
         skydiveMic: true,
         attachments: [],
-        recents: [
-          'بررسی عکس ارسالی',
-          'سلام',
-          'تنظیم باکس‌های پازل در صفحه اصلی',
-          'معرفی پلاگین‌های ادیتور کد',
-          'افزودن افکت و زیرنویس ویدیو',
-          'بهینه‌سازی سرعت بارگذاری کامپوننت‌ها',
-          'طراحی سیستم رنگ و تایپوگرافی مدرن',
-          'پیاده‌سازی احراز هویت و نشست کاربر',
-          'مقایسه ساختار پایگاه داده ابری',
-          'دیباگ کردن انیمیشن منوی کشویی',
-          'نوشتن تست‌های واحد برای فرم ورود',
-          'ساخت داشبورد تحلیلی فروش'
-        ],
+        recents: [],
         activeConversationId: null,
         conversationIds: {},
         starredRecents: [],
@@ -12447,24 +12434,37 @@
         }
 
         async function loadConversations() {
-          if (!isConnected()) return;
+          if (!isConnected()) {
+            state.recents = [];
+            state.conversationIds = {};
+            state.starredRecents = [];
+            renderRecents();
+            return;
+          }
           try {
-            const res = await apiFetch('/ai/conversations');
-            if (!res.ok) return;
+            const res = await apiFetch('/ai/conversations', { cache: 'no-store' });
             const data = await res.json().catch(() => ({}));
-            if (data.ok && Array.isArray(data.conversations)) {
-              state.conversationIds = {};
-              const starred = [];
-              state.recents = data.conversations.map((c, idx) => {
-                const title = c.title || 'گفتگوی جدید';
-                state.conversationIds[idx] = String(c._id || c.id || '');
-                if (c.isPinned) starred.push(title);
-                return title;
-              });
-              state.starredRecents = starred;
-              renderRecents();
+            if (res.status === 401) {
+              clearAuthToken();
+              throw new Error('نشست کاربری منقضی شده است. دوباره وارد شوید.');
             }
-          } catch (_) {}
+            if (!res.ok || !data.ok || !Array.isArray(data.conversations)) {
+              throw new Error(data.message || 'دریافت تاریخچه گفتگوها ناموفق بود.');
+            }
+            state.conversationIds = {};
+            const starred = [];
+            state.recents = data.conversations.map((conversation, idx) => {
+              const title = String(conversation.title || 'گفتگوی جدید');
+              state.conversationIds[idx] = String(conversation._id || conversation.id || '');
+              if (conversation.isPinned) starred.push(title);
+              return title;
+            });
+            state.starredRecents = starred;
+            renderRecents();
+          } catch (error) {
+            console.warn('[REPLIK] Conversation history could not be loaded:', error);
+            showToast(error?.message || 'خطا در دریافت تاریخچه گفتگوها');
+          }
         }
 
         async function renameConversation(id, title) {
@@ -12523,18 +12523,24 @@
         async function openConversation(id) {
           if (!isConnected() || !id) return;
           try {
-            const res = await apiFetch('/ai/conversations/' + encodeURIComponent(id));
-            if (!res.ok) return;
+            const res = await apiFetch('/ai/conversations/' + encodeURIComponent(id), { cache: 'no-store' });
             const data = await res.json().catch(() => ({}));
-            if (!data.ok || !data.conversation) return;
+            if (res.status === 401) {
+              clearAuthToken();
+              throw new Error('نشست کاربری منقضی شده است. دوباره وارد شوید.');
+            }
+            if (!res.ok || !data.ok || !data.conversation) {
+              throw new Error(data.message || 'این گفتگو از سرور دریافت نشد.');
+            }
             const conv = data.conversation;
             state.activeConversationId = String(conv.id || id);
+            state.messages = Array.isArray(conv.messages) ? conv.messages.slice() : [];
             mainArea.classList.remove('is-empty-chat');
             emptyHero.hidden = true;
             chatThread.hidden = false;
             chatThread.innerHTML = '';
             if (el('topbarChatTitle')) el('topbarChatTitle').textContent = conv.title || 'گفتگو';
-            (conv.messages || []).forEach((m) => {
+            state.messages.forEach((m) => {
               if (m.role === 'user') {
                 const ug = document.createElement('div');
                 ug.className = 'msg-user-group';
@@ -12554,8 +12560,10 @@
             });
             const cs = document.querySelector('.center-stage');
             if (cs) cs.scrollTop = cs.scrollHeight;
-          } catch (_) {
-            showToast('خطا در دریافت گفتگو از سرور');
+            switchView('chat');
+          } catch (error) {
+            console.warn('[REPLIK] Conversation could not be opened:', error);
+            showToast(error?.message || 'خطا در دریافت گفتگو از سرور');
           }
         }
 
