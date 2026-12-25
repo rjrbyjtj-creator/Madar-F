@@ -9832,13 +9832,25 @@
       }
       .model-dropdown,
       #modelDropdown {
-        left: 0 !important;
+        left: auto !important;
         right: 0 !important;
-        width: min(100%, calc(100vw - 24px));
+        width: calc(100vw - 24px);
+        max-width: 420px;
         min-width: 0;
         max-height: min(58dvh, 430px);
+        overflow-x: hidden;
         overflow-y: auto;
         overscroll-behavior: contain;
+        box-sizing: border-box;
+      }
+      #modelDropdown .popover-item {
+        min-width: 0;
+        gap: 8px;
+        flex-wrap: wrap;
+        overflow-wrap: anywhere;
+      }
+      #modelDropdown .popover-item-sub {
+        flex-shrink: 0;
       }
       .model-submenu {
         position: static;
@@ -11324,6 +11336,20 @@
       const modelDropdownEl = el('modelDropdown');
       if (modelDropdownEl) {
         modelDropdownEl.addEventListener('click', (e) => {
+          const groupTrigger = e.target.closest('.model-group-trigger');
+          if (groupTrigger && modelDropdownEl.contains(groupTrigger)) {
+            e.preventDefault();
+            e.stopPropagation();
+            const group = groupTrigger.closest('.model-group');
+            if (!group) return;
+            const shouldOpen = !group.classList.contains('is-open');
+            modelDropdownEl.querySelectorAll('.model-group.is-open').forEach((item) => {
+              item.classList.remove('is-open');
+            });
+            group.classList.toggle('is-open', shouldOpen);
+            return;
+          }
+
           const btn = e.target.closest('[data-model]');
           if (!btn) return;
           state.model = btn.getAttribute('data-model') || state.model;
@@ -15405,14 +15431,15 @@
       }
 
       const settingsBackBtn = el('settingsBackBtn');
+      const settingsPanelEl = settingsModal.querySelector('.settings-modal');
       function resetMobileSettingsNavigation() {
-        settingsModal.classList.remove('mobile-settings-detail');
+        if (settingsPanelEl) settingsPanelEl.classList.remove('mobile-settings-detail');
         if (settingsBackBtn) settingsBackBtn.hidden = true;
         el('settingsModalTitle').textContent = 'Settings';
       }
       function showMobileSettingsDetail(title) {
         if (!window.matchMedia('(max-width: 680px)').matches) return;
-        settingsModal.classList.add('mobile-settings-detail');
+        if (settingsPanelEl) settingsPanelEl.classList.add('mobile-settings-detail');
         if (settingsBackBtn) settingsBackBtn.hidden = false;
         el('settingsModalTitle').textContent = title || 'Settings';
       }
