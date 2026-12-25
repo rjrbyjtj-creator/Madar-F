@@ -2603,11 +2603,20 @@
       display: inline-flex;
       align-items: center;
       gap: 10px;
+      max-width: 100%;
+      min-width: 0;
       cursor: pointer;
       font-size: 13.5px;
       line-height: 26px;
-      white-space: nowrap;
+      white-space: normal;
       user-select: none;
+    }
+    .ai-status-wrap .ais > [role="status"] {
+      flex: 1 1 auto;
+      min-width: 0;
+      max-width: 100%;
+      overflow-wrap: anywhere;
+      line-height: 1.6;
     }
     .ai-status-wrap .ais-ico {
       position: relative;
@@ -7283,11 +7292,20 @@
       display: inline-flex;
       align-items: center;
       gap: 10px;
+      max-width: 100%;
+      min-width: 0;
       cursor: pointer;
       font-size: 13.5px;
       line-height: 26px;
-      white-space: nowrap;
+      white-space: normal;
       user-select: none;
+    }
+    .ai-status-wrap .ais > [role="status"] {
+      flex: 1 1 auto;
+      min-width: 0;
+      max-width: 100%;
+      overflow-wrap: anywhere;
+      line-height: 1.6;
     }
     .ai-status-wrap .ais-ico {
       position: relative;
@@ -12190,6 +12208,13 @@
         }
 
         function createRun(mountTarget) {
+          if (mountTarget) {
+            Array.from(mountTarget.children).forEach((child) => {
+              if (child.classList.contains('ai-status-wrap') || child.classList.contains('ai-simple-typing')) {
+                child.remove();
+              }
+            });
+          }
           const wrap = document.createElement('div');
           wrap.className = 'ai-status-wrap';
           wrap.innerHTML = `
@@ -12244,6 +12269,7 @@
             }
           };
 
+          wrap.__aiStatusRun = run;
           activeRun = run;
           return run;
         }
@@ -12318,15 +12344,27 @@
         // Global backend / model stream bridge
         window.addEventListener('codex:ai-status', (e) => {
           const d = (e && e.detail) || {};
-          if (d.type === 'start' || !activeRun) {
-            const lastBody = chatThread.querySelector('.msg-assistant:last-child .msg-body');
-            createRun(lastBody);
+          const lastBody = chatThread.querySelector('.msg-assistant:last-child .msg-body');
+          const mountedWrap = lastBody && lastBody.querySelector('.ai-status-wrap');
+          const mountedRun = mountedWrap && mountedWrap.__aiStatusRun;
+
+          // Reuse the status run already mounted for this assistant message.
+          // This prevents a second, overlapping status indicator on "start".
+          if (d.type === 'start') {
+            activeRun = mountedRun || createRun(lastBody);
+            return;
           }
-          if (!activeRun) return;
+
+          const run = mountedRun || (
+            activeRun && activeRun.element && activeRun.element.isConnected ? activeRun : null
+          );
+          if (!run) return;
+          activeRun = run;
+
           if (d.type === 'done' || d.state === 'done') {
-            activeRun.finish(d.label);
+            run.finish(d.label);
           } else if (d.state) {
-            activeRun.push(d.state, d.label);
+            run.push(d.state, d.label);
           }
         });
 
