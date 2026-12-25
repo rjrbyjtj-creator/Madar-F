@@ -12122,6 +12122,25 @@
         const likeBtn = bodyEl.querySelector('[data-msg-act="like"]');
         const dislikeBtn = bodyEl.querySelector('[data-msg-act="dislike"]');
         const regenBtn = bodyEl.querySelector('[data-msg-act="regen"]');
+        const moreBtn = bodyEl.querySelector('[data-msg-act="more"]');
+        const moreMenu = bodyEl.querySelector('[data-msg-more-menu]');
+        if (moreBtn && moreMenu) {
+          moreBtn.addEventListener('click', (event) => {
+            event.stopPropagation();
+            moreMenu.hidden = !moreMenu.hidden;
+          });
+          moreMenu.querySelectorAll('[data-more-action]').forEach((item) => {
+            item.addEventListener('click', () => {
+              const action = item.getAttribute('data-more-action');
+              moreMenu.hidden = true;
+              const target = bodyEl.querySelector(action === 'copy' ? '[data-msg-act="copy"]' : '[data-msg-act="regen"]');
+              if (target) target.click();
+            });
+          });
+        }
+        document.addEventListener('click', (event) => {
+          if (moreMenu && !moreMenu.contains(event.target) && !moreBtn?.contains(event.target)) moreMenu.hidden = true;
+        });
         if (copyBtn) {
           copyBtn.addEventListener('click', () => {
             const plain = bodyEl.querySelector('.msg-reply-text')?.textContent || '';
@@ -13159,6 +13178,25 @@
 
         const userCopyBtn = userActions.querySelector('[data-user-act="copy"]');
         const userEditBtn = userActions.querySelector('[data-user-act="edit"]');
+        const userMoreBtn = userActions.querySelector('[data-user-act="more"]');
+        const userMoreMenu = userActions.querySelector('[data-user-more-menu]');
+        if (userMoreBtn && userMoreMenu) {
+          userMoreBtn.addEventListener('click', (event) => {
+            event.stopPropagation();
+            userMoreMenu.hidden = !userMoreMenu.hidden;
+          });
+          userMoreMenu.querySelectorAll('[data-user-more-action]').forEach((item) => {
+            item.addEventListener('click', () => {
+              const action = item.getAttribute('data-user-more-action');
+              userMoreMenu.hidden = true;
+              const target = userActions.querySelector(action === 'edit' ? '[data-user-act="edit"]' : '[data-user-act="copy"]');
+              if (target) target.click();
+            });
+          });
+        }
+        document.addEventListener('click', (event) => {
+          if (userMoreMenu && !userMoreMenu.contains(event.target) && !userMoreBtn?.contains(event.target)) userMoreMenu.hidden = true;
+        });
         if (userCopyBtn) {
           userCopyBtn.addEventListener('click', () => {
             if (navigator.clipboard && navigator.clipboard.writeText) {
