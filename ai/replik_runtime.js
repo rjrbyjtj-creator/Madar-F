@@ -1542,7 +1542,6 @@
         }
 
         skydiveHud.hidden = false;
-        if (el('skydiveUsagePill')) el('skydiveUsagePill').hidden = false;
         el('skydiveStatusText').textContent = 'در حال دریافت مجوزها…';
         try {
           let status = await api.getStatus();
