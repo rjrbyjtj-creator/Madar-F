@@ -354,6 +354,34 @@
       font-weight: 500;
     }
 
+    .nav-item:disabled {
+      cursor: not-allowed;
+      opacity: .58;
+      color: var(--text-muted);
+    }
+    .nav-item:disabled:hover {
+      background: transparent;
+      color: var(--text-muted);
+    }
+    .nav-item:disabled .nav-item-left svg {
+      color: var(--text-muted);
+    }
+    .nav-lock {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 17px;
+      height: 17px;
+      flex: 0 0 17px;
+      margin-inline-start: auto;
+      color: var(--text-muted);
+      opacity: .9;
+    }
+    .nav-lock svg {
+      width: 13px;
+      height: 13px;
+    }
+
     .nav-item-left {
       display: flex;
       align-items: center;
@@ -9462,7 +9490,7 @@
             </span>
           </button>
 
-          <button id="searchBtn" class="nav-item" type="button" title="Search (⌘K)">
+          <button id="searchBtn" class="nav-item" type="button" title="Search (⌘K)" disabled aria-disabled="true" title="به‌زودی فعال می‌شود" >
             <span class="nav-item-left">
               <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
                 <circle cx="7" cy="7" r="4.5"></circle>
@@ -9470,9 +9498,9 @@
               </svg>
               <span>Search</span>
             </span>
-          </button>
+          <span class="nav-lock" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="10" height="7" rx="1.6"></rect><path d="M5.2 7V4.9a2.8 2.8 0 0 1 5.6 0V7"></path></svg></span></button>
 
-          <button class="nav-item" type="button" data-nav="scheduled">
+          <button class="nav-item" type="button" data-nav="scheduled" disabled aria-disabled="true" title="به‌زودی فعال می‌شود" >
             <span class="nav-item-left">
               <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
                 <rect x="2.5" y="6" width="11" height="7.5" rx="1.6"></rect>
@@ -9481,9 +9509,9 @@
               </svg>
               <span>Projects</span>
             </span>
-          </button>
+          <span class="nav-lock" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="10" height="7" rx="1.6"></rect><path d="M5.2 7V4.9a2.8 2.8 0 0 1 5.6 0V7"></path></svg></span></button>
 
-          <button class="nav-item" type="button" data-nav="prs">
+          <button class="nav-item" type="button" data-nav="prs" disabled aria-disabled="true" title="به‌زودی فعال می‌شود" >
             <span class="nav-item-left">
               <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
                 <rect x="2.5" y="3" width="2.6" height="10" rx="0.6"></rect>
@@ -9492,9 +9520,9 @@
               </svg>
               <span>Your library</span>
             </span>
-          </button>
+          <span class="nav-lock" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="10" height="7" rx="1.6"></rect><path d="M5.2 7V4.9a2.8 2.8 0 0 1 5.6 0V7"></path></svg></span></button>
 
-          <button class="nav-item" type="button" data-nav="orbit">
+          <button class="nav-item" type="button" data-nav="orbit" disabled aria-disabled="true" title="به‌زودی فعال می‌شود" >
             <span class="nav-item-left">
               <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
                 <polyline points="5.5 5 2.5 8 5.5 11"></polyline>
@@ -9503,9 +9531,9 @@
               </svg>
               <span>Code</span>
             </span>
-          </button>
+          <span class="nav-lock" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="10" height="7" rx="1.6"></rect><path d="M5.2 7V4.9a2.8 2.8 0 0 1 5.6 0V7"></path></svg></span></button>
 
-          <button class="nav-item" type="button" data-nav="explore">
+          <button class="nav-item" type="button" data-nav="explore" disabled aria-disabled="true" title="به‌زودی فعال می‌شود" >
             <span class="nav-item-left">
               <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M4.5 6.5L7.5 3.5L10.5 6.5L7.5 9.5L4.5 6.5Z"></path>
@@ -9515,9 +9543,9 @@
               <span>Explore</span>
               <span class="beta-badge">Beta</span>
             </span>
-          </button>
+          <span class="nav-lock" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="10" height="7" rx="1.6"></rect><path d="M5.2 7V4.9a2.8 2.8 0 0 1 5.6 0V7"></path></svg></span></button>
 
-          <button class="nav-item" type="button" data-nav="plugins">
+          <button class="nav-item" type="button" data-nav="plugins" disabled aria-disabled="true" title="به‌زودی فعال می‌شود" >
             <span class="nav-item-left">
               <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M10.5 2.5L13.5 5.5"></path>
@@ -9527,7 +9555,7 @@
               </svg>
               <span>Plugins</span>
             </span>
-          </button>
+          <span class="nav-lock" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="10" height="7" rx="1.6"></rect><path d="M5.2 7V4.9a2.8 2.8 0 0 1 5.6 0V7"></path></svg></span></button>
         </nav>
 
         <div id="sidebarProjectsList" hidden></div>
