@@ -14011,7 +14011,22 @@
               selectedOption = candidates[0] || null;
             }
 
-            if (selectedOption) {
+            // The public REPLIK identity is a virtual router, not a catalog provider.
+            // Never replace its label with the first available upstream provider when
+            // the asynchronous model catalog finishes loading.
+            if (state.provider === 'replik') {
+              state.model = 'replik 0.1';
+              state.effort = 'REPLIK';
+              state.modelId = '';
+              const modelName = el('modelName');
+              const modelEffort = el('modelEffort');
+              const activeModelName = el('activeModelName');
+              const activeModelEffort = el('activeModelEffort');
+              if (modelName) modelName.textContent = 'replik 0.1';
+              if (modelEffort) modelEffort.textContent = 'REPLIK';
+              if (activeModelName) activeModelName.textContent = 'replik 0.1';
+              if (activeModelEffort) activeModelEffort.textContent = 'REPLIK';
+            } else if (selectedOption) {
               const changed = state.provider !== selectedOption.providerId || state.modelId !== selectedOption.modelId;
               state.provider = selectedOption.providerId;
               state.modelId = selectedOption.modelId;
