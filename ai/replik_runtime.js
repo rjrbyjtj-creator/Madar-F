@@ -2703,7 +2703,6 @@
         }
         el('sendBtn').disabled = true;
         try {
-          activity?.update('آماده‌سازی درخواست', 'بررسی اتصال و آماده‌سازی پیام برای مدل انتخاب‌شده');
           let attachmentId = replikConversationAttachmentId;
           let screenFrame = null;
           let orbitActionMode = false;
@@ -2745,7 +2744,6 @@
               if (replikConversationId) persistLastConversation(replikConversationId);
             }
           }
-          activity?.update('ارسال درخواست به مدل', 'درخواست به ارائه‌دهنده هوش مصنوعی ارسال شد');
           const chatBase = state.model === 'custom' && typeof AUTH_API_BASE_URL !== 'undefined' ? AUTH_API_BASE_URL : base;
           const response = await fetch(chatBase + '/ai/chat', {
             method: 'POST',
@@ -2769,7 +2767,7 @@
           });
           let data = await response.json().catch(() => ({}));
           if (response.status === 202 && data.jobId) {
-            activity?.update('در حال اجرای وظیفه', data.message || 'درخواست به‌صورت وظیفه پس‌زمینه در حال پردازش است');
+            if (data.message) activity?.update(data.title || 'در حال اجرای وظیفه', data.message);
             const deadline = Date.now() + 570000;
             while (Date.now() < deadline) {
               await new Promise(resolve => setTimeout(resolve, 3000));
@@ -2778,7 +2776,7 @@
               if (!jobResponse.ok) throw new Error(job.message || 'وضعیت پاسخ دریافت نشد.');
               if (job.message || job.progress?.message) activity?.update(job.title || 'در حال انجام وظیفه', job.message || job.progress.message);
               if (job.status === 'failed') throw new Error(job.error || 'پردازش درخواست ناموفق بود.');
-              if (job.status === 'completed' && job.result) { activity?.finish('وظیفه تکمیل شد'); data = job.result; break; }
+              if (job.status === 'completed' && job.result) { activity?.finish(); data = job.result; break; }
             }
           }
           if (!response.ok && response.status !== 202) throw new Error(data.message || 'ارسال پیام به REPLIK ناموفق بود.');
@@ -2789,13 +2787,13 @@
             state.messages.push({ role: 'assistant', text: data.reply });
             if (attachments.length) { state.attachments = []; renderChips(); }
             if (attachmentId) replikConversationAttachmentId = attachmentId;
-            activity?.finish('پاسخ آماده شد');
+            activity?.finish();
             renderReplikMessage('assistant', data.reply, { prompt, attachments });
             if (data.orbitActionProposal) renderOrbitActionProposal(data.orbitActionProposal);
             await loadReplikHistory();
             composerInput.focus();
           } else {
-            activity?.finish('پاسخ آماده شد');
+            activity?.finish();
             if (data.orbitActionProposal) renderOrbitActionProposal(data.orbitActionProposal);
             window.REPLIK_ORBIT_HUD?.('پاسخ آماده است.');
           }
