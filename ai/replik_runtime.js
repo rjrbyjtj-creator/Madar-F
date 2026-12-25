@@ -3303,6 +3303,29 @@
       loadPrefs();
       applyLanguage(state.settings.language);
 
+      // Populate the workspace identity from the authenticated Madar account.
+      async function syncWorkspaceIdentity() {
+        if (typeof Auth === 'undefined' || !Auth.get() || typeof Auth.me !== 'function') return;
+        try {
+          const user = await Auth.me();
+          if (!user) return;
+          const displayName = String(user.name || user.email || 'کاربر Madar').trim();
+          const initial = Array.from(displayName)[0] || 'م';
+          document.querySelectorAll('.profile-name, .profile-popover-name').forEach(node => { node.textContent = displayName; });
+          document.querySelectorAll('.avatar-green').forEach(node => { node.textContent = initial; });
+          const plan = typeof user.plan === 'string' && user.plan.trim() ? user.plan.trim() : '';
+          document.querySelectorAll('.user-plan-tag, .profile-popover-plan').forEach(node => {
+            node.textContent = plan ? (node.classList.contains('user-plan-tag') ? '· ' + plan : plan) : '';
+            node.hidden = !plan;
+          });
+          const workspaceAction = document.querySelector('[data-msg^="Workspace:"]');
+          if (workspaceAction) workspaceAction.setAttribute('data-msg', 'Workspace: ' + displayName + (plan ? ' · ' + plan : ''));
+        } catch (error) {
+          console.warn('Madar account identity could not be loaded:', error);
+        }
+      }
+      setTimeout(() => { void syncWorkspaceIdentity(); }, 0);
+
       // REPLIK REPLIK 8-Tab Settings Modal
       const tabTitles = {
         general: 'General',
