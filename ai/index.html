@@ -8316,8 +8316,10 @@ const AI_STATUS_ENGINE = (() => {
               list.scrollTo({ top: list.scrollHeight, behavior: 'smooth' });
               aiCtrl.show(stateName, label);
             },
-            finish(finalLabel) {
-              run.push('done', finalLabel || 'تحلیل و پاسخ کامل شد');
+            finish() {
+              list.lastElementChild?.classList.add('past');
+              wrap.classList.add('is-done');
+              if (activeRun === run) activeRun = null;
             }
           };
 
@@ -8342,8 +8344,7 @@ const AI_STATUS_ENGINE = (() => {
           el.className = 'ai-simple-typing';
           el.setAttribute('role', 'status');
           el.innerHTML =
-            '<span class="ai-simple-dots" aria-hidden="true"><span></span><span></span><span></span></span>' +
-            '<span>در حال پاسخ...</span>';
+            '<span class="ai-simple-dots" aria-hidden="true"><span></span><span></span><span></span></span>';
           if (mountTarget) mountTarget.prepend(el);
           return el;
         }
@@ -8351,14 +8352,15 @@ const AI_STATUS_ENGINE = (() => {
         // Global backend / model stream bridge
         window.addEventListener('codex:ai-status', (e) => {
           const d = (e && e.detail) || {};
-          if (d.type === 'start' || !activeRun) {
+          if (!activeRun && (d.type === 'start' || (d.state && d.state !== 'done'))) {
             const thread = document.getElementById('chatThread');
             const lastBody = thread?.querySelector('.msg-assistant:last-child .msg-body');
-            createRun(lastBody);
+            thread?.querySelectorAll('.ai-simple-typing').forEach((node) => node.remove());
+            createRun(lastBody || thread);
           }
           if (!activeRun) return;
           if (d.type === 'done' || d.state === 'done') {
-            activeRun.finish(d.label);
+            activeRun.finish();
           } else if (d.state) {
             activeRun.push(d.state, d.label);
           }
