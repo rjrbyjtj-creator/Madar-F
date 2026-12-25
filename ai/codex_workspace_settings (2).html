@@ -496,6 +496,37 @@
       scrollbar-width: thin;
       scrollbar-color: rgba(255, 255, 255, 0.22) transparent;
     }
+
+    /* Animated collapse/expand for the chat history section. */
+    #recentsList {
+      height: auto;
+      opacity: 1;
+      transform: translateY(0);
+      overflow-x: hidden;
+      transition: height 260ms cubic-bezier(.2,.75,.25,1), opacity 190ms ease, transform 260ms cubic-bezier(.2,.75,.25,1);
+      will-change: height, opacity;
+    }
+    .sidebar-section.is-collapsed #recentsList {
+      flex: 0 0 auto;
+      min-height: 0;
+      padding-top: 0;
+      padding-bottom: 0;
+      opacity: 0;
+      transform: translateY(-7px);
+      pointer-events: none;
+      overflow: hidden;
+    }
+    #toggleRecentsBtn > svg {
+      transition: transform 240ms cubic-bezier(.2,.75,.25,1);
+      transform: rotate(0deg);
+      transform-origin: 50% 50%;
+    }
+    .sidebar-section.is-collapsed #toggleRecentsBtn > svg {
+      transform: rotate(-90deg);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #recentsList, #toggleRecentsBtn > svg { transition-duration: .01ms !important; }
+    }
     .recent-list::-webkit-scrollbar { width: 5px; }
     .recent-list::-webkit-scrollbar-track { background: transparent; }
     .recent-list::-webkit-scrollbar-thumb {
@@ -9563,7 +9594,7 @@
         <!-- Chats and tasks -->
         <div class="sidebar-section">
           <div class="section-header">
-            <button class="section-header-btn" type="button" data-action="toast" data-msg="Chats and tasks sorted by newest">
+            <button class="section-header-btn" id="toggleRecentsBtn" type="button" aria-controls="recentsList" aria-expanded="true" title="Collapse chat history">
               <span>Chats and tasks</span>
               <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
                 <polyline points="3 4.5 6 7.5 9 4.5"></polyline>
@@ -13568,6 +13599,51 @@
         if (recentsListEl) {
           recentsListEl.addEventListener('scroll', closeRecentContextMenu);
         }
+      })();
+
+      (function initRecentsCollapse() {
+        const section = document.querySelector('.sidebar-section');
+        const button = el('toggleRecentsBtn');
+        const list = el('recentsList');
+        if (!section || !button || !list) return;
+
+        let expanded = true;
+        let animationToken = 0;
+        list.style.height = 'auto';
+
+        button.addEventListener('click', () => {
+          expanded = !expanded;
+          const token = ++animationToken;
+          button.setAttribute('aria-expanded', String(expanded));
+          button.title = expanded ? 'Collapse chat history' : 'Expand chat history';
+          section.classList.toggle('is-collapsed', !expanded);
+
+          // Measure the current rendered height so rapid repeated clicks reverse
+          // smoothly from the in-flight position instead of jumping.
+          const currentHeight = list.getBoundingClientRect().height;
+          list.style.height = currentHeight + 'px';
+
+          requestAnimationFrame(() => {
+            if (token !== animationToken) return;
+            const targetHeight = expanded ? list.scrollHeight : 0;
+            list.style.height = targetHeight + 'px';
+
+            const finish = (event) => {
+              if (event && event.target !== list) return;
+              if (token !== animationToken) return;
+              list.removeEventListener('transitionend', finish);
+              if (expanded) {
+                list.style.height = 'auto';
+                list.style.overflowY = 'auto';
+              } else {
+                list.style.overflowY = 'hidden';
+              }
+            };
+            list.addEventListener('transitionend', finish);
+            // Reduced-motion and zero-height cases may not dispatch transitionend.
+            window.setTimeout(() => finish(), 300);
+          });
+        });
       })();
 
       function renderRecents() {
