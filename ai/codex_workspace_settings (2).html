@@ -12608,6 +12608,90 @@
           } catch (_) {}
         }
 
+        async function loadModelCatalog() {
+          if (!isConnected()) return;
+          try {
+            const res = await apiFetch('/ai/model-status', { cache: 'no-store' });
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok || !data.success || !Array.isArray(data.providers)) {
+              throw new Error(data.message || 'فهرست مدل‌ها از سرور دریافت نشد.');
+            }
+
+            const providerLabels = {
+              gemini: 'Gemini',
+              groq: 'Groq',
+              openrouter: 'OpenRouter',
+              cloudflare: 'Cloudflare',
+              huggingface: 'HuggingFace',
+              coarena: 'Coarena',
+            };
+
+            data.providers.forEach((providerInfo) => {
+              const providerId = String(providerInfo.id || '').toLowerCase();
+              const group = document.querySelector('[data-model-group="' + providerId + '"]');
+              if (!group) return;
+              const submenu = group.querySelector('.model-submenu');
+              if (!submenu) return;
+
+              const currentButtons = new Map(
+                Array.from(submenu.querySelectorAll('button[data-model-id]'))
+                  .map((button) => [button.getAttribute('data-model-id'), button])
+              );
+              const header = submenu.querySelector('.model-submenu-header');
+              submenu.querySelectorAll('button[data-model-id]').forEach((button) => button.remove());
+
+              const rows = Array.isArray(providerInfo.models) ? providerInfo.models : [];
+              rows.forEach((modelInfo) => {
+                const modelId = String(modelInfo.id || '').trim();
+                if (!modelId) return;
+
+                let button = currentButtons.get(modelId);
+                if (!button) {
+                  button = document.createElement('button');
+                  button.type = 'button';
+                  button.className = 'popover-item';
+                  const name = document.createElement('span');
+                  name.textContent = modelId;
+                  const meta = document.createElement('span');
+                  meta.className = 'popover-item-sub';
+                  meta.textContent = 'Live';
+                  button.append(name, meta);
+                }
+
+                button.setAttribute('data-provider', providerId);
+                button.setAttribute('data-model-id', modelId);
+                button.setAttribute('data-model', button.getAttribute('data-model') || modelId);
+                button.setAttribute('data-effort', providerLabels[providerId] || providerInfo.name || providerId);
+                button.classList.toggle('is-selected', state.provider === providerId && state.modelId === modelId);
+                button.title = modelInfo.status === 'unconfigured'
+                  ? 'این ارائه‌دهنده روی سرور پیکربندی نشده است.'
+                  : modelInfo.status === 'offline'
+                    ? 'اتصال این ارائه‌دهنده در آخرین بررسی برقرار نبود.'
+                    : '';
+                if (header && header.nextSibling) submenu.insertBefore(button, header.nextSibling);
+                else submenu.appendChild(button);
+              });
+
+              const triggerMeta = group.querySelector('.model-group-trigger .popover-item-sub > span');
+              if (triggerMeta) {
+                const count = rows.length;
+                const statusText = providerInfo.status === 'online'
+                  ? 'متصل · ' + count + ' مدل'
+                  : providerInfo.status === 'unconfigured'
+                    ? 'تنظیم نشده'
+                    : providerInfo.status === 'offline'
+                      ? 'قطع اتصال'
+                      : 'وضعیت نامشخص';
+                triggerMeta.textContent = statusText;
+              }
+              group.setAttribute('data-provider-status', String(providerInfo.status || 'unknown'));
+            });
+          } catch (error) {
+            console.warn('[REPLIK] Model catalog could not be loaded:', error);
+            showToast(error?.message || 'دریافت فهرست مدل‌ها ناموفق بود.');
+          }
+        }
+
         async function sendChat({ promptStr, signal, onStep }) {
           const activityId = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : undefined;
           if (activityId) {
@@ -12654,6 +12738,7 @@
           loadUserProfile,
           loadConversations,
           loadCoarenaModels,
+          loadModelCatalog,
           openConversation,
           sendChat,
           renameConversation,
@@ -12809,35 +12894,11 @@
             return;
           }
 
-          const dynamicSteps = AI_STATUS_ENGINE.buildDynamicSteps(promptStr, currentAttachments);
-          const reply = buildSampleReply(promptStr, currentAttachments);
-
-          if (!dynamicSteps || dynamicSteps.length === 0) {
-            simpleEl = AI_STATUS_ENGINE.createSimpleTyping(bodyEl);
-            if (centerStage) centerStage.scrollTop = centerStage.scrollHeight;
-            stepTimerId = setTimeout(() => {
-              if (cancelled) return;
-              if (simpleEl) simpleEl.remove();
-              renderFinalReply(reply);
-            }, 850);
-          } else {
-            statusRun = AI_STATUS_ENGINE.createRun(bodyEl);
-            let stepIdx = 0;
-
-            function runNextStep() {
-              if (cancelled) return;
-              if (stepIdx < dynamicSteps.length) {
-                const st = dynamicSteps[stepIdx++];
-                statusRun.push(st.state, st.label);
-                if (centerStage) centerStage.scrollTop = centerStage.scrollHeight;
-                stepTimerId = setTimeout(runNextStep, 1250);
-              } else {
-                statusRun.finish('پاسخ آماده شد');
-                renderFinalReply(reply);
-              }
-            }
-            runNextStep();
-          }
+          renderFinalReply({
+            dir: 'rtl',
+            text: '<span style="color:var(--text-muted);">اتصال حساب کاربری برقرار نیست. لطفاً دوباره وارد شوید تا پیام به مدل واقعی ارسال شود.</span>',
+            files: [],
+          });
         }
 
         const userCopyBtn = userActions.querySelector('[data-user-act="copy"]');
@@ -14112,7 +14173,7 @@
       if (MADAR_BACKEND.isConnected()) {
         MADAR_BACKEND.loadUserProfile();
         MADAR_BACKEND.loadConversations();
-        MADAR_BACKEND.loadCoarenaModels();
+        MADAR_BACKEND.loadModelCatalog();
       }
     })();
   </script>
