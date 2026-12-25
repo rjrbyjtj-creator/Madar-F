@@ -23,8 +23,6 @@
           voiceReplies: true,
           autoUpdate: true,
           skydiveVision: true,
-          customInstructions: '',
-          memoryEnabled: true,
           setupScript: '',
           autoCleanWorktrees: true,
           streamResponses: true,
@@ -3394,7 +3392,8 @@
           }
           if (parsed.settings) {
             Object.assign(state.settings, parsed.settings);
-            if (parsed.settings.connectors) {
+            if (parsed.settings) { delete parsed.settings.customInstructions; delete parsed.settings.memoryEnabled; }
+          if (parsed.settings.connectors) {
               Object.assign(state.settings.connectors, parsed.settings.connectors);
             }
           }
@@ -3552,21 +3551,13 @@
             </div>`;
         } else if (tab === 'personalization') {
           settingsBody.innerHTML = `
-            <div class="setting-row" style="flex-direction:column;align-items:stretch;">
-              <div>
-                <div class="setting-label">Custom Instructions (AGENTS.md)</div>
-                <div class="setting-desc">Global rules REPLIK follows across all projects and chats</div>
-              </div>
-              <textarea id="customInstInput" class="setting-textarea">${s.customInstructions}</textarea>
-            </div>
             <div class="setting-row">
-              <div><div class="setting-label">Memory & History</div><div class="setting-desc">Remember project conventions across sessions</div></div>
-              <button class="toggle-switch ${s.memoryEnabled ? 'on' : ''}" type="button" data-toggle="memoryEnabled"><span class="toggle-knob"></span></button>
+              <div>
+                <div class="setting-label">دستورهای سفارشی و کنترل حافظه</div>
+                <div class="setting-desc">در بک‌اند فعلی API ذخیره و اعمال دستورهای سفارشی یا روشن/خاموش‌کردن حافظه از این صفحه وجود ندارد؛ بنابراین تنظیمات نمایشی و محلی حذف شده‌اند. تاریخچه گفتگوها همچنان از سرویس واقعی حساب دریافت می‌شود.</div>
+              </div>
+              <span class="status-chip">Not connected</span>
             </div>`;
-          el('customInstInput')?.addEventListener('input', (e) => {
-            s.customInstructions = e.target.value;
-            savePrefs();
-          });
         } else if (tab === 'environments') {
           settingsBody.innerHTML = `<div class="setting-row"><div><div class="setting-label">محیط‌های محلی متصل نیستند</div><div class="setting-desc">مدیریت Git worktree و اجرای اسکریپت راه‌اندازی هنوز به سرویس دسکتاپ یا بک‌اند این صفحه متصل نشده است؛ تنظیمات نمایشی و فرمان فرضی نمایش داده نمی‌شود.</div></div><span class="status-chip">Unavailable</span></div>`;
         } else if (tab === 'models') {
