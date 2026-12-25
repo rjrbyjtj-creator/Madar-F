@@ -14018,12 +14018,88 @@
               localDate: new Date().toISOString().slice(0, 10),
             }),
           });
-          const data = await res.json().catch(() => ({}));
+          let data = await res.json().catch(() => ({}));
           if (res.status === 401) {
             clearAuthToken();
             throw new Error('نشست کاربری منقضی شده است. دوباره وارد شوید.');
           }
-          if (!res.ok || !data.ok) {
+
+          // Exam generation is queued by the backend and returns HTTP 202 + jobId.
+          // Do not mark the assistant response complete until the worker has persisted
+          // the final reply and exam files and the job endpoint returns that result.
+          if (res.status === 202 && data.jobId) {
+            const jobId = String(data.jobId);
+            const deadline = Date.now() + 9 * 60 * 1000 + 30 * 1000;
+            let pollDelay = 1000;
+            let completedResult = null;
+
+            while (Date.now() < deadline) {
+              await new Promise((resolve, reject) => {
+                let timer = null;
+                const cleanup = () => {
+                  if (timer !== null) clearTimeout(timer);
+                  if (signal) signal.removeEventListener('abort', onAbort);
+                };
+                const onAbort = () => {
+                  cleanup();
+                  reject(signal.reason || new Error('درخواست متوقف شد.'));
+                };
+                if (signal?.aborted) {
+                  onAbort();
+                  return;
+                }
+                timer = setTimeout(() => {
+                  cleanup();
+                  resolve();
+                }, pollDelay);
+                if (signal) signal.addEventListener('abort', onAbort, { once: true });
+              });
+
+              const jobRes = await apiFetch('/ai/jobs/' + encodeURIComponent(jobId), {
+                method: 'GET',
+                cache: 'no-store',
+                signal,
+              });
+              const jobData = await jobRes.json().catch(() => ({}));
+              if (jobRes.status === 401) {
+                clearAuthToken();
+                throw new Error('نشست کاربری منقضی شده است. دوباره وارد شوید.');
+              }
+              if (!jobRes.ok || !jobData.ok) {
+                throw new Error(jobData.message || 'وضعیت ساخت آزمون از سرور دریافت نشد.');
+              }
+
+              if (jobData.status === 'completed') {
+                const result = jobData.result;
+                if (!result || !result.ok || typeof result.reply !== 'string' || !result.reply.trim()) {
+                  throw new Error('فرایند پایان یافت، اما خروجی آزمون خالی بود. لطفاً دوباره تلاش کن.');
+                }
+                completedResult = result;
+                break;
+              }
+              if (jobData.status === 'failed') {
+                throw new Error(jobData.error || 'ساخت آزمون ناموفق بود.');
+              }
+              if (jobData.status !== 'queued' && jobData.status !== 'processing') {
+                throw new Error('وضعیت فرایند ساخت آزمون نامعتبر است.');
+              }
+
+              if (typeof onStep === 'function') {
+                onStep({
+                  state: 'thinking',
+                  label: jobData.progress || (jobData.status === 'queued' ? 'در صف ساخت آزمون...' : 'در حال تولید و بررسی سؤال‌ها...'),
+                });
+              }
+              pollDelay = Math.min(2500, pollDelay + 350);
+            }
+
+            if (!completedResult) {
+              throw new Error('ساخت آزمون بیش از زمان مجاز طول کشید. وضعیت را از تاریخچه گفتگو بررسی کن یا دوباره تلاش کن.');
+            }
+            data = completedResult;
+          }
+
+          if (!res.ok && res.status !== 202 || !data.ok) {
             throw new Error(data.message || 'پاسخی از سرور دریافت نشد.');
           }
           if (data.conversationId) {
@@ -14032,6 +14108,9 @@
             if (isNew) loadConversations();
           }
           const replyText = data.reply || '';
+          if (!replyText.trim()) {
+            throw new Error('سرور پاسخ خالی برگرداند؛ آزمون آماده نشده است.');
+          }
           return {
             text: formatReplyHtml(replyText),
             dir: /[\u0600-\u06FF]/.test(replyText) ? 'rtl' : 'ltr',
