@@ -8178,10 +8178,7 @@
               <span>New chat</span>
               <span class="popover-item-sub">⌘N</span>
             </button>
-            <button class="popover-item" type="button" data-action="toast" data-msg="Workspace: amir · Free">
-              <span>Switch workspace</span>
-              <span class="popover-item-sub">Free</span>
-            </button>
+            
           </div>
 
           <button id="notifBtn" class="icon-btn" type="button" hidden aria-hidden="true"></button>
@@ -8276,14 +8273,14 @@
         <!-- Chats and tasks -->
         <div class="sidebar-section">
           <div class="section-header">
-            <button class="section-header-btn" type="button" data-action="toast" data-msg="Chats and tasks sorted by newest">
+            <button class="section-header-btn" type="button" data-action="toast" >
               <span>Chats and tasks</span>
               <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
                 <polyline points="3 4.5 6 7.5 9 4.5"></polyline>
               </svg>
             </button>
             <div class="section-actions">
-              <button class="mini-icon-btn" type="button" title="Filter chats" aria-label="Filter chats">
+              <button class="mini-icon-btn" type="button" title="Filter chats unavailable" aria-label="Filter chats unavailable" hidden>
                 <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
                   <line x1="2.5" y1="4.5" x2="13.5" y2="4.5"></line>
                   <line x1="4.5" y1="8" x2="11.5" y2="8"></line>
@@ -8302,10 +8299,10 @@
         <div id="profileDropdown" class="profile-popover" aria-hidden="true">
           <button class="profile-popover-header" type="button" data-profile-act="account">
             <span class="profile-popover-user">
-              <span class="avatar-green" aria-hidden="true">A</span>
+              <span class="avatar-green" aria-hidden="true">م</span>
               <span class="profile-popover-meta">
-                <span class="profile-popover-name">amir</span>
-                <span class="profile-popover-plan">Free</span>
+                <span class="profile-popover-name">حساب کاربری</span>
+                <span class="profile-popover-plan" hidden></span>
               </span>
             </span>
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#8e909e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
@@ -8313,12 +8310,7 @@
 
           <div class="profile-popover-divider"></div>
 
-          <button class="profile-menu-item accent-plus" type="button" data-profile-act="plus">
-            <span class="profile-menu-item-left">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"></path></svg>
-              <span>Upgrade plan</span>
-            </span>
-          </button>
+          
 
           <button class="profile-menu-item" type="button" data-profile-act="personalization">
             <span class="profile-menu-item-left">
@@ -8362,9 +8354,9 @@
         <!-- Profile & Settings Trigger -->
         <div class="profile-row">
           <button id="openSettingsProfile" class="profile-btn" type="button" title="Account menu" aria-expanded="false">
-            <span class="avatar-green" aria-hidden="true">A</span>
-            <span class="profile-name">amir</span>
-            <span class="user-plan-tag">· Free</span>
+            <span class="avatar-green" aria-hidden="true">م</span>
+            <span class="profile-name">حساب کاربری</span>
+            <span class="user-plan-tag" hidden></span>
             <svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="#8a8880" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
               <polyline points="3 4.5 6 7.5 9 4.5"></polyline>
             </svg>
@@ -8397,11 +8389,11 @@
             </svg>
           </button>
         </div>
-        <div id="skydiveUsagePill" class="skydive-usage-pill">
+        <div id="skydiveUsagePill" class="skydive-usage-pill" hidden>
           <button id="skydiveUsageClose" class="skydive-usage-close" type="button" title="Dismiss usage" aria-label="Dismiss usage">
             <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
           </button>
-          <span>Weekly usage · 25%</span>
+          
         </div>
       </div>
       <div id="skydivePointer" class="skydive-pointer" hidden></div>
@@ -8436,7 +8428,7 @@
               <line x1="3.5" y1="3.5" x2="20.5" y2="20.5" stroke="currentColor" stroke-width="1.6"></line>
             </svg>
           </button>
-          <button id="tempChatBtn" class="icon-btn" type="button" data-action="new-chat" title="Temporary chat" aria-label="Temporary chat">
+          <button id="tempChatBtn" class="icon-btn" type="button" data-action="new-chat" title="New chat" aria-label="New chat">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
               <path d="M9 10h.01"></path>
               <path d="M15 10h.01"></path>
@@ -8466,7 +8458,7 @@
               <line x1="17.5" y1="26.7" x2="6.4" y2="31.3"></line>
             </g>
           </svg>
-          <h1 class="hero-heading">Up late, amir?</h1>
+          <h1 class="hero-heading">امروز چه چیزی بسازیم؟</h1>
         </section>
 
         <!-- Active Chat Thread (hidden until first message; assistant replies
@@ -8818,10 +8810,7 @@
               <span>New chat</span>
               <span class="popover-item-sub">⌘N</span>
             </button>
-            <button class="popover-item" type="button" data-action="toast" data-msg="Workspace">
-              <span>Switch workspace</span>
-              <span class="popover-item-sub"></span>
-            </button>
+            
           </div>
 
           <button id="notifBtn" class="icon-btn" type="button" hidden aria-hidden="true"></button>
@@ -8916,14 +8905,14 @@
         <!-- Chats and tasks -->
         <div class="sidebar-section">
           <div class="section-header">
-            <button class="section-header-btn" type="button" data-action="toast" data-msg="Chats and tasks sorted by newest">
+            <button class="section-header-btn" type="button" data-action="toast" >
               <span>Chats and tasks</span>
               <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
                 <polyline points="3 4.5 6 7.5 9 4.5"></polyline>
               </svg>
             </button>
             <div class="section-actions">
-              <button class="mini-icon-btn" type="button" title="Filter chats" aria-label="Filter chats">
+              <button class="mini-icon-btn" type="button" title="Filter chats unavailable" aria-label="Filter chats unavailable" hidden>
                 <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
                   <line x1="2.5" y1="4.5" x2="13.5" y2="4.5"></line>
                   <line x1="4.5" y1="8" x2="11.5" y2="8"></line>
@@ -8942,7 +8931,7 @@
         <div id="profileDropdown" class="profile-popover" aria-hidden="true">
           <button class="profile-popover-header" type="button" data-profile-act="account">
             <span class="profile-popover-user">
-              <span class="avatar-green" aria-hidden="true">A</span>
+              <span class="avatar-green" aria-hidden="true">م</span>
               <span class="profile-popover-meta">
                 <span class="profile-popover-name">حساب کاربری</span>
                 <span class="profile-popover-plan" hidden></span>
@@ -8953,12 +8942,7 @@
 
           <div class="profile-popover-divider"></div>
 
-          <button class="profile-menu-item accent-plus" type="button" data-profile-act="plus">
-            <span class="profile-menu-item-left">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"></path></svg>
-              <span>Upgrade plan</span>
-            </span>
-          </button>
+          
 
           <button class="profile-menu-item" type="button" data-profile-act="personalization">
             <span class="profile-menu-item-left">
@@ -9002,7 +8986,7 @@
         <!-- Profile & Settings Trigger -->
         <div class="profile-row">
           <button id="openSettingsProfile" class="profile-btn" type="button" title="Account menu" aria-expanded="false">
-            <span class="avatar-green" aria-hidden="true">A</span>
+            <span class="avatar-green" aria-hidden="true">م</span>
             <span class="profile-name">حساب کاربری</span>
             <span class="user-plan-tag" hidden></span>
             <svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="#8a8880" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
@@ -9070,7 +9054,7 @@
               <line x1="3.5" y1="3.5" x2="20.5" y2="20.5" stroke="currentColor" stroke-width="1.6"></line>
             </svg>
           </button>
-          <button id="tempChatBtn" class="icon-btn" type="button" data-action="new-chat" title="Temporary chat" aria-label="Temporary chat">
+          <button id="tempChatBtn" class="icon-btn" type="button" data-action="new-chat" title="New chat" aria-label="New chat">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
               <path d="M9 10h.01"></path>
               <path d="M15 10h.01"></path>
