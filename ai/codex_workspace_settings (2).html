@@ -9994,20 +9994,12 @@
     /* Unified REPLIK identity: hide legacy provider/model pickers. */
     #modelBtn, #modelDropdown, #activeModelBtn { display: none !important; }
     .replik-model-pill {
-      display: inline-flex; align-items: center; gap: 8px; height: 32px;
-      padding: 0 11px; border: 1px solid var(--border-strong); border-radius: 999px;
-      color: var(--text-primary); background: color-mix(in srgb, var(--bg-surface) 88%, transparent);
-      font-size: 12px; font-weight: 600; white-space: nowrap;
+      display: inline-flex; align-items: center; height: auto; padding: 0;
+      border: 0; border-radius: 0; color: var(--text-primary);
+      background: transparent; font-size: inherit; font-weight: 400; white-space: nowrap;
     }
-    .replik-model-pill strong { color: var(--accent-blue); font-weight: 700; }
-    .replik-model-indicator {
-      width: 7px; height: 7px; border-radius: 50%; background: var(--accent-green);
-      box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-green) 16%, transparent);
-    }
+    .replik-model-pill strong { color: inherit; font-weight: 400; }
     .replik-active-label { color: var(--text-muted); font-size: 11px; white-space: nowrap; }
-    @media (max-width: 680px) {
-      .replik-model-pill { height: 27px; padding-inline: 8px; font-size: 10.5px; gap: 6px; }
-    }
 
     /* Mobile workspace layout: compact header and composer without changing desktop. */
     @media (max-width: 680px) {
@@ -10592,8 +10584,7 @@
             <div class="toolbar-right">
               <!-- Unified REPLIK identity; provider selection is handled by the backend router. -->
               <div class="replik-model-pill" aria-label="REPLIK 0.1 Nexus">
-                <span class="replik-model-indicator" aria-hidden="true"></span>
-                <span>REPLIK 0.1 <strong>Nexus</strong></span>
+                <span>REPLIK 0.1 Nexus</span>
               </div>
               <button id="modelBtn" class="model-btn" type="button" hidden aria-hidden="true" tabindex="-1">
                 <span id="modelName">REPLIK 0.1 Nexus</span>
