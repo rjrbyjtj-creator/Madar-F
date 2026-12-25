@@ -1670,7 +1670,7 @@
           subviewPanel.innerHTML = header('وضعیت سرویس‌های هوش مصنوعی') + `<div id="providerStatusList" class="subview-grid"><div class="subview-card">در حال بررسی وضعیت سرویس‌ها از بک‌اند…</div></div><div style="margin-top:12px;"><button class="connector-btn" type="button" id="refreshProviderStatusBtn">به‌روزرسانی وضعیت سرویس‌ها</button></div>`;
           const renderProviders = () => {
             const host = el('providerStatusList'); if (!host) return; const providers = window.REPLIK_MODEL_STATUS?.providers; host.replaceChildren();
-            if (!Array.isArray(providers) || !providers.length) { const empty = document.createElement('div'); empty.className = 'subview-card'; empty.textContent = 'هنوز وضعیت معتبری از سرور دریافت نشده است.'; host.appendChild(empty); return; }
+            if (!Array.isArray(providers) || !providers.length) { const empty = document.createElement('div'); empty.className = 'subview-card'; empty.textContent = typeof Auth !== 'undefined' && Auth.get() ? 'هنوز وضعیت معتبری از سرور دریافت نشده است؛ دوباره بررسی کن.' : 'برای مشاهده وضعیت واقعی ارائه‌دهنده‌ها ابتدا وارد حساب شو.'; host.appendChild(empty); return; }
             providers.forEach(provider => {
               const card = document.createElement('article'); card.className = 'subview-card';
               const title = document.createElement('div'); title.className = 'subview-card-title'; title.textContent = provider.name || provider.id;
@@ -3575,7 +3575,7 @@
             if (!Array.isArray(providers)) {
               const note = document.createElement('div');
               note.className = 'subview-card';
-              note.textContent = 'وضعیت واقعی ارائه‌دهنده‌ها هنوز از سرور دریافت نشده است.';
+              note.textContent = typeof Auth !== 'undefined' && Auth.get() ? 'وضعیت واقعی ارائه‌دهنده‌ها هنوز از سرور دریافت نشده است؛ دکمه به‌روزرسانی را بزن.' : 'برای مشاهده مدل‌ها و وضعیت واقعی سرویس‌ها ابتدا وارد حساب شو.';
               host.appendChild(note);
               return;
             }
