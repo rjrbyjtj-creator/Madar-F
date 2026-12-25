@@ -2114,6 +2114,40 @@
       color: var(--accent-blue);
       background: color-mix(in srgb, var(--accent-blue) 14%, transparent);
     }
+    /* Keep message toolbars visible beneath their respective messages. */
+    .msg-user-actions, .msg-actions {
+      display: flex !important;
+      visibility: visible !important;
+      opacity: 1 !important;
+      position: relative;
+      z-index: 2;
+    }
+    .msg-more-wrap { position: relative; display: inline-flex; }
+    .msg-more-menu {
+      position: absolute;
+      top: calc(100% + 5px);
+      left: 0;
+      z-index: 80;
+      min-width: 150px;
+      padding: 5px;
+      border: 1px solid var(--border-strong);
+      border-radius: 9px;
+      background: var(--bg-surface);
+      box-shadow: 0 10px 26px rgba(0,0,0,.24);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .msg-more-menu[hidden] { display: none !important; }
+    .msg-more-menu button {
+      padding: 7px 9px;
+      border-radius: 6px;
+      text-align: left;
+      white-space: nowrap;
+      color: var(--text-primary);
+      font-size: 12px;
+    }
+    .msg-more-menu button:hover { background: var(--bg-surface-hover); }
 
     /* =====================================================================
        AI Structured Message Kit (Borderless Two-Tone Surface Boxes)
@@ -12080,6 +12114,7 @@
           '<button class="msg-action-btn" type="button" data-msg-act="regen" title="Regenerate" aria-label="Regenerate response">' +
             '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"></polyline><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path></svg>' +
           '</button>' +
+          '<span class="msg-more-wrap"><button class="msg-action-btn" type="button" data-msg-act="more" title="More options" aria-label="More response options"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.7"></circle><circle cx="12" cy="12" r="1.7"></circle><circle cx="19" cy="12" r="1.7"></circle></svg></button><span class="msg-more-menu" data-msg-more-menu hidden><button type="button" data-more-action="copy">Copy response</button><button type="button" data-more-action="regen">Regenerate response</button></span></span>' +
         '</div>';
 
       function bindMsgActions(bodyEl, replyText, origPrompt, origAtts) {
@@ -13011,7 +13046,8 @@
           '</button>' +
           '<button class="msg-action-btn" type="button" data-user-act="copy" title="کپی پیام" aria-label="Copy message">' +
             '<svg width="13.5" height="13.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>' +
-          '</button>';
+          '</button>' +
+          '<span class="msg-more-wrap"><button class="msg-action-btn" type="button" data-user-act="more" title="گزینه‌های بیشتر" aria-label="More message options"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.7"></circle><circle cx="12" cy="12" r="1.7"></circle><circle cx="19" cy="12" r="1.7"></circle></svg></button><span class="msg-more-menu" data-user-more-menu hidden><button type="button" data-user-more-action="edit">ویرایش پیام</button><button type="button" data-user-more-action="copy">کپی پیام</button></span></span>';
 
         userGroup.appendChild(userMsg);
         userGroup.appendChild(userActions);
