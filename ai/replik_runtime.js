@@ -2639,7 +2639,7 @@
             const handleEvent = (block) => {
               let eventName = 'message';
               const dataLines = [];
-              for (const line of block.split(/\\r?\\n/)) {
+              for (const line of block.split(/\r?\n/)) {
                 if (line.startsWith('event:')) eventName = line.slice(6).trim();
                 else if (line.startsWith('data:')) dataLines.push(line.slice(5).trim());
               }
@@ -2649,7 +2649,7 @@
               }
               if (eventName === 'activity') {
                 try {
-                  const payload = JSON.parse(dataLines.join('\\n'));
+                  const payload = JSON.parse(dataLines.join('\n'));
                   if (payload?.state && payload?.label) {
                     window.CodexAIStatus?.emit({ state: payload.state, label: payload.label });
                   }
@@ -2663,7 +2663,7 @@
               const { value, done } = await reader.read();
               if (done) break;
               buffer += decoder.decode(value, { stream: true });
-              const blocks = buffer.split(/\\r?\\n\\r?\\n/);
+              const blocks = buffer.split(/\r?\n\r?\n/);
               buffer = blocks.pop() || '';
               for (const block of blocks) handleEvent(block);
             }
