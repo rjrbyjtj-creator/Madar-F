@@ -1,11 +1,11 @@
-<!DOCTYPE html><html lang="en" class="dark"><head>
+<!DOCTYPE html><html lang="fa" dir="ltr" class="dark"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Madar AI — فضای گفت‌وگو</title>
+  <title>Codex — What should we build?</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;family=Newsreader:opsz,wght@6..72,400;6..72,500&amp;family=Vazirmatn:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-  <style data-stitch-css-vh="16476dffe28463a9===
+  <style data-stitch-css-vh="26750d786806308e===
     *, *::before, *::after { box-sizing: border-box; }
     [hidden] { display: none !important; }
 
@@ -25,11 +25,11 @@
       --accent-blue: #d97757;
       --accent-glow: rgba(217, 119, 87, 0.09);
       --accent-green: #10b981;
-      --font-en: 'Inter';
-      --font-fa: 'Vazirmatn';
-      --font-serif: 'Newsreader', Georgia, 'Times New Roman', serif;
-      --font-sans: var(--font-en), var(--font-fa), 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+      --font-en: &#39;Inter&#39;;
+      --font-fa: &#39;Vazirmatn&#39;;
+      --font-serif: &#39;Newsreader&#39;, Georgia, &#39;Times New Roman&#39;, serif;
+      --font-sans: var(--font-en), var(--font-fa), &#39;Inter&#39;, -apple-system, BlinkMacSystemFont, &#39;Segoe UI&#39;, sans-serif;
+      --font-mono: &#39;JetBrains Mono&#39;, ui-monospace, SFMono-Regular, monospace;
     }
 
     html.en-font-system {
@@ -115,16 +115,21 @@
     }
     html.light .composer-curtain,
     html.light .artifact-preview-wrap {
-      background: #f1f4f8;
+      background: #ffffff;
     }
     html.light .curtain-item {
-      background: #fafbfd;
+      background: #f4f6f9;
       border-color: rgba(15, 23, 42, 0.08);
+      color: #18212f;
+    }
+    html.light .curtain-item:hover {
+      background: #e9edf3;
+      border-color: rgba(15, 23, 42, 0.14);
     }
     html.light .curtain-item.active {
-      background: rgba(59, 130, 246, 0.12);
-      border-color: rgba(59, 130, 246, 0.35);
-      color: #1e3a8a;
+      background: color-mix(in srgb, var(--accent-blue) 12%, transparent);
+      border-color: color-mix(in srgb, var(--accent-blue) 36%, transparent);
+      color: #18212f;
     }
     html.light .project-btn { color: #64748b; }
     html.light .project-btn.selected { color: #1e293b; }
@@ -289,9 +294,9 @@
     }
 
     .icon-btn {
-      width: 28px;
-      height: 28px;
-      border-radius: 7px;
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -307,7 +312,7 @@
     .nav-list {
       display: flex;
       flex-direction: column;
-      gap: 2px;
+      gap: 3px;
       padding: 0 2px;
     }
 
@@ -327,7 +332,7 @@
       text-align: left;
     }
     .nav-item:hover {
-      background: #2a2927;
+      background: #282826;
       color: #ffffff;
     }
     .nav-item.active {
@@ -340,12 +345,12 @@
     .nav-item-left {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
       min-width: 0;
     }
     .nav-item-left svg {
-      width: 16px;
-      height: 16px;
+      width: 18px;
+      height: 18px;
       color: var(--text-secondary);
       flex-shrink: 0;
     }
@@ -355,13 +360,13 @@
     }
 
     .beta-badge {
-      font-size: 10.5px;
+      font-size: 11px;
       font-weight: 500;
       color: #9e9c94;
       background-color: #2d2c29;
       border: 1px solid rgba(255, 255, 255, 0.07);
-      padding: 1px 6px;
-      border-radius: 5px;
+      padding: 1px 7px;
+      border-radius: 6px;
       line-height: 1.4;
       margin-left: 4px;
     }
@@ -402,9 +407,9 @@
     .section-header-btn {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 6px;
       color: var(--text-secondary);
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 500;
     }
     .section-header-btn:hover { color: var(--text-primary); }
@@ -415,8 +420,8 @@
       gap: 4px;
     }
     .mini-icon-btn {
-      width: 22px;
-      height: 22px;
+      width: 24px;
+      height: 24px;
       border-radius: 6px;
       display: inline-flex;
       align-items: center;
@@ -429,23 +434,56 @@
     }
 
     .empty-muted {
-      font-size: 12px;
+      font-size: 12.5px;
       color: #858590;
       padding: 3px 6px;
     }
 
     .recent-list {
+      flex: 1;
+      min-height: 0;
       display: flex;
       flex-direction: column;
       gap: 2px;
       overflow-y: auto;
-      padding-right: 2px;
+      padding-right: 4px;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(255, 255, 255, 0.16) transparent;
     }
     .recent-list::-webkit-scrollbar { width: 5px; }
     .recent-list::-webkit-scrollbar-track { background: transparent; }
     .recent-list::-webkit-scrollbar-thumb {
-      background: rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.16);
       border-radius: 9999px;
+      transition: background 0.15s;
+    }
+    .recent-list::-webkit-scrollbar-thumb:hover {
+      background: rgba(255, 255, 255, 0.30);
+    }
+    html.light .recent-list {
+      scrollbar-color: rgba(15, 23, 42, 0.18) transparent;
+    }
+    html.light .recent-list::-webkit-scrollbar-thumb {
+      background: rgba(15, 23, 42, 0.18);
+    }
+    html.light .recent-list::-webkit-scrollbar-thumb:hover {
+      background: rgba(15, 23, 42, 0.32);
+    }
+
+    .recent-row {
+      position: relative;
+      display: flex;
+      align-items: center;
+      border-radius: 8px;
+      transition: background 0.14s;
+    }
+    .recent-row:hover,
+    .recent-row.menu-open {
+      background: #282826;
+    }
+    html.light .recent-row:hover,
+    html.light .recent-row.menu-open {
+      background: rgba(15, 23, 42, 0.06);
     }
 
     .recent-item {
@@ -463,16 +501,24 @@
       overflow: hidden;
       transition: color 0.14s;
     }
-    .recent-item:hover {
-      background: #2a2927;
+    .recent-row:hover .recent-item,
+    .recent-row.menu-open .recent-item {
       color: #ffffff;
     }
+    html.light .recent-row:hover .recent-item,
+    html.light .recent-row.menu-open .recent-item {
+      color: var(--text-primary);
+    }
     .chat-dot {
-      width: 5px;
-      height: 5px;
+      width: 5.5px;
+      height: 5.5px;
       border-radius: 50%;
       border: 1px solid #75736c;
       flex-shrink: 0;
+    }
+    .recent-row.is-starred .chat-dot {
+      border-color: var(--accent-blue);
+      background: var(--accent-blue);
     }
     .chat-title {
       flex: 1;
@@ -486,6 +532,117 @@
       -webkit-mask-image: linear-gradient(to left, #000 76%, transparent 100%);
     }
 
+    .recent-more-btn {
+      position: absolute;
+      right: 4px;
+      top: 50%;
+      transform: translateY(-50%) scale(0.9);
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-secondary);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.16s ease, transform 0.18s cubic-bezier(0.16, 1, 0.3, 1), background 0.14s ease, color 0.14s ease;
+    }
+    .recent-row:hover .recent-more-btn,
+    .recent-row:focus-within .recent-more-btn,
+    .recent-row.menu-open .recent-more-btn {
+      opacity: 1;
+      transform: translateY(-50%) scale(1);
+      pointer-events: auto;
+    }
+    .recent-more-btn:hover {
+      background: rgba(255, 255, 255, 0.09);
+      color: #ffffff;
+    }
+    html.light .recent-more-btn:hover {
+      background: rgba(15, 23, 42, 0.09);
+      color: var(--text-primary);
+    }
+
+    .recent-rename-input {
+      flex: 1;
+      min-width: 0;
+      height: 26px;
+      padding: 0 7px;
+      border-radius: 6px;
+      background: #1a1a18;
+      border: 1px solid var(--accent-blue);
+      color: var(--text-primary);
+      font-size: 13.5px;
+      outline: none;
+    }
+    html.light .recent-rename-input {
+      background: #ffffff;
+      color: #18212f;
+    }
+
+    /* Compact Context Menu for Chat History */
+    .recent-ctx-menu {
+      position: fixed;
+      z-index: 120;
+      min-width: 172px;
+      padding: 5px;
+      border-radius: 11px;
+      background: #2b2b29;
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.48);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      transform-origin: top left;
+    }
+    .recent-ctx-menu:not([hidden]) {
+      animation: ctxMenuPopIn 0.16s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+    html.light .recent-ctx-menu {
+      background: #ffffff;
+      border-color: rgba(15, 23, 42, 0.12);
+      box-shadow: 0 14px 34px rgba(15, 23, 42, 0.14);
+    }
+    .recent-ctx-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 7px 10px;
+      border-radius: 7px;
+      font-size: 13px;
+      color: var(--text-primary);
+      text-align: left;
+      transition: background 0.12s, color 0.12s;
+    }
+    .recent-ctx-item:hover {
+      background: rgba(255, 255, 255, 0.08);
+    }
+    html.light .recent-ctx-item:hover {
+      background: rgba(15, 23, 42, 0.06);
+    }
+    .recent-ctx-item svg {
+      width: 14px;
+      height: 14px;
+      color: var(--text-secondary);
+      flex-shrink: 0;
+    }
+    .recent-ctx-item.danger {
+      color: #f87171;
+    }
+    .recent-ctx-item.danger svg {
+      color: #f87171;
+    }
+    .recent-ctx-item.danger:hover {
+      background: rgba(248, 113, 113, 0.12);
+    }
+    .recent-ctx-divider {
+      height: 1px;
+      margin: 3px 4px;
+      background: var(--border-subtle);
+    }
+
     /* Getting started card */
     .sidebar-bottom {
       display: flex;
@@ -496,8 +653,8 @@
     }
 
     .getting-started-card {
-      background: #141414;
-      border: 1px solid rgba(255, 255, 255, 0.07);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
       border-radius: 12px;
       padding: 11px 11px 9px;
     }
@@ -511,7 +668,7 @@
     .gs-title {
       font-size: 12px;
       font-weight: 500;
-      color: #e4e4e7;
+      color: var(--text-primary);
     }
     .gs-count {
       font-size: 11px;
@@ -530,7 +687,7 @@
     .gs-progress-fill {
       height: 100%;
       width: 0%;
-      background: #3b82f6;
+      background: var(--accent-blue);
       border-radius: 999px;
       transition: width 0.25s ease;
     }
@@ -549,11 +706,11 @@
       padding: 5px 4px;
       border-radius: 6px;
       font-size: 11.5px;
-      color: #d4d4d8;
+      color: var(--text-secondary);
       text-align: left;
       transition: background 0.14s;
     }
-    .gs-item:hover { background: rgba(255, 255, 255, 0.05); }
+    .gs-item:hover { background: var(--bg-surface-hover); }
     .gs-item.done span.gs-label {
       color: var(--text-muted);
       text-decoration: line-through;
@@ -570,7 +727,7 @@
       width: 13px;
       height: 13px;
       border-radius: 999px;
-      border: 1.4px solid #52525b;
+      border: 1.4px solid var(--text-muted);
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -578,8 +735,8 @@
       transition: border-color 0.15s, background 0.15s;
     }
     .gs-item.done .gs-circle {
-      border-color: #3b82f6;
-      background: #3b82f6;
+      border-color: var(--accent-blue);
+      background: var(--accent-blue);
     }
 
     /* Profile Footer */
@@ -588,7 +745,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      padding: 8px 4px 2px;
+      padding: 10px 4px 2px;
       margin-top: 4px;
       border-top: 1px solid var(--border-subtle);
     }
@@ -606,17 +763,17 @@
       min-width: 0;
     }
     .profile-btn:hover {
-      background: rgba(255, 255, 255, 0.07);
+      background: rgba(255, 255, 255, 0.06);
       border-color: var(--border-subtle);
     }
 
     .avatar-green {
-      width: 26px;
-      height: 26px;
+      width: 30px;
+      height: 30px;
       border-radius: 50%;
-      background: #6f6e68;
-      color: #f4f3ef;
-      font-size: 12px;
+      background: #6355d8;
+      color: #ffffff;
+      font-size: 13px;
       font-weight: 600;
       display: inline-flex;
       align-items: center;
@@ -625,7 +782,7 @@
     }
 
     .profile-name {
-      font-size: 12.5px;
+      font-size: 14px;
       font-weight: 500;
       color: var(--text-primary);
       white-space: nowrap;
@@ -633,7 +790,7 @@
       text-overflow: ellipsis;
     }
     .user-plan-tag {
-      font-size: 12px;
+      font-size: 13.5px;
       color: #9e9c94;
       font-weight: 400;
       flex-shrink: 0;
@@ -703,12 +860,6 @@
       flex-shrink: 0;
       position: relative;
       z-index: 2;
-    }
-
-    .sidebar-reopen-btn {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
     }
 
     .topbar-left {
@@ -835,7 +986,7 @@
     }
 
     .hero-suggestions {
-      display: flex;
+      display: none;
       flex-wrap: wrap;
       align-items: center;
       justify-content: center;
@@ -872,8 +1023,8 @@
     }
 
     .codex-mark {
-      width: 34px;
-      height: 34px;
+      width: 40px;
+      height: 40px;
       color: #d97757;
       flex-shrink: 0;
     }
@@ -1612,9 +1763,9 @@
       gap: 4px;
     }
     .msg-user {
-      background: #232326;
+      background: var(--bg-surface);
       border: 1px solid var(--border-subtle);
-      color: #f4f4f5;
+      color: var(--text-primary);
       padding: 10px 14px;
       border-radius: 14px;
       max-width: 100%;
@@ -1635,7 +1786,7 @@
     .msg-user-edit-input {
       width: 100%;
       min-height: 58px;
-      background: rgba(0, 0, 0, 0.25);
+      background: rgba(0, 0, 0, 0.22);
       border: 1px solid var(--border-strong);
       border-radius: 8px;
       padding: 8px 10px;
@@ -1682,13 +1833,13 @@
       width: 26px;
       height: 26px;
       border-radius: 8px;
-      background: #1c1c1f;
+      background: var(--bg-surface);
       border: 1px solid var(--border-strong);
       display: inline-flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      color: #a1a1aa;
+      color: var(--text-secondary);
     }
     .msg-body {
       flex: 1;
@@ -1698,7 +1849,7 @@
       align-items: flex-start;
       gap: 8px;
       font-size: 13.5px;
-      color: #e4e4e7;
+      color: var(--text-primary);
     }
     .msg-reply-slot {
       width: 100%;
@@ -1720,12 +1871,12 @@
       transition: background 0.14s, color 0.14s;
     }
     .msg-action-btn:hover {
-      background: rgba(255, 255, 255, 0.06);
+      background: var(--bg-surface-hover);
       color: var(--text-primary);
     }
     .msg-action-btn.active {
       color: var(--accent-blue);
-      background: rgba(59, 130, 246, 0.12);
+      background: color-mix(in srgb, var(--accent-blue) 14%, transparent);
     }
 
     /* Simple steady indicator for casual chat (no tool steps) */
@@ -2229,7 +2380,7 @@
     /* Composer Dock */
     .composer-dock {
       width: 100%;
-      max-width: 708px;
+      max-width: 720px;
       margin: 0 auto;
       padding: 0 16px 14px;
       flex-shrink: 0;
@@ -2256,10 +2407,10 @@
     .composer-curtain {
       width: calc(100% - 20px);
       margin: 0 auto;
-      background: #14151a;
+      background: var(--bg-surface);
       border: 1px solid transparent;
       border-bottom: none;
-      border-radius: 9px 9px 0 0;
+      border-radius: 11px 11px 0 0;
       position: relative;
       z-index: 2;
       max-height: 0;
@@ -2274,7 +2425,8 @@
                   transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
                   padding 0.28s ease,
                   margin-bottom 0.28s ease,
-                  border-color 0.22s ease;
+                  border-color 0.22s ease,
+                  background-color 0.2s ease;
     }
     .composer-curtain.open {
       max-height: 220px;
@@ -2307,22 +2459,25 @@
       justify-content: space-between;
       gap: 8px;
       padding: 8px 10px;
-      border-radius: 6px;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid rgba(255, 255, 255, 0.055);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-subtle);
       font-size: 12.5px;
-      color: #e4e4e7;
+      color: var(--text-primary);
       text-align: left;
-      transition: background 0.14s, border-color 0.14s;
+      transition: background 0.14s, border-color 0.14s, transform 0.12s var(--ease-spring, ease);
     }
     .curtain-item:hover {
-      background: rgba(255, 255, 255, 0.07);
+      background: var(--bg-surface-hover);
       border-color: var(--border-strong);
     }
+    .curtain-item:active {
+      transform: scale(0.985);
+    }
     .curtain-item.active {
-      background: rgba(59, 130, 246, 0.14);
-      border-color: rgba(59, 130, 246, 0.35);
-      color: #ffffff;
+      background: color-mix(in srgb, var(--accent-blue) 14%, transparent);
+      border-color: color-mix(in srgb, var(--accent-blue) 38%, transparent);
+      color: var(--text-primary);
     }
     .curtain-item-left {
       display: inline-flex;
@@ -2343,28 +2498,28 @@
       gap: 7px;
       font-size: 12px;
       font-weight: 450;
-      color: #9ca3af;
+      color: var(--text-secondary);
       padding: 2px 6px;
       margin-left: -6px;
       border-radius: 6px;
       transition: background 0.14s, color 0.14s;
     }
     .project-btn:hover {
-      background: rgba(255, 255, 255, 0.05);
-      color: #e4e4e7;
+      background: var(--bg-surface-hover);
+      color: var(--text-primary);
     }
-    .project-btn.selected { color: #e4e4e7; }
+    .project-btn.selected { color: var(--text-primary); }
 
     .composer-box {
       position: relative;
       z-index: 5;
       background: var(--bg-composer);
       border: 1px solid rgba(255, 255, 255, 0.09);
-      border-radius: 16px;
-      padding: 15px 16px 11px;
+      border-radius: 18px;
+      padding: 18px 20px 14px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 22px;
       box-shadow: 0 4px 20px rgba(0, 0, 0, 0.16);
       transition: border-color 0.15s;
     }
@@ -2406,10 +2561,10 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      height: 30px;
+      height: 32px;
       padding: 0 8px;
       border-radius: 8px;
-      font-size: 12.5px;
+      font-size: 13px;
       color: var(--text-secondary);
       transition: background 0.14s, color 0.14s;
     }
@@ -2421,20 +2576,20 @@
     .mode-switch {
       display: inline-flex;
       align-items: center;
-      background-color: #252523;
+      background-color: #222220;
       border: 1px solid rgba(255, 255, 255, 0.06);
-      border-radius: 8px;
-      padding: 2px;
+      border-radius: 9px;
+      padding: 2.5px;
       gap: 2px;
     }
     .mode-btn {
       border: none;
       background: transparent;
       color: var(--text-secondary);
-      font-size: 12.5px;
+      font-size: 13.5px;
       font-weight: 500;
-      padding: 4px 10px;
-      border-radius: 6px;
+      padding: 5px 12px;
+      border-radius: 7px;
       cursor: pointer;
       transition: background-color 0.15s ease, color 0.15s ease;
     }
@@ -2456,10 +2611,10 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      height: 28px;
-      padding: 0 8px;
-      border-radius: 7px;
-      font-size: 13px;
+      height: 32px;
+      padding: 0 9px;
+      border-radius: 8px;
+      font-size: 13.5px;
       font-weight: 500;
       color: var(--text-primary);
       transition: background 0.14s;
@@ -2469,8 +2624,8 @@
 
     .send-circle-btn {
       position: relative;
-      width: 30px;
-      height: 30px;
+      width: 32px;
+      height: 32px;
       border-radius: 8px;
       background: transparent;
       color: var(--text-secondary);
@@ -2536,7 +2691,7 @@
       filter: blur(0px);
     }
 
-    /* Active Chat Compact Composer (matches Claude active conversation bar) */
+    /* Active Chat Compact Composer (matches Madar active conversation bar) */
     .composer-dock {
       position: relative;
     }
@@ -2672,18 +2827,34 @@
     /* Popover Menus */
     .popover-menu {
       position: absolute;
-      bottom: calc(100% + 8px);
-      background: #1d1d20;
+      bottom: calc(100% + 10px);
+      background: var(--bg-composer);
       border: 1px solid var(--border-strong);
       border-radius: 12px;
-      padding: 5px;
-      min-width: 210px;
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
+      padding: 6px;
+      min-width: 244px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.48);
       z-index: 50;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      transform-origin: bottom right;
+    }
+    .popover-menu:not([hidden]) {
+      animation: menuPopIn 0.18s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+    html.light .popover-menu {
+      background: #ffffff;
+      border-color: rgba(15, 23, 42, 0.12);
+      box-shadow: 0 14px 36px rgba(15, 23, 42, 0.14);
     }
     .popover-menu.top-anchor {
       bottom: auto;
       top: calc(100% + 6px);
+      transform-origin: top left;
+    }
+    .popover-menu.top-anchor:not([hidden]) {
+      animation: menuPopDown 0.18s cubic-bezier(0.16, 1, 0.3, 1) both;
     }
     .popover-menu.right-aligned { right: 0; }
     .popover-menu.left-aligned { left: 0; }
@@ -2693,17 +2864,143 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      padding: 7px 9px;
-      border-radius: 7px;
-      font-size: 12.5px;
-      color: #e4e4e7;
+      gap: 12px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 13px;
+      color: var(--text-primary);
       text-align: left;
+      transition: background 0.14s ease, color 0.14s ease, transform 0.12s cubic-bezier(0.16, 1, 0.3, 1);
     }
-    .popover-item:hover { background: rgba(255, 255, 255, 0.07); }
+    .popover-item:active {
+      transform: scale(0.98);
+    }
+    .popover-item:hover,
+    .model-group:hover &gt; .model-group-trigger,
+    .model-group.is-open &gt; .model-group-trigger {
+      background: rgba(255, 255, 255, 0.07);
+    }
+    html.light .popover-item:hover,
+    html.light .model-group:hover &gt; .model-group-trigger,
+    html.light .model-group.is-open &gt; .model-group-trigger {
+      background: rgba(15, 23, 42, 0.05);
+    }
+    .popover-item.is-selected {
+      background: rgba(255, 255, 255, 0.06);
+    }
+    html.light .popover-item.is-selected {
+      background: rgba(15, 23, 42, 0.06);
+    }
     .popover-item-sub {
-      font-size: 11px;
+      font-size: 11.5px;
       color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .model-check-icon {
+      width: 14px;
+      height: 14px;
+      color: var(--accent-blue);
+      opacity: 0;
+      transform: scale(0.6);
+      flex-shrink: 0;
+      transition: opacity 0.15s ease, transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .popover-item.is-selected .model-check-icon {
+      opacity: 1;
+      transform: scale(1);
+    }
+    .model-group {
+      position: relative;
+    }
+    .model-group-main {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+    }
+    .model-active-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent-blue);
+      opacity: 0;
+      transform: scale(0.5);
+      flex-shrink: 0;
+      transition: opacity 0.16s ease, transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .model-group.has-selected .model-active-dot {
+      opacity: 1;
+      transform: scale(1);
+    }
+    .model-chevron-icon {
+      width: 13px;
+      height: 13px;
+      color: var(--text-muted);
+      flex-shrink: 0;
+      transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1), color 0.15s ease;
+    }
+    .model-group:hover &gt; .model-group-trigger .model-chevron-icon,
+    .model-group.is-open &gt; .model-group-trigger .model-chevron-icon {
+      color: var(--text-primary);
+      transform: translateX(2px);
+    }
+    .model-submenu {
+      position: absolute;
+      right: calc(100% + 6px);
+      top: -6px;
+      min-width: 236px;
+      background: #2b2b29;
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      border-radius: 12px;
+      padding: 6px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.48);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      z-index: 60;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translateX(8px) scale(0.97);
+      transform-origin: right center;
+      transition: opacity 0.16s cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 0.18s cubic-bezier(0.16, 1, 0.3, 1),
+                  visibility 0.16s ease;
+    }
+    .model-submenu::after {
+      content: &#39;&#39;;
+      position: absolute;
+      left: 100%;
+      top: 0;
+      bottom: 0;
+      width: 10px;
+    }
+    html.light .model-submenu {
+      background: #ffffff;
+      border-color: rgba(15, 23, 42, 0.12);
+      box-shadow: 0 14px 36px rgba(15, 23, 42, 0.14);
+    }
+    .model-group:hover &gt; .model-submenu,
+    .model-group:focus-within &gt; .model-submenu,
+    .model-group.is-open &gt; .model-submenu {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translateX(0) scale(1);
+    }
+    .model-submenu-header {
+      padding: 4px 10px 6px;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-muted);
+      letter-spacing: 0.02em;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      margin-bottom: 2px;
+    }
+    html.light .model-submenu-header {
+      border-bottom-color: rgba(15, 23, 42, 0.08);
     }
 
     /* Settings Modal */
@@ -2718,6 +3015,9 @@
       padding: 20px;
       z-index: 100;
     }
+    .modal-backdrop:not([hidden]) {
+      animation: fadeInBackdrop 0.18s ease both;
+    }
 
     .settings-modal {
       width: min(860px, calc(100vw - 48px));
@@ -2731,6 +3031,9 @@
       flex-direction: column;
       overflow: hidden;
       box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    }
+    .modal-backdrop:not([hidden]) .settings-modal {
+      animation: modalPopIn 0.24s cubic-bezier(0.16, 1, 0.3, 1) both;
     }
 
     .settings-modal-header {
@@ -3422,7 +3725,7 @@
       position: relative;
       z-index: 2;
       pointer-events: none;
-      filter: drop-shadow(0 6px 14px rgba(56, 189, 248, 0.28));
+      filter: drop-shadow(0 6px 14px color-mix(in srgb, var(--accent-blue) 26%, rgba(0, 0, 0, 0.35)));
     }
     .skydive-main-pill {
       position: relative;
@@ -3432,23 +3735,23 @@
       align-items: center;
       gap: 8px;
       padding: 11px 8px 6px 12px;
-      background: rgba(24, 25, 31, 0.94);
+      background: color-mix(in srgb, var(--bg-surface) 95%, transparent);
       backdrop-filter: blur(14px);
       border: 1px solid var(--border-strong);
       border-radius: 10px;
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.48);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.44);
     }
     html.light .skydive-main-pill,
     html.light .skydive-usage-pill {
-      background: #ffffff;
+      background: var(--bg-surface);
       border-color: rgba(15, 23, 42, 0.12);
       box-shadow: 0 8px 22px rgba(15, 23, 42, 0.12);
     }
     html.light .skydive-status {
-      color: #111827;
+      color: var(--text-primary);
     }
     html.light .skydive-usage-pill {
-      color: #4b5563;
+      color: var(--text-secondary);
     }
     .skydive-status {
       display: inline-flex;
@@ -3464,7 +3767,7 @@
       width: 24px;
       height: 24px;
       border-radius: 6px;
-      background: rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.06);
       border: 1px solid var(--border-subtle);
       color: var(--text-secondary);
       display: inline-flex;
@@ -3479,7 +3782,7 @@
       color: var(--text-secondary);
     }
     .skydive-stop-btn:hover {
-      background: rgba(255, 255, 255, 0.14);
+      background: var(--bg-surface-hover);
       border-color: var(--border-strong);
       color: var(--text-primary);
     }
@@ -3494,11 +3797,11 @@
       align-items: center;
       gap: 6px;
       padding: 4px 10px 4px 8px;
-      background: rgba(24, 25, 31, 0.92);
+      background: color-mix(in srgb, var(--bg-surface) 94%, transparent);
       backdrop-filter: blur(14px);
       border: 1px solid var(--border-subtle);
       border-radius: 9px;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.38);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.36);
       font-size: 11.5px;
       color: var(--text-secondary);
       white-space: nowrap;
@@ -3517,7 +3820,7 @@
       transition: background 0.14s, color 0.14s;
     }
     .skydive-usage-close:hover {
-      background: rgba(255, 255, 255, 0.08);
+      background: var(--bg-surface-hover);
       color: var(--text-primary);
     }
     html.light .skydive-usage-close:hover {
@@ -3529,9 +3832,9 @@
       width: 18px;
       height: 18px;
       border-radius: 999px;
-      border: 2px solid #38bdf8;
-      background: rgba(56, 189, 248, 0.25);
-      box-shadow: 0 0 16px rgba(56, 189, 248, 0.6);
+      border: 2px solid var(--accent-blue);
+      background: color-mix(in srgb, var(--accent-blue) 25%, transparent);
+      box-shadow: 0 0 16px color-mix(in srgb, var(--accent-blue) 55%, transparent);
       pointer-events: none;
       z-index: 85;
       transition: top 0.55s cubic-bezier(0.22, 1, 0.36, 1), left 0.55s cubic-bezier(0.22, 1, 0.36, 1);
@@ -3549,22 +3852,22 @@
       gap: 6px;
       padding: 4px 8px;
       border-radius: 8px;
-      background: #242428;
+      background: var(--bg-surface);
       border: 1px solid var(--border-strong);
       font-size: 11.5px;
-      color: #e4e4e7;
+      color: var(--text-primary);
     }
     .attach-chip button {
-      color: #a1a1aa;
+      color: var(--text-muted);
       display: inline-flex;
       align-items: center;
     }
-    .attach-chip button:hover { color: #ffffff; }
+    .attach-chip button:hover { color: var(--text-primary); }
 
     .plan-pill-active {
-      background: rgba(59, 130, 246, 0.16) !important;
-      color: #93c5fd !important;
-      border: 1px solid rgba(59, 130, 246, 0.32);
+      background: color-mix(in srgb, var(--accent-blue) 16%, transparent) !important;
+      color: var(--accent-blue) !important;
+      border: 1px solid color-mix(in srgb, var(--accent-blue) 36%, transparent);
     }
 
     .mic-listening {
@@ -3576,11 +3879,16 @@
     .search-modal {
       width: 100%;
       max-width: 540px;
-      background: #161618;
-      border: 1px solid var(--border-strong);
+      background: #242422;
+      border: 1px solid rgba(255, 255, 255, 0.11);
       border-radius: 14px;
       overflow: hidden;
-      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.72);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.68);
+    }
+    html.light .search-modal {
+      background: #ffffff;
+      border-color: rgba(15, 23, 42, 0.12);
+      box-shadow: 0 24px 64px rgba(15, 23, 42, 0.16);
     }
     .search-input-row {
       display: flex;
@@ -3610,12 +3918,12 @@
     /* Settings textarea &amp; inputs */
     .setting-textarea {
       width: 100%;
-      background: #1d1d21;
+      background: var(--bg-surface);
       border: 1px solid var(--border-strong);
       border-radius: 10px;
       padding: 10px 12px;
       font-size: 12.5px;
-      color: #f4f4f5;
+      color: var(--text-primary);
       outline: none;
       resize: vertical;
       min-height: 76px;
@@ -3628,31 +3936,138 @@
       position: fixed;
       bottom: 20px;
       right: 20px;
-      background: #222226;
-      border: 1px solid var(--border-strong);
-      color: #f4f4f5;
+      background: #2b2b29;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--text-primary);
       padding: 8px 14px;
       border-radius: 10px;
       font-size: 12px;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
       z-index: 150;
+    }
+    html.light .toast {
+      background: #ffffff;
+      border-color: rgba(15, 23, 42, 0.12);
+      color: #18212f;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.14);
     }
 
     .main-area.is-empty-chat {
       overflow-y: auto;
+    }
+
+    /* Smooth Workspace Animations &amp; Micro-interactions */
+    @keyframes menuPopIn {
+      from { opacity: 0; transform: translateY(6px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes menuPopDown {
+      from { opacity: 0; transform: translateY(-6px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes ctxMenuPopIn {
+      from { opacity: 0; transform: translateY(-4px) scale(0.95); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes fadeInBackdrop {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes modalPopIn {
+      from { opacity: 0; transform: translateY(10px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes msgSlideUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes toastSlideIn {
+      from { opacity: 0; transform: translateY(10px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes scrollBtnPop {
+      from { opacity: 0; transform: translateX(-50%) translateY(6px) scale(0.9); }
+      to { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); }
+    }
+    @keyframes tabFadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .center-stage,
+    .recent-list {
+      scroll-behavior: smooth;
+    }
+
+    .msg-user-group,
+    .msg-assistant {
+      animation: msgSlideUp 0.22s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    .toast:not([hidden]) {
+      animation: toastSlideIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    .modal-backdrop:not([hidden]) .search-modal {
+      animation: modalPopIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    .scroll-bottom-btn:not([hidden]) {
+      animation: scrollBtnPop 0.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    .settings-section:not([hidden]) {
+      animation: tabFadeIn 0.18s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    .composer-box {
+      transition: border-color 0.18s ease, box-shadow 0.22s ease, padding 0.24s cubic-bezier(0.16, 1, 0.3, 1), border-radius 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .nav-item,
+    .recent-row,
+    .icon-btn,
+    .mini-icon-btn,
+    .composer-pill-btn,
+    .mode-btn,
+    .model-btn,
+    .active-model-btn,
+    .recent-ctx-item,
+    .chat-file-card {
+      transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease, transform 0.14s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .nav-item:active,
+    .icon-btn:active,
+    .mini-icon-btn:active,
+    .composer-pill-btn:active,
+    .mode-btn:active,
+    .model-btn:active,
+    .active-model-btn:active,
+    .recent-ctx-item:active,
+    .chat-file-card:active {
+      transform: scale(0.97);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
     }
   ">
     *, *::before, *::after { box-sizing: border-box; }
     [hidden] { display: none !important; }
 
     :root {
-      --bg-shell: #262624;
-      --bg-sidebar: #1f1e1d;
-      --bg-main: #262624;
-      --bg-surface: #2c2c2a;
-      --bg-surface-hover: #363633;
-      --bg-composer: #30302e;
-      --bg-project-bar: #2b2b29;
+      --bg-shell: #20201e;
+      --bg-sidebar: #1c1c1a;
+      --bg-main: #20201e;
+      --bg-surface: #282826;
+      --bg-surface-hover: #333330;
+      --bg-composer: #2b2b29;
+      --bg-project-bar: #262624;
       --border-subtle: rgba(255, 255, 255, 0.065);
       --border-strong: rgba(255, 255, 255, 0.13);
       --text-primary: #eceae4;
@@ -3751,16 +4166,21 @@
     }
     html.light .composer-curtain,
     html.light .artifact-preview-wrap {
-      background: #f1f4f8;
+      background: #ffffff;
     }
     html.light .curtain-item {
-      background: #fafbfd;
+      background: #f4f6f9;
       border-color: rgba(15, 23, 42, 0.08);
+      color: #18212f;
+    }
+    html.light .curtain-item:hover {
+      background: #e9edf3;
+      border-color: rgba(15, 23, 42, 0.14);
     }
     html.light .curtain-item.active {
-      background: rgba(59, 130, 246, 0.12);
-      border-color: rgba(59, 130, 246, 0.35);
-      color: #1e3a8a;
+      background: color-mix(in srgb, var(--accent-blue) 12%, transparent);
+      border-color: color-mix(in srgb, var(--accent-blue) 36%, transparent);
+      color: #18212f;
     }
     html.light .project-btn { color: #64748b; }
     html.light .project-btn.selected { color: #1e293b; }
@@ -3857,7 +4277,7 @@
 
     /* Sidebar */
     .sidebar {
-      width: 238px;
+      width: 268px;
       height: 100%;
       overflow: hidden;
       flex-shrink: 0;
@@ -3866,7 +4286,7 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding: 8px 8px 10px;
+      padding: 12px 10px 12px;
       margin-left: 0;
       opacity: 1;
       transform: translateX(0);
@@ -3878,7 +4298,7 @@
     }
 
     .sidebar.collapsed {
-      margin-left: -238px;
+      margin-left: -268px;
       opacity: 0;
       transform: translateX(-12px);
       pointer-events: none;
@@ -3890,7 +4310,7 @@
       gap: 2px;
       flex: 1;
       min-height: 0;
-      overflow-y: auto;
+      overflow: hidden;
     }
 
     .sidebar-header {
@@ -3898,15 +4318,15 @@
       align-items: center;
       justify-content: flex-start;
       gap: 10px;
-      padding: 6px 6px 10px;
+      padding: 4px 6px 14px;
     }
 
     .brand-btn {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
       font-family: var(--font-serif);
-      font-size: 19px;
+      font-size: 22px;
       font-weight: 500;
       letter-spacing: -0.015em;
       color: #f3f1ec;
@@ -3925,9 +4345,9 @@
     }
 
     .icon-btn {
-      width: 28px;
-      height: 28px;
-      border-radius: 7px;
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -3943,31 +4363,31 @@
     .nav-list {
       display: flex;
       flex-direction: column;
-      gap: 2px;
+      gap: 3px;
       padding: 0 2px;
     }
 
     .nav-item {
       width: 100%;
-      height: 34px;
+      height: 40px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 0 10px;
-      border-radius: 8px;
+      padding: 0 12px;
+      border-radius: 10px;
       border: 1px solid transparent;
-      font-size: 13.5px;
+      font-size: 14.5px;
       font-weight: 400;
       color: var(--text-primary);
       transition: background 0.14s, color 0.14s, border-color 0.14s;
       text-align: left;
     }
     .nav-item:hover {
-      background: #2a2927;
+      background: #282826;
       color: #ffffff;
     }
     .nav-item.active {
-      background: #343330;
+      background: #3a3a37;
       border-color: rgba(255, 255, 255, 0.08);
       color: #ffffff;
       font-weight: 500;
@@ -3976,12 +4396,12 @@
     .nav-item-left {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
       min-width: 0;
     }
     .nav-item-left svg {
-      width: 16px;
-      height: 16px;
+      width: 18px;
+      height: 18px;
       color: var(--text-secondary);
       flex-shrink: 0;
     }
@@ -3991,13 +4411,13 @@
     }
 
     .beta-badge {
-      font-size: 10.5px;
+      font-size: 11px;
       font-weight: 500;
       color: #9e9c94;
       background-color: #2d2c29;
       border: 1px solid rgba(255, 255, 255, 0.07);
-      padding: 1px 6px;
-      border-radius: 5px;
+      padding: 1px 7px;
+      border-radius: 6px;
       line-height: 1.4;
       margin-left: 4px;
     }
@@ -4016,7 +4436,7 @@
 
     /* Sidebar sections */
     .sidebar-section {
-      margin-top: 14px;
+      margin-top: 18px;
       padding: 0 4px;
       display: flex;
       flex-direction: column;
@@ -4028,8 +4448,8 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 4px 6px 6px;
-      font-size: 12px;
+      padding: 4px 8px 8px;
+      font-size: 13px;
       font-weight: 500;
       color: var(--text-secondary);
       margin-bottom: 2px;
@@ -4038,9 +4458,9 @@
     .section-header-btn {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 6px;
       color: var(--text-secondary);
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 500;
     }
     .section-header-btn:hover { color: var(--text-primary); }
@@ -4051,8 +4471,8 @@
       gap: 4px;
     }
     .mini-icon-btn {
-      width: 22px;
-      height: 22px;
+      width: 24px;
+      height: 24px;
       border-radius: 6px;
       display: inline-flex;
       align-items: center;
@@ -4065,49 +4485,91 @@
     }
 
     .empty-muted {
-      font-size: 12px;
+      font-size: 12.5px;
       color: #858590;
       padding: 3px 6px;
     }
 
     .recent-list {
+      flex: 1;
+      min-height: 0;
       display: flex;
       flex-direction: column;
       gap: 2px;
       overflow-y: auto;
-      padding-right: 2px;
+      padding-right: 4px;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(255, 255, 255, 0.16) transparent;
     }
     .recent-list::-webkit-scrollbar { width: 5px; }
     .recent-list::-webkit-scrollbar-track { background: transparent; }
     .recent-list::-webkit-scrollbar-thumb {
-      background: rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.16);
       border-radius: 9999px;
+      transition: background 0.15s;
+    }
+    .recent-list::-webkit-scrollbar-thumb:hover {
+      background: rgba(255, 255, 255, 0.30);
+    }
+    html.light .recent-list {
+      scrollbar-color: rgba(15, 23, 42, 0.18) transparent;
+    }
+    html.light .recent-list::-webkit-scrollbar-thumb {
+      background: rgba(15, 23, 42, 0.18);
+    }
+    html.light .recent-list::-webkit-scrollbar-thumb:hover {
+      background: rgba(15, 23, 42, 0.32);
+    }
+
+    .recent-row {
+      position: relative;
+      display: flex;
+      align-items: center;
+      border-radius: 8px;
+      transition: background 0.14s;
+    }
+    .recent-row:hover,
+    .recent-row.menu-open {
+      background: #282826;
+    }
+    html.light .recent-row:hover,
+    html.light .recent-row.menu-open {
+      background: rgba(15, 23, 42, 0.06);
     }
 
     .recent-item {
-      width: 100%;
-      height: 32px;
+      flex: 1;
+      min-width: 0;
+      height: 36px;
       text-align: left;
-      padding: 0 8px;
-      border-radius: 7px;
-      font-size: 12.5px;
+      padding: 0 32px 0 10px;
+      border-radius: 8px;
+      font-size: 14px;
       color: #dcdad3;
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 11px;
       overflow: hidden;
-      transition: background 0.14s;
+      transition: color 0.14s;
     }
-    .recent-item:hover {
-      background: #2a2927;
+    .recent-row:hover .recent-item,
+    .recent-row.menu-open .recent-item {
       color: #ffffff;
     }
+    html.light .recent-row:hover .recent-item,
+    html.light .recent-row.menu-open .recent-item {
+      color: var(--text-primary);
+    }
     .chat-dot {
-      width: 5px;
-      height: 5px;
+      width: 5.5px;
+      height: 5.5px;
       border-radius: 50%;
       border: 1px solid #75736c;
       flex-shrink: 0;
+    }
+    .recent-row.is-starred .chat-dot {
+      border-color: var(--accent-blue);
+      background: var(--accent-blue);
     }
     .chat-title {
       flex: 1;
@@ -4121,6 +4583,117 @@
       -webkit-mask-image: linear-gradient(to left, #000 76%, transparent 100%);
     }
 
+    .recent-more-btn {
+      position: absolute;
+      right: 4px;
+      top: 50%;
+      transform: translateY(-50%) scale(0.9);
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-secondary);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.16s ease, transform 0.18s cubic-bezier(0.16, 1, 0.3, 1), background 0.14s ease, color 0.14s ease;
+    }
+    .recent-row:hover .recent-more-btn,
+    .recent-row:focus-within .recent-more-btn,
+    .recent-row.menu-open .recent-more-btn {
+      opacity: 1;
+      transform: translateY(-50%) scale(1);
+      pointer-events: auto;
+    }
+    .recent-more-btn:hover {
+      background: rgba(255, 255, 255, 0.09);
+      color: #ffffff;
+    }
+    html.light .recent-more-btn:hover {
+      background: rgba(15, 23, 42, 0.09);
+      color: var(--text-primary);
+    }
+
+    .recent-rename-input {
+      flex: 1;
+      min-width: 0;
+      height: 26px;
+      padding: 0 7px;
+      border-radius: 6px;
+      background: #1a1a18;
+      border: 1px solid var(--accent-blue);
+      color: var(--text-primary);
+      font-size: 13.5px;
+      outline: none;
+    }
+    html.light .recent-rename-input {
+      background: #ffffff;
+      color: #18212f;
+    }
+
+    /* Compact Context Menu for Chat History */
+    .recent-ctx-menu {
+      position: fixed;
+      z-index: 120;
+      min-width: 172px;
+      padding: 5px;
+      border-radius: 11px;
+      background: #2b2b29;
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.48);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      transform-origin: top left;
+    }
+    .recent-ctx-menu:not([hidden]) {
+      animation: ctxMenuPopIn 0.16s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+    html.light .recent-ctx-menu {
+      background: #ffffff;
+      border-color: rgba(15, 23, 42, 0.12);
+      box-shadow: 0 14px 34px rgba(15, 23, 42, 0.14);
+    }
+    .recent-ctx-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 7px 10px;
+      border-radius: 7px;
+      font-size: 13px;
+      color: var(--text-primary);
+      text-align: left;
+      transition: background 0.12s, color 0.12s;
+    }
+    .recent-ctx-item:hover {
+      background: rgba(255, 255, 255, 0.08);
+    }
+    html.light .recent-ctx-item:hover {
+      background: rgba(15, 23, 42, 0.06);
+    }
+    .recent-ctx-item svg {
+      width: 14px;
+      height: 14px;
+      color: var(--text-secondary);
+      flex-shrink: 0;
+    }
+    .recent-ctx-item.danger {
+      color: #f87171;
+    }
+    .recent-ctx-item.danger svg {
+      color: #f87171;
+    }
+    .recent-ctx-item.danger:hover {
+      background: rgba(248, 113, 113, 0.12);
+    }
+    .recent-ctx-divider {
+      height: 1px;
+      margin: 3px 4px;
+      background: var(--border-subtle);
+    }
+
     /* Getting started card */
     .sidebar-bottom {
       display: flex;
@@ -4131,8 +4704,8 @@
     }
 
     .getting-started-card {
-      background: #141414;
-      border: 1px solid rgba(255, 255, 255, 0.07);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
       border-radius: 12px;
       padding: 11px 11px 9px;
     }
@@ -4146,7 +4719,7 @@
     .gs-title {
       font-size: 12px;
       font-weight: 500;
-      color: #e4e4e7;
+      color: var(--text-primary);
     }
     .gs-count {
       font-size: 11px;
@@ -4165,7 +4738,7 @@
     .gs-progress-fill {
       height: 100%;
       width: 0%;
-      background: #3b82f6;
+      background: var(--accent-blue);
       border-radius: 999px;
       transition: width 0.25s ease;
     }
@@ -4184,11 +4757,11 @@
       padding: 5px 4px;
       border-radius: 6px;
       font-size: 11.5px;
-      color: #d4d4d8;
+      color: var(--text-secondary);
       text-align: left;
       transition: background 0.14s;
     }
-    .gs-item:hover { background: rgba(255, 255, 255, 0.05); }
+    .gs-item:hover { background: var(--bg-surface-hover); }
     .gs-item.done span.gs-label {
       color: var(--text-muted);
       text-decoration: line-through;
@@ -4205,7 +4778,7 @@
       width: 13px;
       height: 13px;
       border-radius: 999px;
-      border: 1.4px solid #52525b;
+      border: 1.4px solid var(--text-muted);
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -4213,8 +4786,8 @@
       transition: border-color 0.15s, background 0.15s;
     }
     .gs-item.done .gs-circle {
-      border-color: #3b82f6;
-      background: #3b82f6;
+      border-color: var(--accent-blue);
+      background: var(--accent-blue);
     }
 
     /* Profile Footer */
@@ -4223,7 +4796,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      padding: 8px 4px 2px;
+      padding: 10px 4px 2px;
       margin-top: 4px;
       border-top: 1px solid var(--border-subtle);
     }
@@ -4232,26 +4805,26 @@
       flex: 1;
       display: flex;
       align-items: center;
-      gap: 9px;
-      padding: 5px 8px;
+      gap: 10px;
+      padding: 6px 8px;
       border-radius: 8px;
-      background: rgba(255, 255, 255, 0.03);
+      background: transparent;
       border: 1px solid transparent;
       transition: background 0.14s, border-color 0.14s;
       min-width: 0;
     }
     .profile-btn:hover {
-      background: rgba(255, 255, 255, 0.07);
+      background: rgba(255, 255, 255, 0.06);
       border-color: var(--border-subtle);
     }
 
     .avatar-green {
-      width: 26px;
-      height: 26px;
+      width: 30px;
+      height: 30px;
       border-radius: 50%;
-      background: #6f6e68;
-      color: #f4f3ef;
-      font-size: 12px;
+      background: #6355d8;
+      color: #ffffff;
+      font-size: 13px;
       font-weight: 600;
       display: inline-flex;
       align-items: center;
@@ -4260,7 +4833,7 @@
     }
 
     .profile-name {
-      font-size: 12.5px;
+      font-size: 14px;
       font-weight: 500;
       color: var(--text-primary);
       white-space: nowrap;
@@ -4268,7 +4841,7 @@
       text-overflow: ellipsis;
     }
     .user-plan-tag {
-      font-size: 12px;
+      font-size: 13.5px;
       color: #9e9c94;
       font-weight: 400;
       flex-shrink: 0;
@@ -4459,12 +5032,12 @@
       align-items: center;
       justify-content: center;
       text-align: start;
-      gap: 14px;
-      margin-bottom: 18px;
+      gap: 15px;
+      margin-bottom: 24px;
     }
 
     .hero-suggestions {
-      display: flex;
+      display: none;
       flex-wrap: wrap;
       align-items: center;
       justify-content: center;
@@ -4501,8 +5074,8 @@
     }
 
     .codex-mark {
-      width: 34px;
-      height: 34px;
+      width: 40px;
+      height: 40px;
       color: #d97757;
       flex-shrink: 0;
     }
@@ -4510,7 +5083,7 @@
     .hero-heading {
       margin: 0;
       font-family: var(--font-serif);
-      font-size: 36px;
+      font-size: 40px;
       font-weight: 400;
       letter-spacing: -0.02em;
       line-height: 1.15;
@@ -5241,9 +5814,9 @@
       gap: 4px;
     }
     .msg-user {
-      background: #232326;
+      background: var(--bg-surface);
       border: 1px solid var(--border-subtle);
-      color: #f4f4f5;
+      color: var(--text-primary);
       padding: 10px 14px;
       border-radius: 14px;
       max-width: 100%;
@@ -5264,7 +5837,7 @@
     .msg-user-edit-input {
       width: 100%;
       min-height: 58px;
-      background: rgba(0, 0, 0, 0.25);
+      background: rgba(0, 0, 0, 0.22);
       border: 1px solid var(--border-strong);
       border-radius: 8px;
       padding: 8px 10px;
@@ -5311,13 +5884,13 @@
       width: 26px;
       height: 26px;
       border-radius: 8px;
-      background: #1c1c1f;
+      background: var(--bg-surface);
       border: 1px solid var(--border-strong);
       display: inline-flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      color: #a1a1aa;
+      color: var(--text-secondary);
     }
     .msg-body {
       flex: 1;
@@ -5327,7 +5900,7 @@
       align-items: flex-start;
       gap: 8px;
       font-size: 13.5px;
-      color: #e4e4e7;
+      color: var(--text-primary);
     }
     .msg-reply-slot {
       width: 100%;
@@ -5349,12 +5922,12 @@
       transition: background 0.14s, color 0.14s;
     }
     .msg-action-btn:hover {
-      background: rgba(255, 255, 255, 0.06);
+      background: var(--bg-surface-hover);
       color: var(--text-primary);
     }
     .msg-action-btn.active {
       color: var(--accent-blue);
-      background: rgba(59, 130, 246, 0.12);
+      background: color-mix(in srgb, var(--accent-blue) 14%, transparent);
     }
 
     /* Simple steady indicator for casual chat (no tool steps) */
@@ -5858,7 +6431,7 @@
     /* Composer Dock */
     .composer-dock {
       width: 100%;
-      max-width: 708px;
+      max-width: 720px;
       margin: 0 auto;
       padding: 0 16px 14px;
       flex-shrink: 0;
@@ -5885,10 +6458,10 @@
     .composer-curtain {
       width: calc(100% - 20px);
       margin: 0 auto;
-      background: #14151a;
+      background: var(--bg-surface);
       border: 1px solid transparent;
       border-bottom: none;
-      border-radius: 9px 9px 0 0;
+      border-radius: 11px 11px 0 0;
       position: relative;
       z-index: 2;
       max-height: 0;
@@ -5903,7 +6476,8 @@
                   transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
                   padding 0.28s ease,
                   margin-bottom 0.28s ease,
-                  border-color 0.22s ease;
+                  border-color 0.22s ease,
+                  background-color 0.2s ease;
     }
     .composer-curtain.open {
       max-height: 220px;
@@ -5936,22 +6510,25 @@
       justify-content: space-between;
       gap: 8px;
       padding: 8px 10px;
-      border-radius: 6px;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid rgba(255, 255, 255, 0.055);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-subtle);
       font-size: 12.5px;
-      color: #e4e4e7;
+      color: var(--text-primary);
       text-align: left;
-      transition: background 0.14s, border-color 0.14s;
+      transition: background 0.14s, border-color 0.14s, transform 0.12s var(--ease-spring, ease);
     }
     .curtain-item:hover {
-      background: rgba(255, 255, 255, 0.07);
+      background: var(--bg-surface-hover);
       border-color: var(--border-strong);
     }
+    .curtain-item:active {
+      transform: scale(0.985);
+    }
     .curtain-item.active {
-      background: rgba(59, 130, 246, 0.14);
-      border-color: rgba(59, 130, 246, 0.35);
-      color: #ffffff;
+      background: color-mix(in srgb, var(--accent-blue) 14%, transparent);
+      border-color: color-mix(in srgb, var(--accent-blue) 38%, transparent);
+      color: var(--text-primary);
     }
     .curtain-item-left {
       display: inline-flex;
@@ -5972,28 +6549,28 @@
       gap: 7px;
       font-size: 12px;
       font-weight: 450;
-      color: #9ca3af;
+      color: var(--text-secondary);
       padding: 2px 6px;
       margin-left: -6px;
       border-radius: 6px;
       transition: background 0.14s, color 0.14s;
     }
     .project-btn:hover {
-      background: rgba(255, 255, 255, 0.05);
-      color: #e4e4e7;
+      background: var(--bg-surface-hover);
+      color: var(--text-primary);
     }
-    .project-btn.selected { color: #e4e4e7; }
+    .project-btn.selected { color: var(--text-primary); }
 
     .composer-box {
       position: relative;
       z-index: 5;
       background: var(--bg-composer);
       border: 1px solid rgba(255, 255, 255, 0.09);
-      border-radius: 16px;
-      padding: 15px 16px 11px;
+      border-radius: 18px;
+      padding: 18px 20px 14px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 22px;
       box-shadow: 0 4px 20px rgba(0, 0, 0, 0.16);
       transition: border-color 0.15s;
     }
@@ -6007,10 +6584,10 @@
       border: none;
       outline: none;
       resize: none;
-      font-size: 14.5px;
+      font-size: 15px;
       line-height: 1.5;
       color: var(--text-primary);
-      min-height: 24px;
+      min-height: 26px;
       max-height: 140px;
     }
     .composer-input::placeholder {
@@ -6035,10 +6612,10 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      height: 30px;
+      height: 32px;
       padding: 0 8px;
       border-radius: 8px;
-      font-size: 12.5px;
+      font-size: 13px;
       color: var(--text-secondary);
       transition: background 0.14s, color 0.14s;
     }
@@ -6050,20 +6627,20 @@
     .mode-switch {
       display: inline-flex;
       align-items: center;
-      background-color: #252523;
+      background-color: #222220;
       border: 1px solid rgba(255, 255, 255, 0.06);
-      border-radius: 8px;
-      padding: 2px;
+      border-radius: 9px;
+      padding: 2.5px;
       gap: 2px;
     }
     .mode-btn {
       border: none;
       background: transparent;
       color: var(--text-secondary);
-      font-size: 12.5px;
+      font-size: 13.5px;
       font-weight: 500;
-      padding: 4px 10px;
-      border-radius: 6px;
+      padding: 5px 12px;
+      border-radius: 7px;
       cursor: pointer;
       transition: background-color 0.15s ease, color 0.15s ease;
     }
@@ -6085,10 +6662,10 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      height: 28px;
-      padding: 0 8px;
-      border-radius: 7px;
-      font-size: 13px;
+      height: 32px;
+      padding: 0 9px;
+      border-radius: 8px;
+      font-size: 13.5px;
       font-weight: 500;
       color: var(--text-primary);
       transition: background 0.14s;
@@ -6098,8 +6675,8 @@
 
     .send-circle-btn {
       position: relative;
-      width: 30px;
-      height: 30px;
+      width: 32px;
+      height: 32px;
       border-radius: 8px;
       background: transparent;
       color: var(--text-secondary);
@@ -6165,7 +6742,7 @@
       filter: blur(0px);
     }
 
-    /* Active Chat Compact Composer (matches Claude active conversation bar) */
+    /* Active Chat Compact Composer (matches Madar active conversation bar) */
     .composer-dock {
       position: relative;
     }
@@ -6301,18 +6878,34 @@
     /* Popover Menus */
     .popover-menu {
       position: absolute;
-      bottom: calc(100% + 8px);
-      background: #1d1d20;
+      bottom: calc(100% + 10px);
+      background: var(--bg-composer);
       border: 1px solid var(--border-strong);
       border-radius: 12px;
-      padding: 5px;
-      min-width: 210px;
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
+      padding: 6px;
+      min-width: 244px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.48);
       z-index: 50;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      transform-origin: bottom right;
+    }
+    .popover-menu:not([hidden]) {
+      animation: menuPopIn 0.18s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+    html.light .popover-menu {
+      background: #ffffff;
+      border-color: rgba(15, 23, 42, 0.12);
+      box-shadow: 0 14px 36px rgba(15, 23, 42, 0.14);
     }
     .popover-menu.top-anchor {
       bottom: auto;
       top: calc(100% + 6px);
+      transform-origin: top left;
+    }
+    .popover-menu.top-anchor:not([hidden]) {
+      animation: menuPopDown 0.18s cubic-bezier(0.16, 1, 0.3, 1) both;
     }
     .popover-menu.right-aligned { right: 0; }
     .popover-menu.left-aligned { left: 0; }
@@ -6322,17 +6915,143 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      padding: 7px 9px;
-      border-radius: 7px;
-      font-size: 12.5px;
-      color: #e4e4e7;
+      gap: 12px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 13px;
+      color: var(--text-primary);
       text-align: left;
+      transition: background 0.14s ease, color 0.14s ease, transform 0.12s cubic-bezier(0.16, 1, 0.3, 1);
     }
-    .popover-item:hover { background: rgba(255, 255, 255, 0.07); }
+    .popover-item:active {
+      transform: scale(0.98);
+    }
+    .popover-item:hover,
+    .model-group:hover > .model-group-trigger,
+    .model-group.is-open > .model-group-trigger {
+      background: rgba(255, 255, 255, 0.07);
+    }
+    html.light .popover-item:hover,
+    html.light .model-group:hover > .model-group-trigger,
+    html.light .model-group.is-open > .model-group-trigger {
+      background: rgba(15, 23, 42, 0.05);
+    }
+    .popover-item.is-selected {
+      background: rgba(255, 255, 255, 0.06);
+    }
+    html.light .popover-item.is-selected {
+      background: rgba(15, 23, 42, 0.06);
+    }
     .popover-item-sub {
-      font-size: 11px;
+      font-size: 11.5px;
       color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .model-check-icon {
+      width: 14px;
+      height: 14px;
+      color: var(--accent-blue);
+      opacity: 0;
+      transform: scale(0.6);
+      flex-shrink: 0;
+      transition: opacity 0.15s ease, transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .popover-item.is-selected .model-check-icon {
+      opacity: 1;
+      transform: scale(1);
+    }
+    .model-group {
+      position: relative;
+    }
+    .model-group-main {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+    }
+    .model-active-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent-blue);
+      opacity: 0;
+      transform: scale(0.5);
+      flex-shrink: 0;
+      transition: opacity 0.16s ease, transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .model-group.has-selected .model-active-dot {
+      opacity: 1;
+      transform: scale(1);
+    }
+    .model-chevron-icon {
+      width: 13px;
+      height: 13px;
+      color: var(--text-muted);
+      flex-shrink: 0;
+      transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1), color 0.15s ease;
+    }
+    .model-group:hover > .model-group-trigger .model-chevron-icon,
+    .model-group.is-open > .model-group-trigger .model-chevron-icon {
+      color: var(--text-primary);
+      transform: translateX(2px);
+    }
+    .model-submenu {
+      position: absolute;
+      right: calc(100% + 6px);
+      top: -6px;
+      min-width: 236px;
+      background: #2b2b29;
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      border-radius: 12px;
+      padding: 6px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.48);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      z-index: 60;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translateX(8px) scale(0.97);
+      transform-origin: right center;
+      transition: opacity 0.16s cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 0.18s cubic-bezier(0.16, 1, 0.3, 1),
+                  visibility 0.16s ease;
+    }
+    .model-submenu::after {
+      content: '';
+      position: absolute;
+      left: 100%;
+      top: 0;
+      bottom: 0;
+      width: 10px;
+    }
+    html.light .model-submenu {
+      background: #ffffff;
+      border-color: rgba(15, 23, 42, 0.12);
+      box-shadow: 0 14px 36px rgba(15, 23, 42, 0.14);
+    }
+    .model-group:hover > .model-submenu,
+    .model-group:focus-within > .model-submenu,
+    .model-group.is-open > .model-submenu {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translateX(0) scale(1);
+    }
+    .model-submenu-header {
+      padding: 4px 10px 6px;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-muted);
+      letter-spacing: 0.02em;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      margin-bottom: 2px;
+    }
+    html.light .model-submenu-header {
+      border-bottom-color: rgba(15, 23, 42, 0.08);
     }
 
     /* Settings Modal */
@@ -6347,6 +7066,9 @@
       padding: 20px;
       z-index: 100;
     }
+    .modal-backdrop:not([hidden]) {
+      animation: fadeInBackdrop 0.18s ease both;
+    }
 
     .settings-modal {
       width: min(860px, calc(100vw - 48px));
@@ -6360,6 +7082,9 @@
       flex-direction: column;
       overflow: hidden;
       box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    }
+    .modal-backdrop:not([hidden]) .settings-modal {
+      animation: modalPopIn 0.24s cubic-bezier(0.16, 1, 0.3, 1) both;
     }
 
     .settings-modal-header {
@@ -7051,7 +7776,7 @@
       position: relative;
       z-index: 2;
       pointer-events: none;
-      filter: drop-shadow(0 6px 14px rgba(56, 189, 248, 0.28));
+      filter: drop-shadow(0 6px 14px color-mix(in srgb, var(--accent-blue) 26%, rgba(0, 0, 0, 0.35)));
     }
     .skydive-main-pill {
       position: relative;
@@ -7061,23 +7786,23 @@
       align-items: center;
       gap: 8px;
       padding: 11px 8px 6px 12px;
-      background: rgba(24, 25, 31, 0.94);
+      background: color-mix(in srgb, var(--bg-surface) 95%, transparent);
       backdrop-filter: blur(14px);
       border: 1px solid var(--border-strong);
       border-radius: 10px;
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.48);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.44);
     }
     html.light .skydive-main-pill,
     html.light .skydive-usage-pill {
-      background: #ffffff;
+      background: var(--bg-surface);
       border-color: rgba(15, 23, 42, 0.12);
       box-shadow: 0 8px 22px rgba(15, 23, 42, 0.12);
     }
     html.light .skydive-status {
-      color: #111827;
+      color: var(--text-primary);
     }
     html.light .skydive-usage-pill {
-      color: #4b5563;
+      color: var(--text-secondary);
     }
     .skydive-status {
       display: inline-flex;
@@ -7093,7 +7818,7 @@
       width: 24px;
       height: 24px;
       border-radius: 6px;
-      background: rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.06);
       border: 1px solid var(--border-subtle);
       color: var(--text-secondary);
       display: inline-flex;
@@ -7108,7 +7833,7 @@
       color: var(--text-secondary);
     }
     .skydive-stop-btn:hover {
-      background: rgba(255, 255, 255, 0.14);
+      background: var(--bg-surface-hover);
       border-color: var(--border-strong);
       color: var(--text-primary);
     }
@@ -7123,11 +7848,11 @@
       align-items: center;
       gap: 6px;
       padding: 4px 10px 4px 8px;
-      background: rgba(24, 25, 31, 0.92);
+      background: color-mix(in srgb, var(--bg-surface) 94%, transparent);
       backdrop-filter: blur(14px);
       border: 1px solid var(--border-subtle);
       border-radius: 9px;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.38);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.36);
       font-size: 11.5px;
       color: var(--text-secondary);
       white-space: nowrap;
@@ -7146,7 +7871,7 @@
       transition: background 0.14s, color 0.14s;
     }
     .skydive-usage-close:hover {
-      background: rgba(255, 255, 255, 0.08);
+      background: var(--bg-surface-hover);
       color: var(--text-primary);
     }
     html.light .skydive-usage-close:hover {
@@ -7158,9 +7883,9 @@
       width: 18px;
       height: 18px;
       border-radius: 999px;
-      border: 2px solid #38bdf8;
-      background: rgba(56, 189, 248, 0.25);
-      box-shadow: 0 0 16px rgba(56, 189, 248, 0.6);
+      border: 2px solid var(--accent-blue);
+      background: color-mix(in srgb, var(--accent-blue) 25%, transparent);
+      box-shadow: 0 0 16px color-mix(in srgb, var(--accent-blue) 55%, transparent);
       pointer-events: none;
       z-index: 85;
       transition: top 0.55s cubic-bezier(0.22, 1, 0.36, 1), left 0.55s cubic-bezier(0.22, 1, 0.36, 1);
@@ -7178,22 +7903,22 @@
       gap: 6px;
       padding: 4px 8px;
       border-radius: 8px;
-      background: #242428;
+      background: var(--bg-surface);
       border: 1px solid var(--border-strong);
       font-size: 11.5px;
-      color: #e4e4e7;
+      color: var(--text-primary);
     }
     .attach-chip button {
-      color: #a1a1aa;
+      color: var(--text-muted);
       display: inline-flex;
       align-items: center;
     }
-    .attach-chip button:hover { color: #ffffff; }
+    .attach-chip button:hover { color: var(--text-primary); }
 
     .plan-pill-active {
-      background: rgba(59, 130, 246, 0.16) !important;
-      color: #93c5fd !important;
-      border: 1px solid rgba(59, 130, 246, 0.32);
+      background: color-mix(in srgb, var(--accent-blue) 16%, transparent) !important;
+      color: var(--accent-blue) !important;
+      border: 1px solid color-mix(in srgb, var(--accent-blue) 36%, transparent);
     }
 
     .mic-listening {
@@ -7205,11 +7930,16 @@
     .search-modal {
       width: 100%;
       max-width: 540px;
-      background: #161618;
-      border: 1px solid var(--border-strong);
+      background: #242422;
+      border: 1px solid rgba(255, 255, 255, 0.11);
       border-radius: 14px;
       overflow: hidden;
-      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.72);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.68);
+    }
+    html.light .search-modal {
+      background: #ffffff;
+      border-color: rgba(15, 23, 42, 0.12);
+      box-shadow: 0 24px 64px rgba(15, 23, 42, 0.16);
     }
     .search-input-row {
       display: flex;
@@ -7239,12 +7969,12 @@
     /* Settings textarea & inputs */
     .setting-textarea {
       width: 100%;
-      background: #1d1d21;
+      background: var(--bg-surface);
       border: 1px solid var(--border-strong);
       border-radius: 10px;
       padding: 10px 12px;
       font-size: 12.5px;
-      color: #f4f4f5;
+      color: var(--text-primary);
       outline: none;
       resize: vertical;
       min-height: 76px;
@@ -7257,287 +7987,151 @@
       position: fixed;
       bottom: 20px;
       right: 20px;
-      background: #222226;
-      border: 1px solid var(--border-strong);
-      color: #f4f4f5;
+      background: #2b2b29;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--text-primary);
       padding: 8px 14px;
       border-radius: 10px;
       font-size: 12px;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
       z-index: 150;
+    }
+    html.light .toast {
+      background: #ffffff;
+      border-color: rgba(15, 23, 42, 0.12);
+      color: #18212f;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.14);
     }
 
     .main-area.is-empty-chat {
       overflow-y: auto;
     }
-  </style>
 
-<style id="replik-live-layout-compat">
-.sidebar-top{flex:1 1 0;min-height:0;overflow:hidden}
-.sidebar-header,.nav-list,#sidebarProjectsList{flex:0 0 auto}
-.sidebar-section{flex:1 1 0;min-height:0;overflow:hidden}
-.recent-list{flex:1 1 0;height:0;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.22) transparent}
-.recent-item{flex:0 0 auto;min-height:32px}
-html,body,.app-shell,#mainArea,#mainArea .chat-thread{scrollbar-width:none}
-html::-webkit-scrollbar,body::-webkit-scrollbar,.app-shell::-webkit-scrollbar,#mainArea::-webkit-scrollbar,#mainArea .chat-thread::-webkit-scrollbar{width:0!important;height:0!important;display:none!important}
-.recent-list::-webkit-scrollbar{width:5px}
-.recent-list::-webkit-scrollbar-track{background:transparent}
-.recent-list::-webkit-scrollbar-thumb{background:rgba(255,255,255,.22);border-radius:999px}
-.settings-modal{height:min(620px,calc(100dvh - 40px));max-height:calc(100dvh - 40px)}
-.settings-body{scrollbar-width:thin;scrollbar-color:var(--border-strong) transparent}
-.settings-body::-webkit-scrollbar{width:3px}
-.settings-body::-webkit-scrollbar-track{background:transparent}
-.settings-body::-webkit-scrollbar-thumb{background:var(--border-strong);border-radius:999px}
-.settings-body::-webkit-scrollbar-thumb:hover{background:var(--text-muted)}
-.ais-list{scrollbar-width:none}
-.ais-list::-webkit-scrollbar{display:none}
-
-/* Keep chat overflow inside the center stage; hide its scrollbar chrome. */
-#mainArea > .center-stage {
-  flex: 1 1 0;
-  min-height: 0;
-  max-height: 100%;
-  overflow-x: hidden;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  scrollbar-width: none;
-}
-#mainArea > .center-stage::-webkit-scrollbar {
-  display: none !important;
-  width: 0 !important;
-  height: 0 !important;
-}
-#mainArea .chat-thread {
-  flex: 0 0 auto;
-  min-height: 0;
-  overflow: visible;
-}
-#mainArea .ai-status-wrap {
-  flex: 0 0 auto;
-  min-width: 0;
-  max-width: 100%;
-  contain: layout;
-}
-
-/* Attachment / approval / project drawer follows the active workspace theme. */
-#composerCurtain {
-  background: var(--bg-surface);
-  color: var(--text-primary);
-  border-color: var(--border-strong);
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.14);
-}
-#composerCurtain .curtain-header {
-  color: var(--text-muted);
-}
-#composerCurtain .curtain-item {
-  background: var(--bg-composer);
-  border-color: var(--border-subtle);
-  color: var(--text-primary);
-}
-#composerCurtain .curtain-item:hover {
-  background: var(--bg-surface-hover);
-  border-color: var(--border-strong);
-  color: var(--text-primary);
-}
-#composerCurtain .curtain-item.active {
-  background: var(--accent-glow);
-  border-color: var(--accent-blue);
-  color: var(--text-primary);
-}
-#composerCurtain .curtain-item-left svg {
-  color: var(--accent-blue);
-}
-#composerCurtain #curtainCloseBtn {
-  color: var(--text-secondary);
-}
-#composerCurtain #curtainCloseBtn:hover {
-  background: var(--bg-surface-hover);
-  color: var(--text-primary);
-}
-html.light #composerCurtain {
-  background: var(--bg-surface);
-  border-color: var(--border-strong);
-  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.10);
-}
-html.light #composerCurtain .curtain-item {
-  background: var(--bg-composer);
-  border-color: var(--border-subtle);
-  color: var(--text-primary);
-}
-html.light #composerCurtain .curtain-item:hover {
-  background: var(--bg-surface-hover);
-  border-color: var(--border-strong);
-  color: var(--text-primary);
-}
-html.light #composerCurtain .curtain-item.active {
-  background: var(--accent-glow);
-  border-color: var(--accent-blue);
-  color: var(--text-primary);
-}
-
-
-    /* Empty lobby: keep the start composer centered and remove prompt suggestions. */
-    #mainArea.is-empty-chat > .center-stage {
-      flex: 0 0 auto;
-      justify-content: flex-end;
-      margin-top: auto;
-      padding-bottom: 14px;
-      overflow-y: visible;
+    /* Smooth Workspace Animations & Micro-interactions */
+    @keyframes menuPopIn {
+      from { opacity: 0; transform: translateY(6px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
     }
-    #mainArea.is-empty-chat > .composer-dock {
-      margin-top: 0;
-      margin-bottom: auto;
-      padding-bottom: 0;
+    @keyframes menuPopDown {
+      from { opacity: 0; transform: translateY(-6px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
     }
-    #mainArea.is-empty-chat #heroSuggestions,
-    #mainArea.is-empty-chat .hero-suggestions {
-      display: none !important;
+    @keyframes ctxMenuPopIn {
+      from { opacity: 0; transform: translateY(-4px) scale(0.95); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes fadeInBackdrop {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes modalPopIn {
+      from { opacity: 0; transform: translateY(10px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes msgSlideUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes toastSlideIn {
+      from { opacity: 0; transform: translateY(10px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes scrollBtnPop {
+      from { opacity: 0; transform: translateX(-50%) translateY(6px) scale(0.9); }
+      to { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); }
+    }
+    @keyframes tabFadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
-/* Compact assistant avatar, themed for both workspace modes. */
-#mainArea .msg-avatar {
-  width: 22px;
-  height: 22px;
-  min-width: 22px;
-  border-radius: 7px;
-  background: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
-  color: var(--accent-blue);
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
-}
-#mainArea .msg-avatar svg {
-  width: 17px;
-  height: 17px;
-  display: block;
-  flex: 0 0 17px;
-}
-html.light #mainArea .msg-avatar {
-  background: var(--bg-surface);
-  border-color: var(--border-subtle);
-  color: var(--accent-blue);
-  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.07);
-}
+    .center-stage,
+    .recent-list {
+      scroll-behavior: smooth;
+    }
 
+    .msg-user-group,
+    .msg-assistant {
+      animation: msgSlideUp 0.22s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
 
-#modelDropdown.model-provider-menu{position:fixed!important;z-index:300!important;width:min(460px,calc(100vw - 24px));max-width:calc(100vw - 24px);max-height:min(500px,calc(100vh - 28px));overflow:visible;padding:10px;margin:0;inset:auto;background:var(--bg-surface);border:1px solid var(--border-strong);border-radius:14px;color:var(--text-primary);box-shadow:0 20px 60px rgba(0,0,0,.30)}
-#modelDropdown .model-menu-header,#modelDropdown .model-models-header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 10px 11px;color:var(--text-primary);font-size:13px;font-weight:650;border-bottom:1px solid var(--border-subtle)}
-#modelDropdown .model-menu-hint{color:var(--text-muted);font-size:10px;font-weight:400}
-#modelDropdown .model-provider-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-height:min(400px,calc(100vh - 150px));overflow-y:auto;padding:10px 2px 2px;scrollbar-width:thin;overscroll-behavior:contain}
-#modelDropdown .model-provider-card{min-width:0;min-height:66px;display:flex;align-items:center;gap:10px;padding:10px;text-align:left;border:1px solid var(--border-subtle);border-radius:10px;background:var(--bg-composer);color:var(--text-primary)}
-#modelDropdown .model-provider-card:hover,#modelDropdown .model-provider-card[aria-expanded=true]{background:var(--bg-surface-hover);border-color:var(--border-strong)}
-#modelDropdown .model-provider-mark{width:30px;height:30px;flex:0 0 30px;display:grid;place-items:center;border-radius:8px;background:var(--accent-glow);color:var(--accent-blue);font-size:11px;font-weight:700}
-#modelDropdown .model-provider-copy{min-width:0;flex:1;display:flex;flex-direction:column;gap:3px}
-#modelDropdown .model-provider-name{font-size:11.5px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#modelDropdown .model-provider-meta{font-size:10px;color:var(--text-muted)}
-#modelDropdown .model-provider-chevron{color:var(--text-muted);font-size:17px}
-#modelDropdown .model-models-menu{position:absolute;z-index:301;top:0;left:calc(100% + 10px);width:min(320px,calc(100vw - 24px));max-height:min(430px,calc(100vh - 28px));overflow:hidden;padding:8px;border:1px solid var(--border-strong);border-radius:13px;background:var(--bg-surface);color:var(--text-primary);box-shadow:0 20px 55px rgba(0,0,0,.32)}
-#modelDropdown .model-models-header{justify-content:flex-start;padding:7px 8px 10px}
-#modelDropdown .model-back-btn{width:26px;height:26px;border-radius:7px;color:var(--text-secondary);background:var(--bg-composer);border:1px solid var(--border-subtle);font-size:19px;line-height:1}
-#modelDropdown .model-models-list{display:flex;flex-direction:column;gap:4px;padding-top:7px;max-height:min(360px,calc(100vh - 100px));overflow-y:auto;scrollbar-width:thin;overscroll-behavior:contain}
-#modelDropdown .model-model-option{width:100%;min-height:43px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 10px;border:1px solid transparent;border-radius:8px;background:transparent;color:var(--text-primary);text-align:left}
-#modelDropdown .model-model-option:hover{background:var(--bg-surface-hover)}
-#modelDropdown .model-model-option[aria-pressed=true]{background:var(--accent-glow);border-color:var(--accent-blue)}
-#modelDropdown .model-model-option:disabled{opacity:.45;cursor:not-allowed}
-#modelDropdown .model-model-status{flex:0 0 auto;font-size:10px;color:var(--text-muted)}
-@media(max-width:700px){#modelDropdown.model-provider-menu{width:min(430px,calc(100vw - 16px))}#modelDropdown .model-models-menu{position:absolute;inset:8px;width:auto;max-height:none}}
-@media(max-width:390px){#modelDropdown .model-provider-list{grid-template-columns:1fr}}
+    .toast:not([hidden]) {
+      animation: toastSlideIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
 
-/* Smooth entrance for the model picker and its model submenu. */
-@keyframes modelPickerEnter{
-  from{opacity:0;transform:translateY(8px) scale(.975)}
-  to{opacity:1;transform:translateY(0) scale(1)}
-}
-#modelDropdown.model-provider-menu:not([hidden]){
-  transform-origin:top right;
-  animation:modelPickerEnter .22s cubic-bezier(.2,.75,.25,1) both;
-}
-#modelDropdown .model-models-menu:not([hidden]){
-  transform-origin:top left;
-  animation:modelPickerEnter .18s cubic-bezier(.2,.75,.25,1) both;
-}
-@media(prefers-reduced-motion:reduce){
-  #modelDropdown.model-provider-menu:not([hidden]),
-  #modelDropdown .model-models-menu:not([hidden]){
-    animation:none;
-  }
-}
+    .modal-backdrop:not([hidden]) .search-modal {
+      animation: modalPopIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
 
+    .scroll-bottom-btn:not([hidden]) {
+      animation: scrollBtnPop 0.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
 
-/* Compact model picker: keep the provider and model menus proportionate. */
-#modelDropdown.model-provider-menu{
-  width:min(360px,calc(100vw - 24px));
-  max-height:min(390px,calc(100vh - 32px));
-  padding:8px;
-  border-radius:12px;
-}
-#modelDropdown .model-menu-header{
-  padding:7px 8px 9px;
-  font-size:12px;
-}
-#modelDropdown .model-provider-list{
-  gap:6px;
-  max-height:min(320px,calc(100vh - 125px));
-  padding:8px 1px 1px;
-}
-#modelDropdown .model-provider-card{
-  min-height:56px;
-  gap:8px;
-  padding:8px;
-  border-radius:9px;
-}
-#modelDropdown .model-provider-mark{
-  width:26px;
-  height:26px;
-  flex-basis:26px;
-  border-radius:7px;
-}
-#modelDropdown .model-provider-name{font-size:11px}
-#modelDropdown .model-provider-meta{font-size:9px}
-#modelDropdown .model-models-menu{
-  width:min(280px,calc(100vw - 24px));
-  max-height:min(380px,calc(100vh - 32px));
-  padding:7px;
-  border-radius:11px;
-}
-#modelDropdown .model-models-list{
-  max-height:min(310px,calc(100vh - 105px));
-  gap:3px;
-}
-#modelDropdown .model-model-option{
-  min-height:38px;
-  padding:7px 9px;
-}
-@media(max-width:700px){
-  #modelDropdown.model-provider-menu{
-    width:min(360px,calc(100vw - 20px));
-    max-height:calc(100vh - 24px);
-  }
-  #modelDropdown .model-models-menu{
-    inset:6px;
-    width:auto;
-    max-height:none;
-  }
-}
+    .settings-section:not([hidden]) {
+      animation: tabFadeIn 0.18s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
 
+    .composer-box {
+      transition: border-color 0.18s ease, box-shadow 0.22s ease, padding 0.24s cubic-bezier(0.16, 1, 0.3, 1), border-radius 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+    }
 
-/* Compact, subtle scrollbar for the settings navigation only. */
-.settings-nav{
-  scrollbar-width: thin;
-  scrollbar-color: rgba(255,255,255,.20) transparent;
-  scrollbar-gutter: stable;
-}
-.settings-nav::-webkit-scrollbar{width:3px}
-.settings-nav::-webkit-scrollbar-track{background:transparent}
-.settings-nav::-webkit-scrollbar-thumb{
-  background:rgba(255,255,255,.20);
-  border-radius:999px;
-}
-.settings-nav::-webkit-scrollbar-thumb:hover{
-  background:rgba(255,255,255,.36);
-}
-html.light .settings-nav{scrollbar-color:rgba(15,23,42,.22) transparent}
-html.light .settings-nav::-webkit-scrollbar-thumb{background:rgba(15,23,42,.22)}
-html.light .settings-nav::-webkit-scrollbar-thumb:hover{background:rgba(15,23,42,.38)}
+    .nav-item,
+    .recent-row,
+    .icon-btn,
+    .mini-icon-btn,
+    .composer-pill-btn,
+    .mode-btn,
+    .model-btn,
+    .active-model-btn,
+    .recent-ctx-item,
+    .chat-file-card {
+      transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease, transform 0.14s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .nav-item:active,
+    .icon-btn:active,
+    .mini-icon-btn:active,
+    .composer-pill-btn:active,
+    .mode-btn:active,
+    .model-btn:active,
+    .active-model-btn:active,
+    .recent-ctx-item:active,
+    .chat-file-card:active {
+      transform: scale(0.97);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  
+    .sidebar-reopen-btn { flex-shrink: 0; }
+    .model-provider-menu { min-width: 270px; max-width: min(460px, calc(100vw - 24px)); padding: 8px; }
+    .model-menu-header { display:flex; flex-direction:column; gap:3px; padding:7px 9px 10px; border-bottom:1px solid var(--border-subtle); }
+    .model-menu-header > span:first-child { font-size:13px; font-weight:600; color:var(--text-primary); }
+    .model-menu-hint { font-size:11px; color:var(--text-muted); }
+    .model-provider-list { display:flex; flex-direction:column; gap:4px; max-height:min(390px,60vh); overflow:auto; padding-top:7px; }
+    .model-provider-card { width:100%; display:flex; align-items:center; gap:10px; padding:9px; border-radius:9px; color:var(--text-primary); text-align:start; transition:background .14s; }
+    .model-provider-card:hover,.model-provider-card[aria-expanded="true"] { background:var(--bg-surface-hover); }
+    .model-provider-mark { width:32px; height:32px; flex:0 0 32px; display:grid; place-items:center; border:1px solid var(--border-strong); border-radius:9px; color:var(--text-secondary); font-size:10px; font-weight:700; }
+    .model-provider-copy { min-width:0; flex:1; display:flex; flex-direction:column; gap:3px; }
+    .model-provider-name { font-size:12.5px; font-weight:600; }
+    .model-provider-meta { font-size:10.5px; color:var(--text-muted); }
+    .model-provider-chevron { color:var(--text-muted); font-size:20px; line-height:1; }
+    .model-models-menu { z-index:150; overflow:auto; padding:8px; border:1px solid var(--border-strong); border-radius:12px; background:var(--bg-surface); box-shadow:0 16px 42px rgba(0,0,0,.38); }
+    .model-models-header { display:flex; align-items:center; gap:8px; padding:4px 4px 9px; border-bottom:1px solid var(--border-subtle); font-size:13px; font-weight:600; }
+    .model-back-btn { width:26px; height:26px; border-radius:7px; color:var(--text-secondary); font-size:20px; }
+    .model-back-btn:hover { background:var(--bg-surface-hover); }
+    .model-models-list { display:flex; flex-direction:column; gap:4px; padding-top:7px; }
+    .model-model-option { width:100%; display:flex; justify-content:space-between; align-items:center; gap:10px; padding:9px 10px; border-radius:8px; color:var(--text-primary); text-align:start; font-size:12px; }
+    .model-model-option:hover:not(:disabled),.model-model-option[aria-pressed="true"] { background:var(--bg-surface-hover); }
+    .model-model-option:disabled { opacity:.45; cursor:not-allowed; }
+    .model-model-status,.model-menu-loading { color:var(--text-muted); font-size:10.5px; }
+    html.light .model-provider-card:hover,html.light .model-provider-card[aria-expanded="true"],html.light .model-model-option:hover:not(:disabled),html.light .model-model-option[aria-pressed="true"] { background:rgba(15,23,42,.06); }
+
 </style>
 </head>
 <body>
@@ -7557,6 +8151,646 @@ html.light .settings-nav::-webkit-scrollbar-thumb:hover{background:rgba(15,23,42
                             "codex_workspace_prefs_v1").
        5. #searchModal    : Quick command palette (⌘K).
        6. AI Status Bridge: window.CodexAIStatus (see AI_STATUS_ENGINE in <script>)
+                            for connecting real-time LLM/Agent status events.
+       ========================================================================= -->
+  <div class="app-shell">
+    <!-- ==================== 1. LEFT SIDEBAR ==================== -->
+    <aside id="sidebar" class="sidebar" aria-label="Workspace navigation">
+      <div class="sidebar-top">
+        <!-- Brand Header: Sidebar toggle + Madar wordmark -->
+        <div class="sidebar-header" style="position: relative;">
+          <button id="toggleSidebarBtn" class="icon-btn" type="button" title="Toggle sidebar" aria-label="Toggle sidebar">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="2.5" width="12" height="11" rx="2"></rect>
+              <line x1="6" y1="2.5" x2="6" y2="13.5"></line>
+            </svg>
+          </button>
+          <button id="brandMenuBtn" class="brand-btn" type="button" aria-expanded="false">
+            <span>Madar</span>
+          </button>
+
+          <div id="brandDropdown" class="popover-menu top-anchor left-aligned" hidden>
+            <button class="popover-item" type="button" data-action="open-settings">
+              <span>Settings</span>
+              <span class="popover-item-sub">⌘,</span>
+            </button>
+            <button class="popover-item" type="button" data-action="new-chat">
+              <span>New chat</span>
+              <span class="popover-item-sub">⌘N</span>
+            </button>
+            <button class="popover-item" type="button" data-action="toast" data-msg="Workspace: amir · Free">
+              <span>Switch workspace</span>
+              <span class="popover-item-sub">Free</span>
+            </button>
+          </div>
+
+          <button id="notifBtn" class="icon-btn" type="button" hidden aria-hidden="true"></button>
+          <div id="notifDropdown" class="popover-menu top-anchor right-aligned" hidden>
+            <button id="markNotifReadBtn" type="button"></button>
+            <div id="notifList"></div>
+          </div>
+        </div>
+
+        <!-- Primary Navigation Tabs -->
+        <nav class="nav-list">
+          <button class="nav-item active" type="button" data-nav="chat">
+            <span class="nav-item-left">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+                <line x1="8" y1="3" x2="8" y2="13"></line>
+                <line x1="3" y1="8" x2="13" y2="8"></line>
+              </svg>
+              <span>New</span>
+            </span>
+          </button>
+
+          <button id="searchBtn" class="nav-item" type="button" title="Search (⌘K)">
+            <span class="nav-item-left">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="7" cy="7" r="4.5"></circle>
+                <line x1="10.4" y1="10.4" x2="13.5" y2="13.5"></line>
+              </svg>
+              <span>Search</span>
+            </span>
+          </button>
+
+          <button class="nav-item" type="button" data-nav="scheduled">
+            <span class="nav-item-left">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2.5" y="6" width="11" height="7.5" rx="1.6"></rect>
+                <path d="M4.5 6V4.4C4.5 3.6 5.1 3 5.9 3H10.1C10.9 3 11.5 3.6 11.5 4.4V6"></path>
+                <line x1="6.5" y1="9.2" x2="9.5" y2="9.2"></line>
+              </svg>
+              <span>Projects</span>
+            </span>
+          </button>
+
+          <button class="nav-item" type="button" data-nav="prs">
+            <span class="nav-item-left">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2.5" y="3" width="2.6" height="10" rx="0.6"></rect>
+                <rect x="6.5" y="3" width="2.6" height="10" rx="0.6"></rect>
+                <path d="M10.5 3.4L12.8 2.9L14.5 12.6L12.2 13.1L10.5 3.4Z"></path>
+              </svg>
+              <span>Your library</span>
+            </span>
+          </button>
+
+          <button class="nav-item" type="button" data-nav="orbit">
+            <span class="nav-item-left">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="5.5 5 2.5 8 5.5 11"></polyline>
+                <polyline points="10.5 5 13.5 8 10.5 11"></polyline>
+                <line x1="8.8" y1="4" x2="7.2" y2="12"></line>
+              </svg>
+              <span>Code</span>
+            </span>
+          </button>
+
+          <button class="nav-item" type="button" data-nav="explore">
+            <span class="nav-item-left">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4.5 6.5L7.5 3.5L10.5 6.5L7.5 9.5L4.5 6.5Z"></path>
+                <path d="M2.5 10.5H7.5V13.5H2.5V10.5Z"></path>
+                <path d="M9.5 10.5H13.5V13.5H9.5V10.5Z"></path>
+              </svg>
+              <span>Explore</span>
+              <span class="beta-badge">Beta</span>
+            </span>
+          </button>
+
+          <button class="nav-item" type="button" data-nav="plugins">
+            <span class="nav-item-left">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M10.5 2.5L13.5 5.5"></path>
+                <path d="M8.5 4.5L11.5 7.5"></path>
+                <path d="M6.2 6.8L9.2 9.8L7.4 11.6C6.4 12.6 4.8 12.6 3.8 11.6C2.8 10.6 2.8 9 3.8 8L5.6 6.2Z"></path>
+                <line x1="2.5" y1="13.5" x2="4.2" y2="11.8"></line>
+              </svg>
+              <span>Plugins</span>
+            </span>
+          </button>
+        </nav>
+
+        <div id="sidebarProjectsList" hidden></div>
+
+        <!-- Chats and tasks -->
+        <div class="sidebar-section">
+          <div class="section-header">
+            <button class="section-header-btn" type="button" data-action="toast" data-msg="Chats and tasks sorted by newest">
+              <span>Chats and tasks</span>
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="3 4.5 6 7.5 9 4.5"></polyline>
+              </svg>
+            </button>
+            <div class="section-actions">
+              <button class="mini-icon-btn" type="button" title="Filter chats" aria-label="Filter chats">
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
+                  <line x1="2.5" y1="4.5" x2="13.5" y2="4.5"></line>
+                  <line x1="4.5" y1="8" x2="11.5" y2="8"></line>
+                  <line x1="6.5" y1="11.5" x2="9.5" y2="11.5"></line>
+                </svg>
+              </button>
+            </div>
+          </div>
+          <div id="recentsList" class="recent-list"></div>
+        </div>
+      </div>
+
+      <!-- Sidebar Bottom -->
+      <div class="sidebar-bottom" style="position: relative;">
+        <!-- Profile Upward Curtain Drawer -->
+        <div id="profileDropdown" class="profile-popover" aria-hidden="true">
+          <button class="profile-popover-header" type="button" data-profile-act="account">
+            <span class="profile-popover-user">
+              <span class="avatar-green" aria-hidden="true">A</span>
+              <span class="profile-popover-meta">
+                <span class="profile-popover-name">amir</span>
+                <span class="profile-popover-plan">Free</span>
+              </span>
+            </span>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#8e909e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          </button>
+
+          <div class="profile-popover-divider"></div>
+
+          <button class="profile-menu-item accent-plus" type="button" data-profile-act="plus">
+            <span class="profile-menu-item-left">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"></path></svg>
+              <span>Upgrade plan</span>
+            </span>
+          </button>
+
+          <button class="profile-menu-item" type="button" data-profile-act="personalization">
+            <span class="profile-menu-item-left">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M8 14s1.5 2 4 2 4-2 4-2"></path><line x1="9" y1="9" x2="9.01" y2="9"></line><line x1="15" y1="9" x2="15.01" y2="9"></line></svg>
+              <span>Personalization</span>
+            </span>
+          </button>
+
+          <button class="profile-menu-item" type="button" data-profile-act="profile">
+            <span class="profile-menu-item-left">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="10" r="3"></circle><path d="M7 18.7a6 6 0 0 1 10 0"></path></svg>
+              <span>Profile</span>
+            </span>
+          </button>
+
+          <button class="profile-menu-item" type="button" data-profile-act="settings">
+            <span class="profile-menu-item-left">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+              <span>Settings</span>
+            </span>
+          </button>
+
+          <div class="profile-popover-divider"></div>
+
+          <button class="profile-menu-item" type="button" data-profile-act="help">
+            <span class="profile-menu-item-left">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="4"></circle><line x1="4.93" y1="4.93" x2="9.17" y2="9.17"></line><line x1="14.83" y1="14.83" x2="19.07" y2="19.07"></line><line x1="14.83" y1="9.17" x2="19.07" y2="4.93"></line><line x1="4.93" y1="19.07" x2="9.17" y2="14.83"></line></svg>
+              <span>Help</span>
+            </span>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#8e909e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          </button>
+
+          <button class="profile-menu-item" type="button" data-profile-act="logout">
+            <span class="profile-menu-item-left">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+              <span>Log out</span>
+            </span>
+          </button>
+        </div>
+
+        <!-- Profile & Settings Trigger -->
+        <div class="profile-row">
+          <button id="openSettingsProfile" class="profile-btn" type="button" title="Account menu" aria-expanded="false">
+            <span class="avatar-green" aria-hidden="true">A</span>
+            <span class="profile-name">amir</span>
+            <span class="user-plan-tag">· Free</span>
+            <svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="#8a8880" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="3 4.5 6 7.5 9 4.5"></polyline>
+            </svg>
+          </button>
+          <button id="openSettingsBtn" class="icon-btn" type="button" title="Open Settings" aria-label="Open Settings">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="3" width="10" height="7.5" rx="1.4"></rect>
+              <line x1="5" y1="13" x2="9" y2="13"></line>
+              <rect x="10.2" y="7.5" width="3.8" height="6" rx="0.9" fill="#1f1e1d"></rect>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ==================== 2. MAIN WORKSPACE AREA ====================
+         State classes on #mainArea:
+         - .is-empty-chat : Centers #emptyHero + #composerDock vertically.
+         - .has-messages  : Docks #composerDock to bottom and shows #chatThread.
+         - .is-subview    : Hides #emptyHero/#chatThread and shows #subviewPanel. -->
+    <main id="mainArea" class="main-area is-empty-chat">
+      <!-- Orbit Floating Top-Center HUD (toggled via #skydiveBtn or Ctrl+Space) -->
+      <div id="skydiveHud" class="skydive-hud" hidden role="region" aria-label="Orbit Live HUD">
+        <img class="skydive-emblem-img" src="data:image/png;base64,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" alt="Orbit" width="48" height="48">
+        <div class="skydive-main-pill">
+          <span id="skydiveStatusText" class="skydive-status">Listening</span>
+          <button id="skydiveStopBtn" class="skydive-stop-btn" type="button" title="Stop Orbit" aria-label="Stop Orbit">
+            <svg width="9" height="9" viewBox="0 0 12 12" fill="currentColor">
+              <rect x="1.5" y="1.5" width="9" height="9" rx="2"></rect>
+            </svg>
+          </button>
+        </div>
+        <div id="skydiveUsagePill" class="skydive-usage-pill">
+          <button id="skydiveUsageClose" class="skydive-usage-close" type="button" title="Dismiss usage" aria-label="Dismiss usage">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+          </button>
+          <span>Weekly usage · 25%</span>
+        </div>
+      </div>
+      <div id="skydivePointer" class="skydive-pointer" hidden></div>
+
+      <!-- Top Bar:
+           - #activeProjectPill : Shows currently selected project folder
+           - #skydiveBtn        : Launches/stops Orbit Live HUD (Ctrl+Space)
+           - #toggleSidebarBtn  : Collapses/expands #sidebar -->
+      <header class="main-topbar">
+        <div class="topbar-left">
+          <button id="reopenSidebarBtn" class="icon-btn sidebar-reopen-btn" type="button" title="Open sidebar" aria-label="Open sidebar" hidden>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="2.5" width="12" height="11" rx="2"></rect>
+              <line x1="6" y1="2.5" x2="6" y2="13.5"></line>
+              <path d="M9 8h3M10.5 6.5 12 8l-1.5 1.5"></path>
+            </svg>
+          </button>
+          <span id="activeProjectPill" class="topbar-pill" hidden>
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
+            <span id="activeProjectPillName"></span>
+          </span>
+        </div>
+
+        <div class="topbar-right">
+          <button id="skydiveBtn" class="icon-btn" type="button" title="Launch Orbit (Ctrl+Space)" aria-label="Customize / Orbit">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="12" y1="3" x2="12" y2="21"></line>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="5.6" y1="5.6" x2="18.4" y2="18.4"></line>
+              <line x1="18.4" y1="5.6" x2="5.6" y2="18.4"></line>
+              <line x1="3.5" y1="3.5" x2="20.5" y2="20.5" stroke="var(--bg-main)" stroke-width="3.2"></line>
+              <line x1="3.5" y1="3.5" x2="20.5" y2="20.5" stroke="currentColor" stroke-width="1.6"></line>
+            </svg>
+          </button>
+          <button id="tempChatBtn" class="icon-btn" type="button" data-action="new-chat" title="Temporary chat" aria-label="Temporary chat">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 10h.01"></path>
+              <path d="M15 10h.01"></path>
+              <path d="M12 3a8 8 0 0 0-8 8v9l3-2 2.5 2 2.5-2 2.5 2 2.5-2 3 2v-9a8 8 0 0 0-8-8Z"></path>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Center Stage -->
+      <div class="center-stage">
+        <!-- Default Empty Hero (Madar-style terracotta starburst + greeting) -->
+        <section id="emptyHero" class="empty-hero" aria-label="Start a new task">
+          <svg class="codex-mark" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+            <g stroke="currentColor" stroke-width="2.6" stroke-linecap="round">
+              <line x1="24" y1="5" x2="24" y2="17"></line>
+              <line x1="24" y1="31" x2="24" y2="43"></line>
+              <line x1="5" y1="24" x2="17" y2="24"></line>
+              <line x1="31" y1="24" x2="43" y2="24"></line>
+              <line x1="10.6" y1="10.6" x2="19.1" y2="19.1"></line>
+              <line x1="28.9" y1="28.9" x2="37.4" y2="37.4"></line>
+              <line x1="37.4" y1="10.6" x2="28.9" y2="19.1"></line>
+              <line x1="19.1" y1="28.9" x2="10.6" y2="37.4"></line>
+              <line x1="16.7" y1="6.4" x2="21.3" y2="17.5"></line>
+              <line x1="26.7" y1="30.5" x2="31.3" y2="41.6"></line>
+              <line x1="41.6" y1="16.7" x2="30.5" y2="21.3"></line>
+              <line x1="17.5" y1="26.7" x2="6.4" y2="31.3"></line>
+            </g>
+          </svg>
+          <h1 class="hero-heading">Up late, amir?</h1>
+        </section>
+
+        <!-- Active Chat Thread (hidden until first message; assistant replies
+             mount .ai-status-wrap / .ai-simple-typing at top of .msg-body) -->
+        <section id="chatThread" class="chat-thread" hidden aria-label="Conversation"></section>
+
+        <!-- Subviews for Sidebar Tabs (Plugins, Pull requests, Scheduled, Explore, Orbit) -->
+        <section id="subviewPanel" class="subview-panel" hidden></section>
+      </div>
+
+      <!-- Bottom Composer Dock -->
+      <div id="composerDock" class="composer-dock">
+        <button id="scrollBottomBtn" class="scroll-bottom-btn" type="button" title="Scroll to bottom" aria-label="Scroll to bottom" hidden>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><polyline points="19 12 12 19 5 12"></polyline></svg>
+        </button>
+
+        <div id="projectBar" class="project-bar" hidden>
+          <button id="chooseProjectBtn" class="project-btn" type="button" aria-expanded="false">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
+            <span id="chooseProjectLabel">Choose project</span>
+          </button>
+        </div>
+
+        <!-- Expandable Curtain Drawer above composer (opened by #attachBtn, #approvalBtn, #chooseProjectBtn) -->
+        <div id="composerCurtain" class="composer-curtain" aria-hidden="true">
+          <div class="curtain-header">
+            <span id="curtainTitle">Add to prompt</span>
+            <button id="curtainCloseBtn" class="mini-icon-btn" type="button" aria-label="Close drawer">×</button>
+          </div>
+          <div id="curtainGrid" class="curtain-grid"></div>
+        </div>
+
+        <div class="composer-box">
+          <div id="composerChips" class="composer-chips" hidden></div>
+          <input id="fileAttachInput" type="file" multiple hidden>
+          <input id="imageAttachInput" type="file" accept="image/*" multiple hidden>
+          <!-- Prompt Textarea: auto-resizes, Enter submits (Shift+Enter = newline),
+               updates #sendBtn between Voice Mode (.is-send=false) and Send (.is-send=true) -->
+          <textarea id="composerInput" class="composer-input" rows="1" placeholder="How can I help you today?" aria-label="Prompt input"></textarea>
+
+          <div class="composer-toolbar">
+            <div class="toolbar-left">
+              <!-- + Attach Button: opens #composerCurtain with file/image/screen/project/plan options -->
+              <button id="attachBtn" class="composer-pill-btn" type="button" title="Add files, screen, or project" aria-label="Attach" aria-expanded="false">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+                  <line x1="8" y1="3" x2="8" y2="13"></line>
+                  <line x1="3" y1="8" x2="13" y2="8"></line>
+                </svg>
+              </button>
+
+              <!-- Chat / Cowork Segmented Switch -->
+              <div class="mode-switch" role="tablist" aria-label="Mode">
+                <button class="mode-btn active" type="button" data-workspace-mode="chat" role="tab" aria-selected="true">Chat</button>
+                <button class="mode-btn" type="button" data-workspace-mode="cowork" role="tab" aria-selected="false">Cowork</button>
+              </div>
+
+              <!-- Plan Mode Badge (shown when Plan Mode is toggled in #attachBtn curtain) -->
+              <button id="planModePill" class="composer-pill-btn plan-pill-active" type="button" hidden>
+                <span>Plan mode</span>
+              </button>
+
+              <!-- Hidden Approval Policy Selector preserved for JS compatibility -->
+              <button id="approvalBtn" class="composer-pill-btn" type="button" aria-expanded="false" hidden>
+                <span id="approvalLabel">Ask for approval</span>
+              </button>
+            </div>
+
+            <div class="toolbar-right">
+              <!-- Model & Reasoning Effort Selector (#modelBtn opens #modelDropdown) -->
+              <button id="modelBtn" class="model-btn" type="button">
+                <span id="modelName">Gemini 3.8 Flash</span>
+                <span id="modelEffort" class="effort">Medium</span>
+              </button>
+
+              <div id="modelDropdown" class="popover-menu right-aligned model-provider-menu" hidden>
+                <div class="model-menu-header">
+                  <span>ارائه‌دهنده‌های هوش مصنوعی</span>
+                  <span class="model-menu-hint">یک سرویس را انتخاب کن</span>
+                </div>
+                <div id="modelProviderList" class="model-provider-list">
+                  <div class="model-menu-loading">در حال دریافت فهرست سرویس‌ها…</div>
+                </div>
+                <div id="modelModelsDropdown" class="model-models-menu" hidden>
+                  <div class="model-models-header">
+                    <button id="modelBackBtn" class="model-back-btn" type="button" aria-label="بازگشت به ارائه‌دهنده‌ها">‹</button>
+                    <span id="modelModelsTitle">مدل‌ها</span>
+                  </div>
+                  <div id="modelModelsList" class="model-models-list"></div>
+                </div>
+              </div>
+
+              <!-- Dictation Microphone Button -->
+              <button id="micBtn" class="composer-pill-btn" type="button" title="Voice input" aria-label="Voice input">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="9" y="3" width="6" height="11" rx="3"></rect>
+                  <path d="M5 10a7 7 0 0 0 14 0"></path>
+                  <line x1="12" y1="17" x2="12" y2="21"></line>
+                  <line x1="9" y1="21" x2="15" y2="21"></line>
+                </svg>
+              </button>
+
+              <!-- Primary Action Button (#sendBtn):
+                   - Empty input -> shows #sendIconWave (Voice Call mode)
+                   - Has text/attachments (.is-send) -> morphs to #sendIconArrow (Send Prompt) -->
+              <button id="sendBtn" class="send-circle-btn" type="button" title="Voice mode" aria-label="Voice mode">
+                <svg id="sendIconWave" class="send-btn-icon" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <rect x="3.5" y="10" width="2.2" height="4" rx="1.1"></rect>
+                  <rect x="7.5" y="6.5" width="2.2" height="11" rx="1.1"></rect>
+                  <rect x="11.5" y="3.5" width="2.2" height="17" rx="1.1"></rect>
+                  <rect x="15.5" y="6.5" width="2.2" height="11" rx="1.1"></rect>
+                  <rect x="19.5" y="10" width="2.2" height="4" rx="1.1"></rect>
+                </svg>
+                <svg id="sendIconArrow" class="send-btn-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"></path><path d="M6 11l6-6 6 6"></path></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="composer-active-footer">
+          <span class="composer-disclaimer">Madar is AI and can make mistakes. Please double-check responses.</span>
+          <button id="activeModelBtn" class="active-model-btn" type="button" title="Select model">
+            <span id="activeModelName">Gemini 3.8 Flash</span>
+            <span id="activeModelEffort" class="active-model-effort">Medium</span>
+            <span class="active-model-warn" aria-hidden="true">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+            </span>
+          </button>
+        </div>
+
+        <!-- Quick-Start Suggestion Chips (shown only when #mainArea.is-empty-chat) -->
+        <div id="heroSuggestions" class="hero-suggestions" aria-label="Suggested prompts">
+          <button class="suggestion-chip" type="button" data-suggest="سلام! بیا با هم یه گفت‌وگو و طراحی رو شروع کنیم">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+            <span>سلام، چطوری؟ بیا شروع کنیم</span>
+          </button>
+          <button class="suggestion-chip" type="button" data-suggest="Build a responsive dashboard with dark theme">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1"></rect><rect x="14" y="3" width="7" height="5" rx="1"></rect><rect x="14" y="12" width="7" height="9" rx="1"></rect><rect x="3" y="16" width="7" height="5" rx="1"></rect></svg>
+            <span>Build a responsive dashboard</span>
+          </button>
+          <button class="suggestion-chip" type="button" data-suggest="Review my UI layout and suggest improvements">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
+            <span>Review UI &amp; fix bugs</span>
+          </button>
+          <button class="suggestion-chip" type="button" data-suggest="Explain the project architecture and components">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+            <span>Explain codebase</span>
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <!-- ==================== 3. RIGHT ARTIFACT PREVIEW PANEL ====================
+         Opens when clicking any generated file card (.msg-file-card) in chat.
+         Supports Preview (iframe) and Code (syntax view) tabs + Copy + Close. -->
+    <aside id="artifactPanel" class="artifact-panel" hidden aria-label="File preview panel">
+      <header class="artifact-header">
+        <div class="artifact-title-group">
+          <span class="artifact-file-icon" aria-hidden="true">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
+          </span>
+          <span id="artifactTitle" class="artifact-title">Untitled</span>
+          <span id="artifactBadge" class="artifact-badge">HTML</span>
+        </div>
+        <div class="artifact-controls">
+          <div class="artifact-tabs" role="tablist" aria-label="View mode">
+            <button id="artifactTabPreview" class="artifact-tab-btn active" type="button" data-artifact-tab="preview" title="Preview">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+              <span>Preview</span>
+            </button>
+            <button id="artifactTabCode" class="artifact-tab-btn" type="button" data-artifact-tab="code" title="Code">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+              <span>Code</span>
+            </button>
+          </div>
+          <button id="artifactCopyBtn" class="icon-btn" type="button" title="Copy content" aria-label="Copy content">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          </button>
+          <button id="artifactCloseBtn" class="icon-btn" type="button" title="Close panel" aria-label="Close panel">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+          </button>
+        </div>
+      </header>
+      <div id="artifactSubbar" class="artifact-subbar">
+        <span id="artifactPath" class="artifact-subbar-path">workspace/untitled</span>
+        <span id="artifactMeta" class="artifact-subbar-meta">0 lines</span>
+      </div>
+      <div id="artifactBody" class="artifact-body"></div>
+    </aside>
+  </div>
+
+  <!-- Settings Modal -->
+  <div id="settingsModal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="settingsModalTitle">
+    <div class="settings-modal">
+      <div class="settings-modal-header">
+        <h2 id="settingsModalTitle" class="settings-modal-header-title">Settings</h2>
+        <button id="closeSettingsBtn" class="icon-btn" type="button" aria-label="Close settings">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+
+      <div class="settings-modal-body">
+        <nav class="settings-nav" aria-label="Settings sections">
+          <div class="settings-search-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            <input id="settingsSearchInput" class="settings-search-input" type="text" placeholder="Search" aria-label="Search settings">
+          </div>
+
+          <button class="settings-tab-btn active" type="button" data-stab="account" data-search-terms="account profile name workspace plan reset clear حساب کاربری پروفایل">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+            <span>Account</span>
+          </button>
+          <button class="settings-tab-btn" type="button" data-stab="billing" data-search-terms="billing plan upgrade subscription invoice پرداخت اشتراک">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"></rect><line x1="2" y1="10" x2="22" y2="10"></line></svg>
+            <span>Billing</span>
+          </button>
+
+          <div class="settings-nav-divider"></div>
+
+          <div id="appearanceAccordion" class="settings-accordion" data-search-terms="appearance theme color accent font text size layout width density تنظیمات ظاهری تم رنگ فونت چیدمان">
+            <button id="appearanceAccordionBtn" class="settings-tab-btn settings-accordion-trigger" type="button" aria-expanded="false">
+              <span class="settings-tab-left">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"></circle><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"></circle><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"></circle><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"></circle><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"></path></svg>
+                <span>Appearance</span>
+              </span>
+              <svg class="settings-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 14 12 8 18 14"></polyline></svg>
+            </button>
+            <div class="settings-subnav" role="group" aria-label="Appearance sections">
+              <button class="settings-subtab-btn" type="button" data-stab="appearance-theme">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>
+                <span>Theme &amp; Accent</span>
+              </button>
+              <button class="settings-subtab-btn" type="button" data-stab="appearance-fonts">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 7 4 4 20 4 20 7"></polyline><line x1="9" y1="20" x2="15" y2="20"></line><line x1="12" y1="4" x2="12" y2="20"></line></svg>
+                <span>Fonts &amp; Size</span>
+              </button>
+              <button class="settings-subtab-btn" type="button" data-stab="appearance-layout">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9" y1="21" x2="9" y2="9"></line></svg>
+                <span>Layout &amp; Chat</span>
+              </button>
+            </div>
+          </div>
+
+          <button class="settings-tab-btn" type="button" data-stab="personalization" data-search-terms="your claude personalization instructions language memory شخصی‌سازی دستورالعمل حافظه">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8h1a4 4 0 0 1 0 8h-1"></path><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"></path><line x1="6" y1="1" x2="6" y2="4"></line><line x1="10" y1="1" x2="10" y2="4"></line><line x1="14" y1="1" x2="14" y2="4"></line></svg>
+            <span>Your Madar</span>
+          </button>
+          <button class="settings-tab-btn" type="button" data-stab="models" data-search-terms="capabilities models reasoning orbit vision stream قابلیت‌ها مدل هوش مصنوعی">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
+            <span>Capabilities</span>
+          </button>
+          <button class="settings-tab-btn" type="button" data-stab="notifications" data-search-terms="notifications alerts email push اعلان‌ها">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+            <span>Notifications</span>
+          </button>
+          <button class="settings-tab-btn" type="button" data-stab="privacy" data-search-terms="privacy data clear recents reset حریم خصوصی داده‌ها پاکسازی بازنشانی">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+            <span>Privacy</span>
+          </button>
+          <button class="settings-tab-btn" type="button" data-stab="wellbeing" data-search-terms="wellbeing breaks reminders focus">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+            <span>Wellbeing</span>
+          </button>
+
+          <div class="settings-nav-divider"></div>
+
+          <button class="settings-tab-btn" type="button" data-stab="plugins" data-search-terms="plugins extensions tools mcp پلاگین">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22v-5"></path><path d="M9 8V2"></path><path d="M15 8V2"></path><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"></path></svg>
+            <span>Plugins</span>
+          </button>
+          <button class="settings-tab-btn" type="button" data-stab="code" data-search-terms="code cli terminal github repository کد">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+            <span>Code</span>
+          </button>
+          <button class="settings-tab-btn" type="button" data-action="toast" data-msg="API keys console" style="justify-content:space-between;" data-search-terms="api keys console developer">
+            <span>API keys</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+          </button>
+        </nav>
+
+        <div class="settings-content">
+          <div id="settingsBody" class="settings-body">
+            <!-- Populated dynamically by JS -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Search Command Palette Modal -->
+  <div id="searchModal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-label="Quick search">
+    <div class="search-modal">
+      <div class="search-input-row">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        <input id="searchPaletteInput" type="text" placeholder="Search chats, projects, or commands...">
+        <span class="popover-item-sub">ESC</span>
+      </div>
+      <div id="searchResults" class="search-results"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" hidden></div>
+
+  <div id="recentContextMenu" class="recent-ctx-menu" hidden role="menu" aria-label="Chat actions">
+    <button class="recent-ctx-item" type="button" data-ctx-act="star" role="menuitem">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+      <span id="recentCtxStarLabel">Star</span>
+    </button>
+    <button class="recent-ctx-item" type="button" data-ctx-act="rename" role="menuitem">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
+      <span>Rename</span>
+    </button>
+    <button class="recent-ctx-item" type="button" data-ctx-act="copy-link" role="menuitem">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
+      <span>Copy link</span>
+    </button>
+    <div class="recent-ctx-divider"></div>
+    <button class="recent-ctx-item danger" type="button" data-ctx-act="delete" role="menuitem">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+      <span>Delete</span>
+    </button>
+  </div>
+
+  <script>
+)
                             for connecting real-time LLM/Agent status events.
        ========================================================================= -->
   <div class="app-shell">
@@ -8375,9 +9609,60 @@ const AI_STATUS_ENGINE = (() => {
         };
       })();
       window.CodexAIStatus = AI_STATUS_ENGINE;
+
 </script>
 <script src="../js/config.js"></script>
 <script src="../js/auth.js"></script>
 <script src="./replik_runtime.js?v=c0f6a3996b526962041867535328c00902241493"></script>
+
+
+
+eventDefault();
+          openSearch();
+        } else if (mod &amp;&amp; e.key === &#39;,&#39;) {
+          e.preventDefault();
+          openSettings();
+        } else if (mod &amp;&amp; e.key.toLowerCase() === &#39;b&#39;) {
+          e.preventDefault();
+          toggleSidebar();
+        } else if (mod &amp;&amp; e.key.toLowerCase() === &#39;n&#39;) {
+          e.preventDefault();
+          startNewChat();
+        } else if (e.key === &#39;Escape&#39;) {
+          settingsModal.hidden = true;
+          searchModal.hidden = true;
+          closeAllDropdowns();
+        }
+      });
+    })();
+  
+
+
+ }
+      });
+    })();
+  
+
+
+eventDefault();
+          openSearch();
+        } else if (mod &amp;&amp; e.key === &#39;,&#39;) {
+          e.preventDefault();
+          openSettings();
+        } else if (mod &amp;&amp; e.key.toLowerCase() === &#39;b&#39;) {
+          e.preventDefault();
+          toggleSidebar();
+        } else if (mod &amp;&amp; e.key.toLowerCase() === &#39;n&#39;) {
+          e.preventDefault();
+          startNewChat();
+        } else if (e.key === &#39;Escape&#39;) {
+          settingsModal.hidden = true;
+          searchModal.hidden = true;
+          closeAllDropdowns();
+        }
+      });
+    })();
+  
+
 
 </body></html>
