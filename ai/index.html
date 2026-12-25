@@ -226,8 +226,6 @@
 
     /* App Shell */
     .app-shell {
-      position: relative;
-      z-index: 2;
       display: flex;
       height: 100%;
       width: 100%;
@@ -1177,25 +1175,6 @@
       color: var(--text-muted);
     }
 
-
-    /* Snowfall Overlay & Topbar Toggle */
-    .snow-canvas {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 1;
-      opacity: 1;
-      transition: opacity 0.25s ease;
-    }
-    .snow-canvas.is-off { opacity: 0; }
-    .snow-toggle-btn {
-      color: var(--text-muted);
-      transition: color 0.15s ease, background 0.15s ease;
-    }
-    .snow-toggle-btn.active { color: var(--text-primary); }
-    .snow-toggle-btn.active svg { opacity: 0.92; }
 
     /* Center Empty State */
     .center-stage {
@@ -10128,7 +10107,6 @@
   </style>
 </head>
 <body>
-  <canvas id="snowCanvas" class="snow-canvas" aria-hidden="true"></canvas>
   <!-- =========================================================================
        REPLIC / CODEX WORKSPACE — INTEGRATION MAP FOR DEVELOPERS & AGENTS
        =========================================================================
@@ -10465,18 +10443,6 @@
             <span class="skydive-kbd">⌃Space</span>
           </button>
 
-          <button id="snowToggleBtn" class="icon-btn snow-toggle-btn active" type="button" title="Toggle snow" aria-label="Toggle snow" aria-pressed="true">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="12" y1="2" x2="12" y2="22"></line>
-              <line x1="2" y1="12" x2="22" y2="12"></line>
-              <line x1="4.93" y1="4.93" x2="19.07" y2="19.07"></line>
-              <line x1="19.07" y1="4.93" x2="4.93" y2="19.07"></line>
-              <polyline points="9.5 4.5 12 7 14.5 4.5"></polyline>
-              <polyline points="9.5 19.5 12 17 14.5 19.5"></polyline>
-              <polyline points="4.5 9.5 7 12 4.5 14.5"></polyline>
-              <polyline points="19.5 9.5 17 12 19.5 14.5"></polyline>
-            </svg>
-          </button>
           <button id="tempChatBtn" class="icon-btn" type="button" data-action="new-chat" title="Temporary chat" aria-label="Temporary chat">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
               <path d="M9 10h.01"></path>
@@ -15709,267 +15675,6 @@
   </script>
 
 
-<script>
-/* Standalone snowfall bootstrap: isolated from the main application script. */
-// Optimized snowfall: subtle flakes, gradual composer/floor buildup and mouse interaction.
-(function initSnowfall() {
-  const toggleBtn = document.getElementById('snowToggleBtn');
-  if (!toggleBtn) return;
-  // Recover the rendering surface if the host/browser omits the static canvas node.
-  let canvas = document.getElementById('snowCanvas');
-  if (!canvas) {
-    canvas = document.createElement('canvas');
-    canvas.id = 'snowCanvas';
-    canvas.className = 'snow-canvas';
-    canvas.setAttribute('aria-hidden', 'true');
-    document.body.appendChild(canvas);
-  }
-  const ctx = canvas.getContext('2d', { alpha: true, desynchronized: true }) || canvas.getContext('2d');
-  if (!ctx) return;
 
-  const STORAGE_KEY = 'replik_snow_enabled_v1';
-  const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let enabled = !prefersReduced;
-  try {
-    const saved = localStorage.getItem(STORAGE_KEY);
-    if (saved !== null) enabled = saved === 'true';
-  } catch {}
-
-  let width = 0, height = 0, rafId = null, frame = 0, lastDraw = 0;
-  const FRAME_MS = 32;
-  const FLAKE_COUNT = 52;
-  const flakes = [];
-
-  function makeSprite(rgb) {
-    const c = document.createElement('canvas');
-    c.width = c.height = 8;
-    const sctx = c.getContext('2d');
-    const g = sctx.createRadialGradient(4, 4, 0.5, 4, 4, 4);
-    g.addColorStop(0, `rgba(${rgb}, 1)`);
-    g.addColorStop(0.55, `rgba(${rgb}, 0.7)`);
-    g.addColorStop(1, `rgba(${rgb}, 0)`);
-    sctx.fillStyle = g;
-    sctx.fillRect(0, 0, 8, 8);
-    return c;
-  }
-  const spriteDark = makeSprite('240, 238, 232');
-  const spriteLight = makeSprite('100, 116, 139');
-  const composerEl = document.querySelector('.composer-box');
-  let cachedBoxRect = null, cachedIsLight = null, cachedBoxGrad = null, cachedFloorGrad = null;
-  const BOX_BINS = 48, MAX_BOX_PILE = 16, boxPile = new Float32Array(BOX_BINS);
-  const FLOOR_BINS = 64, MAX_FLOOR_PILE = 28, floorPile = new Float32Array(FLOOR_BINS);
-  const BRUSH_R = 42;
-  let mouseX = -9999, mouseY = -9999, mouseDirty = false, mouseActiveUntil = 0;
-
-  function seedPiles() {
-    for (let i = 0; i < BOX_BINS; i++) {
-      const t = i / (BOX_BINS - 1);
-      boxPile[i] = (1.1 + Math.sin(t * Math.PI * 3) * 0.35) * Math.pow(Math.sin(t * Math.PI), 0.5);
-    }
-    for (let i = 0; i < FLOOR_BINS; i++) {
-      const t = i / (FLOOR_BINS - 1);
-      floorPile[i] = 1.4 + Math.sin(t * Math.PI * 4) * 0.5;
-    }
-  }
-  function smoothArray(arr, len, taperEdges) {
-    for (let i = 1; i < len - 1; i++) arr[i] = arr[i - 1] * 0.14 + arr[i] * 0.72 + arr[i + 1] * 0.14;
-    if (taperEdges) for (let i = 0; i < 3; i++) {
-      const k = i / 3;
-      arr[i] *= k;
-      arr[len - 1 - i] *= k;
-    }
-  }
-  function updateBoxRect() {
-    cachedBoxRect = composerEl ? composerEl.getBoundingClientRect() : null;
-    cachedBoxGrad = null;
-  }
-  function resize() {
-    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-    width = window.innerWidth;
-    height = window.innerHeight;
-    canvas.width = Math.round(width * dpr);
-    canvas.height = Math.round(height * dpr);
-    canvas.style.width = width + 'px';
-    canvas.style.height = height + 'px';
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    cachedFloorGrad = null;
-    updateBoxRect();
-  }
-  function createFlake(randomY, tier) {
-    return { x: Math.random() * width, y: randomY ? Math.random() * height : -8,
-      size: 3 + Math.random() * 3.4, vy: 0.9 + Math.random() * 1.1,
-      vx: (Math.random() - 0.5) * 0.5, drift: Math.random() * Math.PI * 2, tier };
-  }
-  function seedFlakes() {
-    flakes.length = 0;
-    const split = Math.floor(FLAKE_COUNT * 0.55);
-    for (let i = 0; i < FLAKE_COUNT; i++) flakes.push(createFlake(true, i < split ? 0 : 1));
-  }
-  function sweepPileAt(arr, len, left, usableW, baseY, mx, my, isTopDown) {
-    if (usableW <= 0) return;
-    const relX = mx - left;
-    if (relX < -BRUSH_R || relX > usableW + BRUSH_R) return;
-    const minI = Math.max(0, Math.floor(((relX - BRUSH_R) / usableW) * (len - 1)));
-    const maxI = Math.min(len - 1, Math.ceil(((relX + BRUSH_R) / usableW) * (len - 1)));
-    for (let i = minI; i <= maxI; i++) {
-      const x = left + (i / (len - 1)) * usableW, dx = x - mx;
-      const dy = my - (baseY - arr[i] * 0.5), distSq = dx * dx + dy * dy;
-      if (distSq < BRUSH_R * BRUSH_R) {
-        const strength = 1 - Math.sqrt(distSq) / BRUSH_R;
-        arr[i] = Math.max(0, arr[i] - strength * (isTopDown ? 4.8 : 6));
-      }
-    }
-  }
-  function drawSmoothSnow(arr, len, left, usableW, baseY, grad, isLight, bottomPad) {
-    ctx.beginPath();
-    ctx.moveTo(left, baseY + bottomPad);
-    for (let i = 0; i < len; i++) {
-      const x = left + (i / (len - 1)) * usableW, y = baseY - arr[i];
-      if (i === 0) ctx.lineTo(x, y);
-      else {
-        const prevX = left + ((i - 1) / (len - 1)) * usableW, prevY = baseY - arr[i - 1];
-        ctx.quadraticCurveTo(prevX, prevY, (prevX + x) * 0.5, (prevY + y) * 0.5);
-      }
-    }
-    ctx.lineTo(left + usableW, baseY + bottomPad);
-    ctx.closePath();
-    ctx.fillStyle = grad;
-    ctx.fill();
-    if (isLight) {
-      ctx.strokeStyle = 'rgba(148, 163, 184, 0.28)';
-      ctx.lineWidth = 0.8;
-      ctx.stroke();
-    }
-  }
-  function getBoxGrad(baseY, isLight) {
-    if (!cachedBoxGrad || cachedIsLight !== isLight) {
-      const g = ctx.createLinearGradient(0, baseY - MAX_BOX_PILE, 0, baseY + 3);
-      if (isLight) {
-        g.addColorStop(0, 'rgba(255, 255, 255, 0.96)');
-        g.addColorStop(1, 'rgba(226, 232, 240, 0.88)');
-      } else {
-        g.addColorStop(0, 'rgba(246, 246, 243, 0.93)');
-        g.addColorStop(1, 'rgba(214, 216, 220, 0.76)');
-      }
-      cachedBoxGrad = g;
-    }
-    return cachedBoxGrad;
-  }
-  function getFloorGrad(isLight) {
-    if (!cachedFloorGrad || cachedIsLight !== isLight) {
-      const g = ctx.createLinearGradient(0, height - MAX_FLOOR_PILE, 0, height);
-      if (isLight) {
-        g.addColorStop(0, 'rgba(255, 255, 255, 0.95)');
-        g.addColorStop(1, 'rgba(226, 232, 240, 0.9)');
-      } else {
-        g.addColorStop(0, 'rgba(244, 244, 240, 0.9)');
-        g.addColorStop(1, 'rgba(210, 212, 216, 0.74)');
-      }
-      cachedFloorGrad = g;
-    }
-    return cachedFloorGrad;
-  }
-  function render(now) {
-    if (!enabled || document.hidden) { rafId = null; return; }
-    if (now - lastDraw < FRAME_MS) { rafId = requestAnimationFrame(render); return; }
-    lastDraw = now;
-    frame++;
-    if (frame % 15 === 0) updateBoxRect();
-    ctx.clearRect(0, 0, width, height);
-    const isLight = document.documentElement.classList.contains('light');
-    if (cachedIsLight !== isLight) { cachedBoxGrad = null; cachedFloorGrad = null; cachedIsLight = isLight; }
-    const boxRect = cachedBoxRect;
-    const hasBox = !!(boxRect && boxRect.width > 40 && boxRect.height > 20 && boxRect.top > 0 && boxRect.top < height);
-    const boxPad = 12, boxLeft = hasBox ? boxRect.left + boxPad : 0;
-    const boxRight = hasBox ? boxRect.right - boxPad : 0, boxUsableW = boxRight - boxLeft;
-    if (mouseDirty) {
-      mouseDirty = false;
-      if (hasBox) sweepPileAt(boxPile, BOX_BINS, boxLeft, boxUsableW, boxRect.top + 1, mouseX, mouseY, true);
-      sweepPileAt(floorPile, FLOOR_BINS, 0, width, height, mouseX, mouseY, false);
-    }
-    const mouseActive = now < mouseActiveUntil;
-    if (frame % 6 === 0) {
-      if (hasBox) {
-        const ri = 2 + Math.floor(Math.random() * (BOX_BINS - 4));
-        boxPile[ri] = Math.min(MAX_BOX_PILE, boxPile[ri] + 0.18);
-      }
-      const fi = Math.floor(Math.random() * FLOOR_BINS);
-      floorPile[fi] = Math.min(MAX_FLOOR_PILE, floorPile[fi] + 0.28);
-    }
-    const sprite = isLight ? spriteLight : spriteDark;
-    let currentTier = -1;
-    for (let i = 0; i < flakes.length; i++) {
-      const f = flakes[i];
-      f.drift += 0.028;
-      f.x += f.vx + Math.sin(f.drift) * 0.35;
-      f.y += f.vy;
-      if (mouseActive) {
-        const dx = f.x - mouseX, dy = f.y - mouseY, d2 = dx * dx + dy * dy;
-        if (d2 < BRUSH_R * BRUSH_R && d2 > 1) {
-          const d = Math.sqrt(d2), push = (1 - d / BRUSH_R) * 3.2;
-          f.x += (dx / d) * push;
-          f.y += (dy / d) * push * 0.5;
-        }
-      }
-      if (hasBox && boxUsableW > 0 && f.x >= boxLeft && f.x <= boxRight) {
-        const bi = Math.max(0, Math.min(BOX_BINS - 1, Math.floor(((f.x - boxLeft) / boxUsableW) * (BOX_BINS - 1))));
-        if (f.y >= boxRect.top - boxPile[bi] - 1 && f.y <= boxRect.top + 8) {
-          boxPile[bi] = Math.min(MAX_BOX_PILE, boxPile[bi] + 0.65);
-          f.y = -8; f.x = Math.random() * width; continue;
-        }
-      }
-      const fi = Math.max(0, Math.min(FLOOR_BINS - 1, Math.floor((f.x / Math.max(1, width)) * (FLOOR_BINS - 1))));
-      if (f.y >= height - floorPile[fi] - 1) {
-        floorPile[fi] = Math.min(MAX_FLOOR_PILE, floorPile[fi] + 0.75);
-        f.y = -8; f.x = Math.random() * width; continue;
-      }
-      if (f.x > width + 8) f.x = -8;
-      else if (f.x < -8) f.x = width + 8;
-      if (f.tier !== currentTier) {
-        currentTier = f.tier;
-        ctx.globalAlpha = currentTier === 0 ? 0.42 : 0.72;
-      }
-      ctx.drawImage(sprite, f.x - f.size * 0.5, f.y - f.size * 0.5, f.size, f.size);
-    }
-    ctx.globalAlpha = 1;
-    if (frame % 2 === 0) {
-      if (hasBox) smoothArray(boxPile, BOX_BINS, true);
-      smoothArray(floorPile, FLOOR_BINS, false);
-    }
-    if (hasBox) drawSmoothSnow(boxPile, BOX_BINS, boxLeft, boxUsableW, boxRect.top + 1, getBoxGrad(boxRect.top + 1, isLight), isLight, 2);
-    drawSmoothSnow(floorPile, FLOOR_BINS, 0, width, height, getFloorGrad(isLight), isLight, 2);
-    rafId = requestAnimationFrame(render);
-  }
-  function syncState() {
-    toggleBtn.classList.toggle('active', enabled);
-    toggleBtn.setAttribute('aria-pressed', String(enabled));
-    toggleBtn.title = enabled ? 'Turn off snow' : 'Turn on snow';
-    canvas.classList.toggle('is-off', !enabled);
-    if (enabled && !document.hidden) {
-      if (!rafId) rafId = requestAnimationFrame(render);
-    } else {
-      if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
-      ctx.clearRect(0, 0, width, height);
-    }
-  }
-  window.addEventListener('mousemove', e => {
-    if (!enabled) return;
-    mouseX = e.clientX; mouseY = e.clientY; mouseDirty = true;
-    mouseActiveUntil = performance.now() + 140;
-  }, { passive: true });
-  toggleBtn.addEventListener('click', () => {
-    enabled = !enabled;
-    try { localStorage.setItem(STORAGE_KEY, String(enabled)); } catch {}
-    syncState();
-  });
-  document.addEventListener('visibilitychange', syncState);
-  window.addEventListener('resize', resize);
-  if (composerEl && typeof ResizeObserver !== 'undefined') new ResizeObserver(updateBoxRect).observe(composerEl);
-  resize();
-  seedFlakes();
-  seedPiles();
-  syncState();
-})();
-</script>
 
 </body></html>
