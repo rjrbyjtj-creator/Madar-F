@@ -9991,15 +9991,8 @@
       .settings-tab-btn { padding-inline: 8px; }
     }
 
-    /* Unified REPLIK identity: hide legacy provider/model pickers. */
-    #modelBtn, #modelDropdown, #activeModelBtn { display: none !important; }
-    .replik-model-pill {
-      display: inline-flex; align-items: center; height: auto; padding: 0;
-      border: 0; border-radius: 0; color: var(--text-primary);
-      background: transparent; font-size: inherit; font-weight: 400; white-space: nowrap;
-    }
-    .replik-model-pill strong { color: inherit; font-weight: 400; }
-    .replik-active-label { color: var(--text-muted); font-size: 11px; white-space: nowrap; }
+    /* REPLIK uses the original model-selector positions and button styles. */
+    #modelDropdown { display: none !important; }
 
     /* Mobile workspace layout: compact header and composer without changing desktop. */
     @media (max-width: 680px) {
@@ -10582,13 +10575,9 @@
             </div>
 
             <div class="toolbar-right">
-              <!-- Unified REPLIK identity; provider selection is handled by the backend router. -->
-              <div class="replik-model-pill" aria-label="REPLIK 0.1 Nexus">
-                <span>REPLIK 0.1 Nexus</span>
-              </div>
-              <button id="modelBtn" class="model-btn" type="button" hidden aria-hidden="true" tabindex="-1">
+              <!-- REPLIK label stays in the original toolbar model-button position. -->
+              <button id="modelBtn" class="model-btn" type="button" aria-label="REPLIK 0.1 Nexus">
                 <span id="modelName">REPLIK 0.1 Nexus</span>
-                <span id="modelEffort" class="effort">REPLIK</span>
               </button>
 
               <div id="modelDropdown" class="popover-menu right-aligned" hidden>
@@ -10793,9 +10782,8 @@
 
         <div class="composer-active-footer">
           <span class="composer-disclaimer">REPLIK may make mistakes. Please double-check important responses.</span>
-          <button id="activeModelBtn" class="active-model-btn" type="button" hidden aria-hidden="true" tabindex="-1">
+          <button id="activeModelBtn" class="active-model-btn" type="button" title="REPLIK 0.1 Nexus" aria-label="REPLIK 0.1 Nexus">
             <span id="activeModelName">REPLIK 0.1 Nexus</span>
-            <span id="activeModelEffort" class="active-model-effort">REPLIK</span>
           </button>
         </div>
 
@@ -11314,8 +11302,6 @@
       }
       toggleDropdown('brandMenuBtn', 'brandDropdown');
       toggleDropdown('notifBtn', 'notifDropdown');
-      toggleDropdown('modelBtn', 'modelDropdown');
-      toggleDropdown('activeModelBtn', 'modelDropdown');
 
       el('attachBtn').addEventListener('click', (e) => {
         e.stopPropagation();
