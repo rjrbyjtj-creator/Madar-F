@@ -10721,33 +10721,6 @@
                   </div>
                 </div>
 
-                <div class="model-group" data-model-group="huggingface">
-                  <button class="popover-item model-group-trigger" type="button" aria-haspopup="true">
-                    <span class="model-group-main">
-                      <span class="model-active-dot" aria-hidden="true"></span>
-                      <span>HuggingFace</span>
-                    </span>
-                    <span class="popover-item-sub">
-                      <span>Open weights</span>
-                      <svg class="model-chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
-                    </span>
-                  </button>
-                  <div class="model-submenu" role="menu" aria-label="HuggingFace models">
-                    <div class="model-submenu-header">HuggingFace</div>
-                    <button class="popover-item" type="button" data-provider="huggingface" data-model-id="meta-llama/Llama-3.3-70B-Instruct" data-model="Llama 3.3 70B" data-effort="HuggingFace">
-                      <span>Llama-3.3-70B-Instruct</span>
-                      <span class="popover-item-sub">70B <svg class="model-check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
-                    </button>
-                    <button class="popover-item" type="button" data-provider="huggingface" data-model-id="deepseek-ai/DeepSeek-R1" data-model="DeepSeek R1" data-effort="HuggingFace">
-                      <span>DeepSeek-R1</span>
-                      <span class="popover-item-sub">Reasoning <svg class="model-check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
-                    </button>
-                    <button class="popover-item" type="button" data-provider="huggingface" data-model-id="Qwen/Qwen2.5-72B-Instruct" data-model="Qwen 2.5 72B" data-effort="HuggingFace">
-                      <span>Qwen2.5-72B-Instruct</span>
-                      <span class="popover-item-sub">72B <svg class="model-check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
-                    </button>
-                  </div>
-                </div>
               </div>
 
               <!-- Dictation Microphone Button -->
@@ -13643,7 +13616,6 @@
           if (m.includes('groq')) return 'groq';
           if (m.includes('openrouter')) return 'openrouter';
           if (m.includes('cloudflare')) return 'cloudflare';
-          if (m.includes('huggingface')) return 'huggingface';
           if (m.includes('coarena')) return 'coarena';
           return 'gemini';
         }
@@ -13924,7 +13896,6 @@
               groq: 'Groq',
               openrouter: 'OpenRouter',
               cloudflare: 'Cloudflare',
-              huggingface: 'HuggingFace',
               coarena: 'Coarena',
             };
             const availableOptions = [];
