@@ -144,7 +144,12 @@
       border-color: rgba(15, 23, 42, 0.11);
       box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
     }
-    html.light .composer-input::placeholder { color: #94a3b8; }
+    html.light .composer-input::placeholder {
+      color: #94a3b8;
+      direction: ltr;
+      text-align: left;
+      unicode-bidi: isolate;
+    }
     html.light .send-btn {
       background: #1e293b;
       color: #ffffff;
@@ -3141,6 +3146,9 @@
     }
     .composer-input::placeholder {
       color: #8c8a82;
+      direction: ltr;
+      text-align: left;
+      unicode-bidi: isolate;
     }
 
     .composer-toolbar {
@@ -9781,7 +9789,7 @@
           <input id="imageAttachInput" type="file" accept="image/*" multiple hidden>
           <!-- Prompt Textarea: auto-resizes, Enter submits (Shift+Enter = newline),
                updates #sendBtn between Voice Mode (.is-send=false) and Send (.is-send=true) -->
-          <textarea id="composerInput" class="composer-input" rows="1" placeholder="How can I help you today?" aria-label="Prompt input"></textarea>
+          <textarea id="composerInput" class="composer-input" dir="auto" rows="1" placeholder="How can I help you today?" aria-label="Prompt input"></textarea>
 
           <div class="composer-toolbar">
             <div class="toolbar-left">
