@@ -88,9 +88,9 @@ private fun ReplikApp(context: Context) {
     var token by remember { mutableStateOf(prefs.getString("token", null).orEmpty()) }
     var draft by remember { mutableStateOf("") }
     var conversationId by remember { mutableStateOf<String?>(null) }
-    var selectedModel by remember { mutableStateOf("Gemini 3.8 Flash") }
-    var selectedModelId by remember { mutableStateOf("gemini-3.8-flash") }
-    var selectedProvider by remember { mutableStateOf("gemini") }
+    var selectedModel by remember { mutableStateOf("REPLIK 0.1 Nexus") }
+    var selectedModelId by remember { mutableStateOf("replik-0.1-nexus") }
+    var selectedProvider by remember { mutableStateOf("replik") }
     val messages = remember { mutableStateListOf<ChatMessage>() }
 
     fun setStatus(message: String, error: Boolean = false) {
@@ -235,8 +235,7 @@ private fun ReplikApp(context: Context) {
                                         JSONObject()
                                             .put("message", prompt)
                                             .put("persona", "buddy")
-                                            .put("model", selectedProvider)
-                                            .put("modelId", selectedModelId)
+                                            .put("model", "replik")
                                             .put("localDate", LocalDate.now().toString())
                                             .put("timeZone", ZoneId.systemDefault().id)
                                             .apply { conversationId?.let { put("conversationId", it) } },
@@ -386,43 +385,8 @@ private fun ChatScreen(
     onLogout: () -> Unit, onSend: () -> Unit
 ) {
     var drawerOpen by remember { mutableStateOf(false) }
-    var modelSheetOpen by remember { mutableStateOf(false) }
     var attachSheetOpen by remember { mutableStateOf(false) }
-    var expandedProvider by remember { mutableStateOf("gemini") }
     var coworkMode by remember { mutableStateOf(false) }
-
-    val providers = listOf(
-        NativeModelProvider("gemini", "Gemini", "Default", listOf(
-            NativeModel("Gemini 3.8 Flash", "gemini-3.8-flash", "Balanced"),
-            NativeModel("Gemini 3.5 Flash Lite", "gemini-3.5-flash-lite", "Fast")
-        )),
-        NativeModelProvider("coarena", "Coarena", "Multi-model", listOf(
-            NativeModel("GPT-6 Luna", "gpt-6-luna", "Free"),
-            NativeModel("Gemini 3.8", "gemini-3-8-flash", "Free"),
-            NativeModel("DeepSeek v4.1", "deepseek-v4-1-flash-1017", "Free"),
-            NativeModel("Sonnet 5.5", "claude-sonnet-5-5", "Pro"),
-            NativeModel("Opus 5.5", "claude-opus-5-5", "Pro"),
-            NativeModel("GPT-6 Astra", "gpt-6-astra", "Pro")
-        )),
-        NativeModelProvider("groq", "Groq", "Ultra-fast", listOf(
-            NativeModel("GPT-OSS 120B", "openai/gpt-oss-120b", "120B"),
-            NativeModel("GPT-OSS 20B", "openai/gpt-oss-20b", "20B")
-        )),
-        NativeModelProvider("openrouter", "OpenRouter", "Multi-provider", listOf(
-            NativeModel("Nemotron 550B", "nvidia/nemotron-3-ultra-550b-a55b:free", "Free"),
-            NativeModel("Gemma 4 31B", "google/gemma-4-31b-it:free", "Free"),
-            NativeModel("OpenRouter Auto", "openrouter/free", "Auto")
-        )),
-        NativeModelProvider("cloudflare", "Cloudflare", "Workers AI", listOf(
-            NativeModel("GLM 4.7 Flash", "@cf/zai-org/glm-4.7-flash", "Fast"),
-            NativeModel("Llama 3.3 70B", "@cf/meta/llama-3.3-70b-instruct-fp8-fast", "70B")
-        )),
-        NativeModelProvider("huggingface", "Hugging Face", "Inference", listOf(
-            NativeModel("Llama 3.3 70B", "meta-llama/Llama-3.3-70B-Instruct", "Instruct"),
-            NativeModel("DeepSeek R1", "deepseek-ai/DeepSeek-R1", "Reasoning"),
-            NativeModel("Qwen 2.5 72B", "Qwen/Qwen2.5-72B-Instruct", "72B")
-        ))
-    )
 
     Box(Modifier.fillMaxSize().background(Bg)) {
         Column(Modifier.fillMaxSize()) {
@@ -523,8 +487,8 @@ private fun ChatScreen(
                             }
                         }
                         Row(verticalAlignment = Alignment.CenterVertically) {
-                            Text(modelName, color = SecondaryText, fontSize = 10.5.sp, maxLines = 1,
-                                modifier = Modifier.widthIn(max = 112.dp).clickable { modelSheetOpen = true }.padding(horizontal = 5.dp, vertical = 6.dp))
+                            Text("REPLIK 0.1 Nexus", color = SecondaryText, fontSize = 10.5.sp, maxLines = 1,
+                                modifier = Modifier.widthIn(max = 112.dp).padding(horizontal = 5.dp, vertical = 6.dp))
                             Box(
                                 Modifier.size(30.dp).clip(CircleShape)
                                     .background(if (draft.isBlank()) Color(0xFF41413D) else Accent)
@@ -571,55 +535,6 @@ private fun ChatScreen(
                 Divider(color = Color.White.copy(alpha = 0.08f))
                 Row(Modifier.fillMaxWidth().clickable { onLogout() }.padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
                     Text("Sign out", color = SecondaryText, fontSize = 13.sp)
-                }
-            }
-        }
-
-        if (modelSheetOpen) {
-            Dialog(onDismissRequest = { modelSheetOpen = false }, properties = DialogProperties(usePlatformDefaultWidth = false)) {
-                Box(Modifier.fillMaxSize(), contentAlignment = Alignment.BottomCenter) {
-                    Column(
-                        Modifier.fillMaxWidth().clip(RoundedCornerShape(topStart = 22.dp, topEnd = 22.dp))
-                            .background(Color(0xFF30302E)).padding(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 22.dp)
-                            .heightIn(max = 620.dp).verticalScroll(rememberScrollState())
-                    ) {
-                        Text("انتخاب مدل هوش مصنوعی", color = PrimaryText, fontSize = 15.sp, fontWeight = FontWeight.SemiBold,
-                            modifier = Modifier.padding(bottom = 12.dp))
-                        providers.forEach { item ->
-                            Column(Modifier.fillMaxWidth().padding(bottom = 7.dp).clip(RoundedCornerShape(13.dp)).background(SurfaceDark)) {
-                                Row(
-                                    Modifier.fillMaxWidth().clickable { expandedProvider = if (expandedProvider == item.id) "" else item.id }
-                                        .padding(horizontal = 13.dp, vertical = 15.dp),
-                                    verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween
-                                ) {
-                                    Row(verticalAlignment = Alignment.CenterVertically) {
-                                        Box(Modifier.size(8.dp).background(if (provider == item.id) Accent else MutedText.copy(alpha = 0.55f), CircleShape))
-                                        Spacer(Modifier.width(10.dp))
-                                        Text(item.name, color = PrimaryText, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
-                                    }
-                                    Text(item.subtitle + "   " + if (expandedProvider == item.id) "⌄" else "›", color = MutedText, fontSize = 11.sp)
-                                }
-                                if (expandedProvider == item.id) {
-                                    Column(Modifier.padding(start = 9.dp, end = 9.dp, bottom = 9.dp).clip(RoundedCornerShape(10.dp))
-                                        .background(Color(0xFF252523)).padding(6.dp)) {
-                                        item.models.forEach { model ->
-                                            Row(
-                                                Modifier.fillMaxWidth().clip(RoundedCornerShape(8.dp))
-                                                    .background(if (model.id == modelId) Accent.copy(alpha = 0.13f) else Color.Transparent)
-                                                    .clickable { onModelSelected(model.name, model.id, item.id); modelSheetOpen = false }
-                                                    .padding(horizontal = 11.dp, vertical = 13.dp),
-                                                verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween
-                                            ) {
-                                                Text(model.name, color = PrimaryText, fontSize = 12.5.sp)
-                                                Text(if (model.id == modelId) "✓  " + model.tier else model.tier,
-                                                    color = if (model.id == modelId) Accent else MutedText, fontSize = 10.5.sp)
-                                            }
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    }
                 }
             }
         }
