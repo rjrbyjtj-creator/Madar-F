@@ -8144,7 +8144,7 @@
                             NOTE: Always keep document.documentElement.dir = "ltr"
                             even when UI language is Persian so the sidebar never flips.
        2. #mainArea       : Center stage (#emptyHero, #chatThread, #subviewPanel) +
-                            Bottom #composerDock (Attach, Plan Mode, Approval, Model,
+                            Bottom #composerDock (Attach, Approval, Model,
                             Mic, Voice/Send morph button #sendBtn).
        3. #artifactPanel  : Right split-screen live HTML/Code preview drawer.
        4. #settingsModal  : Full settings modal (persisted in localStorage key
@@ -8411,10 +8411,7 @@
               <path d="M9 8h3M10.5 6.5 12 8l-1.5 1.5"></path>
             </svg>
           </button>
-          <span id="activeProjectPill" class="topbar-pill" hidden>
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
-            <span id="activeProjectPillName"></span>
-          </span>
+          
         </div>
 
         <div class="topbar-right">
@@ -8475,14 +8472,9 @@
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><polyline points="19 12 12 19 5 12"></polyline></svg>
         </button>
 
-        <div id="projectBar" class="project-bar" hidden>
-          <button id="chooseProjectBtn" class="project-btn" type="button" aria-expanded="false">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
-            <span id="chooseProjectLabel">Choose project</span>
-          </button>
-        </div>
+        
 
-        <!-- Expandable Curtain Drawer above composer (opened by #attachBtn, #approvalBtn, #chooseProjectBtn) -->
+        <!-- Expandable Curtain Drawer above composer -->
         <div id="composerCurtain" class="composer-curtain" aria-hidden="true">
           <div class="curtain-header">
             <span id="curtainTitle">Add to prompt</span>
@@ -8515,10 +8507,8 @@
                 <button class="mode-btn" type="button" data-workspace-mode="cowork" role="tab" aria-selected="false">Cowork</button>
               </div>
 
-              <!-- Plan Mode Badge (shown when Plan Mode is toggled in #attachBtn curtain) -->
-              <button id="planModePill" class="composer-pill-btn plan-pill-active" type="button" hidden>
-                <span>Plan mode</span>
-              </button>
+              
+              
 
               <!-- Hidden Approval Policy Selector preserved for JS compatibility -->
               <button id="approvalBtn" class="composer-pill-btn" type="button" aria-expanded="false" hidden>
@@ -9037,10 +9027,7 @@
               <path d="M9 8h3M10.5 6.5 12 8l-1.5 1.5"></path>
             </svg>
           </button>
-          <span id="activeProjectPill" class="topbar-pill" hidden>
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
-            <span id="activeProjectPillName"></span>
-          </span>
+          
         </div>
 
         <div class="topbar-right">
@@ -9101,14 +9088,9 @@
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><polyline points="19 12 12 19 5 12"></polyline></svg>
         </button>
 
-        <div id="projectBar" class="project-bar" hidden>
-          <button id="chooseProjectBtn" class="project-btn" type="button" aria-expanded="false">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
-            <span id="chooseProjectLabel">Choose project</span>
-          </button>
-        </div>
+        
 
-        <!-- Expandable Curtain Drawer above composer (opened by #attachBtn, #approvalBtn, #chooseProjectBtn) -->
+        <!-- Expandable Curtain Drawer above composer -->
         <div id="composerCurtain" class="composer-curtain" aria-hidden="true">
           <div class="curtain-header">
             <span id="curtainTitle">Add to prompt</span>
@@ -9141,10 +9123,8 @@
                 <button class="mode-btn" type="button" data-workspace-mode="cowork" role="tab" aria-selected="false">Cowork</button>
               </div>
 
-              <!-- Plan Mode Badge (shown when Plan Mode is toggled in #attachBtn curtain) -->
-              <button id="planModePill" class="composer-pill-btn plan-pill-active" type="button" hidden>
-                <span>Plan mode</span>
-              </button>
+              
+              
 
               <!-- Hidden Approval Policy Selector preserved for JS compatibility -->
               <button id="approvalBtn" class="composer-pill-btn" type="button" aria-expanded="false" hidden>
