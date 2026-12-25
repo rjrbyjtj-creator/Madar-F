@@ -15444,6 +15444,17 @@
 
       if (appearanceAccordionBtn && appearanceAccordion) {
         appearanceAccordionBtn.addEventListener('click', () => {
+          if (window.matchMedia('(max-width: 680px)').matches) {
+            appearanceAccordion.classList.add('is-open');
+            appearanceAccordionBtn.setAttribute('aria-expanded', 'true');
+            if (!state.settingsTab.startsWith('appearance')) {
+              state.settingsTab = 'appearance-theme';
+              syncSettingsNavActiveState();
+              renderSettingsBody();
+            }
+            showMobileSettingsDetail('Appearance');
+            return;
+          }
           const nextOpen = !appearanceAccordion.classList.contains('is-open');
           appearanceAccordion.classList.toggle('is-open', nextOpen);
           appearanceAccordionBtn.setAttribute('aria-expanded', String(nextOpen));
@@ -15452,7 +15463,6 @@
             syncSettingsNavActiveState();
             renderSettingsBody();
           }
-          if (nextOpen) showMobileSettingsDetail('Appearance');
         });
       }
 
