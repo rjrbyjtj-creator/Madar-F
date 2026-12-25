@@ -25,11 +25,11 @@
       --accent-blue: #d97757;
       --accent-glow: rgba(217, 119, 87, 0.09);
       --accent-green: #10b981;
-      --font-en: &#39;Inter&#39;;
-      --font-fa: &#39;Vazirmatn&#39;;
-      --font-serif: &#39;Newsreader&#39;, Georgia, &#39;Times New Roman&#39;, serif;
-      --font-sans: var(--font-en), var(--font-fa), &#39;Inter&#39;, -apple-system, BlinkMacSystemFont, &#39;Segoe UI&#39;, sans-serif;
-      --font-mono: &#39;JetBrains Mono&#39;, ui-monospace, SFMono-Regular, monospace;
+      --font-en: 'Inter';
+      --font-fa: 'Vazirmatn';
+      --font-serif: 'Newsreader', Georgia, 'Times New Roman', serif;
+      --font-sans: var(--font-en), var(--font-fa), 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
     }
 
     html.en-font-system {
@@ -221,7 +221,7 @@
 
     /* Sidebar */
     .sidebar {
-      width: 238px;
+      width: 268px;
       height: 100%;
       overflow: hidden;
       flex-shrink: 0;
@@ -230,7 +230,7 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding: 8px 8px 10px;
+      padding: 12px 10px 12px;
       margin-left: 0;
       opacity: 1;
       transform: translateX(0);
@@ -242,7 +242,7 @@
     }
 
     .sidebar.collapsed {
-      margin-left: -238px;
+      margin-left: -268px;
       opacity: 0;
       transform: translateX(-12px);
       pointer-events: none;
@@ -254,7 +254,7 @@
       gap: 2px;
       flex: 1;
       min-height: 0;
-      overflow-y: auto;
+      overflow: hidden;
     }
 
     .sidebar-header {
@@ -262,15 +262,15 @@
       align-items: center;
       justify-content: flex-start;
       gap: 10px;
-      padding: 6px 6px 10px;
+      padding: 4px 6px 14px;
     }
 
     .brand-btn {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
       font-family: var(--font-serif);
-      font-size: 19px;
+      font-size: 22px;
       font-weight: 500;
       letter-spacing: -0.015em;
       color: #f3f1ec;
@@ -313,14 +313,14 @@
 
     .nav-item {
       width: 100%;
-      height: 34px;
+      height: 40px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 0 10px;
-      border-radius: 8px;
+      padding: 0 12px;
+      border-radius: 10px;
       border: 1px solid transparent;
-      font-size: 13.5px;
+      font-size: 14.5px;
       font-weight: 400;
       color: var(--text-primary);
       transition: background 0.14s, color 0.14s, border-color 0.14s;
@@ -331,7 +331,7 @@
       color: #ffffff;
     }
     .nav-item.active {
-      background: #343330;
+      background: #3a3a37;
       border-color: rgba(255, 255, 255, 0.08);
       color: #ffffff;
       font-weight: 500;
@@ -380,7 +380,7 @@
 
     /* Sidebar sections */
     .sidebar-section {
-      margin-top: 14px;
+      margin-top: 18px;
       padding: 0 4px;
       display: flex;
       flex-direction: column;
@@ -392,8 +392,8 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 4px 6px 6px;
-      font-size: 12px;
+      padding: 4px 8px 8px;
+      font-size: 13px;
       font-weight: 500;
       color: var(--text-secondary);
       margin-bottom: 2px;
@@ -449,18 +449,19 @@
     }
 
     .recent-item {
-      width: 100%;
-      height: 32px;
+      flex: 1;
+      min-width: 0;
+      height: 36px;
       text-align: left;
-      padding: 0 8px;
-      border-radius: 7px;
-      font-size: 12.5px;
+      padding: 0 32px 0 10px;
+      border-radius: 8px;
+      font-size: 14px;
       color: #dcdad3;
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 11px;
       overflow: hidden;
-      transition: background 0.14s;
+      transition: color 0.14s;
     }
     .recent-item:hover {
       background: #2a2927;
@@ -596,10 +597,10 @@
       flex: 1;
       display: flex;
       align-items: center;
-      gap: 9px;
-      padding: 5px 8px;
+      gap: 10px;
+      padding: 6px 8px;
       border-radius: 8px;
-      background: rgba(255, 255, 255, 0.03);
+      background: transparent;
       border: 1px solid transparent;
       transition: background 0.14s, border-color 0.14s;
       min-width: 0;
@@ -829,8 +830,8 @@
       align-items: center;
       justify-content: center;
       text-align: start;
-      gap: 14px;
-      margin-bottom: 18px;
+      gap: 15px;
+      margin-bottom: 24px;
     }
 
     .hero-suggestions {
@@ -880,7 +881,7 @@
     .hero-heading {
       margin: 0;
       font-family: var(--font-serif);
-      font-size: 36px;
+      font-size: 40px;
       font-weight: 400;
       letter-spacing: -0.02em;
       line-height: 1.15;
@@ -2377,10 +2378,10 @@
       border: none;
       outline: none;
       resize: none;
-      font-size: 14.5px;
+      font-size: 15px;
       line-height: 1.5;
       color: var(--text-primary);
-      min-height: 24px;
+      min-height: 26px;
       max-height: 140px;
     }
     .composer-input::placeholder {
