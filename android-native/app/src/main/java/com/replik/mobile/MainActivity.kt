@@ -12,17 +12,23 @@ import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.scale
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
@@ -31,6 +37,8 @@ import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -80,6 +88,9 @@ private fun ReplikApp(context: Context) {
     var token by remember { mutableStateOf(prefs.getString("token", null).orEmpty()) }
     var draft by remember { mutableStateOf("") }
     var conversationId by remember { mutableStateOf<String?>(null) }
+    var selectedModel by remember { mutableStateOf("Gemini 3.8 Flash") }
+    var selectedModelId by remember { mutableStateOf("gemini-3.8-flash") }
+    var selectedProvider by remember { mutableStateOf("gemini") }
     val messages = remember { mutableStateListOf<ChatMessage>() }
 
     fun setStatus(message: String, error: Boolean = false) {
@@ -200,6 +211,10 @@ private fun ReplikApp(context: Context) {
                     draft = draft,
                     onDraft = { draft = it },
                     busy = busy,
+                    modelName = selectedModel,
+                    modelId = selectedModelId,
+                    provider = selectedProvider,
+                    onModelSelected = { name, id, provider -> selectedModel = name; selectedModelId = id; selectedProvider = provider },
                     onLogout = {
                         prefs.edit().remove("token").apply()
                         token = ""
@@ -220,8 +235,8 @@ private fun ReplikApp(context: Context) {
                                         JSONObject()
                                             .put("message", prompt)
                                             .put("persona", "buddy")
-                                            .put("model", "gemini")
-                                            .put("modelId", "gemini-3.8-flash")
+                                            .put("model", selectedProvider)
+                                            .put("modelId", selectedModelId)
                                             .put("localDate", LocalDate.now().toString())
                                             .put("timeZone", ZoneId.systemDefault().id)
                                             .apply { conversationId?.let { put("conversationId", it) } },
@@ -366,83 +381,268 @@ private fun VerifyScreen(
 @Composable
 private fun ChatScreen(
     messages: List<ChatMessage>, draft: String, onDraft: (String) -> Unit,
-    busy: Boolean, onLogout: () -> Unit, onSend: () -> Unit
+    busy: Boolean, modelName: String, modelId: String, provider: String,
+    onModelSelected: (String, String, String) -> Unit,
+    onLogout: () -> Unit, onSend: () -> Unit
 ) {
-    Column(Modifier.fillMaxSize().background(Bg)) {
-        Row(
-            Modifier.fillMaxWidth().background(SurfaceDark).padding(horizontal = 18.dp, vertical = 14.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.SpaceBetween
-        ) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                androidx.compose.foundation.Image(painter = painterResource(R.drawable.replik_mark), contentDescription = null, modifier = Modifier.size(24.dp))
-                Spacer(Modifier.width(9.dp))
-                Text("REPLIK", color = PrimaryText, fontWeight = FontWeight.Bold, letterSpacing = 2.sp, fontSize = 17.sp)
-            }
-            TextButton(onClick = onLogout) { Text("خروج", color = SecondaryText) }
-        }
-        if (messages.isEmpty()) {
-            Column(
-                Modifier.weight(1f).fillMaxWidth().padding(24.dp),
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.Center
+    var drawerOpen by remember { mutableStateOf(false) }
+    var modelSheetOpen by remember { mutableStateOf(false) }
+    var attachSheetOpen by remember { mutableStateOf(false) }
+    var expandedProvider by remember { mutableStateOf("gemini") }
+    var coworkMode by remember { mutableStateOf(false) }
+
+    val providers = listOf(
+        NativeModelProvider("gemini", "Gemini", "Default", listOf(
+            NativeModel("Gemini 3.8 Flash", "gemini-3.8-flash", "Balanced"),
+            NativeModel("Gemini 3.5 Flash Lite", "gemini-3.5-flash-lite", "Fast")
+        )),
+        NativeModelProvider("coarena", "Coarena", "Multi-model", listOf(
+            NativeModel("GPT-6 Luna", "gpt-6-luna", "Free"),
+            NativeModel("Gemini 3.8", "gemini-3-8-flash", "Free"),
+            NativeModel("DeepSeek v4.1", "deepseek-v4-1-flash-1017", "Free"),
+            NativeModel("Sonnet 5.5", "claude-sonnet-5-5", "Pro"),
+            NativeModel("Opus 5.5", "claude-opus-5-5", "Pro"),
+            NativeModel("GPT-6 Astra", "gpt-6-astra", "Pro")
+        )),
+        NativeModelProvider("groq", "Groq", "Ultra-fast", listOf(
+            NativeModel("GPT-OSS 120B", "openai/gpt-oss-120b", "120B"),
+            NativeModel("GPT-OSS 20B", "openai/gpt-oss-20b", "20B")
+        )),
+        NativeModelProvider("openrouter", "OpenRouter", "Multi-provider", listOf(
+            NativeModel("Nemotron 550B", "nvidia/nemotron-3-ultra-550b-a55b:free", "Free"),
+            NativeModel("Gemma 4 31B", "google/gemma-4-31b-it:free", "Free"),
+            NativeModel("OpenRouter Auto", "openrouter/free", "Auto")
+        )),
+        NativeModelProvider("cloudflare", "Cloudflare", "Workers AI", listOf(
+            NativeModel("GLM 4.7 Flash", "@cf/zai-org/glm-4.7-flash", "Fast"),
+            NativeModel("Llama 3.3 70B", "@cf/meta/llama-3.3-70b-instruct-fp8-fast", "70B")
+        )),
+        NativeModelProvider("huggingface", "Hugging Face", "Inference", listOf(
+            NativeModel("Llama 3.3 70B", "meta-llama/Llama-3.3-70B-Instruct", "Instruct"),
+            NativeModel("DeepSeek R1", "deepseek-ai/DeepSeek-R1", "Reasoning"),
+            NativeModel("Qwen 2.5 72B", "Qwen/Qwen2.5-72B-Instruct", "72B")
+        ))
+    )
+
+    Box(Modifier.fillMaxSize().background(Bg)) {
+        Column(Modifier.fillMaxSize()) {
+            Row(
+                Modifier.fillMaxWidth().height(48.dp).background(Bg)
+                    .border(width = 0.5.dp, color = Color.White.copy(alpha = 0.055f)),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween
             ) {
-                androidx.compose.foundation.Image(painter = painterResource(R.drawable.replik_mark), contentDescription = null, modifier = Modifier.size(44.dp))
-                Spacer(Modifier.height(12.dp))
-                Text("چه کاری از دستم برمیاد؟", color = PrimaryText, fontSize = 20.sp, fontWeight = FontWeight.Bold)
-                Spacer(Modifier.height(7.dp))
-                Text("پیامت را بنویس تا گفتگو را شروع کنیم.", color = SecondaryText, fontSize = 13.sp)
+                Row(Modifier.weight(1f).padding(start = 9.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Text("☰", color = SecondaryText, fontSize = 21.sp,
+                        modifier = Modifier.clickable { drawerOpen = true }.padding(horizontal = 8.dp, vertical = 5.dp))
+                    Text("New chat", color = PrimaryText, fontSize = 13.sp, fontWeight = FontWeight.Medium,
+                        maxLines = 1, modifier = Modifier.weight(1f))
+                }
+                Text("⋯", color = SecondaryText, fontSize = 23.sp,
+                    modifier = Modifier.clickable { attachSheetOpen = true }.padding(horizontal = 14.dp, vertical = 4.dp))
             }
-        } else {
-            LazyColumn(
-                Modifier.weight(1f).fillMaxWidth().padding(horizontal = 14.dp),
-                contentPadding = PaddingValues(vertical = 18.dp),
-                verticalArrangement = Arrangement.spacedBy(12.dp)
-            ) {
-                items(messages) { message ->
-                    Row(Modifier.fillMaxWidth(), horizontalArrangement = if (message.fromUser) Arrangement.End else Arrangement.Start) {
-                        Surface(
-                            color = if (message.fromUser) SurfaceLift else SurfaceDark,
-                            shape = RoundedCornerShape(16.dp),
-                            modifier = Modifier.fillMaxWidth(0.88f)
-                        ) {
-                            Text(message.text, color = PrimaryText, fontSize = 14.sp, lineHeight = 23.sp, modifier = Modifier.padding(14.dp))
+
+            Box(Modifier.weight(1f).fillMaxWidth()) {
+                if (messages.isEmpty()) {
+                    Column(
+                        Modifier.fillMaxSize().padding(horizontal = 12.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.Center
+                    ) {
+                        Text("✳", color = Accent, fontSize = 37.sp, fontWeight = FontWeight.Light)
+                        Spacer(Modifier.height(17.dp))
+                        Text("Up late, amir?", color = PrimaryText, fontSize = 27.sp,
+                            fontWeight = FontWeight.Medium, letterSpacing = (-0.8).sp)
+                    }
+                } else {
+                    LazyColumn(
+                        Modifier.fillMaxSize().padding(horizontal = 14.dp),
+                        contentPadding = PaddingValues(top = 22.dp, bottom = 16.dp),
+                        verticalArrangement = Arrangement.spacedBy(20.dp)
+                    ) {
+                        items(messages) { message ->
+                            if (message.fromUser) {
+                                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
+                                    Surface(
+                                        color = Color(0xFF30302E),
+                                        shape = RoundedCornerShape(topStart = 17.dp, topEnd = 17.dp, bottomStart = 17.dp, bottomEnd = 5.dp),
+                                        modifier = Modifier.fillMaxWidth(0.88f)
+                                    ) {
+                                        Text(message.text, color = PrimaryText, fontSize = 14.sp,
+                                            lineHeight = 23.sp, modifier = Modifier.padding(horizontal = 14.dp, vertical = 12.dp))
+                                    }
+                                }
+                            } else {
+                                Column(Modifier.fillMaxWidth()) {
+                                    Text("REPLIK", color = Accent, fontSize = 10.sp, fontWeight = FontWeight.Bold,
+                                        letterSpacing = 1.2.sp, modifier = Modifier.padding(bottom = 6.dp))
+                                    Text(message.text, color = PrimaryText, fontSize = 14.sp, lineHeight = 24.sp)
+                                }
+                            }
+                        }
+                        if (busy) item {
+                            Text("REPLIK is thinking…", color = MutedText, fontSize = 12.sp,
+                                modifier = Modifier.padding(vertical = 8.dp))
                         }
                     }
                 }
-                if (busy) item {
-                    Text("REPLIK در حال نوشتن پاسخ است…", color = MutedText, fontSize = 12.sp, modifier = Modifier.padding(8.dp))
+            }
+
+            Column(Modifier.fillMaxWidth().background(Bg).padding(start = 10.dp, end = 10.dp, top = 2.dp, bottom = 8.dp)) {
+                Column(
+                    Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp))
+                        .background(Color(0xFF303030))
+                        .border(1.dp, Color.White.copy(alpha = 0.075f), RoundedCornerShape(14.dp))
+                        .padding(horizontal = 10.dp, vertical = 8.dp)
+                ) {
+                    BasicTextField(
+                        value = draft, onValueChange = onDraft,
+                        modifier = Modifier.fillMaxWidth().heightIn(min = 43.dp, max = 120.dp),
+                        textStyle = androidx.compose.ui.text.TextStyle(color = PrimaryText, fontSize = 15.sp, lineHeight = 21.sp),
+                        cursorBrush = androidx.compose.ui.graphics.SolidColor(Accent),
+                        maxLines = 5,
+                        decorationBox = { inner ->
+                            Box {
+                                if (draft.isEmpty()) Text("How can I help you today?", color = MutedText, fontSize = 15.sp)
+                                inner()
+                            }
+                        }
+                    )
+                    Spacer(Modifier.height(7.dp))
+                    Row(Modifier.fillMaxWidth().height(30.dp), verticalAlignment = Alignment.CenterVertically) {
+                        Row(Modifier.weight(1f), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                            Text("+", color = SecondaryText, fontSize = 21.sp,
+                                modifier = Modifier.clickable { attachSheetOpen = true }.padding(horizontal = 5.dp, vertical = 2.dp))
+                            Row(Modifier.clip(RoundedCornerShape(8.dp)).background(Color(0xFF252523)).padding(2.dp), verticalAlignment = Alignment.CenterVertically) {
+                                Text("Chat", color = if (!coworkMode) PrimaryText else MutedText, fontSize = 11.sp,
+                                    modifier = Modifier.clip(RoundedCornerShape(6.dp)).background(if (!coworkMode) Color(0xFF41413D) else Color.Transparent)
+                                        .clickable { coworkMode = false }.padding(horizontal = 8.dp, vertical = 5.dp))
+                                Text("Cowork", color = if (coworkMode) PrimaryText else MutedText, fontSize = 11.sp,
+                                    modifier = Modifier.clip(RoundedCornerShape(6.dp)).background(if (coworkMode) Color(0xFF41413D) else Color.Transparent)
+                                        .clickable { coworkMode = true }.padding(horizontal = 8.dp, vertical = 5.dp))
+                            }
+                        }
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Text(modelName, color = SecondaryText, fontSize = 10.5.sp, maxLines = 1,
+                                modifier = Modifier.widthIn(max = 112.dp).clickable { modelSheetOpen = true }.padding(horizontal = 5.dp, vertical = 6.dp))
+                            Box(
+                                Modifier.size(30.dp).clip(CircleShape)
+                                    .background(if (draft.isBlank()) Color(0xFF41413D) else Accent)
+                                    .clickable(enabled = !busy) { if (draft.isNotBlank()) onSend() else attachSheetOpen = true },
+                                contentAlignment = Alignment.Center
+                            ) {
+                                Text(if (draft.isBlank()) "◉" else "↑",
+                                    color = if (draft.isBlank()) SecondaryText else Color(0xFF171411), fontSize = 18.sp)
+                            }
+                        }
+                    }
+                }
+                Text("REPLIK can make mistakes. Check important information.", color = MutedText, fontSize = 9.5.sp,
+                    modifier = Modifier.fillMaxWidth().padding(top = 6.dp), textAlign = TextAlign.Center)
+            }
+        }
+
+        if (drawerOpen) {
+            Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.48f)).clickable { drawerOpen = false })
+            Column(
+                Modifier.align(Alignment.CenterStart).fillMaxHeight().width(280.dp)
+                    .background(Color(0xFF1F1F1F)).padding(horizontal = 12.dp, vertical = 12.dp)
+            ) {
+                Row(Modifier.fillMaxWidth().padding(bottom = 18.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Text("☷", color = SecondaryText, fontSize = 20.sp,
+                        modifier = Modifier.clickable { drawerOpen = false }.padding(7.dp))
+                    Text("Claude", color = PrimaryText, fontSize = 20.sp, fontWeight = FontWeight.Medium)
+                }
+                val navItems = listOf("＋   New", "⌕   Search", "▣   Projects", "▤   Your library", "</>   Code", "◇   Explore", "⧉   Plugins")
+                navItems.forEachIndexed { index, item ->
+                    Row(
+                        Modifier.fillMaxWidth().clip(RoundedCornerShape(9.dp))
+                            .background(if (index == 0) Color(0xFF343431) else Color.Transparent)
+                            .clickable(enabled = index == 0) { drawerOpen = false }
+                            .padding(horizontal = 12.dp, vertical = 12.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.SpaceBetween
+                    ) {
+                        Text(item, color = if (index == 0) PrimaryText else SecondaryText, fontSize = 13.sp)
+                        if (index != 0) Text("⌑", color = MutedText, fontSize = 11.sp)
+                    }
+                }
+                Spacer(Modifier.weight(1f))
+                Divider(color = Color.White.copy(alpha = 0.08f))
+                Row(Modifier.fillMaxWidth().clickable { onLogout() }.padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Text("Sign out", color = SecondaryText, fontSize = 13.sp)
                 }
             }
         }
-        Surface(color = SurfaceDark, tonalElevation = 2.dp) {
-            Row(
-                Modifier.fillMaxWidth().navigationBarsPadding().imePadding().padding(horizontal = 12.dp, vertical = 10.dp),
-                verticalAlignment = Alignment.Bottom
-            ) {
-                OutlinedTextField(
-                    value = draft, onValueChange = onDraft,
-                    modifier = Modifier.weight(1f),
-                    placeholder = { Text("پیامت را بنویس…", color = MutedText) },
-                    shape = RoundedCornerShape(16.dp),
-                    maxLines = 5,
-                    colors = OutlinedTextFieldDefaults.colors(
-                        focusedBorderColor = Accent, unfocusedBorderColor = Color(0xFF45433F),
-                        focusedTextColor = PrimaryText, unfocusedTextColor = PrimaryText,
-                        cursorColor = Accent
-                    )
-                )
-                Spacer(Modifier.width(8.dp))
-                Button(
-                    onClick = onSend, enabled = !busy && draft.isNotBlank(),
-                    modifier = Modifier.height(54.dp),
-                    shape = RoundedCornerShape(14.dp),
-                    colors = ButtonDefaults.buttonColors(containerColor = Accent, contentColor = Color(0xFF171411))
-                ) { Text("ارسال", fontWeight = FontWeight.Bold) }
+
+        if (modelSheetOpen) {
+            Dialog(onDismissRequest = { modelSheetOpen = false }, properties = DialogProperties(usePlatformDefaultWidth = false)) {
+                Box(Modifier.fillMaxSize(), contentAlignment = Alignment.BottomCenter) {
+                    Column(
+                        Modifier.fillMaxWidth().clip(RoundedCornerShape(topStart = 22.dp, topEnd = 22.dp))
+                            .background(Color(0xFF30302E)).padding(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 22.dp)
+                            .heightIn(max = 620.dp).verticalScroll(rememberScrollState())
+                    ) {
+                        Text("انتخاب مدل هوش مصنوعی", color = PrimaryText, fontSize = 15.sp, fontWeight = FontWeight.SemiBold,
+                            modifier = Modifier.padding(bottom = 12.dp))
+                        providers.forEach { item ->
+                            Column(Modifier.fillMaxWidth().padding(bottom = 7.dp).clip(RoundedCornerShape(13.dp)).background(SurfaceDark)) {
+                                Row(
+                                    Modifier.fillMaxWidth().clickable { expandedProvider = if (expandedProvider == item.id) "" else item.id }
+                                        .padding(horizontal = 13.dp, vertical = 15.dp),
+                                    verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween
+                                ) {
+                                    Row(verticalAlignment = Alignment.CenterVertically) {
+                                        Box(Modifier.size(8.dp).background(if (provider == item.id) Accent else MutedText.copy(alpha = 0.55f), CircleShape))
+                                        Spacer(Modifier.width(10.dp))
+                                        Text(item.name, color = PrimaryText, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
+                                    }
+                                    Text(item.subtitle + "   " + if (expandedProvider == item.id) "⌄" else "›", color = MutedText, fontSize = 11.sp)
+                                }
+                                if (expandedProvider == item.id) {
+                                    Column(Modifier.padding(start = 9.dp, end = 9.dp, bottom = 9.dp).clip(RoundedCornerShape(10.dp))
+                                        .background(Color(0xFF252523)).padding(6.dp)) {
+                                        item.models.forEach { model ->
+                                            Row(
+                                                Modifier.fillMaxWidth().clip(RoundedCornerShape(8.dp))
+                                                    .background(if (model.id == modelId) Accent.copy(alpha = 0.13f) else Color.Transparent)
+                                                    .clickable { onModelSelected(model.name, model.id, item.id); modelSheetOpen = false }
+                                                    .padding(horizontal = 11.dp, vertical = 13.dp),
+                                                verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween
+                                            ) {
+                                                Text(model.name, color = PrimaryText, fontSize = 12.5.sp)
+                                                Text(if (model.id == modelId) "✓  " + model.tier else model.tier,
+                                                    color = if (model.id == modelId) Accent else MutedText, fontSize = 10.5.sp)
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        if (attachSheetOpen) {
+            Dialog(onDismissRequest = { attachSheetOpen = false }, properties = DialogProperties(usePlatformDefaultWidth = false)) {
+                Box(Modifier.fillMaxSize(), contentAlignment = Alignment.BottomCenter) {
+                    Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(topStart = 20.dp, topEnd = 20.dp))
+                        .background(Color(0xFF30302E)).padding(18.dp)) {
+                        Text("Add to prompt", color = PrimaryText, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
+                        listOf("Attach files", "Attach image", "Plan mode", "Choose project").forEach {
+                            Text(it, color = SecondaryText, fontSize = 14.sp,
+                                modifier = Modifier.fillMaxWidth().clickable { attachSheetOpen = false }.padding(vertical = 14.dp))
+                        }
+                    }
+                }
             }
         }
     }
 }
+
+private data class NativeModel(val name: String, val id: String, val tier: String)
+private data class NativeModelProvider(val id: String, val name: String, val subtitle: String, val models: List<NativeModel>)
 
 @Composable
 private fun BrandHeader() {
