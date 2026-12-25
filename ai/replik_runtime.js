@@ -2734,7 +2734,7 @@
             if (existingUpload && attachments[0].remoteConversationId === replikConversationId) {
               attachmentId = existingUpload;
             } else {
-              activity?.update('بارگذاری فایل', 'فایل به فضای امن گفتگو فرستاده می‌شود');
+              activity?.update('بارگذاری فایل', 'در حال بارگذاری فایل پیوست…');
               const uploadUrl = base + '/ai/documents' + (replikConversationId ? '?conversationId=' + encodeURIComponent(replikConversationId) : '');
               const uploadResponse = await fetch(uploadUrl, {
                 method: 'POST',
