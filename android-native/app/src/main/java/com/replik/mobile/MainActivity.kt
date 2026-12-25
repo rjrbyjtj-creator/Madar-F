@@ -24,6 +24,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
@@ -228,7 +229,9 @@ private fun ReplikApp(context: Context) {
                                     )
                                     if (result.optString("jobId").isNotBlank()) {
                                         val jobId = result.optString("jobId")
-                                        repeat(190) {
+                                        var jobFinished = false
+                                        for (attempt in 0 until 190) {
+                                            if (jobFinished) break
                                             delay(3000)
                                             val job = NativeApi.get(NativeApi.ApiRoot + "/ai/jobs/$jobId", token)
                                             if (job.optString("status") == "failed") {
@@ -236,9 +239,10 @@ private fun ReplikApp(context: Context) {
                                             }
                                             if (job.optString("status") == "completed" && job.has("result")) {
                                                 result = job.optJSONObject("result") ?: JSONObject()
-                                                return@repeat
+                                                jobFinished = true
                                             }
                                         }
+                                        if (!jobFinished) throw IllegalStateException("زمان انتظار برای پاسخ به پایان رسید؛ دوباره تلاش کن.")
                                     }
                                     val reply = result.optString("reply")
                                     if (reply.isBlank()) throw IllegalStateException(result.optString("message", "پاسخ معتبری از سرور دریافت نشد."))
@@ -278,7 +282,7 @@ private fun WelcomeScreen(onEnter: () -> Unit) {
                 Modifier.size(94.dp).background(Accent.copy(alpha = glow), CircleShape),
                 contentAlignment = Alignment.Center
             ) {
-                Text("✦", color = Accent, fontSize = 58.sp, fontWeight = FontWeight.Light)
+                androidx.compose.foundation.Image(painter = painterResource(R.drawable.replik_mark), contentDescription = "REPLIK", modifier = Modifier.size(58.dp))
             }
             Spacer(Modifier.height(20.dp))
             Text("REPLIK", color = PrimaryText, fontSize = 29.sp, fontWeight = FontWeight.Bold, letterSpacing = 4.sp)
@@ -371,7 +375,7 @@ private fun ChatScreen(
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Text("✦", color = Accent, fontSize = 22.sp)
+                androidx.compose.foundation.Image(painter = painterResource(R.drawable.replik_mark), contentDescription = null, modifier = Modifier.size(24.dp))
                 Spacer(Modifier.width(9.dp))
                 Text("REPLIK", color = PrimaryText, fontWeight = FontWeight.Bold, letterSpacing = 2.sp, fontSize = 17.sp)
             }
@@ -443,7 +447,7 @@ private fun ChatScreen(
 @Composable
 private fun BrandHeader() {
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
-        Text("✦", color = Accent, fontSize = 40.sp)
+        androidx.compose.foundation.Image(painter = painterResource(R.drawable.replik_mark), contentDescription = "REPLIK", modifier = Modifier.size(42.dp))
         Spacer(Modifier.height(4.dp))
         Text("REPLIK", color = PrimaryText, fontSize = 22.sp, fontWeight = FontWeight.Bold, letterSpacing = 3.sp)
     }
