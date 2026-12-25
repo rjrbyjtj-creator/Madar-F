@@ -2,13 +2,11 @@
     (function () {
       const state = {
         activeNav: 'chat',
-        selectedProject: '',
         approval: 'Ask for approval',
         model: 'gemini',
         modelId: 'gemini-3.8-flash',
         modelLabel: 'Gemini 3.8 Flash',
         effort: 'Google',
-        planMode: false,
         micListening: false,
         skydiveActive: false,
         skydiveTier: 'Default',
@@ -154,20 +152,6 @@
               </span>
               <span class="popover-item-sub">Photo</span>
             </button>
-            <button class="curtain-item ${state.selectedProject ? 'active' : ''}" type="button" data-curtain-act="project">
-              <span class="curtain-item-left">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
-                <span>${state.selectedProject ? 'Project: ' + state.selectedProject : 'Choose project'}</span>
-              </span>
-              <span class="popover-item-sub">Folder</span>
-            </button>
-            <button class="curtain-item ${state.planMode ? 'active' : ''}" type="button" data-curtain-act="plan">
-              <span class="curtain-item-left">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>
-                <span>${state.planMode ? 'Plan mode on' : 'Plan mode'}</span>
-              </span>
-              <span class="popover-item-sub">⇧Tab</span>
-            </button>
           `;
           el('attachBtn').setAttribute('aria-expanded', 'true');
         } else if (mode === 'approval') {
@@ -184,10 +168,6 @@
           btn.addEventListener('click', (e) => {
             e.stopPropagation();
             const act = btn.getAttribute('data-curtain-act');
-            if (act === 'project') {
-              openCurtain('project');
-              return;
-            }
             closeCurtain();
             if (act === 'files') fileAttachInput.click();
             else if (act === 'image') el('imageAttachInput').click();
@@ -221,8 +201,6 @@
               }).catch(error => {
                 showToast(error?.name === 'NotAllowedError' ? 'درخواست اشتراک صفحه لغو شد.' : (error?.message || 'اشتراک صفحه شروع نشد.'));
               });
-            } else if (act === 'plan') {
-              togglePlanMode();
             }
           });
         });
@@ -232,21 +210,6 @@
             state.approval = btn.getAttribute('data-curtain-approval');
             el('approvalLabel').textContent = state.approval;
             closeCurtain();
-          });
-        });
-
-        curtainGrid.querySelectorAll('[data-curtain-project]').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            const proj = btn.getAttribute('data-curtain-project');
-            closeCurtain();
-            state.selectedProject = '';
-            el('projectBar').hidden = !proj;
-            el('chooseProjectLabel').textContent = proj || 'Choose project';
-            el('chooseProjectBtn').classList.toggle('selected', Boolean(proj));
-            el('activeProjectPill').hidden = !proj;
-            el('activeProjectPillName').textContent = proj;
-            el('sidebarProjectsList').textContent = proj || 'No projects';
-            if (proj) showToast('Project selected: ' + proj);
           });
         });
 
@@ -456,13 +419,6 @@
           sendMessage();
         });
       });
-
-      function togglePlanMode() {
-        state.planMode = !state.planMode;
-        el('planModePill').hidden = !state.planMode;
-        showToast(state.planMode ? 'Plan mode enabled' : 'Plan mode disabled');
-      }
-      el('planModePill').addEventListener('click', togglePlanMode);
 
       const modelDropdownHost = el('modelDropdown');
       const modelProviderList = el('modelProviderList');
@@ -1713,10 +1669,12 @@
               note.className = 'subview-card';
               note.textContent = error?.message || 'برنامه‌ها در دسترس نیستند.';
               plansHost.appendChild(note);
-              if (summaryHost) summaryHost.textContent = 'وضعیت برنامه‌ها از سرور دریافت نشد.';
+              if (summaryHost) summaryHost.textContent = error?.message || 'برنامه‌ها از سرور دریافت نشدند.';
             }
           };
           loadStudentPlans();
+        } else if (nav === 'orbit') {
+          emptyState('محیط کدنویسی', 'موتور اجرای کد و sandbox به بک‌اند فعلی متصل نیست؛ این بخش تا اتصال سرویس واقعی، هیچ اجرای آزمایشی یا خروجی ساختگی نشان نمی‌دهد.');
         } else if (nav === 'plugins') {
           emptyState('افزونه‌ها و اتصال‌ها', 'هیچ اتصال خارجی در این بخش به حساب Madar متصل نشده است. وضعیت اتصال‌ها فقط پس از راه‌اندازی سرویس واقعی نمایش داده خواهد شد.');
         } else if (nav === 'explore') {
@@ -1773,6 +1731,21 @@
             closeArtifactPanel();
           }
           switchView(nav);
+        });
+      });
+
+      document.querySelectorAll('[data-workspace-mode]').forEach(button => {
+        button.addEventListener('click', () => {
+          const mode = button.getAttribute('data-workspace-mode');
+          if (mode === 'cowork') {
+            showToast('حالت Cowork هنوز به سرویس واقعی بک‌اند متصل نشده است.');
+            return;
+          }
+          document.querySelectorAll('[data-workspace-mode]').forEach(item => {
+            const active = item.getAttribute('data-workspace-mode') === 'chat';
+            item.classList.toggle('active', active);
+            item.setAttribute('aria-selected', String(active));
+          });
         });
       });
 
@@ -3176,17 +3149,6 @@
       let searchActiveIdx = 0;
       let currentSearchItems = [];
 
-      function selectProject(proj) {
-        state.selectedProject = proj;
-        el('projectBar').hidden = !proj;
-        el('chooseProjectLabel').textContent = proj || 'Choose project';
-        el('chooseProjectBtn').classList.toggle('selected', Boolean(proj));
-        el('activeProjectPill').hidden = !proj;
-        el('activeProjectPillName').textContent = proj;
-        el('sidebarProjectsList').textContent = proj || 'No projects';
-        showToast(proj ? 'Project selected: ' + proj : 'Project cleared');
-      }
-
       function startNewChat() {
         replikConversationId = null;
         replikConversationAttachmentId = null;
@@ -3209,7 +3171,6 @@
         const commands = [
           { label: 'New chat', sub: '⌘N', run: startNewChat },
           { label: 'Toggle ORBIT Live Mode', sub: '⌃Space', run: () => toggleORBIT() },
-          { label: 'Toggle Plan mode', sub: '⇧Tab', run: togglePlanMode },
           { label: 'Toggle Sidebar', sub: '⌘B', run: toggleSidebar },
           { label: 'Open Settings', sub: '⌘,', run: () => openSettingsTab('general') },
           { label: 'Settings: General & Theme', sub: 'Settings', run: () => openSettingsTab('general') },
@@ -3219,10 +3180,10 @@
           { label: 'Settings: Approval & Sandbox', sub: 'Settings', run: () => openSettingsTab('approval') },
           { label: 'Settings: Plugins & Connectors', sub: 'Settings', run: () => openSettingsTab('connectors') },
           { label: 'Settings: Data & Account', sub: 'Settings', run: () => openSettingsTab('account') },
-          { label: 'Pull requests', sub: 'View', run: () => switchView('prs') },
-          { label: 'Scheduled tasks', sub: 'View', run: () => switchView('scheduled') },
+          { label: 'Your library', sub: 'View', run: () => switchView('prs') },
+          { label: 'My plans', sub: 'View', run: () => switchView('scheduled') },
           { label: 'Plugins & Integrations', sub: 'View', run: () => switchView('plugins') },
-          { label: 'Explore templates', sub: 'View', run: () => switchView('explore') },
+          { label: 'AI provider status', sub: 'View', run: () => switchView('explore') },
         ];
         const fileItems = Array.from(fileRegistry.values()).map((f) => ({
           label: f.icon + ' ' + f.name,
