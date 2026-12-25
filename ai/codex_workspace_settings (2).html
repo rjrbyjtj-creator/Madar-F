@@ -12022,54 +12022,47 @@
           });
         }
         if (regenBtn) {
-          regenBtn.addEventListener('click', () => {
+          regenBtn.addEventListener('click', async () => {
+            if (!MADAR_BACKEND.isConnected()) {
+              showToast('برای ساخت دوباره پاسخ، ابتدا وارد حساب کاربری شوید.');
+              return;
+            }
             const msgBody = bodyEl.closest('.msg-body') || bodyEl;
             const prevWrap = msgBody.querySelector('.ai-status-wrap, .ai-simple-typing');
             if (prevWrap) prevWrap.remove();
             bodyEl.innerHTML = '';
 
-            const steps = AI_STATUS_ENGINE.buildDynamicSteps(origPrompt, origAtts);
-            const nextReply = buildSampleReply(origPrompt, origAtts);
             const centerStage = document.querySelector('.center-stage');
+            const statusRun = AI_STATUS_ENGINE.createRun(msgBody);
+            const controller = new AbortController();
+            statusRun.push('thinking', 'در حال ارسال دوباره پیام به مدل انتخاب‌شده...');
 
-            function renderRegenReply() {
-              bodyEl.dir = nextReply.dir;
+            try {
+              const nextReply = await MADAR_BACKEND.sendChat({
+                promptStr: origPrompt,
+                signal: controller.signal,
+                onStep: (step) => {
+                  if (step && step.state) statusRun.push(step.state, step.label || '');
+                  if (centerStage) centerStage.scrollTop = centerStage.scrollHeight;
+                },
+              });
+              statusRun.finish('پاسخ جدید آماده شد');
+              bodyEl.dir = nextReply.dir || 'ltr';
               bodyEl.innerHTML =
                 '<div class="msg-reply-text">' + nextReply.text + '</div>' +
-                renderFileCardsHtml(nextReply.files) +
+                renderFileCardsHtml(nextReply.files || []) +
                 msgActionsHtml;
               bindFileCards(bodyEl);
               bindRichMessageTools(bodyEl);
               bindMsgActions(bodyEl, nextReply.text, origPrompt, origAtts);
               if (centerStage) centerStage.scrollTop = centerStage.scrollHeight;
-              showToast('پاسخ مجدداً ساخته شد');
+              showToast('پاسخ مجدداً از مدل دریافت شد');
+            } catch (error) {
+              statusRun.finish('خطا در دریافت پاسخ');
+              bodyEl.dir = 'rtl';
+              bodyEl.innerHTML = '<div class="msg-reply-text" style="color:var(--text-muted);">' +
+                formatReplyHtml(error?.message || 'دریافت پاسخ جدید ناموفق بود.') + '</div>';
             }
-
-            if (!steps || steps.length === 0) {
-              const simpleEl = AI_STATUS_ENGINE.createSimpleTyping(msgBody);
-              if (centerStage) centerStage.scrollTop = centerStage.scrollHeight;
-              setTimeout(() => {
-                if (simpleEl) simpleEl.remove();
-                renderRegenReply();
-              }, 850);
-              return;
-            }
-
-            const statusRun = AI_STATUS_ENGINE.createRun(msgBody);
-            let idx = 0;
-
-            function stepRegen() {
-              if (idx < steps.length) {
-                const st = steps[idx++];
-                statusRun.push(st.state, st.label);
-                if (centerStage) centerStage.scrollTop = centerStage.scrollHeight;
-                setTimeout(stepRegen, 1100);
-              } else {
-                statusRun.finish('پاسخ جدید آماده شد');
-                renderRegenReply();
-              }
-            }
-            stepRegen();
           });
         }
       }
