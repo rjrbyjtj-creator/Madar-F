@@ -9830,58 +9830,163 @@
         white-space: nowrap;
         letter-spacing: -0.035em;
       }
-      .model-dropdown,
+      /* Native-feeling mobile model picker: a full-width bottom sheet with
+         provider accordions instead of the desktop nested flyout menu. */
       #modelDropdown {
-        left: auto !important;
+        position: fixed !important;
+        left: 0 !important;
         right: 0 !important;
-        width: calc(100vw - 24px);
-        max-width: 420px;
-        min-width: 0;
-        max-height: min(58dvh, 430px);
+        top: auto !important;
+        bottom: 0 !important;
+        width: 100vw !important;
+        max-width: none !important;
+        min-width: 0 !important;
+        max-height: min(76dvh, 640px) !important;
+        padding: 18px 16px max(18px, env(safe-area-inset-bottom)) !important;
+        border: 1px solid var(--border-strong);
+        border-bottom: 0;
+        border-radius: 22px 22px 0 0;
+        background: var(--bg-composer);
+        box-shadow: 0 -18px 55px rgba(0,0,0,.34);
         overflow-x: hidden;
         overflow-y: auto;
         overscroll-behavior: contain;
         box-sizing: border-box;
+        z-index: 999;
+        gap: 7px;
+        transform: none;
+        transform-origin: bottom center;
       }
-      #modelDropdown .popover-item {
-        min-width: 0;
-        gap: 8px;
-        flex-wrap: wrap;
-        overflow-wrap: anywhere;
+      #modelDropdown[hidden] { display: none !important; }
+      #modelDropdown:not([hidden])::before {
+        content: "انتخاب مدل هوش مصنوعی";
+        display: block;
+        width: 100%;
+        padding: 2px 2px 12px;
+        margin-bottom: 3px;
+        border-bottom: 1px solid var(--border-subtle);
+        color: var(--text-primary);
+        font-size: 15px;
+        font-weight: 650;
+        text-align: right;
       }
-      #modelDropdown .popover-item-sub {
-        flex-shrink: 0;
-      }
-      .model-submenu {
-        position: static;
+      #modelDropdown .model-group {
         width: 100%;
         min-width: 0;
-        max-width: 100%;
-        margin: 3px 0 5px;
+        padding: 0;
+        border: 1px solid var(--border-subtle);
+        border-radius: 13px;
+        background: var(--bg-surface);
+        overflow: hidden;
+      }
+      #modelDropdown .model-group-trigger {
+        width: 100%;
+        min-height: 54px;
+        padding: 11px 13px;
+        border: 0;
+        border-radius: 0;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        text-align: right;
+        background: transparent;
+      }
+      #modelDropdown .model-group-main {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-width: 0;
+        font-size: 14px;
+        font-weight: 600;
+      }
+      #modelDropdown .model-active-dot {
+        width: 8px;
+        height: 8px;
+      }
+      #modelDropdown .model-group-trigger .popover-item-sub {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        max-width: 48%;
+        font-size: 11px;
+        white-space: nowrap;
+      }
+      #modelDropdown .model-chevron-icon {
+        transform: rotate(90deg);
+        transition: transform .18s ease;
+      }
+      #modelDropdown .model-group.is-open .model-chevron-icon {
+        transform: rotate(-90deg);
+      }
+      #modelDropdown .model-submenu {
+        position: static;
+        width: auto;
+        min-width: 0;
+        max-width: none;
+        margin: 0 9px 9px;
+        padding: 6px;
+        border: 1px solid var(--border-subtle);
+        border-radius: 10px;
+        background: var(--bg-composer);
         box-shadow: none;
         transform: none;
-        transform-origin: center;
         display: none;
         opacity: 1;
         visibility: visible;
         pointer-events: auto;
-        border-radius: 9px;
+        gap: 4px;
       }
-      .model-submenu::after { display: none; }
-      .model-group:hover > .model-submenu,
-      .model-group:focus-within > .model-submenu {
-        opacity: 0;
-        visibility: hidden;
-        pointer-events: none;
-      }
-      .model-group.is-open > .model-submenu {
+      #modelDropdown .model-submenu::after,
+      #modelDropdown .model-submenu-header { display: none; }
+      #modelDropdown .model-group.is-open > .model-submenu {
         display: flex;
+      }
+      #modelDropdown .model-submenu .popover-item {
+        width: 100%;
+        min-height: 48px;
+        min-width: 0;
+        padding: 10px 11px;
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        text-align: right;
+        font-size: 13px;
+        overflow-wrap: anywhere;
+      }
+      #modelDropdown .model-submenu .popover-item.is-selected {
+        background: color-mix(in srgb, var(--accent-blue) 13%, var(--bg-surface));
+        outline: 1px solid color-mix(in srgb, var(--accent-blue) 35%, transparent);
+      }
+      #modelDropdown .model-submenu .popover-item-sub {
+        flex-shrink: 0;
+        white-space: nowrap;
+      }
+      #modelDropdown .model-submenu .model-check-icon {
         opacity: 1;
-        visibility: visible;
-        pointer-events: auto;
         transform: none;
       }
-      .model-group-trigger { width: 100%; }
+      #modelDropdown .model-submenu .popover-item:disabled {
+        opacity: .42;
+      }
+      .model-btn {
+        max-width: min(44vw, 170px);
+        min-width: 0;
+        height: 32px;
+        padding-inline: 9px;
+        border-radius: 10px;
+        gap: 6px;
+      }
+      #modelName {
+        display: block;
+        max-width: 34vw;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .model-btn .effort { display: none; }
     }
     @media (max-width: 390px) {
       .hero-heading { font-size: 24px; }
