@@ -1,9 +1,0 @@
-{
-  "name": "replik-android",
-  "version": "1.0.0",
-  "private": true,
-  "description": "Android wrapper for the REPLIK mobile experience",
-  "scripts": {
-    "android:sync": "cap sync android"
-  }
-}
