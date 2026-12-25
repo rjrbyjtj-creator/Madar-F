@@ -12645,7 +12645,6 @@
                 Array.from(submenu.querySelectorAll('button[data-model-id]'))
                   .map((button) => [button.getAttribute('data-model-id'), button])
               );
-              const header = submenu.querySelector('.model-submenu-header');
               submenu.querySelectorAll('button[data-model-id]').forEach((button) => button.remove());
 
               const rows = Array.isArray(providerInfo.models) ? providerInfo.models : [];
@@ -12676,8 +12675,7 @@
                   : modelInfo.status === 'offline'
                     ? 'اتصال این ارائه‌دهنده در آخرین بررسی برقرار نبود.'
                     : '';
-                if (header && header.nextSibling) submenu.insertBefore(button, header.nextSibling);
-                else submenu.appendChild(button);
+                submenu.appendChild(button);
               });
 
               const triggerMeta = group.querySelector('.model-group-trigger .popover-item-sub > span');
