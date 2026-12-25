@@ -11479,6 +11479,7 @@
           liveVoiceMuteGain.connect(liveVoiceAudioContext.destination);
           if (el('micBtn')) el('micBtn').classList.add('mic-listening');
           await MADAR_BACKEND.heartbeatLiveVoiceSession(liveVoiceSessionId);
+          if (liveVoiceStartCancelled || !liveVoiceSession) return;
           liveVoiceHeartbeatTimer = setInterval(() => {
             const activeId = liveVoiceSessionId;
             if (!activeId) return;
