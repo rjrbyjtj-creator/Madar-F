@@ -9549,7 +9549,64 @@
     .main-area.is-empty-chat .composer-input {
       min-height: 58px;
     }
-</style>
+
+    /* Settings modal sizing and compact, themed inner scrollbars */
+    .settings-modal {
+      width: min(960px, calc(100vw - 40px));
+      max-width: 960px;
+      height: min(540px, calc(100vh - 64px));
+      max-height: calc(100vh - 64px);
+    }
+    .settings-nav,
+    .settings-body {
+      scrollbar-width: thin;
+      scrollbar-color: rgba(138, 136, 128, 0.34) transparent;
+    }
+    .settings-nav::-webkit-scrollbar,
+    .settings-body::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+    .settings-nav::-webkit-scrollbar-track,
+    .settings-body::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .settings-nav::-webkit-scrollbar-thumb,
+    .settings-body::-webkit-scrollbar-thumb {
+      background: rgba(138, 136, 128, 0.34);
+      border: 1px solid transparent;
+      border-radius: 999px;
+      background-clip: padding-box;
+    }
+    .settings-nav::-webkit-scrollbar-thumb:hover,
+    .settings-body::-webkit-scrollbar-thumb:hover {
+      background: rgba(173, 170, 160, 0.58);
+      background-clip: padding-box;
+    }
+    html.light .settings-nav,
+    html.light .settings-body {
+      scrollbar-color: rgba(100, 116, 139, 0.30) transparent;
+    }
+    html.light .settings-nav::-webkit-scrollbar-thumb,
+    html.light .settings-body::-webkit-scrollbar-thumb {
+      background: rgba(100, 116, 139, 0.30);
+      background-clip: padding-box;
+    }
+    html.light .settings-nav::-webkit-scrollbar-thumb:hover,
+    html.light .settings-body::-webkit-scrollbar-thumb:hover {
+      background: rgba(71, 85, 105, 0.48);
+      background-clip: padding-box;
+    }
+    @media (max-width: 720px) {
+      .settings-modal {
+        width: calc(100vw - 24px);
+        max-width: none;
+        height: min(540px, calc(100vh - 32px));
+        max-height: calc(100vh - 32px);
+      }
+    }
+
+  </style>
 </head>
 <body>
   <!-- =========================================================================
