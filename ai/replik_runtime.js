@@ -3,10 +3,10 @@
       const state = {
         activeNav: 'chat',
         approval: 'Ask for approval',
-        model: 'gemini',
-        modelId: 'gemini-3.8-flash',
-        modelLabel: 'Gemini 3.8 Flash',
-        effort: 'Google',
+        model: 'replik',
+        modelId: 'replik-0.1-nexus',
+        modelLabel: 'REPLIK 0.1 Nexus',
+        effort: 'Unified AI',
         micListening: false,
         skydiveActive: false,
         skydiveTier: 'Default',
@@ -33,6 +33,7 @@
       };
 
       const modelCatalog = {
+        replik: { id: 'replik-0.1-nexus', label: 'REPLIK 0.1 Nexus', provider: 'Unified AI' },
         gemini: { id: 'gemini-3.8-flash', label: 'Gemini 3.8 Flash', provider: 'Google' },
         groq: { id: 'openai/gpt-oss-120b', label: 'GPT-OSS 120B', provider: 'Groq' },
         openrouter: { id: 'nvidia/nemotron-3-ultra-550b-a55b:free', label: 'Nemotron 3 Ultra', provider: 'OpenRouter' },
@@ -50,8 +51,8 @@
       ];
       const el = (id) => document.getElementById(id);
       function syncModelLabels() {
-        const name = state.modelLabel || modelCatalog[state.model]?.label || 'Gemini 3.8 Flash';
-        const effort = state.effort || modelCatalog[state.model]?.provider || 'Google';
+        const name = state.modelLabel || modelCatalog[state.model]?.label || 'REPLIK 0.1 Nexus';
+        const effort = state.effort || modelCatalog[state.model]?.provider || 'Unified AI';
         ['modelName', 'activeModelName'].forEach(id => { const node = el(id); if (node) node.textContent = name; });
         ['modelEffort', 'activeModelEffort'].forEach(id => { const node = el(id); if (node) node.textContent = effort; });
       }
@@ -283,8 +284,6 @@
       }
       toggleDropdown('brandMenuBtn', 'brandDropdown');
       toggleDropdown('notifBtn', 'notifDropdown');
-      toggleDropdown('modelBtn', 'modelDropdown');
-      toggleDropdown('activeModelBtn', 'modelDropdown');
 
       el('attachBtn').addEventListener('click', (e) => {
         e.stopPropagation();
@@ -2707,7 +2706,7 @@
           if (!allowedTypes.includes(selectedFile.type)) { showToast('فعلاً فقط PDF و تصویرهای JPG، PNG و WEBP پشتیبانی می‌شوند.'); return; }
           if (selectedFile.size > 15 * 1024 * 1024) { showToast('حجم فایل نباید بیشتر از ۱۵ مگابایت باشد.'); return; }
         }
-        if ((attachments.length || replikConversationAttachmentId || orbitScreenStream) && state.model !== 'gemini') {
+        if ((attachments.length || replikConversationAttachmentId || orbitScreenStream) && state.model !== 'gemini' && state.model !== 'replik') {
           state.model = 'gemini'; state.modelId = modelCatalog.gemini.id; state.modelLabel = modelCatalog.gemini.label; state.effort = modelCatalog.gemini.provider;
           syncModelLabels(); savePrefs();
           showToast('برای تحلیل فایل و اشتراک صفحه، مدل به Gemini تغییر کرد.');
@@ -2845,8 +2844,8 @@
               ...(orbitBrowserMode ? { orbitBrowserMode: true } : {}),
               ...(orbitBrowserMode && orbitBrowserContext ? { orbitBrowserContext } : {}),
               persona: 'buddy',
-              model: state.model,
-              modelId: state.modelId,
+              model: 'replik',
+              modelId: undefined,
               localDate: new Date().toISOString().slice(0, 10),
               timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC'
             })
@@ -3383,11 +3382,11 @@
           const raw = localStorage.getItem(PREFS_KEY);
           if (!raw) return;
           const parsed = JSON.parse(raw);
-          const savedProvider = modelCatalog[parsed.model] && parsed.model !== 'custom' ? parsed.model : 'gemini';
+          const savedProvider = 'replik';
           state.model = savedProvider;
-          state.modelId = parsed.model !== 'custom' && typeof parsed.modelId === 'string' && parsed.modelId.trim() ? parsed.modelId.trim() : modelCatalog[savedProvider].id;
-          state.modelLabel = parsed.model !== 'custom' && typeof parsed.modelLabel === 'string' && parsed.modelLabel.trim() ? parsed.modelLabel : modelCatalog[savedProvider].label;
-          state.effort = parsed.model !== 'custom' && typeof parsed.effort === 'string' && parsed.effort.trim() ? parsed.effort : modelCatalog[savedProvider].provider;
+          state.modelId = modelCatalog[savedProvider].id;
+          state.modelLabel = modelCatalog[savedProvider].label;
+          state.effort = modelCatalog[savedProvider].provider;
           syncModelLabels();
           if (parsed.approval) {
             state.approval = parsed.approval;
@@ -3794,10 +3793,10 @@
             applyColorMode('Dark');
             applyTheme('Midnight');
             applyLanguage('English');
-            state.model = 'gemini';
-            state.modelId = modelCatalog.gemini.id;
-            state.modelLabel = modelCatalog.gemini.label;
-            state.effort = modelCatalog.gemini.provider;
+            state.model = 'replik';
+            state.modelId = modelCatalog.replik.id;
+            state.modelLabel = modelCatalog.replik.label;
+            state.effort = modelCatalog.replik.provider;
             state.approval = 'Ask for approval';
             syncModelLabels();
             el('approvalLabel').textContent = state.approval;
