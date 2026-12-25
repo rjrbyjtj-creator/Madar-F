@@ -1214,25 +1214,26 @@
     .main-area.is-empty-chat .center-stage {
       flex: 0 0 auto;
       justify-content: flex-end;
-      margin-top: clamp(82px, calc(14vh + 18px), 166px);
-      padding: 0 24px 22px;
+      margin-top: clamp(104px, 21vh, 210px);
+      padding: 0 24px 20px;
       overflow-y: visible;
     }
 
     .main-area.is-empty-chat .composer-dock {
-      max-width: 768px;
+      max-width: 672px;
       margin-bottom: auto;
       padding-bottom: 0;
     }
 
     .main-area.is-empty-chat .composer-box {
-      padding: 10px 12px;
-      min-height: 124px;
+      padding: 10px 14px;
+      min-height: 106px;
       border-radius: 16px;
     }
 
     .main-area.is-empty-chat .composer-input {
-      min-height: 70px;
+      min-height: 48px;
+      padding: 6px 8px 4px 10px;
       font-size: 16.5px;
       line-height: 24px;
     }
@@ -1256,12 +1257,12 @@
     }
 
     .hero-suggestions {
-      display: none;
+      display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      margin-top: 14px;
+      margin-top: 18px;
     }
     .main-area:not(.is-empty-chat) .hero-suggestions {
       display: none;
@@ -1270,12 +1271,12 @@
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      padding: 7px 12px;
-      border-radius: 999px;
+      padding: 6px 12px;
+      border-radius: 10px;
       background: rgba(255, 255, 255, 0.035);
-      border: 1px solid var(--border-subtle);
+      border: 1px solid rgba(255, 255, 255, 0.08);
       color: var(--text-secondary);
-      font-size: 12px;
+      font-size: 12.5px;
       transition: background 0.14s, border-color 0.14s, color 0.14s;
     }
     .suggestion-chip svg {
@@ -5940,25 +5941,26 @@
     .main-area.is-empty-chat .center-stage {
       flex: 0 0 auto;
       justify-content: flex-end;
-      margin-top: clamp(82px, calc(14vh + 18px), 166px);
-      padding: 0 24px 22px;
+      margin-top: clamp(104px, 21vh, 210px);
+      padding: 0 24px 20px;
       overflow-y: visible;
     }
 
     .main-area.is-empty-chat .composer-dock {
-      max-width: 768px;
+      max-width: 672px;
       margin-bottom: auto;
       padding-bottom: 0;
     }
 
     .main-area.is-empty-chat .composer-box {
-      padding: 10px 12px;
-      min-height: 124px;
+      padding: 10px 14px;
+      min-height: 106px;
       border-radius: 16px;
     }
 
     .main-area.is-empty-chat .composer-input {
-      min-height: 70px;
+      min-height: 48px;
+      padding: 6px 8px 4px 10px;
       font-size: 16.5px;
       line-height: 24px;
     }
@@ -5982,12 +5984,12 @@
     }
 
     .hero-suggestions {
-      display: none;
+      display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      margin-top: 14px;
+      margin-top: 18px;
     }
     .main-area:not(.is-empty-chat) .hero-suggestions {
       display: none;
@@ -5996,12 +5998,12 @@
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      padding: 7px 12px;
-      border-radius: 999px;
+      padding: 6px 12px;
+      border-radius: 10px;
       background: rgba(255, 255, 255, 0.035);
-      border: 1px solid var(--border-subtle);
+      border: 1px solid rgba(255, 255, 255, 0.08);
       color: var(--text-secondary);
-      font-size: 12px;
+      font-size: 12.5px;
       transition: background 0.14s, border-color 0.14s, color 0.14s;
     }
     .suggestion-chip svg {
@@ -9541,16 +9543,6 @@
       stroke: currentColor;
       stroke-width: 1.6;
     }
-    .main-area.is-empty-chat .center-stage {
-      margin-top: 165px;
-    }
-    .main-area.is-empty-chat .composer-box {
-      min-height: 112px;
-    }
-    .main-area.is-empty-chat .composer-input {
-      min-height: 58px;
-    }
-
     /* Settings modal sizing and compact, themed inner scrollbars */
     .settings-modal {
       width: min(960px, calc(100vw - 40px));
@@ -9623,7 +9615,8 @@
       padding-inline: 20px;
     }
     #sidebar.collapsed ~ .main-area.is-empty-chat .composer-dock {
-      max-width: 768px;
+      max-width: 672px;
+      padding-inline: 24px;
     }
 
     /* Independent Gemini Live call controls; kept separate from the Orbit HUD. */
@@ -10124,27 +10117,6 @@
     }
     .snow-toggle-btn.active { color: var(--text-primary); }
     .snow-toggle-btn.active svg { opacity: 0.92; }
-
-    /* The visible empty-chat composer itself is 768px wide.
-       Remove the dock's 24px side gutters so they do not shrink the box to 720px. */
-    .main-area.is-empty-chat .composer-dock {
-      box-sizing: border-box;
-      width: 100%;
-      max-width: 768px;
-      padding-inline: 0;
-    }
-    /* Keep the same visible width when the sidebar is collapsed. */
-    #sidebar.collapsed ~ .main-area.is-empty-chat .composer-dock {
-      max-width: 768px;
-      padding-inline: 0;
-    }
-    @media (max-width: 700px) {
-      .main-area.is-empty-chat .composer-dock {
-        width: 100%;
-        max-width: 100%;
-        padding-inline: 12px;
-      }
-    }
 
 </style>
 </head>
@@ -10815,23 +10787,27 @@
           </button>
         </div>
 
-        <!-- Quick-Start Suggestion Chips (shown only when #mainArea.is-empty-chat) -->
+        <!-- Quick-Start Suggestion Chips (shown in the empty-chat state) -->
         <div id="heroSuggestions" class="hero-suggestions" aria-label="Suggested prompts">
-          <button class="suggestion-chip" type="button" data-suggest="سلام! بیا با هم یه گفت‌وگو و طراحی رو شروع کنیم">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
-            <span>سلام، چطوری؟ بیا شروع کنیم</span>
+          <button class="suggestion-chip" type="button" data-suggest="Help me write a clear, engaging draft about...">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
+            <span>Write</span>
           </button>
-          <button class="suggestion-chip" type="button" data-suggest="Build a responsive dashboard with dark theme">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1"></rect><rect x="14" y="3" width="7" height="5" rx="1"></rect><rect x="14" y="12" width="7" height="9" rx="1"></rect><rect x="3" y="16" width="7" height="5" rx="1"></rect></svg>
-            <span>Build a responsive dashboard</span>
+          <button class="suggestion-chip" type="button" data-suggest="Teach me a concept step by step with examples">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path></svg>
+            <span>Learn</span>
           </button>
-          <button class="suggestion-chip" type="button" data-suggest="Review my UI layout and suggest improvements">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
-            <span>Review UI &amp; fix bugs</span>
+          <button class="suggestion-chip" type="button" data-suggest="Help me write and debug code for...">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+            <span>Code</span>
           </button>
-          <button class="suggestion-chip" type="button" data-suggest="Explain the project architecture and components">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
-            <span>Explain codebase</span>
+          <button class="suggestion-chip" type="button" data-suggest="Help me organize my day and plan a practical routine">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8h1a4 4 0 0 1 0 8h-1"></path><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"></path><line x1="6" y1="1" x2="6" y2="4"></line><line x1="10" y1="1" x2="10" y2="4"></line><line x1="14" y1="1" x2="14" y2="4"></line></svg>
+            <span>Life stuff</span>
+          </button>
+          <button class="suggestion-chip" type="button" data-suggest="Surprise me with an interesting topic or creative idea">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"></path><path d="M10 22h4"></path><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"></path></svg>
+            <span>Claude&#39;s choice</span>
           </button>
         </div>
       </div>
