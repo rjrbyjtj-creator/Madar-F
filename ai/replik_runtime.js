@@ -258,6 +258,9 @@
  if (!trigger || !menu) return;
  const rect = trigger.getBoundingClientRect();
  const width = Math.min(460, window.innerWidth - 24);
+ // getBoundingClientRect() returns viewport coordinates; use the viewport as the containing block.
+ menu.style.position = 'fixed';
+ menu.style.zIndex = '220';
  menu.style.width = width + 'px';
  const height = Math.min(Math.max(180, menu.offsetHeight || 340), window.innerHeight - 28);
  const left = Math.max(12, Math.min(window.innerWidth - width - 12, rect.right - width));
