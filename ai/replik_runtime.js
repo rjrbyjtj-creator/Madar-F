@@ -26,25 +26,15 @@
           voiceReplies: true,
           autoUpdate: true,
           skydiveVision: true,
-          customInstructions: 'Prefer clean modular code, concise explanations, and verify tests after edits.',
+          customInstructions: '',
           memoryEnabled: true,
-          setupScript: 'npm install && npm run build',
+          setupScript: '',
           autoCleanWorktrees: true,
           streamResponses: true,
           sandboxNetwork: false,
           shellConfirm: true,
-          connectors: {
-            codexSecurity: true,
-            github: false,
-            linear: false,
-            drive: false,
-            mcp: false
-          }
-        },
-        scheduledTasks: [
-          { title: 'Daily codebase summary', desc: 'Runs every day at 09:00 AM', active: true },
-          { title: 'Dependency security audit', desc: 'Runs every Monday at 08:00 AM', active: false }
-        ]
+          connectors: { codexSecurity: false, github: false, linear: false, drive: false, mcp: false }
+        }
       };
 
       const modelCatalog = {
@@ -189,13 +179,6 @@
               </span>
               <span class="popover-item-sub">Live</span>
             </button>
-            <button class="curtain-item" type="button" data-curtain-act="screenshot">
-              <span class="curtain-item-left">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
-                <span>Capture screenshot</span>
-              </span>
-              <span class="popover-item-sub">⌘⇧S</span>
-            </button>
             <button class="curtain-item" type="button" data-curtain-act="image">
               <span class="curtain-item-left">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
@@ -235,21 +218,7 @@
           el('approvalBtn').setAttribute('aria-expanded', 'true');
         } else if (mode === 'project') {
           curtainTitle.textContent = 'Choose project';
-          const projects = [
-            { val: '', label: 'No project', sub: 'Scratchpad' },
-            { val: 'replic-ai-web', label: 'replic-ai-web', sub: 'Local' },
-            { val: 'luno-assistant', label: 'luno-assistant', sub: 'GitHub' },
-            { val: '__folder__', label: '+ Add local folder...', sub: 'Browse' }
-          ];
-          curtainGrid.innerHTML = projects.map((p) => `
-            <button class="curtain-item ${p.val !== '__folder__' && state.selectedProject === p.val ? 'active' : ''}" type="button" data-curtain-project="${p.val}">
-              <span class="curtain-item-left">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
-                <span>${p.label}</span>
-              </span>
-              <span class="popover-item-sub">${p.sub}</span>
-            </button>
-          `).join('');
+          curtainGrid.innerHTML = `<div class="empty-muted" style="padding:10px 8px;">اتصال پروژه‌ها هنوز در بک‌اند فعال نیست.</div><button class="curtain-item ${state.selectedProject ? '' : 'active'}" type="button" data-curtain-project=""><span class="curtain-item-left"><span>بدون پروژه</span></span><span class="popover-item-sub">پیش‌فرض</span></button>`;
           el('chooseProjectBtn').setAttribute('aria-expanded', 'true');
         }
 
@@ -294,22 +263,6 @@
               }).catch(error => {
                 showToast(error?.name === 'NotAllowedError' ? 'درخواست اشتراک صفحه لغو شد.' : (error?.message || 'اشتراک صفحه شروع نشد.'));
               });
-            } else if (act === 'screenshot') {
-              const existing = state.attachments.find((a) => a.id === 'att-screenshot-ws');
-              if (!existing) {
-                const shotFile = registerArtifactFile({
-                  id: 'att-screenshot-ws',
-                  name: 'Workspace-Screenshot.png',
-                  icon: '📸',
-                  kind: 'html',
-                  badge: 'IMAGE',
-                  meta: 'Captured • 1280×884',
-                  content: '<div style="min-height:100vh;background:#0b0c10;color:#f4f4f6;font-family:Inter,sans-serif;padding:24px;"><div style="border-radius:14px;border:1px solid rgba(255,255,255,0.12);background:#151518;padding:20px;"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;"><span style="font-size:13px;font-weight:600;">Workspace Screenshot</span><span style="font-size:11px;color:#10b981;">1280×884</span></div><div style="height:140px;border-radius:10px;background:linear-gradient(135deg,#191a1f,#121826);border:1px solid rgba(255,255,255,0.08);display:grid;place-items:center;color:#a4a6b3;font-size:12px;">Captured REPLIK Viewport Preview</div></div></div>'
-                });
-                state.attachments.push(shotFile);
-                renderChips();
-              }
-              showToast('Screenshot captured & attached');
             } else if (act === 'plan') {
               togglePlanMode();
             }
@@ -328,11 +281,7 @@
           btn.addEventListener('click', () => {
             const proj = btn.getAttribute('data-curtain-project');
             closeCurtain();
-            if (proj === '__folder__') {
-              showToast('Folder picker opened');
-              return;
-            }
-            state.selectedProject = proj;
+            state.selectedProject = '';
             el('projectBar').hidden = !proj;
             el('chooseProjectLabel').textContent = proj || 'Choose project';
             el('chooseProjectBtn').classList.toggle('selected', Boolean(proj));
@@ -1690,121 +1639,62 @@
 
       // Interactive Sidebar Subviews
       function renderSubview(nav) {
+        const header = title => `<div class="subview-header"><h2 class="subview-title">${title}</h2><button class="composer-pill-btn" type="button" id="backToChatBtn">بازگشت به گفتگو</button></div>`;
+        const emptyState = (title, description) => { subviewPanel.innerHTML = header(title) + `<div class="subview-card"><div class="subview-card-title">${title}</div><div class="subview-card-desc">${description}</div></div>`; };
         if (nav === 'prs') {
-          subviewPanel.innerHTML = `
-            <div class="subview-header">
-              <h2 class="subview-title">Pull requests</h2>
-              <button class="composer-pill-btn" type="button" id="backToChatBtn">Back to chat</button>
-            </div>
-            <div class="subview-grid">
-              <div class="subview-card">
-                <span class="status-chip">Ready for review</span>
-                <div class="subview-card-title">feat: add dark settings modal</div>
-                <div class="subview-card-desc">replic-ai-web • #142 opened 2h ago</div>
-                <button class="connector-btn" style="margin-top:8px;width:fit-content;" type="button" data-review-pr="Review PR #142 in replic-ai-web">Review with REPLIK</button>
-              </div>
-              <div class="subview-card">
-                <span class="status-chip">Checks passed</span>
-                <div class="subview-card-title">fix: RTL layout alignment in lobby</div>
-                <div class="subview-card-desc">luno-assistant • #89 opened yesterday</div>
-                <button class="connector-btn" style="margin-top:8px;width:fit-content;" type="button" data-review-pr="Review PR #89 in luno-assistant">Review with REPLIK</button>
-              </div>
-            </div>`;
-          subviewPanel.querySelectorAll('[data-review-pr]').forEach((b) => {
-            b.addEventListener('click', () => {
-              switchView('chat');
-              composerInput.value = b.getAttribute('data-review-pr');
-              composerInput.dispatchEvent(new Event('input'));
-              sendMessage();
-            });
-          });
+          subviewPanel.innerHTML = header('کتابخانه من') + `<div id="libraryExamsList" class="subview-grid"><div class="subview-card">در حال دریافت اطلاعات واقعی کتابخانه…</div></div>`;
+          const host = el('libraryExamsList');
+          const openExam = async (id, answerKey) => {
+            try {
+              const response = await fetch(replikApi() + '/ai/exams/' + encodeURIComponent(id), { headers: Auth.headers(), cache: 'no-store' });
+              const data = await response.json().catch(() => ({}));
+              if (!response.ok || !data.exam) throw new Error(data.message || 'بازکردن آزمون ناموفق بود.');
+              const exam = data.exam, content = answerKey ? exam.answerKeyHtml : exam.paperHtml;
+              if (!content) throw new Error('نسخه قابل نمایش این بخش در سرور ذخیره نشده است.');
+              const file = registerArtifactFile({ name: (exam.title || 'آزمون') + (answerKey ? ' — پاسخ‌نامه.html' : ' — برگه.html'), icon: '📄', kind: 'html', badge: answerKey ? 'ANSWER KEY' : 'EXAM', meta: [exam.subject, exam.grade].filter(Boolean).join(' · ') || 'کتابخانه', content });
+              switchView('chat'); openArtifactPanel(file.id);
+            } catch (error) { showToast(error?.message || 'بازکردن آزمون انجام نشد.'); }
+          };
+          (async () => {
+            try {
+              if (!Auth?.get()) throw new Error('برای مشاهده کتابخانه ابتدا وارد حساب شو.');
+              const response = await fetch(replikApi() + '/ai/exams', { headers: Auth.headers(), cache: 'no-store' });
+              const data = await response.json().catch(() => ({}));
+              if (!response.ok || !Array.isArray(data.exams)) throw new Error(data.message || 'دریافت کتابخانه ناموفق بود.');
+              host.replaceChildren();
+              if (!data.exams.length) { const empty = document.createElement('div'); empty.className = 'subview-card'; empty.textContent = 'هنوز آزمونی در کتابخانه ذخیره نشده است.'; host.appendChild(empty); return; }
+              data.exams.forEach(exam => {
+                const card = document.createElement('article'); card.className = 'subview-card';
+                const title = document.createElement('div'); title.className = 'subview-card-title'; title.textContent = exam.title || 'آزمون ذخیره‌شده';
+                const meta = document.createElement('div'); meta.className = 'subview-card-desc'; meta.textContent = [exam.subject, exam.grade, exam.questionCount ? exam.questionCount + ' سؤال' : '', exam.duration].filter(Boolean).join(' · ');
+                const status = document.createElement('span'); status.className = 'status-chip'; status.textContent = exam.status === 'completed' ? 'تکمیل‌شده' : exam.status === 'in_progress' ? 'در حال انجام' : 'شروع‌نشده';
+                const actions = document.createElement('div'); actions.style.cssText = 'display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;';
+                const paper = document.createElement('button'); paper.type = 'button'; paper.className = 'connector-btn'; paper.textContent = 'نمایش برگه'; paper.addEventListener('click', () => openExam(exam.id, false)); actions.appendChild(paper);
+                if (!exam.legacy) { const key = document.createElement('button'); key.type = 'button'; key.className = 'connector-btn'; key.textContent = 'پاسخ‌نامه'; key.addEventListener('click', () => openExam(exam.id, true)); actions.appendChild(key); }
+                card.append(title, meta, status, actions); host.appendChild(card);
+              });
+            } catch (error) { host.replaceChildren(); const note = document.createElement('div'); note.className = 'subview-card'; note.textContent = error?.message || 'کتابخانه در دسترس نیست.'; host.appendChild(note); }
+          })();
         } else if (nav === 'scheduled') {
-          subviewPanel.innerHTML = `
-            <div class="subview-header">
-              <h2 class="subview-title">Scheduled tasks</h2>
-              <button class="composer-pill-btn" type="button" id="backToChatBtn">Back to chat</button>
-            </div>
-            <div class="subview-grid">
-              ${state.scheduledTasks.map((t, i) => `
-                <div class="subview-card">
-                  <div style="display:flex;align-items:center;justify-content:space-between;">
-                    <span class="status-chip">${t.active ? 'Active' : 'Paused'}</span>
-                    <button class="toggle-switch ${t.active ? 'on' : ''}" type="button" data-sched-toggle="${i}"><span class="toggle-knob"></span></button>
-                  </div>
-                  <div class="subview-card-title">${t.title}</div>
-                  <div class="subview-card-desc">${t.desc}</div>
-                </div>
-              `).join('')}
-            </div>`;
-          subviewPanel.querySelectorAll('[data-sched-toggle]').forEach((b) => {
-            b.addEventListener('click', () => {
-              const i = Number(b.getAttribute('data-sched-toggle'));
-              state.scheduledTasks[i].active = !state.scheduledTasks[i].active;
-              renderSubview('scheduled');
-            });
-          });
+          emptyState('وظایف زمان‌بندی‌شده', 'سرویس زمان‌بندی در بک‌اند Madar فعال نیست؛ هیچ وظیفه نمونه یا ساختگی نمایش داده نمی‌شود.');
         } else if (nav === 'plugins') {
-          const items = [
-            { key: 'codexSecurity', title: 'REPLIK Security', desc: 'Scan code for vulnerabilities and remediation evidence' },
-            { key: 'github', title: 'GitHub', desc: 'Triage PRs, review diffs, and run CI checks' },
-            { key: 'linear', title: 'Linear', desc: 'Sync issues, summarize sprints, and link commits' },
-            { key: 'drive', title: 'Google Drive', desc: 'Read architecture docs and product specs' }
-          ];
-          subviewPanel.innerHTML = `
-            <div class="subview-header">
-              <h2 class="subview-title">Plugins & Integrations</h2>
-              <button class="composer-pill-btn" type="button" id="backToChatBtn">Back to chat</button>
-            </div>
-            <div class="subview-grid">
-              ${items.map((p) => {
-                const on = state.settings.connectors[p.key];
-                return `
-                  <div class="subview-card">
-                    <div style="display:flex;align-items:center;justify-content:space-between;">
-                      <span class="status-chip">${on ? 'Enabled' : 'Available'}</span>
-                      <button class="connector-btn ${on ? 'connected' : ''}" type="button" data-plugin-key="${p.key}">${on ? 'Enabled' : 'Enable'}</button>
-                    </div>
-                    <div class="subview-card-title">${p.title}</div>
-                    <div class="subview-card-desc">${p.desc}</div>
-                  </div>`;
-              }).join('')}
-            </div>`;
-          subviewPanel.querySelectorAll('[data-plugin-key]').forEach((b) => {
-            b.addEventListener('click', () => {
-              const k = b.getAttribute('data-plugin-key');
-              state.settings.connectors[k] = !state.settings.connectors[k];
-              renderSubview('plugins');
+          emptyState('افزونه‌ها و اتصال‌ها', 'هیچ اتصال خارجی در این بخش به حساب Madar متصل نشده است. وضعیت اتصال‌ها فقط پس از راه‌اندازی سرویس واقعی نمایش داده خواهد شد.');
+        } else if (nav === 'explore') {
+          subviewPanel.innerHTML = header('وضعیت سرویس‌های هوش مصنوعی') + `<div id="providerStatusList" class="subview-grid"><div class="subview-card">در حال بررسی وضعیت سرویس‌ها از بک‌اند…</div></div><div style="margin-top:12px;"><button class="connector-btn" type="button" id="refreshProviderStatusBtn">به‌روزرسانی وضعیت سرویس‌ها</button></div>`;
+          const renderProviders = () => {
+            const host = el('providerStatusList'); if (!host) return; const providers = window.REPLIK_MODEL_STATUS?.providers; host.replaceChildren();
+            if (!Array.isArray(providers) || !providers.length) { const empty = document.createElement('div'); empty.className = 'subview-card'; empty.textContent = 'هنوز وضعیت معتبری از سرور دریافت نشده است.'; host.appendChild(empty); return; }
+            providers.forEach(provider => {
+              const card = document.createElement('article'); card.className = 'subview-card';
+              const title = document.createElement('div'); title.className = 'subview-card-title'; title.textContent = provider.name || provider.id;
+              const status = document.createElement('span'); status.className = 'status-chip'; status.textContent = modelStatusLabel(provider.status || 'unknown');
+              const message = document.createElement('div'); message.className = 'subview-card-desc'; message.textContent = provider.message || 'وضعیت توضیحی از سرویس دریافت نشد.';
+              const count = document.createElement('div'); count.className = 'subview-card-desc'; count.textContent = (Array.isArray(provider.models) ? provider.models.length : 0) + ' مدل گزارش‌شده توسط سرور';
+              card.append(title, status, message, count); host.appendChild(card);
             });
-          });        } else if (nav === 'explore') {
-          const templates = [
-            { title: 'Full-stack Next.js starter', desc: 'Scaffold routes, auth, and Postgres schema', prompt: 'Scaffold a Next.js App Router starter with auth and database schema' },
-            { title: 'Automated PR reviewer', desc: 'Inspect diffs for edge cases and tests', prompt: 'Review my latest pull request for edge cases and missing tests' },
-            { title: 'REPLIK Security scan', desc: 'Audit workspace for vulnerabilities', prompt: 'Run a read-only REPLIK Security scan on this project' },
-            { title: 'Refactor & add tests', desc: 'Clean up modules and add unit coverage', prompt: 'Refactor core utilities and write unit tests' }
-          ];
-          subviewPanel.innerHTML = `
-            <div class="subview-header">
-              <h2 class="subview-title">Explore templates</h2>
-              <button class="composer-pill-btn" type="button" id="backToChatBtn">Back to chat</button>
-            </div>
-            <div class="subview-grid">
-              ${templates.map((t) => `
-                <div class="subview-card">
-                  <span class="status-chip">Template</span>
-                  <div class="subview-card-title">${t.title}</div>
-                  <div class="subview-card-desc">${t.desc}</div>
-                  <button class="connector-btn" style="margin-top:8px;width:fit-content;" type="button" data-use-tpl="${t.prompt}">Use template</button>
-                </div>
-              `).join('')}
-            </div>`;
-          subviewPanel.querySelectorAll('[data-use-tpl]').forEach((b) => {
-            b.addEventListener('click', () => {
-              switchView('chat');
-              composerInput.value = b.getAttribute('data-use-tpl');
-              composerInput.dispatchEvent(new Event('input'));
-              composerInput.focus();
-            });
-          });
+          };
+          el('refreshProviderStatusBtn')?.addEventListener('click', async () => { const button = el('refreshProviderStatusBtn'); if (button) button.disabled = true; await refreshAIModelStatus(); renderProviders(); if (button) button.disabled = false; });
+          if (window.REPLIK_MODEL_STATUS) renderProviders(); else void refreshAIModelStatus().then(renderProviders);
         }
         el('backToChatBtn')?.addEventListener('click', () => switchView('chat'));
       }
@@ -2980,23 +2870,17 @@
       function getProviderRows(definition, statusData = null) {
         const providers = new Map((Array.isArray(statusData?.providers) ? statusData.providers : []).map(item => [item.id, item]));
         const provider = providers.get(definition.id);
-        const rows = Array.isArray(provider?.models) && provider.models.length
-          ? provider.models.map(item => ({ id: item.id, status: item.status || provider.status }))
-          : definition.models.map(([id]) => ({ id, status: 'unknown' }));
-        return {
-          provider,
-          rows: rows.filter(row => definition.id !== 'coarena' ||
-            ['gpt-6-luna', 'gemini-3-8-flash', 'deepseek-v4-1-flash-1017'].includes(row.id))
-        };
+        const rows = Array.isArray(provider?.models) ? provider.models.map(item => ({ id: item.id, status: item.status || provider.status })) : [];
+        return { provider, rows };
       }
       function renderProviderModels(definition, statusData = null) {
         if (!modelModelsList) return;
         const { provider, rows } = getProviderRows(definition, statusData);
         modelModelsList.replaceChildren();
-        if (!rows.length) {
+        if (!provider || !rows.length) {
           const note = document.createElement('div');
           note.className = 'model-menu-loading';
-          note.textContent = 'مدلی برای این سرویس در دسترس نیست.';
+          note.textContent = 'مدلی از بک‌اند برای این سرویس دریافت نشد.';
           modelModelsList.appendChild(note);
           return;
         }
@@ -3042,9 +2926,7 @@
           name.textContent = definition.label;
           const meta = document.createElement('span');
           meta.className = 'model-provider-meta';
-          const available = rows.filter(row => row.status === 'online').length;
-          const configured = Boolean(provider);
-          meta.textContent = configured ? (available + ' مدل متصل از ' + rows.length) : (rows.length + ' مدل · وضعیت نامشخص');
+          meta.textContent = !statusData?.providers ? 'در انتظار دریافت وضعیت واقعی از سرور' : provider ? (modelStatusLabel(provider.status || 'unknown') + ' · ' + rows.length + ' مدل گزارش‌شده') : 'در پاسخ سرور گزارش نشده';
           copy.append(name, meta);
           const arrow = document.createElement('span');
           arrow.className = 'model-provider-chevron';
@@ -3184,8 +3066,6 @@
           { label: 'Scheduled tasks', sub: 'View', run: () => switchView('scheduled') },
           { label: 'Plugins & Integrations', sub: 'View', run: () => switchView('plugins') },
           { label: 'Explore templates', sub: 'View', run: () => switchView('explore') },
-          { label: 'Project: replic-ai-web', sub: 'Project', run: () => selectProject('replic-ai-web') },
-          { label: 'Project: luno-assistant', sub: 'Project', run: () => selectProject('luno-assistant') }
         ];
         const fileItems = Array.from(fileRegistry.values()).map((f) => ({
           label: f.icon + ' ' + f.name,
@@ -3614,27 +3494,7 @@
               <button class="toggle-switch ${s.shellConfirm ? 'on' : ''}" type="button" data-toggle="shellConfirm"><span class="toggle-knob"></span></button>
             </div>`;
         } else if (tab === 'connectors') {
-          settingsBody.innerHTML = `
-            <div class="setting-row">
-              <div><div class="setting-label">REPLIK Security Plugin</div><div class="setting-desc">Read-only vulnerability scanner & remediation</div></div>
-              <button class="connector-btn ${s.connectors.codexSecurity ? 'connected' : ''}" type="button" data-conn="codexSecurity">${s.connectors.codexSecurity ? 'Enabled' : 'Enable'}</button>
-            </div>
-            <div class="setting-row">
-              <div><div class="setting-label">GitHub</div><div class="setting-desc">Repositories, pull requests, and @codex review</div></div>
-              <button class="connector-btn ${s.connectors.github ? 'connected' : ''}" type="button" data-conn="github">${s.connectors.github ? 'Connected' : 'Connect'}</button>
-            </div>
-            <div class="setting-row">
-              <div><div class="setting-label">Linear</div><div class="setting-desc">Issues, cycles, and sprint tracking</div></div>
-              <button class="connector-btn ${s.connectors.linear ? 'connected' : ''}" type="button" data-conn="linear">${s.connectors.linear ? 'Connected' : 'Connect'}</button>
-            </div>
-            <div class="setting-row">
-              <div><div class="setting-label">Google Drive</div><div class="setting-desc">Docs, plans, and architecture specs</div></div>
-              <button class="connector-btn ${s.connectors.drive ? 'connected' : ''}" type="button" data-conn="drive">${s.connectors.drive ? 'Connected' : 'Connect'}</button>
-            </div>
-            <div class="setting-row">
-              <div><div class="setting-label">MCP Servers</div><div class="setting-desc">Connect custom Model Context Protocol tools</div></div>
-              <button class="connector-btn ${s.connectors.mcp ? 'connected' : ''}" type="button" data-conn="mcp">${s.connectors.mcp ? 'Configured' : 'Configure'}</button>
-            </div>`;
+          settingsBody.innerHTML = `<div class="setting-row"><div><div class="setting-label">اتصال خارجی فعال نیست</div><div class="setting-desc">این صفحه هنوز به سرویس‌های GitHub، Linear، Google Drive یا MCP متصل نشده است. هیچ گزینه‌ای تا زمان راه‌اندازی و تأیید اتصال واقعی، متصل نمایش داده نمی‌شود.</div></div><span class="status-chip">Not connected</span></div>`;
 
         } else if (tab === 'updates') {
           settingsBody.innerHTML = `
