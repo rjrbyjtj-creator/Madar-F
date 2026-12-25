@@ -13861,12 +13861,15 @@
       })();
 
       (function initRecentsCollapse() {
-        const section = document.querySelector('.sidebar-section');
         const button = el('toggleRecentsBtn');
         const list = el('recentsList');
+        // Bind the collapse state to the section that actually owns this button.
+        // A generic first-match query can target a different sidebar section.
+        const section = button ? button.closest('.sidebar-section') : null;
         if (!section || !button || !list) return;
 
-        let expanded = true;
+        let expanded = button.getAttribute('aria-expanded') !== 'false';
+        section.classList.toggle('is-collapsed', !expanded);
         let animationToken = 0;
         list.style.height = 'auto';
 
