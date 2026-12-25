@@ -9991,6 +9991,24 @@
       .settings-tab-btn { padding-inline: 8px; }
     }
 
+    /* Unified REPLIK identity: hide legacy provider/model pickers. */
+    #modelBtn, #modelDropdown, #activeModelBtn { display: none !important; }
+    .replik-model-pill {
+      display: inline-flex; align-items: center; gap: 8px; height: 32px;
+      padding: 0 11px; border: 1px solid var(--border-strong); border-radius: 999px;
+      color: var(--text-primary); background: color-mix(in srgb, var(--bg-surface) 88%, transparent);
+      font-size: 12px; font-weight: 600; white-space: nowrap;
+    }
+    .replik-model-pill strong { color: var(--accent-blue); font-weight: 700; }
+    .replik-model-indicator {
+      width: 7px; height: 7px; border-radius: 50%; background: var(--accent-green);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-green) 16%, transparent);
+    }
+    .replik-active-label { color: var(--text-muted); font-size: 11px; white-space: nowrap; }
+    @media (max-width: 680px) {
+      .replik-model-pill { height: 27px; padding-inline: 8px; font-size: 10.5px; gap: 6px; }
+    }
+
     /* Mobile workspace layout: compact header and composer without changing desktop. */
     @media (max-width: 680px) {
       .app-shell { position: relative; width: 100%; min-width: 0; overflow: hidden; }
@@ -10572,10 +10590,14 @@
             </div>
 
             <div class="toolbar-right">
-              <!-- Model & Provider Selector (#modelBtn opens #modelDropdown) -->
-              <button id="modelBtn" class="model-btn" type="button">
-                <span id="modelName">Gemini 3.8 Flash</span>
-                <span id="modelEffort" class="effort">Gemini</span>
+              <!-- Unified REPLIK identity; provider selection is handled by the backend router. -->
+              <div class="replik-model-pill" aria-label="REPLIK 0.1 Nexus">
+                <span class="replik-model-indicator" aria-hidden="true"></span>
+                <span>REPLIK 0.1 <strong>Nexus</strong></span>
+              </div>
+              <button id="modelBtn" class="model-btn" type="button" hidden aria-hidden="true" tabindex="-1">
+                <span id="modelName">REPLIK 0.1 Nexus</span>
+                <span id="modelEffort" class="effort">REPLIK</span>
               </button>
 
               <div id="modelDropdown" class="popover-menu right-aligned" hidden>
@@ -10779,13 +10801,11 @@
         </div>
 
         <div class="composer-active-footer">
-          <span class="composer-disclaimer">Claude is AI and can make mistakes. Please double-check responses.</span>
-          <button id="activeModelBtn" class="active-model-btn" type="button" title="Select model">
-            <span id="activeModelName">Gemini 3.8 Flash</span>
-            <span id="activeModelEffort" class="active-model-effort">Gemini</span>
-            <span class="active-model-warn" aria-hidden="true">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
-            </span>
+          <span class="composer-disclaimer">REPLIK may make mistakes. Please double-check important responses.</span>
+          <span class="replik-active-label">REPLIK 0.1 Nexus</span>
+          <button id="activeModelBtn" class="active-model-btn" type="button" hidden aria-hidden="true" tabindex="-1">
+            <span id="activeModelName">REPLIK 0.1 Nexus</span>
+            <span id="activeModelEffort" class="active-model-effort">REPLIK</span>
           </button>
         </div>
 
@@ -10995,10 +11015,10 @@
         activeNav: 'chat',
         selectedProject: '',
         approval: 'Ask for approval',
-        model: 'Gemini 3.8 Flash',
-        effort: 'Gemini',
-        provider: 'gemini',
-        modelId: 'gemini-3.8-flash',
+        model: 'REPLIK 0.1 Nexus',
+        effort: 'REPLIK',
+        provider: 'replik',
+        modelId: '',
         workspaceMode: 'chat',
         planMode: false,
         micListening: false,
@@ -14052,18 +14072,8 @@
           if (activityId) {
             streamActivity(activityId, signal, onStep);
           }
-          const provider = state.provider || mapProvider(state.model);
-          const providerGroup = document.querySelector('[data-model-group="' + provider + '"]');
-          if (providerGroup && providerGroup.getAttribute('data-provider-status') === 'unconfigured') {
-            throw new Error('این ارائه‌دهنده روی سرور REPLIK پیکربندی نشده است. یک مدل از ارائه‌دهندهٔ متصل انتخاب کن.');
-          }
-          if (providerGroup && providerGroup.hasAttribute('data-provider-status')) {
-            const selectedOption = Array.from(providerGroup.querySelectorAll('button[data-model-id]'))
-              .find((button) => button.getAttribute('data-model-id') === state.modelId);
-            if (!selectedOption || selectedOption.disabled) {
-              throw new Error('مدل انتخاب‌شده دیگر در فهرست فعال این ارائه‌دهنده نیست. فهرست مدل‌ها را تازه‌سازی کن و دوباره انتخاب کن.');
-            }
-          }
+          // REPLIK is the single public model identity; provider routing happens server-side.
+          const provider = 'replik';
           const res = await apiFetch('/ai/chat', {
             method: 'POST',
             signal,
@@ -14071,8 +14081,7 @@
               conversationId: state.activeConversationId || null,
               ...(activityId ? { activityId } : {}),
               message: promptStr,
-              model: provider,
-              ...(state.modelId ? { modelId: state.modelId } : {}),
+              model: 'replik',
               timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone || 'Asia/Tehran',
               localDate: new Date().toISOString().slice(0, 10),
             }),
@@ -14608,25 +14617,15 @@
             return;
           }
           const parsed = JSON.parse(raw);
-          if (parsed.provider && parsed.model) {
-            state.provider = parsed.provider;
-            state.modelId = parsed.modelId || state.modelId;
-            state.model = parsed.model;
-            state.effort = parsed.effort || state.effort;
-            if (el('modelName')) el('modelName').textContent = state.model;
-            if (el('modelEffort')) el('modelEffort').textContent = state.effort;
-            if (el('activeModelName')) el('activeModelName').textContent = state.model;
-            if (el('activeModelEffort')) el('activeModelEffort').textContent = state.effort;
-            const md = el('modelDropdown');
-            if (md) {
-              md.querySelectorAll('[data-model]').forEach((b) => {
-                b.classList.toggle('is-selected', b.getAttribute('data-provider') === state.provider && b.getAttribute('data-model-id') === state.modelId);
-              });
-              md.querySelectorAll('.model-group').forEach((grp) => {
-                grp.classList.toggle('has-selected', grp.getAttribute('data-model-group') === state.provider);
-              });
-            }
-          }
+          // Ignore legacy saved model choices; REPLIK is always selected.
+          state.provider = 'replik';
+          state.model = 'REPLIK 0.1 Nexus';
+          state.effort = 'REPLIK';
+          state.modelId = '';
+          if (el('modelName')) el('modelName').textContent = state.model;
+          if (el('modelEffort')) el('modelEffort').textContent = state.effort;
+          if (el('activeModelName')) el('activeModelName').textContent = state.model;
+          if (el('activeModelEffort')) el('activeModelEffort').textContent = state.effort;
           if (parsed.approval) {
             state.approval = parsed.approval;
             el('approvalLabel').textContent = state.approval;
