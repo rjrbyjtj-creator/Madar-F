@@ -1175,6 +1175,7 @@
       color: var(--text-muted);
     }
 
+
     /* Center Empty State */
     .center-stage {
       flex: 1;
@@ -9622,7 +9623,7 @@
       padding-inline: 20px;
     }
     #sidebar.collapsed ~ .main-area.is-empty-chat .composer-dock {
-      max-width: 880px;
+      max-width: 768px;
     }
 
     /* Independent Gemini Live call controls; kept separate from the Orbit HUD. */
@@ -10441,6 +10442,7 @@
             <span>Orbit</span>
             <span class="skydive-kbd">⌃Space</span>
           </button>
+
           <button id="tempChatBtn" class="icon-btn" type="button" data-action="new-chat" title="Temporary chat" aria-label="Temporary chat">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
               <path d="M9 10h.01"></path>
@@ -14248,7 +14250,11 @@
             }
           };
 
-          if (MADAR_BACKEND.isConnected()) {
+    
+
+
+
+      if (MADAR_BACKEND.isConnected()) {
             abortCtrl = new AbortController();
             statusRun = AI_STATUS_ENGINE.createRun(bodyEl);
             statusRun.push('thinking', 'در حال ارتباط با سرور...');
@@ -15667,6 +15673,8 @@
       }
     })();
   </script>
+
+
 
 
 </body></html>
