@@ -9508,7 +9508,53 @@
         scroll-behavior: auto !important;
       }
     }
-  </style>
+  
+    /* Requested visual refinements: sidebar locks and empty-chat composer */
+    .nav-list > .nav-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav-list > .nav-item > .nav-item-left {
+      width: auto;
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+    .nav-list > .nav-item > .nav-lock {
+      display: inline-flex !important;
+      visibility: visible !important;
+      width: 15px;
+      height: 15px;
+      flex: 0 0 15px;
+      margin-inline-start: auto;
+      margin-inline-end: 2px;
+      color: #85847e !important;
+      opacity: 1;
+    }
+    .nav-list > .nav-item > .nav-lock svg {
+      display: block !important;
+      visibility: visible !important;
+      width: 11px;
+      height: 11px;
+      stroke: currentColor;
+      stroke-width: 1.8;
+    }
+    .nav-list > .nav-item:disabled > .nav-lock {
+      color: var(--text-muted) !important;
+    }
+    html.light .nav-list > .nav-item:disabled > .nav-lock {
+      color: #8b929c !important;
+    }
+    .main-area.is-empty-chat .center-stage {
+      margin-top: 165px;
+    }
+    .main-area.is-empty-chat .composer-box {
+      min-height: 112px;
+    }
+    .main-area.is-empty-chat .composer-input {
+      min-height: 58px;
+    }
+</style>
 </head>
 <body>
   <!-- =========================================================================
