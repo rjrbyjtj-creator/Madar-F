@@ -99,7 +99,7 @@
     if (!data?.token) throw new Error('توکن ورود از سرور دریافت نشد.');
     Auth.save(data.token, remember());
     try { if (data.user) localStorage.setItem('replik_user', JSON.stringify(data.user)); } catch (_) {}
-    location.href = '/Madar-F/ai/';
+    location.href = '/Madar-F/ai/codex_workspace_settings%20(2).html';
   }
 
   function openDialog(title, description, fields, onSubmit) {
