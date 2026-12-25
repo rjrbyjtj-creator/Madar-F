@@ -370,16 +370,22 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 17px;
-      height: 17px;
-      flex: 0 0 17px;
+      width: 18px;
+      height: 18px;
+      flex: 0 0 18px;
       margin-inline-start: auto;
-      color: var(--text-muted);
-      opacity: .9;
+      color: #a7a69f;
+      opacity: 1;
     }
     .nav-lock svg {
-      width: 13px;
-      height: 13px;
+      display: block;
+      width: 14px;
+      height: 14px;
+      stroke-width: 1.7;
+    }
+    .nav-item:disabled .nav-lock {
+      color: #a7a69f;
+      opacity: 1;
     }
 
     .nav-item-left {
@@ -1189,7 +1195,7 @@
     .main-area.is-empty-chat .center-stage {
       flex: 0 0 auto;
       justify-content: flex-end;
-      margin-top: clamp(64px, 14vh, 148px);
+      margin-top: clamp(82px, calc(14vh + 18px), 166px);
       padding: 0 24px 22px;
       overflow-y: visible;
     }
@@ -5915,7 +5921,7 @@
     .main-area.is-empty-chat .center-stage {
       flex: 0 0 auto;
       justify-content: flex-end;
-      margin-top: clamp(64px, 143px, 148px);
+      margin-top: clamp(82px, calc(14vh + 18px), 166px);
       padding: 0 24px 22px;
       overflow-y: visible;
     }
