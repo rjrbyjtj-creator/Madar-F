@@ -10001,6 +10001,19 @@
       .settings-tab-btn { padding-inline: 8px; }
     }
 
+    /* Unified REPLIK model identity; provider/model selectors are hidden from chat. */
+    #modelBtn, #modelDropdown, #activeModelBtn { display: none !important; }
+    .replik-model-pill {
+      display:inline-flex; align-items:center; gap:8px; height:32px; padding:0 11px;
+      border:1px solid var(--border-strong); border-radius:999px;
+      color:var(--text-primary); background:color-mix(in srgb,var(--bg-surface) 88%,transparent);
+      font-size:12px; font-weight:600; white-space:nowrap;
+    }
+    .replik-model-pill strong { color:var(--accent-blue); font-weight:700; }
+    .replik-model-indicator { width:7px; height:7px; border-radius:50%; background:var(--accent-green); box-shadow:0 0 0 3px color-mix(in srgb,var(--accent-green) 16%,transparent); }
+    .replik-active-label { color:var(--text-muted); font-size:10.5px; }
+    @media (max-width:680px) { .replik-model-pill { height:27px; padding-inline:8px; font-size:10.5px; gap:6px; } }
+
     /* Mobile workspace layout: compact header and composer without changing desktop. */
     @media (max-width: 680px) {
       .app-shell { position: relative; width: 100%; min-width: 0; overflow: hidden; }
@@ -10525,10 +10538,7 @@
 
             <div class="toolbar-right">
               <!-- Model & Provider Selector (#modelBtn opens #modelDropdown) -->
-              <button id="modelBtn" class="model-btn" type="button">
-                <span id="modelName">Gemini 3.8 Flash</span>
-                <span id="modelEffort" class="effort">Gemini</span>
-              </button>
+              <div class="replik-model-pill" aria-label="REPLIK 0.1 Nexus"><span class="replik-model-indicator" aria-hidden="true"></span><span>REPLIK 0.1 <strong>Nexus</strong></span></div><button id="modelBtn" class="model-btn" type="button" hidden aria-hidden="true" tabindex="-1"><span id="modelName">REPLIK 0.1 Nexus</span><span id="modelEffort" class="effort">REPLIK</span></button>
 
               <div id="modelDropdown" class="popover-menu right-aligned" hidden>
                 <div class="model-group has-selected" data-model-group="gemini">
@@ -10731,14 +10741,8 @@
         </div>
 
         <div class="composer-active-footer">
-          <span class="composer-disclaimer">Claude is AI and can make mistakes. Please double-check responses.</span>
-          <button id="activeModelBtn" class="active-model-btn" type="button" title="Select model">
-            <span id="activeModelName">Gemini 3.8 Flash</span>
-            <span id="activeModelEffort" class="active-model-effort">Gemini</span>
-            <span class="active-model-warn" aria-hidden="true">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
-            </span>
-          </button>
+          <span class="composer-disclaimer">REPLIK 0.1 Nexus ممکن است اشتباه کند؛ پاسخ‌های مهم را بررسی کن.</span>
+          <span class="replik-active-label">REPLIK 0.1 Nexus</span><button id="activeModelBtn" class="active-model-btn" type="button" title="Model selection is automatic" hidden aria-hidden="true" tabindex="-1"><span id="activeModelName">REPLIK 0.1 Nexus</span><span id="activeModelEffort" class="active-model-effort">REPLIK</span></button>
         </div>
 
         <!-- Quick-Start Suggestion Chips (shown in the empty-chat state) -->
