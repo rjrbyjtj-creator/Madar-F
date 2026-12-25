@@ -6,7 +6,7 @@
         approval: 'Ask for approval',
         model: 'gemini',
         modelId: 'gemini-3.8-flash',
-        customModelId: 'local-model',
+        customModelId: '',
         modelLabel: 'Gemini 3.8 Flash',
         effort: 'Google',
         planMode: false,
@@ -44,7 +44,7 @@
         cloudflare: { id: '@cf/zai-org/glm-4.7-flash', label: 'GLM 4.7 Flash', provider: 'Cloudflare' },
         huggingface: { id: 'meta-llama/Llama-3.3-70B-Instruct', label: 'Llama 3.3 70B', provider: 'Hugging Face' },
         coarena: { id: 'gemini-3-8-flash', label: 'Gemini 3.8 Flash', provider: 'CoArena' },
-        custom: { id: 'local-model', label: 'Custom Model', provider: 'Custom API' }
+        custom: { id: '', label: 'Custom Model', provider: 'Custom API' }
       };
       const modelProviderCatalog = [
         { id: 'gemini', label: 'Google Gemini', models: [
@@ -3437,22 +3437,7 @@
             savePrefs();
           });
         } else if (tab === 'environments') {
-          settingsBody.innerHTML = `
-            <div class="setting-row" style="flex-direction:column;align-items:stretch;">
-              <div>
-                <div class="setting-label">Worktree Setup Script</div>
-                <div class="setting-desc">Command executed when spinning up an isolated local environment</div>
-              </div>
-              <textarea id="setupScriptInput" class="setting-textarea" style="font-family:var(--font-mono);min-height:54px;">${s.setupScript}</textarea>
-            </div>
-            <div class="setting-row">
-              <div><div class="setting-label">Auto-clean completed worktrees</div><div class="setting-desc">Remove temporary Git worktrees after merging or closing</div></div>
-              <button class="toggle-switch ${s.autoCleanWorktrees ? 'on' : ''}" type="button" data-toggle="autoCleanWorktrees"><span class="toggle-knob"></span></button>
-            </div>`;
-          el('setupScriptInput')?.addEventListener('input', (e) => {
-            s.setupScript = e.target.value;
-            savePrefs();
-          });
+          settingsBody.innerHTML = `<div class="setting-row"><div><div class="setting-label">محیط‌های محلی متصل نیستند</div><div class="setting-desc">مدیریت Git worktree و اجرای اسکریپت راه‌اندازی هنوز به سرویس دسکتاپ یا بک‌اند این صفحه متصل نشده است؛ تنظیمات نمایشی و فرمان فرضی نمایش داده نمی‌شود.</div></div><span class="status-chip">Unavailable</span></div>`;
         } else if (tab === 'models') {
           settingsBody.innerHTML = `
             <div class="setting-row">
@@ -3476,23 +3461,7 @@
               <button class="status-chip" id="testCustomModelBtn" type="button" style="cursor:pointer;">Test connection</button>
             </div>`;
         } else if (tab === 'approval') {
-          settingsBody.innerHTML = `
-            <div class="setting-row">
-              <div><div class="setting-label">Default Approval Policy</div><div class="setting-desc">When REPLIK should ask before running shell commands</div></div>
-              <select class="setting-select" id="modalApprovalSelect">
-                <option ${state.approval === 'Ask for approval' ? 'selected' : ''}>Ask for approval</option>
-                <option ${state.approval === 'Auto-approve edits' ? 'selected' : ''}>Auto-approve edits</option>
-                <option ${state.approval === 'Full Auto' ? 'selected' : ''}>Full Auto</option>
-              </select>
-            </div>
-            <div class="setting-row">
-              <div><div class="setting-label">Allow network in sandbox</div><div class="setting-desc">Permit outbound package installs during execution</div></div>
-              <button class="toggle-switch ${s.sandboxNetwork ? 'on' : ''}" type="button" data-toggle="sandboxNetwork"><span class="toggle-knob"></span></button>
-            </div>
-            <div class="setting-row">
-              <div><div class="setting-label">Confirm destructive shell commands</div><div class="setting-desc">Require confirmation for rm, reset, or force push</div></div>
-              <button class="toggle-switch ${s.shellConfirm ? 'on' : ''}" type="button" data-toggle="shellConfirm"><span class="toggle-knob"></span></button>
-            </div>`;
+          settingsBody.innerHTML = `<div class="setting-row"><div><div class="setting-label">موتور اجرای فرمان متصل نیست</div><div class="setting-desc">این صفحه در حال حاضر سرویس اجرای shell یا sandbox کد ندارد. سیاست تأیید، دسترسی شبکه و اجرای فرمان تا اتصال موتور واقعی غیرفعال‌اند.</div></div><span class="status-chip">Unavailable</span></div>`;
         } else if (tab === 'connectors') {
           settingsBody.innerHTML = `<div class="setting-row"><div><div class="setting-label">اتصال خارجی فعال نیست</div><div class="setting-desc">این صفحه هنوز به سرویس‌های GitHub، Linear، Google Drive یا MCP متصل نشده است. هیچ گزینه‌ای تا زمان راه‌اندازی و تأیید اتصال واقعی، متصل نمایش داده نمی‌شود.</div></div><span class="status-chip">Not connected</span></div>`;
 
@@ -3578,6 +3547,10 @@
               <span class="status-chip" id="accountRoleBadge">Checking</span>
             </div>
             <div class="setting-row">
+              <div><div class="setting-label">Madar API</div><div class="setting-desc" id="backendServiceStatus">در حال بررسی اتصال سرور…</div></div>
+              <span class="status-chip" id="backendServiceBadge">Checking</span>
+            </div>
+            <div class="setting-row">
               <div><div class="setting-label">Name</div><div class="setting-desc" id="accountUserName">—</div></div>
             </div>
             <div class="setting-row">
@@ -3620,7 +3593,23 @@
             const name = el('accountUserName');
             const email = el('accountUserEmail');
             const role = el('accountRoleBadge');
+            const backendStatus = el('backendServiceStatus');
+            const backendBadge = el('backendServiceBadge');
             if (!status || !name || !email || !role) return;
+            if (backendStatus && backendBadge) {
+              try {
+                const root = typeof API_BASE_URL !== 'undefined' ? API_BASE_URL.replace(/\\/api\\/?$/, '') : '';
+                if (!root) throw new Error('نشانی API تنظیم نشده است.');
+                const healthResponse = await fetch(root + '/health', { cache: 'no-store' });
+                const health = await healthResponse.json().catch(() => ({}));
+                if (!healthResponse.ok || health.status !== 'ok') throw new Error('پاسخ سلامت سرور معتبر نیست.');
+                backendStatus.textContent = 'اتصال به سرویس اصلی Madar برقرار است.';
+                backendBadge.textContent = 'Online';
+              } catch (healthError) {
+                backendStatus.textContent = healthError?.message || 'سرور در دسترس نیست.';
+                backendBadge.textContent = 'Offline';
+              }
+            }
             status.textContent = 'Loading your profile…';
             try {
               if (typeof Auth === 'undefined' || typeof Auth.me !== 'function') throw new Error('Account service is unavailable.');
