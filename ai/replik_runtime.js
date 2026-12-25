@@ -45,42 +45,12 @@
         coarena: { id: 'gemini-3-8-flash', label: 'Gemini 3.8 Flash', provider: 'CoArena' },
       };
       const modelProviderCatalog = [
-        { id: 'gemini', label: 'Google Gemini', models: [
-          ['gemini-3.8-flash', 'Gemini 3.8 Flash'],
-          ['gemini-3.5-flash-lite', 'Gemini 3.5 Flash Lite']
-        ]},
-        { id: 'groq', label: 'Groq', models: [
-          ['openai/gpt-oss-120b', 'GPT-OSS 120B'],
-          ['openai/gpt-oss-20b', 'GPT-OSS 20B']
-        ]},
-        { id: 'openrouter', label: 'OpenRouter', models: [
-          ['nvidia/nemotron-3-ultra-550b-a55b:free', 'Nemotron 3 Ultra · Free'],
-          ['nvidia/nemotron-3.5-lightning:free', 'Nemotron 3.5 Lightning · Free'],
-          ['baidu/ernie-5.5-flash-preview:free', 'ERNIE 5.5 Flash · Free'],
-          ['cohere/north-mini-code:free', 'North Mini Code · Free'],
-          ['google/gemma-4-31b-it:free', 'Gemma 4 31B · Free'],
-          ['openrouter/free', 'OpenRouter Free Router']
-        ]},
-        { id: 'cloudflare', label: 'Cloudflare Workers AI', models: [
-          ['@cf/zai-org/glm-4.7-flash', 'GLM 4.7 Flash'],
-          ['@cf/ibm-granite/granite-4.0-h-micro', 'Granite 4.0 H Micro'],
-          ['@cf/google/gemma-4-26b-a4b-it', 'Gemma 4 26B'],
-          ['@cf/meta/llama-3.3-70b-instruct-fp8-fast', 'Llama 3.3 70B'],
-          ['@cf/mistralai/mistral-small-3.1-24b-instruct', 'Mistral Small 3.1']
-        ]},
-        { id: 'huggingface', label: 'Hugging Face', models: [
-          ['meta-llama/Llama-3.3-70B-Instruct', 'Llama 3.3 70B'],
-          ['deepseek-ai/DeepSeek-R1', 'DeepSeek R1'],
-          ['Qwen/Qwen2.5-72B-Instruct', 'Qwen 2.5 72B'],
-          ['mistralai/Mistral-7B-Instruct-v0.3', 'Mistral 7B Instruct'],
-          ['meta-llama/Llama-3.2-11B-Vision-Instruct', 'Llama 3.2 11B Vision'],
-          ['Qwen/Qwen2-VL-7B-Instruct', 'Qwen2 VL 7B']
-        ]},
-        { id: 'coarena', label: 'Coarena', models: [
-          ['gpt-6-luna', 'GPT-6 Luna'],
-          ['gemini-3-8-flash', 'Gemini 3.8 Flash'],
-          ['deepseek-v4-1-flash-1017', 'DeepSeek V4.1 Flash']
-        ]}
+        { id: 'gemini', label: 'Google Gemini' },
+        { id: 'groq', label: 'Groq' },
+        { id: 'openrouter', label: 'OpenRouter' },
+        { id: 'cloudflare', label: 'Cloudflare Workers AI' },
+        { id: 'huggingface', label: 'Hugging Face' },
+        { id: 'coarena', label: 'Coarena' }
       ];
       const el = (id) => document.getElementById(id);
       function syncModelLabels() {
@@ -1645,7 +1615,108 @@
             } catch (error) { host.replaceChildren(); const note = document.createElement('div'); note.className = 'subview-card'; note.textContent = error?.message || 'کتابخانه در دسترس نیست.'; host.appendChild(note); }
           })();
         } else if (nav === 'scheduled') {
-          emptyState('وظایف زمان‌بندی‌شده', 'سرویس زمان‌بندی در بک‌اند Madar فعال نیست؛ هیچ وظیفه نمونه یا ساختگی نمایش داده نمی‌شود.');
+          subviewPanel.innerHTML = header('برنامه‌های من') + `
+            <div id="studentPlanSummary" class="subview-card" style="margin-bottom:12px;">در حال دریافت برنامه‌های ذخیره‌شده از حساب کاربری…</div>
+            <div id="studentPlansList" class="subview-grid"><div class="subview-card">در حال بارگذاری…</div></div>`;
+          const summaryHost = el('studentPlanSummary');
+          const plansHost = el('studentPlansList');
+          const loadStudentPlans = async () => {
+            if (!plansHost) return;
+            plansHost.replaceChildren();
+            const loading = document.createElement('div');
+            loading.className = 'subview-card';
+            loading.textContent = 'در حال دریافت برنامه‌های ثبت‌شده…';
+            plansHost.appendChild(loading);
+            try {
+              if (typeof Auth === 'undefined' || !Auth.get()) throw new Error('برای مشاهده برنامه‌های ذخیره‌شده ابتدا وارد حساب شو.');
+              const response = await fetch(replikApi() + '/plans', { headers: Auth.headers(), cache: 'no-store' });
+              const data = await response.json().catch(() => ({}));
+              if (!response.ok || !Array.isArray(data.plans)) throw new Error(data.message || (response.status === 403 ? 'این بخش برای حساب دانش‌آموزی فعال است.' : 'دریافت برنامه‌ها ناموفق بود.'));
+              const summary = data.summary || {};
+              if (summaryHost) summaryHost.textContent = [
+                'روزهای برنامه‌ریزی‌شده: ' + (Number(summary.dayCount) || 0),
+                'فعالیت‌ها: ' + (Number(summary.taskCount) || 0),
+                'انجام‌شده: ' + (Number(summary.completedCount) || 0),
+                'باقی‌مانده: ' + (Number(summary.pendingCount) || 0)
+              ].join(' · ');
+              plansHost.replaceChildren();
+              if (!data.plans.length) {
+                const empty = document.createElement('div');
+                empty.className = 'subview-card';
+                empty.textContent = 'هنوز برنامه‌ای در حساب ذخیره نشده است.';
+                plansHost.appendChild(empty);
+                return;
+              }
+              data.plans.forEach(day => {
+                const card = document.createElement('article');
+                card.className = 'subview-card';
+                const title = document.createElement('div');
+                title.className = 'subview-card-title';
+                title.textContent = day.date || 'روز بدون تاریخ';
+                card.appendChild(title);
+                if (day.note) {
+                  const note = document.createElement('div');
+                  note.className = 'subview-card-desc';
+                  note.textContent = day.note;
+                  card.appendChild(note);
+                }
+                const tasks = Array.isArray(day.tasks) ? day.tasks : [];
+                if (!tasks.length) {
+                  const emptyDay = document.createElement('div');
+                  emptyDay.className = 'subview-card-desc';
+                  emptyDay.textContent = 'برای این روز فعالیتی ثبت نشده است.';
+                  card.appendChild(emptyDay);
+                }
+                tasks.forEach(task => {
+                  const row = document.createElement('div');
+                  row.style.cssText = 'display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid var(--border-subtle);';
+                  const copy = document.createElement('div');
+                  copy.style.cssText = 'min-width:0;display:flex;flex-direction:column;gap:3px;';
+                  const taskTitle = document.createElement('div');
+                  taskTitle.className = 'subview-card-title';
+                  taskTitle.textContent = task.title || 'فعالیت بدون عنوان';
+                  const meta = document.createElement('div');
+                  meta.className = 'subview-card-desc';
+                  const typeLabels = { study: 'مطالعه', video: 'ویدئو', test: 'آزمون', note: 'یادداشت' };
+                  meta.textContent = [typeLabels[task.type] || task.type, [task.start, task.end].filter(Boolean).join(' تا ')].filter(Boolean).join(' · ');
+                  copy.append(taskTitle, meta);
+                  const done = document.createElement('button');
+                  done.type = 'button';
+                  done.className = 'connector-btn';
+                  done.textContent = task.done ? 'انجام‌شده' : 'علامت‌گذاری انجام';
+                  done.setAttribute('aria-pressed', String(Boolean(task.done)));
+                  done.addEventListener('click', async () => {
+                    if (!task.id) return;
+                    done.disabled = true;
+                    try {
+                      const update = await fetch(replikApi() + '/plans/' + encodeURIComponent(day.date) + '/tasks/' + encodeURIComponent(task.id), {
+                        method: 'PATCH',
+                        headers: { 'Content-Type': 'application/json', ...Auth.headers() },
+                        body: JSON.stringify({ done: !task.done })
+                      });
+                      const result = await update.json().catch(() => ({}));
+                      if (!update.ok || !result.ok) throw new Error(result.message || 'به‌روزرسانی فعالیت انجام نشد.');
+                      await loadStudentPlans();
+                    } catch (error) {
+                      done.disabled = false;
+                      showToast(error?.message || 'به‌روزرسانی فعالیت ناموفق بود.');
+                    }
+                  });
+                  row.append(copy, done);
+                  card.appendChild(row);
+                });
+                plansHost.appendChild(card);
+              });
+            } catch (error) {
+              plansHost.replaceChildren();
+              const note = document.createElement('div');
+              note.className = 'subview-card';
+              note.textContent = error?.message || 'برنامه‌ها در دسترس نیستند.';
+              plansHost.appendChild(note);
+              if (summaryHost) summaryHost.textContent = 'وضعیت برنامه‌ها از سرور دریافت نشد.';
+            }
+          };
+          loadStudentPlans();
         } else if (nav === 'plugins') {
           emptyState('افزونه‌ها و اتصال‌ها', 'هیچ اتصال خارجی در این بخش به حساب Madar متصل نشده است. وضعیت اتصال‌ها فقط پس از راه‌اندازی سرویس واقعی نمایش داده خواهد شد.');
         } else if (nav === 'explore') {
@@ -2065,7 +2136,13 @@
         menu.style.left = Math.max(8, Math.min(window.innerWidth - menuWidth - 8, rect.right - menuWidth)) + 'px';
         menu.style.top = Math.max(8, Math.min(window.innerHeight - menuHeight - 8, rect.bottom + 4)) + 'px';
         activeRecentMenu = menu;
-        setTimeout(() => document.addEventListener('pointerdown', closeRecentMenu, { once: true }), 0);
+        const outsideHandler = event => {
+          if (!menu.contains(event.target) && !anchor.contains(event.target)) {
+            closeRecentMenu();
+            document.removeEventListener('pointerdown', outsideHandler);
+          }
+        };
+        setTimeout(() => document.addEventListener('pointerdown', outsideHandler), 0);
       }
       function renderReplikRecents(items) {
         state.chatRecords = (Array.isArray(items) ? items : []).slice().sort((a, b) => {
@@ -2839,6 +2916,7 @@
             renderReplikMessage('assistant', data.reply, { prompt, attachments });
             if (data.orbitActionProposal) renderOrbitActionProposal(data.orbitActionProposal);
             await refreshReplikRecents();
+            setTimeout(() => { void refreshReplikRecents(); }, 900);
             composerInput.focus();
           } else {
             activity?.finish();
@@ -3214,7 +3292,6 @@
           localStorage.setItem(PREFS_KEY, JSON.stringify({
             model: state.model,
             modelId: state.modelId,
-            customModelId: state.customModelId,
             modelLabel: state.modelLabel,
             effort: state.effort,
             approval: state.approval,
@@ -3358,9 +3435,9 @@
           const parsed = JSON.parse(raw);
           const savedProvider = modelCatalog[parsed.model] && parsed.model !== 'custom' ? parsed.model : 'gemini';
           state.model = savedProvider;
-          state.modelId = typeof parsed.modelId === 'string' && parsed.modelId.trim() && savedProvider !== 'gemini' ? parsed.modelId.trim() : modelCatalog[savedProvider].id;
-          state.modelLabel = typeof parsed.modelLabel === 'string' && parsed.modelLabel.trim() ? parsed.modelLabel : modelCatalog[savedProvider].label;
-          state.effort = typeof parsed.effort === 'string' && parsed.effort.trim() ? parsed.effort : modelCatalog[savedProvider].provider;
+          state.modelId = parsed.model !== 'custom' && typeof parsed.modelId === 'string' && parsed.modelId.trim() ? parsed.modelId.trim() : modelCatalog[savedProvider].id;
+          state.modelLabel = parsed.model !== 'custom' && typeof parsed.modelLabel === 'string' && parsed.modelLabel.trim() ? parsed.modelLabel : modelCatalog[savedProvider].label;
+          state.effort = parsed.model !== 'custom' && typeof parsed.effort === 'string' && parsed.effort.trim() ? parsed.effort : modelCatalog[savedProvider].provider;
           syncModelLabels();
           if (parsed.approval) {
             state.approval = parsed.approval;
