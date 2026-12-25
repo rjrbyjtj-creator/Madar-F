@@ -2591,6 +2591,8 @@
               : /کد|code/i.test(text) ? 'code'
               : /تست|آزمایش|اجرا|run|test/i.test(text) ? 'run'
               : /داده|آمار|تحلیل داده/i.test(text) ? 'data'
+              : /تحلیل|بازبینی|بررسی/i.test(text) ? 'analyze'
+              : /طراحی|نوشتن|تولید/i.test(text) ? 'write'
               : /ترجمه|translate/i.test(text) ? 'translate'
               : 'tool';
             const activity = promoteToActivity();
