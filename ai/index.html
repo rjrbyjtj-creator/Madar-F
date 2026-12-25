@@ -7440,6 +7440,25 @@ html.light #mainArea .msg-avatar {
 #modelDropdown .model-model-status{flex:0 0 auto;font-size:10px;color:var(--text-muted)}
 @media(max-width:700px){#modelDropdown.model-provider-menu{width:min(430px,calc(100vw - 16px))}#modelDropdown .model-models-menu{position:absolute;inset:8px;width:auto;max-height:none}}
 @media(max-width:390px){#modelDropdown .model-provider-list{grid-template-columns:1fr}}
+
+/* Compact, subtle scrollbar for the settings navigation only. */
+.settings-nav{
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255,255,255,.20) transparent;
+  scrollbar-gutter: stable;
+}
+.settings-nav::-webkit-scrollbar{width:3px}
+.settings-nav::-webkit-scrollbar-track{background:transparent}
+.settings-nav::-webkit-scrollbar-thumb{
+  background:rgba(255,255,255,.20);
+  border-radius:999px;
+}
+.settings-nav::-webkit-scrollbar-thumb:hover{
+  background:rgba(255,255,255,.36);
+}
+html.light .settings-nav{scrollbar-color:rgba(15,23,42,.22) transparent}
+html.light .settings-nav::-webkit-scrollbar-thumb{background:rgba(15,23,42,.22)}
+html.light .settings-nav::-webkit-scrollbar-thumb:hover{background:rgba(15,23,42,.38)}
 </style>
 </head>
 <body>
