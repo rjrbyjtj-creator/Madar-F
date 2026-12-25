@@ -11232,6 +11232,12 @@
         const user = String(userText || '').trim();
         const assistant = String(modelText || '').trim();
         if (!user && !assistant) return;
+        if (state.activeNav === 'chat') {
+          mainArea.classList.remove('is-empty-chat');
+          emptyHero.hidden = true;
+          chatThread.hidden = false;
+          composerDock.hidden = false;
+        }
         if (user) {
           state.messages.push({ role: 'user', text: user });
           const group = document.createElement('div');
@@ -11308,6 +11314,7 @@
         }
         liveVoiceStopping = false;
         if (showMessage) showToast('تماس صوتی پایان یافت');
+        if (state.activeNav === 'orbit') renderSubview('orbit');
       }
 
       function toggleLiveVoiceMute() {
@@ -11960,14 +11967,14 @@
                       <div class="dir-info">
                         <div class="dir-name-line">
                           <span class="dir-name">وضعیت موتور</span>
-                          <span class="status-chip ${state.skydiveActive ? 'is-success' : ''}">${state.skydiveActive ? 'active' : 'stopped'}</span>
+                          <span class="status-chip ${(liveVoiceSession || liveVoiceStarting) ? 'is-success' : ''}">${(liveVoiceSession || liveVoiceStarting) ? 'active' : 'stopped'}</span>
                           <span class="status-chip is-success">آماده</span>
                         </div>
                         <div class="dir-sub" style="direction:ltr;text-align:right;unicode-bidi:plaintext;">Gemini Live · backend محلی · revision 87ae1c6c50acbbee19020fe646b0f04512a70635</div>
                       </div>
                     </div>
                     <div class="dir-row-right">
-                      <button class="dir-add-btn" type="button" id="orbitStartVoiceBtn">${state.skydiveActive ? 'توقف مکالمه صوتی' : 'شروع مکالمه صوتی'}</button>
+                      <button class="dir-add-btn" type="button" id="orbitStartVoiceBtn">${(liveVoiceSession || liveVoiceStarting) ? 'توقف مکالمه صوتی' : 'شروع مکالمه صوتی'}</button>
                       <button class="dir-action-btn" type="button" data-orbit-goto="permissions">مدیریت دسترسی‌ها</button>
                     </div>
                   </div>
