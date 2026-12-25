@@ -14285,9 +14285,17 @@
     
 // Optimized snowfall: subtle flakes, gradual composer/floor buildup and mouse interaction.
 (function initSnowfall() {
-  const canvas = document.getElementById('snowCanvas');
   const toggleBtn = document.getElementById('snowToggleBtn');
-  if (!canvas || !toggleBtn) return;
+  if (!toggleBtn) return;
+  // Recover the rendering surface if the host/browser omits the static canvas node.
+  let canvas = document.getElementById('snowCanvas');
+  if (!canvas) {
+    canvas = document.createElement('canvas');
+    canvas.id = 'snowCanvas';
+    canvas.className = 'snow-canvas';
+    canvas.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(canvas);
+  }
   const ctx = canvas.getContext('2d', { alpha: true, desynchronized: true }) || canvas.getContext('2d');
   if (!ctx) return;
 
