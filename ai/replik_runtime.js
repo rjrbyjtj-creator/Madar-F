@@ -3598,7 +3598,7 @@
             if (!status || !name || !email || !role) return;
             if (backendStatus && backendBadge) {
               try {
-                const root = typeof API_BASE_URL !== 'undefined' ? API_BASE_URL.replace(/\\/api\\/?$/, '') : '';
+                const root = typeof API_BASE_URL !== 'undefined' && API_BASE_URL.endsWith('/api') ? API_BASE_URL.slice(0, -4) : '';
                 if (!root) throw new Error('نشانی API تنظیم نشده است.');
                 const healthResponse = await fetch(root + '/health', { cache: 'no-store' });
                 const health = await healthResponse.json().catch(() => ({}));
