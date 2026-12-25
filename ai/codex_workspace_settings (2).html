@@ -12664,6 +12664,7 @@
               huggingface: 'HuggingFace',
               coarena: 'Coarena',
             };
+            const availableOptions = [];
 
             data.providers.forEach((providerInfo) => {
               const providerId = String(providerInfo.id || '').toLowerCase();
@@ -12696,17 +12697,20 @@
                   button.append(name, meta);
                 }
 
+                const modelStatus = String(modelInfo.status || providerInfo.status || 'unknown');
                 button.setAttribute('data-provider', providerId);
                 button.setAttribute('data-model-id', modelId);
                 button.setAttribute('data-model', button.getAttribute('data-model') || modelId);
                 button.setAttribute('data-effort', providerLabels[providerId] || providerInfo.name || providerId);
-                button.classList.toggle('is-selected', state.provider === providerId && state.modelId === modelId);
-                button.title = modelInfo.status === 'unconfigured'
+                button.disabled = modelStatus === 'unconfigured';
+                button.classList.toggle('is-unavailable', button.disabled);
+                button.title = modelStatus === 'unconfigured'
                   ? 'این ارائه‌دهنده روی سرور پیکربندی نشده است.'
-                  : modelInfo.status === 'offline'
-                    ? 'اتصال این ارائه‌دهنده در آخرین بررسی برقرار نبود.'
+                  : modelStatus === 'offline'
+                    ? 'اتصال این ارائه‌دهنده در آخرین بررسی برقرار نبود؛ ممکن است دوباره در دسترس قرار بگیرد.'
                     : '';
                 submenu.appendChild(button);
+                availableOptions.push({ providerInfo, modelInfo, button, providerId, modelId });
               });
 
               const triggerMeta = group.querySelector('.model-group-trigger .popover-item-sub > span');
@@ -12723,6 +12727,53 @@
               }
               group.setAttribute('data-provider-status', String(providerInfo.status || 'unknown'));
             });
+
+            let selectedOption = availableOptions.find((option) =>
+              option.providerId === state.provider &&
+              option.modelId === state.modelId &&
+              !option.button.disabled
+            );
+
+            // Saved browser preferences can point to a model removed from the
+            // server catalog. Recover to a configured model instead of sending
+            // a stale model ID to the provider and failing every chat request.
+            if (!selectedOption) {
+              const candidates = availableOptions.filter((option) =>
+                !option.button.disabled && option.providerInfo.configured !== false
+              );
+              const priority = { online: 0, unknown: 1, offline: 2 };
+              candidates.sort((a, b) =>
+                (priority[a.providerInfo.status] ?? 3) - (priority[b.providerInfo.status] ?? 3)
+              );
+              selectedOption = candidates[0] || null;
+            }
+
+            if (selectedOption) {
+              const changed = state.provider !== selectedOption.providerId || state.modelId !== selectedOption.modelId;
+              state.provider = selectedOption.providerId;
+              state.modelId = selectedOption.modelId;
+              state.model = selectedOption.button.getAttribute('data-model') || selectedOption.modelId;
+              state.effort = selectedOption.button.getAttribute('data-effort') || providerLabels[selectedOption.providerId] || selectedOption.providerId;
+              const modelName = el('modelName');
+              const modelEffort = el('modelEffort');
+              const activeModelName = el('activeModelName');
+              const activeModelEffort = el('activeModelEffort');
+              if (modelName) modelName.textContent = state.model;
+              if (modelEffort) modelEffort.textContent = state.effort;
+              if (activeModelName) activeModelName.textContent = state.model;
+              if (activeModelEffort) activeModelEffort.textContent = state.effort;
+              if (changed) savePrefs();
+            }
+
+            availableOptions.forEach((option) => {
+              option.button.classList.toggle(
+                'is-selected',
+                option.providerId === state.provider && option.modelId === state.modelId
+              );
+            });
+            document.querySelectorAll('.model-group').forEach((group) => {
+              group.classList.toggle('has-selected', group.getAttribute('data-model-group') === state.provider);
+            });
           } catch (error) {
             console.warn('[REPLIK] Model catalog could not be loaded:', error);
             showToast(error?.message || 'دریافت فهرست مدل‌ها ناموفق بود.');
@@ -12735,6 +12786,17 @@
             streamActivity(activityId, signal, onStep);
           }
           const provider = state.provider || mapProvider(state.model);
+          const providerGroup = document.querySelector('[data-model-group="' + provider + '"]');
+          if (providerGroup && providerGroup.getAttribute('data-provider-status') === 'unconfigured') {
+            throw new Error('این ارائه‌دهنده روی سرور REPLIK پیکربندی نشده است. یک مدل از ارائه‌دهندهٔ متصل انتخاب کن.');
+          }
+          if (providerGroup && providerGroup.hasAttribute('data-provider-status')) {
+            const selectedOption = Array.from(providerGroup.querySelectorAll('button[data-model-id]'))
+              .find((button) => button.getAttribute('data-model-id') === state.modelId);
+            if (!selectedOption || selectedOption.disabled) {
+              throw new Error('مدل انتخاب‌شده دیگر در فهرست فعال این ارائه‌دهنده نیست. فهرست مدل‌ها را تازه‌سازی کن و دوباره انتخاب کن.');
+            }
+          }
           const res = await apiFetch('/ai/chat', {
             method: 'POST',
             signal,
