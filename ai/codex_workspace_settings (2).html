@@ -10125,10 +10125,18 @@
     .snow-toggle-btn.active { color: var(--text-primary); }
     .snow-toggle-btn.active svg { opacity: 0.92; }
 
-    /* Preserve the intended empty-chat composer width on desktop. */
+    /* The visible empty-chat composer itself is 768px wide.
+       Remove the dock's 24px side gutters so they do not shrink the box to 720px. */
     .main-area.is-empty-chat .composer-dock {
+      box-sizing: border-box;
       width: 100%;
       max-width: 768px;
+      padding-inline: 0;
+    }
+    /* Keep the same visible width when the sidebar is collapsed. */
+    #sidebar.collapsed ~ .main-area.is-empty-chat .composer-dock {
+      max-width: 768px;
+      padding-inline: 0;
     }
     @media (max-width: 700px) {
       .main-area.is-empty-chat .composer-dock {
