@@ -1214,25 +1214,27 @@
     .main-area.is-empty-chat .center-stage {
       flex: 0 0 auto;
       justify-content: flex-end;
-      margin-top: clamp(82px, calc(14vh + 18px), 166px);
-      padding: 0 24px 22px;
+      margin-top: clamp(104px, 21vh, 210px);
+      padding: 0 24px 20px;
       overflow-y: visible;
     }
 
     .main-area.is-empty-chat .composer-dock {
-      max-width: 768px;
+      max-width: 672px;
       margin-bottom: auto;
       padding-bottom: 0;
+      transform: translateY(22px);
     }
 
     .main-area.is-empty-chat .composer-box {
-      padding: 10px 12px;
-      min-height: 124px;
+      padding: 10px 14px;
+      min-height: 106px;
       border-radius: 16px;
     }
 
     .main-area.is-empty-chat .composer-input {
-      min-height: 70px;
+      min-height: 48px;
+      padding: 6px 8px 4px 10px;
       font-size: 16.5px;
       line-height: 24px;
     }
@@ -1256,12 +1258,12 @@
     }
 
     .hero-suggestions {
-      display: none;
+      display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      margin-top: 14px;
+      margin-top: 18px;
     }
     .main-area:not(.is-empty-chat) .hero-suggestions {
       display: none;
@@ -1270,12 +1272,12 @@
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      padding: 7px 12px;
-      border-radius: 999px;
+      padding: 6px 12px;
+      border-radius: 10px;
       background: rgba(255, 255, 255, 0.035);
-      border: 1px solid var(--border-subtle);
+      border: 1px solid rgba(255, 255, 255, 0.08);
       color: var(--text-secondary);
-      font-size: 12px;
+      font-size: 12.5px;
       transition: background 0.14s, border-color 0.14s, color 0.14s;
     }
     .suggestion-chip svg {
@@ -5940,25 +5942,27 @@
     .main-area.is-empty-chat .center-stage {
       flex: 0 0 auto;
       justify-content: flex-end;
-      margin-top: clamp(82px, calc(14vh + 18px), 166px);
-      padding: 0 24px 22px;
+      margin-top: clamp(104px, 21vh, 210px);
+      padding: 0 24px 20px;
       overflow-y: visible;
     }
 
     .main-area.is-empty-chat .composer-dock {
-      max-width: 768px;
+      max-width: 672px;
       margin-bottom: auto;
       padding-bottom: 0;
+      transform: translateY(22px);
     }
 
     .main-area.is-empty-chat .composer-box {
-      padding: 10px 12px;
-      min-height: 124px;
+      padding: 10px 14px;
+      min-height: 106px;
       border-radius: 16px;
     }
 
     .main-area.is-empty-chat .composer-input {
-      min-height: 70px;
+      min-height: 48px;
+      padding: 6px 8px 4px 10px;
       font-size: 16.5px;
       line-height: 24px;
     }
@@ -5982,12 +5986,12 @@
     }
 
     .hero-suggestions {
-      display: none;
+      display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      margin-top: 14px;
+      margin-top: 18px;
     }
     .main-area:not(.is-empty-chat) .hero-suggestions {
       display: none;
@@ -5996,12 +6000,12 @@
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      padding: 7px 12px;
-      border-radius: 999px;
+      padding: 6px 12px;
+      border-radius: 10px;
       background: rgba(255, 255, 255, 0.035);
-      border: 1px solid var(--border-subtle);
+      border: 1px solid rgba(255, 255, 255, 0.08);
       color: var(--text-secondary);
-      font-size: 12px;
+      font-size: 12.5px;
       transition: background 0.14s, border-color 0.14s, color 0.14s;
     }
     .suggestion-chip svg {
@@ -9623,7 +9627,8 @@
       padding-inline: 20px;
     }
     #sidebar.collapsed ~ .main-area.is-empty-chat .composer-dock {
-      max-width: 768px;
+      max-width: 672px;
+      padding-inline: 24px;
     }
 
     /* Independent Gemini Live call controls; kept separate from the Orbit HUD. */
@@ -10111,7 +10116,7 @@
        REPLIC / CODEX WORKSPACE — INTEGRATION MAP FOR DEVELOPERS & AGENTS
        =========================================================================
        1. #sidebar        : Left navigation rail (Brand menu, Search ⌘K, Notifications,
-                            Primary Tabs [chat/prs/scheduled/plugins/explore/orbit],
+                            Primary Tabs [chat/prs/scheduled/orbit],
                             Projects, Recents, Profile & Settings).
                             NOTE: Always keep document.documentElement.dir = "ltr"
                             even when UI language is Persian so the sidebar never flips.
@@ -10218,29 +10223,6 @@
             
           </span><span class="nav-lock" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="10" height="7" rx="1.6"></rect><path d="M5.2 7V4.9a2.8 2.8 0 0 1 5.6 0V7"></path></svg></span></button>
 
-          <button class="nav-item" type="button" data-nav="explore" disabled aria-disabled="true" title="به‌زودی فعال می‌شود" >
-            <span class="nav-item-left">
-              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M4.5 6.5L7.5 3.5L10.5 6.5L7.5 9.5L4.5 6.5Z"></path>
-                <path d="M2.5 10.5H7.5V13.5H2.5V10.5Z"></path>
-                <path d="M9.5 10.5H13.5V13.5H9.5V10.5Z"></path>
-              </svg>
-              <span>Explore</span>
-              <span class="beta-badge">Beta</span>
-            
-          </span><span class="nav-lock" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="10" height="7" rx="1.6"></rect><path d="M5.2 7V4.9a2.8 2.8 0 0 1 5.6 0V7"></path></svg></span></button>
-
-          <button class="nav-item" type="button" data-nav="plugins" disabled aria-disabled="true" title="به‌زودی فعال می‌شود" >
-            <span class="nav-item-left">
-              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M10.5 2.5L13.5 5.5"></path>
-                <path d="M8.5 4.5L11.5 7.5"></path>
-                <path d="M6.2 6.8L9.2 9.8L7.4 11.6C6.4 12.6 4.8 12.6 3.8 11.6C2.8 10.6 2.8 9 3.8 8L5.6 6.2Z"></path>
-                <line x1="2.5" y1="13.5" x2="4.2" y2="11.8"></line>
-              </svg>
-              <span>Plugins</span>
-            
-          </span><span class="nav-lock" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="10" height="7" rx="1.6"></rect><path d="M5.2 7V4.9a2.8 2.8 0 0 1 5.6 0V7"></path></svg></span></button>
         </nav>
 
         <div id="sidebarProjectsList" hidden></div>
@@ -10480,7 +10462,7 @@
              mount .ai-status-wrap / .ai-simple-typing at top of .msg-body) -->
         <section id="chatThread" class="chat-thread" hidden aria-label="Conversation"></section>
 
-        <!-- Subviews for Sidebar Tabs (Plugins, Pull requests, Scheduled, Explore, Orbit) -->
+        <!-- Subviews for Sidebar Tabs (Pull requests, Scheduled, Orbit) -->
         <section id="subviewPanel" class="subview-panel" hidden></section>
       </div>
 
@@ -10759,23 +10741,27 @@
           </button>
         </div>
 
-        <!-- Quick-Start Suggestion Chips (shown only when #mainArea.is-empty-chat) -->
+        <!-- Quick-Start Suggestion Chips (shown in the empty-chat state) -->
         <div id="heroSuggestions" class="hero-suggestions" aria-label="Suggested prompts">
-          <button class="suggestion-chip" type="button" data-suggest="سلام! بیا با هم یه گفت‌وگو و طراحی رو شروع کنیم">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
-            <span>سلام، چطوری؟ بیا شروع کنیم</span>
+          <button class="suggestion-chip" type="button" data-suggest="Help me write a clear, engaging draft about...">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
+            <span>Write</span>
           </button>
-          <button class="suggestion-chip" type="button" data-suggest="Build a responsive dashboard with dark theme">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1"></rect><rect x="14" y="3" width="7" height="5" rx="1"></rect><rect x="14" y="12" width="7" height="9" rx="1"></rect><rect x="3" y="16" width="7" height="5" rx="1"></rect></svg>
-            <span>Build a responsive dashboard</span>
+          <button class="suggestion-chip" type="button" data-suggest="Teach me a concept step by step with examples">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path></svg>
+            <span>Learn</span>
           </button>
-          <button class="suggestion-chip" type="button" data-suggest="Review my UI layout and suggest improvements">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
-            <span>Review UI &amp; fix bugs</span>
+          <button class="suggestion-chip" type="button" data-suggest="Help me write and debug code for...">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+            <span>Code</span>
           </button>
-          <button class="suggestion-chip" type="button" data-suggest="Explain the project architecture and components">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
-            <span>Explain codebase</span>
+          <button class="suggestion-chip" type="button" data-suggest="Help me organize my day and plan a practical routine">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8h1a4 4 0 0 1 0 8h-1"></path><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"></path><line x1="6" y1="1" x2="6" y2="4"></line><line x1="10" y1="1" x2="10" y2="4"></line><line x1="14" y1="1" x2="14" y2="4"></line></svg>
+            <span>Life stuff</span>
+          </button>
+          <button class="suggestion-chip" type="button" data-suggest="Surprise me with an interesting topic or creative idea">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"></path><path d="M10 22h4"></path><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"></path></svg>
+            <span>Claude&#39;s choice</span>
           </button>
         </div>
       </div>
@@ -12002,225 +11988,7 @@
         const arrowRightSvg = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>';
         const searchSvg = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>';
 
-        if (nav === 'plugins') {
-          const yourPlugins = [
-            {
-              key: 'framer',
-              name: 'Framer',
-              type: 'Connectors',
-              sub: 'Connector · By Framer',
-              expired: framerExpired,
-              enabled: true,
-              icon: '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M4 2h16v6h-8l8 8H4v-6h8L4 2zm0 14h8v6l-8-6z"/></svg>'
-            },
-            {
-              key: 'github',
-              name: 'GitHub',
-              type: 'Connectors',
-              sub: 'Built-in integration · By Codex',
-              expired: false,
-              enabled: state.settings.connectors.github !== false,
-              icon: '<svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.16c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.69 5.4-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.68.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>'
-            },
-            {
-              key: 'codexSecurity',
-              name: 'Codex Security',
-              type: 'Skills',
-              sub: 'Built-in skill · By Codex',
-              expired: false,
-              enabled: state.settings.connectors.codexSecurity !== false,
-              icon: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#d97757" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>'
-            }
-          ];
-
-          const popularPlugins = [
-            {
-              key: 'drive',
-              name: 'Google Drive',
-              type: 'Connectors',
-              desc: 'Search, read, and upload workspace files directly in chat.',
-              sub: 'By Google',
-              icon: '<svg width="20" height="20" viewBox="0 0 24 24"><path fill="#0F9D58" d="M8.3 3.5L1.8 14.8l3.2 5.5 6.5-11.3z"/><path fill="#FFCD40" d="M15.7 3.5H8.3l6.5 11.3h7.4z"/><path fill="#4285F4" d="M5 20.3h14l3.2-5.5H8.2z"/></svg>'
-            },
-            {
-              key: 'gmail',
-              name: 'Gmail',
-              type: 'Connectors',
-              desc: 'Draft replies, summarize threads, and search your inbox.',
-              sub: 'By Google',
-              icon: '<svg width="20" height="20" viewBox="0 0 24 24"><path fill="#EA4335" d="M3 6.5V18a1.5 1.5 0 0 0 1.5 1.5H7V11l5 3.8L17 11v8.5h2.5A1.5 1.5 0 0 0 21 18V6.5L12 13z"/><path fill="#4285F4" d="M3 6.5A1.5 1.5 0 0 1 4.5 5H6l6 4.5L18 5h1.5A1.5 1.5 0 0 1 21 6.5L12 13z"/></svg>'
-            },
-            {
-              key: 'gcal',
-              name: 'Google Calendar',
-              type: 'Connectors',
-              desc: 'Check availability and coordinate meetings effortlessly.',
-              sub: 'By Google',
-              icon: '<svg width="20" height="20" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="3" fill="#4285F4"/><rect x="5.5" y="7.5" width="13" height="11" rx="1.5" fill="#fff"/><text x="12" y="16" text-anchor="middle" font-size="8.5" font-weight="700" fill="#1a73e8" font-family="sans-serif">31</text></svg>'
-            },
-            {
-              key: 'gsheets',
-              name: 'Google Sheets',
-              type: 'Connectors',
-              desc: 'Read, analyze, and update structured spreadsheets.',
-              sub: 'By Google',
-              icon: '<svg width="19" height="19" viewBox="0 0 24 24"><rect x="4" y="2.5" width="16" height="19" rx="2.5" fill="#0F9D58"/><rect x="7" y="8" width="10" height="9" rx="1" fill="none" stroke="#fff" stroke-width="1.5"/><line x1="7" y1="12.5" x2="17" y2="12.5" stroke="#fff" stroke-width="1.5"/><line x1="12" y1="8" x2="12" y2="17" stroke="#fff" stroke-width="1.5"/></svg>'
-            },
-            {
-              key: 'linear',
-              name: 'Linear',
-              type: 'Connectors',
-              desc: 'Link branches to issues and summarize sprint progress.',
-              sub: 'By Linear',
-              icon: '<svg width="19" height="19" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9.5" fill="#5E6AD2"/><path d="M6.5 14.5l3 3M8 11l5 5M11 8l5 5" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>'
-            },
-            {
-              key: 'figma',
-              name: 'Figma',
-              type: 'Skills',
-              desc: 'Inspect frames, design tokens, and component specs.',
-              sub: 'By Figma',
-              icon: '<svg width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="M9 3.5h3v5H9a2.5 2.5 0 0 1 0-5z" fill="#F24E1E"/><path d="M12 3.5h3a2.5 2.5 0 0 1 0 5h-3v-5z" fill="#FF7262"/><path d="M9 8.5h3v5H9a2.5 2.5 0 0 1 0-5z" fill="#A259FF"/><path d="M9 13.5h3V16a2.5 2.5 0 1 1-3-2.5z" fill="#0ACF83"/><circle cx="14.5" cy="11" r="2.5" fill="#1ABCFE"/></svg>'
-            }
-          ];
-
-          const q = pluginQuery.toLowerCase().trim();
-          const matchItem = (it) => (pluginFilter === 'All' || it.type === pluginFilter) && (!q || it.name.toLowerCase().includes(q) || (it.desc || '').toLowerCase().includes(q) || it.sub.toLowerCase().includes(q));
-          const filteredYours = yourPlugins.filter(matchItem);
-          const filteredPopular = popularPlugins.filter(matchItem);
-
-          subviewPanel.innerHTML = `
-            <div class="plug-header">
-              <div>
-                <h2 class="dir-title">Plugins</h2>
-                <p class="plug-subtitle">Connect external tools, repositories, and built-in skills to use in your workspace.</p>
-              </div>
-              <div class="dir-topbar-actions">
-                <button class="composer-pill-btn" type="button" id="backToChatBtn">Back to chat</button>
-                <button class="dir-add-btn" type="button" data-action="toast" data-msg="Add custom MCP connector or skill">
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
-                  <span>Add custom</span>
-                </button>
-              </div>
-            </div>
-
-            <div class="plug-toolbar">
-              <div class="dir-search-wrap">
-                ${searchSvg}
-                <input id="pluginSearchInput" class="dir-search-input" type="text" placeholder="Search plugins, connectors, or skills..." value="${pluginQuery.replace(/"/g, '&quot;')}" />
-              </div>
-              <div class="dir-seg" role="tablist" aria-label="Plugin category">
-                ${['All', 'Connectors', 'Skills'].map((tab) => `
-                  <button class="dir-seg-btn ${pluginFilter === tab ? 'active' : ''}" type="button" data-plugin-tab="${tab}">${tab}</button>
-                `).join('')}
-              </div>
-            </div>
-
-            <section class="plug-section">
-              <div class="plug-section-head">
-                <span class="plug-section-title">Installed &amp; Active</span>
-                <span class="plug-section-count">${filteredYours.length} ${filteredYours.length === 1 ? 'item' : 'items'}</span>
-              </div>
-              <div class="plug-group-box">
-                ${filteredYours.length ? filteredYours.map((p) => `
-                  <div class="plug-list-row">
-                    <div class="plug-list-left">
-                      <span class="plug-logo">${p.icon}</span>
-                      <div class="plug-meta">
-                        <div class="plug-title-row">
-                          <span class="plug-name">${p.name}</span>
-                          ${verifiedSvg}
-                          ${p.expired
-                            ? '<span class="plug-badge is-warn">Needs reconnect</span>'
-                            : `<span class="plug-badge is-active">${p.enabled ? 'Active' : 'Paused'}</span>`
-                          }
-                        </div>
-                        <div class="plug-sub">${p.sub}</div>
-                      </div>
-                    </div>
-                    <div class="dir-row-right">
-                      ${p.expired
-                        ? '<button class="plug-reconnect-btn" type="button" id="reconnectFramerBtn">Reconnect</button>'
-                        : `<button class="toggle-switch ${p.enabled ? 'on' : ''}" type="button" data-plugin-toggle="${p.key}" aria-label="Toggle ${p.name}"></button>`
-                      }
-                    </div>
-                  </div>
-                `).join('') : '<div class="empty-muted" style="padding:16px;">No matching installed plugins</div>'}
-              </div>
-            </section>
-
-            <section class="plug-section">
-              <div class="plug-section-head">
-                <span class="plug-section-title">Discover</span>
-                <span class="plug-section-count">${filteredPopular.length} available</span>
-              </div>
-              ${filteredPopular.length ? `
-                <div class="plug-grid">
-                  ${filteredPopular.map((p) => {
-                    const connected = !!state.settings.connectors[p.key];
-                    return `
-                      <div class="plug-card">
-                        <div class="plug-card-top">
-                          <span class="plug-logo">${p.icon}</span>
-                          <button class="plug-connect-btn ${connected ? 'is-connected' : ''}" type="button" data-plugin-toggle="${p.key}">
-                            ${connected
-                              ? '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Connected</span>'
-                              : '<span>Connect</span>'
-                            }
-                          </button>
-                        </div>
-                        <div class="plug-card-body">
-                          <div class="plug-title-row">
-                            <span class="plug-name">${p.name}</span>
-                            ${verifiedSvg}
-                          </div>
-                          <p class="plug-card-desc">${p.desc}</p>
-                        </div>
-                        <div class="plug-card-foot">
-                          <span>${p.sub}</span>
-                          <span class="plug-type-tag">${p.type === 'Skills' ? 'Skill' : 'Connector'}</span>
-                        </div>
-                      </div>`;
-                  }).join('')}
-                </div>
-              ` : '<div class="plug-group-box"><div class="empty-muted" style="padding:16px;">No matching plugins found</div></div>'}
-            </section>`;
-
-          const searchEl = el('pluginSearchInput');
-          if (searchEl) {
-            searchEl.addEventListener('input', (e) => {
-              pluginQuery = e.target.value;
-              renderSubview('plugins');
-              const nextInput = el('pluginSearchInput');
-              if (nextInput) {
-                nextInput.focus();
-                nextInput.setSelectionRange(nextInput.value.length, nextInput.value.length);
-              }
-            });
-          }
-          subviewPanel.querySelectorAll('[data-plugin-tab]').forEach((b) => {
-            b.addEventListener('click', () => {
-              pluginFilter = b.getAttribute('data-plugin-tab');
-              renderSubview('plugins');
-            });
-          });
-          if (el('reconnectFramerBtn')) {
-            el('reconnectFramerBtn').addEventListener('click', () => {
-              framerExpired = false;
-              showToast('Framer reconnected');
-              renderSubview('plugins');
-            });
-          }
-          subviewPanel.querySelectorAll('[data-plugin-toggle]').forEach((btn) => {
-            btn.addEventListener('click', () => {
-              const k = btn.getAttribute('data-plugin-toggle');
-              const currentlyOn = state.settings.connectors[k] !== undefined ? !!state.settings.connectors[k] : true;
-              state.settings.connectors[k] = !currentlyOn;
-              showToast((state.settings.connectors[k] ? 'Connected ' : 'Disconnected ') + k);
-              renderSubview('plugins');
-            });
-          });
-        } else if (nav === 'prs') {
+        if (nav === 'prs') {
           const prs = [
             { id: '#418', repo: 'codex-web', title: 'feat(orbit): add live voice & screen-vision HUD', branch: 'feat/orbit-hud → main', author: 'aria-dev', time: '24m ago', stats: '+218 -46 · 5 files', status: 'Checks passed', state: 'Open' },
             { id: '#415', repo: 'codex-api', title: 'fix(sandbox): enforce read-only workspace policy on PRs', branch: 'fix/sandbox-ro → main', author: 'kian-m', time: '2h ago', stats: '+94 -31 · 3 files', status: 'Ready for review', state: 'Open' },
@@ -14435,8 +14203,6 @@
           { label: 'Settings: Data & Account', sub: 'Settings', run: () => openSettingsTab('account') },
           { label: 'Pull requests', sub: 'View', run: () => switchView('prs') },
           { label: 'Scheduled tasks', sub: 'View', run: () => switchView('scheduled') },
-          { label: 'Plugins & Integrations', sub: 'View', run: () => switchView('plugins') },
-          { label: 'Explore templates', sub: 'View', run: () => switchView('explore') },
           { label: 'Project: replic-ai-web', sub: 'Project', run: () => selectProject('replic-ai-web') },
           { label: 'Project: luno-assistant', sub: 'Project', run: () => selectProject('luno-assistant') }
         ];
@@ -14529,8 +14295,6 @@
           chat: isFa ? 'جدید' : 'New',
           prs: isFa ? 'کتابخانه شما' : 'Your library',
           scheduled: isFa ? 'پروژه‌ها' : 'Projects',
-          plugins: isFa ? 'افزونه‌ها' : 'Plugins',
-          explore: isFa ? 'کاوش' : 'Explore',
           orbit: isFa ? 'کد' : 'Code'
         };
         document.querySelectorAll('.nav-item[data-nav]').forEach((item) => {
