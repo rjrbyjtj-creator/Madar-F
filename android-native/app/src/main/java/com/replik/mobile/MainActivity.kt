@@ -387,7 +387,7 @@ private fun ChatScreen(
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.Center
             ) {
-                Text("✦", color = Accent, fontSize = 42.sp)
+                androidx.compose.foundation.Image(painter = painterResource(R.drawable.replik_mark), contentDescription = null, modifier = Modifier.size(44.dp))
                 Spacer(Modifier.height(12.dp))
                 Text("چه کاری از دستم برمیاد؟", color = PrimaryText, fontSize = 20.sp, fontWeight = FontWeight.Bold)
                 Spacer(Modifier.height(7.dp))
