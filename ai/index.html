@@ -8130,6 +8130,69 @@
     .model-model-status,.model-menu-loading { color:var(--text-muted); font-size:10.5px; }
     html.light .model-provider-card:hover,html.light .model-provider-card[aria-expanded="true"],html.light .model-model-option:hover:not(:disabled),html.light .model-model-option[aria-pressed="true"] { background:rgba(15,23,42,.06); }
 
+
+    /* Refined sidebar hierarchy and dark-surface placement */
+    :root {
+      --bg-sidebar: #20201e;
+      --bg-main: #1c1c1a;
+      --text-secondary: #c5c3bc;
+      --text-muted: #a09e96;
+    }
+    .sidebar { background: var(--bg-sidebar); }
+    .main-area { background: var(--bg-main); }
+    .sidebar-header { padding-bottom: 10px; }
+    .nav-list { gap: 2px; }
+    .nav-item {
+      height: 34px;
+      padding-inline: 10px;
+      font-size: 14px;
+      font-weight: 500;
+      color: #e9e7e1;
+      border-radius: 8px;
+    }
+    .nav-item-left { gap: 10px; }
+    .nav-item-left svg { color: #c5c3bc; }
+    .nav-item.active { font-weight: 600; }
+    .sidebar-section { margin-top: 12px; }
+    .section-header {
+      padding: 3px 8px 5px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #c5c3bc;
+    }
+    .recent-list { gap: 1px; }
+    .recent-item {
+      height: 31px;
+      gap: 9px;
+      padding-inline: 9px 28px;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: #e5e3dc;
+    }
+    .empty-muted { color: #aaa89f; }
+    .brand-btn { color: #f5f3ed; }
+    .model-provider-menu {
+      position: fixed !important;
+      z-index: 220 !important;
+      max-height: min(520px, calc(100vh - 24px));
+      overflow: auto;
+      background: #292927;
+      border: 1px solid rgba(255,255,255,.16);
+      box-shadow: 0 18px 48px rgba(0,0,0,.58);
+    }
+    .model-models-menu { z-index: 230 !important; }
+    html.light {
+      --bg-sidebar: #ebeff5;
+      --bg-main: #f4f6f9;
+      --text-secondary: #4b5563;
+      --text-muted: #64748b;
+    }
+    html.light .model-provider-menu {
+      background: #fff;
+      border-color: rgba(15,23,42,.14);
+      box-shadow: 0 18px 48px rgba(15,23,42,.18);
+    }
+
 </style>
 </head>
 <body>
@@ -9575,7 +9638,7 @@ const AI_STATUS_ENGINE = (() => {
 </script>
 <script src="../js/config.js"></script>
 <script src="../js/auth.js"></script>
-<script src="./replik_runtime.js?v=23ea15723875b56c76429a8ee4e2d2e5e70e50a6"></script>
+<script src="./replik_runtime.js?v=7d8c87b4b5d7fd57dad628ef3745418a32f067be"></script>
 
 
 
