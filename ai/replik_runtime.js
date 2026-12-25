@@ -2614,6 +2614,71 @@
         };
       }
 
+      function openAIActivityStream(base, activityId) {
+        const controller = new AbortController();
+        let resolveReady;
+        const ready = new Promise((resolve) => { resolveReady = resolve; });
+
+        (async () => {
+          try {
+            const response = await fetch(base + '/ai/activity/' + encodeURIComponent(activityId), {
+              method: 'GET',
+              headers: { ...Auth.headers(), Accept: 'text/event-stream' },
+              cache: 'no-store',
+              signal: controller.signal
+            });
+            if (!response.ok || !response.body) {
+              resolveReady(false);
+              return;
+            }
+
+            const reader = response.body.getReader();
+            const decoder = new TextDecoder();
+            let buffer = '';
+            let readyResolved = false;
+            const handleEvent = (block) => {
+              let eventName = 'message';
+              const dataLines = [];
+              for (const line of block.split(/\\r?\\n/)) {
+                if (line.startsWith('event:')) eventName = line.slice(6).trim();
+                else if (line.startsWith('data:')) dataLines.push(line.slice(5).trim());
+              }
+              if (eventName === 'ready') {
+                if (!readyResolved) { readyResolved = true; resolveReady(true); }
+                return;
+              }
+              if (eventName === 'activity') {
+                try {
+                  const payload = JSON.parse(dataLines.join('\\n'));
+                  if (payload?.state && payload?.label) {
+                    window.CodexAIStatus?.emit({ state: payload.state, label: payload.label });
+                  }
+                } catch (_) {}
+                return;
+              }
+              if (eventName === 'done') controller.abort();
+            };
+
+            while (!controller.signal.aborted) {
+              const { value, done } = await reader.read();
+              if (done) break;
+              buffer += decoder.decode(value, { stream: true });
+              const blocks = buffer.split(/\\r?\\n\\r?\\n/);
+              buffer = blocks.pop() || '';
+              for (const block of blocks) handleEvent(block);
+            }
+            if (!readyResolved) resolveReady(false);
+          } catch (_) {
+            resolveReady(false);
+          }
+        })();
+
+        return {
+          ready,
+          close() { controller.abort(); }
+        };
+      }
+
       async function sendMessage(options = {}) {
         const silentVoice = options.silentVoice === true;
         const text = silentVoice ? String(options.prompt || '').trim() : composerInput.value.trim();
@@ -2696,6 +2761,8 @@
           syncComposerPrimaryAction();
         }
         const activity = silentVoice ? null : createAIActivity(prompt);
+        const activityId = silentVoice ? null : (window.crypto?.randomUUID?.() || ('act-' + Date.now() + '-' + Math.random().toString(36).slice(2)));
+        let activityStream = null;
         const pending = activity?.element || null;
         if (pending) {
           chatThread.appendChild(pending);
@@ -2745,11 +2812,16 @@
             }
           }
           const chatBase = state.model === 'custom' && typeof AUTH_API_BASE_URL !== 'undefined' ? AUTH_API_BASE_URL : base;
+          if (activityId) {
+            activityStream = openAIActivityStream(chatBase, activityId);
+            await activityStream.ready;
+          }
           const response = await fetch(chatBase + '/ai/chat', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json', ...Auth.headers() },
             body: JSON.stringify({
               ...(!silentVoice && replikConversationId ? { conversationId: replikConversationId } : {}),
+              ...(activityId ? { activityId } : {}),
               ...(attachmentId ? { attachmentId } : {}),
               message: prompt,
               ...(screenFrame ? { screenFrame } : {}),
@@ -2774,7 +2846,8 @@
               const jobResponse = await fetch(base + '/ai/jobs/' + encodeURIComponent(data.jobId), { headers: Auth.headers(), cache: 'no-store' });
               const job = await jobResponse.json().catch(() => ({}));
               if (!jobResponse.ok) throw new Error(job.message || 'وضعیت پاسخ دریافت نشد.');
-              if (job.message || job.progress?.message) activity?.update(job.title || 'در حال انجام وظیفه', job.message || job.progress.message);
+              const progressMessage = typeof job.progress === 'string' ? job.progress : job.progress?.message;
+              if (job.message || progressMessage) activity?.update(job.title || 'در حال انجام وظیفه', job.message || progressMessage);
               if (job.status === 'failed') throw new Error(job.error || 'پردازش درخواست ناموفق بود.');
               if (job.status === 'completed' && job.result) { activity?.finish(); data = job.result; break; }
             }
@@ -2808,6 +2881,7 @@
             console.warn('ORBIT voice command failed:', error);
           }
         } finally {
+          activityStream?.close();
           replikBusy = false;
           el('sendBtn').disabled = false;
           if (!silentVoice) {
