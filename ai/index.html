@@ -13050,77 +13050,61 @@
           elNode.innerHTML = '<span class="ais-ico" aria-hidden="true"></span><span role="status"></span>';
           const [ico, textEl] = elNode.children;
           const ease = 'cubic-bezier(.2,.7,.2,1)';
-          // Latest activity wins. Rapid backend events must never queue stale
-          // transitions or leave the header showing an older task.
-          let transitionToken = 0;
+          let currentState = '';
+          let currentLabel = '';
 
           return {
             show(name, label) {
-              const s = STATES[name];
-              if (!s) return;
-              const myToken = ++transitionToken;
+              const state = name === 'thinking' ? 'think' : name;
+              const definition = STATES[state] || STATES.think;
+              const nextLabel = String(label || definition[0]).trim();
+              if (state === currentState && nextLabel === currentLabel) return;
+              currentState = state;
+              currentLabel = nextLabel;
 
-              (async () => {
-                const oldText = [...textEl.children];
-                const oldIcons = [...ico.children];
+              // Replace the compact header synchronously. The previous
+              // implementation waited for the exit animation to finish;
+              // frequent activity events could keep the header stuck on
+              // its initial "thinking" state while the timeline kept growing.
+              [...ico.querySelectorAll('*'), ...textEl.querySelectorAll('*')].forEach((node) => {
+                node.getAnimations?.().forEach((animation) => animation.cancel());
+              });
+              ico.replaceChildren();
+              textEl.replaceChildren();
 
-                const textOut = oldText.map((node, i) =>
-                  node.animate(
-                    { opacity: 0, transform: 'translateY(-7px)', filter: 'blur(5px)' },
-                    { duration: 220, delay: i * 8, easing: 'ease-in', fill: 'forwards' }
-                  ).finished.catch(() => {})
-                );
-                const iconOut = oldIcons.map((node) =>
-                  node.animate(
-                    { opacity: 0, transform: 'scale(.6) rotate(-25deg)', filter: 'blur(4px)' },
-                    { duration: 260, easing: ease, fill: 'forwards' }
-                  ).finished.catch(() => {})
-                );
+              const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+              const size = definition[2] || 24;
+              svg.setAttribute('viewBox', `0 0 ${size} ${size}`);
+              const uniqueId = 'ais-header-' + (++uid);
+              svg.innerHTML = definition[1]
+                .replace(/id="g"/g, `id="${uniqueId}"`)
+                .replace(/url\\(#g\\)/g, `url(#${uniqueId})`);
+              ico.append(svg);
+              svg.animate(
+                [
+                  { opacity: 0, transform: 'scale(.72) rotate(-12deg)', filter: 'blur(3px)' },
+                  { opacity: 1, transform: 'none', filter: 'blur(0)' }
+                ],
+                { duration: 300, easing: ease }
+              );
 
-                await Promise.all([...textOut, ...iconOut]);
-                if (myToken !== transitionToken) return;
-                oldIcons.forEach((node) => node.remove());
-                textEl.replaceChildren();
-
-                const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-                svg.setAttribute('viewBox', `0 0 ${s[2] || 24} ${s[2] || 24}`);
-                const uniqueId = 'ais-header-' + (++uid);
-                svg.innerHTML = s[1].replace(/id="g"/g, `id="${uniqueId}"`).replace(/url\(#g\)/g, `url(#${uniqueId})`);
-                ico.append(svg);
-
-                if (svg.getAnimations) {
-                  svg.getAnimations({ subtree: true }).forEach((animation) => {
-                    animation.playbackRate = 2.1;
-                  });
-                }
-                svg.animate(
+              textEl.setAttribute('aria-label', nextLabel);
+              textEl.replaceChildren(...letters(nextLabel).map((character, index) => {
+                const node = document.createElement('span');
+                node.className = 'ch';
+                node.textContent = character;
+                node.style.setProperty('--i', index);
+                node.setAttribute('aria-hidden', 'true');
+                textEl.appendChild(node);
+                node.animate(
                   [
-                    { opacity: 0, transform: 'scale(.6) rotate(25deg)', filter: 'blur(4px)' },
+                    { opacity: 0, transform: 'translateY(6px)', filter: 'blur(3px)' },
                     { opacity: 1, transform: 'none', filter: 'blur(0)' }
                   ],
-                  { duration: 420, delay: 60, easing: ease, fill: 'backwards' }
+                  { duration: 260, delay: Math.min(index * 12, 180), easing: ease, fill: 'both' }
                 );
-
-                const str = label || s[0];
-                textEl.setAttribute('aria-label', str);
-                textEl.replaceChildren(...letters(str).map((t, i) => {
-                  const node = document.createElement('span');
-                  node.className = 'ch';
-                  node.textContent = t;
-                  node.style.setProperty('--i', i);
-                  node.setAttribute('aria-hidden', 'true');
-                  node.animate(
-                    [
-                      { opacity: 0, transform: 'translateY(8px)', filter: 'blur(6px)' },
-                      { opacity: 1, transform: 'none', filter: 'blur(0)' }
-                    ],
-                    { duration: 480, delay: i * 22, easing: ease, fill: 'backwards' }
-                  );
-                  return node;
-                }));
-              })().catch((error) => {
-                console.warn('[AI status] Header animation failed:', error);
-              });
+                return node;
+              }));
             }
           };
         }
