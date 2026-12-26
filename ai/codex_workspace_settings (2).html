@@ -11160,6 +11160,71 @@
     .msg-body, .msg-reply-slot, .msg-reply-text { width: 100%; }
   }
 </style>
+
+  <style id="replik-chat-boundary-voice-fix">
+    /* Keep every flex layer in the assistant reply chain shrinkable. */
+    .center-stage,
+    .center-stage > *,
+    .chat-thread,
+    .chat-thread > *,
+    .msg-assistant,
+    .msg-body,
+    .msg-reply-slot,
+    .msg-reply-text {
+      min-width: 0;
+      max-width: 100%;
+      box-sizing: border-box;
+    }
+    .chat-thread {
+      width: min(100%, 720px);
+    }
+    .msg-assistant,
+    .msg-body,
+    .msg-reply-slot,
+    .msg-reply-text,
+    .msg-reply-text > * {
+      overflow-wrap: anywhere;
+      word-break: normal;
+    }
+    .msg-reply-text pre,
+    .msg-reply-text .ai-table-wrap,
+    .msg-reply-text table {
+      max-width: 100%;
+    }
+    .msg-reply-text pre,
+    .msg-reply-text .ai-table-wrap {
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+    }
+    .msg-reply-text img,
+    .msg-reply-text video,
+    .msg-reply-text canvas,
+    .msg-reply-text iframe,
+    .msg-reply-text svg {
+      max-width: 100%;
+    }
+    .send-circle-btn {
+      flex: 0 0 auto;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .send-circle-btn #sendVoiceActivePill {
+      pointer-events: none;
+    }
+    @media (max-width: 720px) {
+      .chat-thread {
+        width: 100%;
+        max-width: 100%;
+        padding-inline: 0;
+      }
+      .msg-assistant,
+      .msg-body,
+      .msg-reply-slot,
+      .msg-reply-text {
+        width: 100%;
+      }
+    }
+  </style>
 </head>
 <body>
   <canvas id="snowCanvas" class="snow-canvas" aria-hidden="true"></canvas>
@@ -12987,6 +13052,7 @@
       }
 
       async function startLiveVoice() {
+        if (liveVoiceStopping) return;
         if (liveVoiceStarting) {
           await stopLiveVoice(true);
           return;
@@ -15747,13 +15813,19 @@
       }
 
       el('sendBtn').addEventListener('click', () => {
+        // An active/starting Gemini Live call always owns this button's empty-input action.
+        // Handle it before the text-generation stop state to avoid a stuck voice control.
+        if (liveVoiceSession || liveVoiceStarting) {
+          stopLiveVoice(true);
+          return;
+        }
         if (state.isResponding && typeof activeResponseStopper === 'function') {
           activeResponseStopper();
           return;
         }
         if (!composerInput.value.trim() && !state.attachments.length) {
-          if (liveVoiceSession || liveVoiceStarting) stopLiveVoice(true);
-          else startLiveVoice();
+          if (liveVoiceStopping) return;
+          startLiveVoice();
           return;
         }
         sendMessage();
