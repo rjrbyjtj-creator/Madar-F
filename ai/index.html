@@ -13134,6 +13134,7 @@
           const rise = [{ opacity: 0, transform: 'translateY(-7px)', filter: 'blur(5px)' }, { opacity: 1, transform: 'none', filter: 'blur(0)' }];
           const soft = { duration: 420, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' };
           let finished = false;
+          let hasLiveTask = false;
 
           // The compact header starts in one stable state. Tool/activity events
           // are rendered only in the expandable timeline underneath it.
@@ -13175,9 +13176,24 @@
               if (list.children.length > 40) list.firstElementChild.remove();
               row.animate(rise, soft);
 
-              // Keep the compact status header synchronized with the latest
-              // live activity instead of leaving it stuck on "thinking".
-              aiCtrl.show(normalizedState, label);
+              // A generic "thinking / connecting" heartbeat must never replace
+              // a concrete task in the compact header. The timeline still records it.
+              const genericThinking = normalizedState === 'think' &&
+                /^(در حال فکر کردن|در حال تفکر|thinking(?:\\.{0,3})?|در حال ارتباط با سرور|در حال آماده.?سازی درخواست)$/i.test(String(label).trim());
+              if (!genericThinking || !hasLiveTask) {
+                if (!genericThinking) hasLiveTask = true;
+                aiCtrl.show(normalizedState, label);
+                // Keep the visible header text bound directly to the latest task.
+                // This is intentionally synchronous and independent from the icon/text
+                // entrance animation, so rapid SSE updates cannot leave stale text.
+                const liveHeader = aisBtn.querySelector('[role="status"]');
+                if (liveHeader) {
+                  liveHeader.setAttribute('aria-label', label);
+                  liveHeader.textContent = label;
+                  aisBtn.dataset.activityState = normalizedState;
+                  aisBtn.dataset.activityLabel = label;
+                }
+              }
               list.scrollTo({ top: list.scrollHeight, behavior: 'smooth' });
             },
             finish(finalLabel) {
