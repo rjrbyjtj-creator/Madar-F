@@ -3094,37 +3094,34 @@
 
     /* Upward Curtain Drawer from behind composer-box */
     .composer-curtain {
-      width: calc(100% - 20px);
-      margin: 0 auto;
+      /* Overlay the composer instead of taking layout space: no chat jump or scroll. */
+      position: absolute;
+      z-index: 30;
+      left: 34px;
+      right: 34px;
+      bottom: 62px;
+      width: auto;
+      max-height: min(220px, calc(100vh - 150px));
+      margin: 0;
+      padding: 10px 12px 14px;
+      overflow: auto;
+      overscroll-behavior: contain;
       background: var(--bg-surface);
-      border: 1px solid transparent;
+      border: 1px solid var(--border-strong);
       border-bottom: none;
       border-radius: 11px 11px 0 0;
-      position: relative;
-      z-index: 2;
-      max-height: 0;
       opacity: 0;
-      padding: 0 12px;
-      margin-bottom: 0;
-      overflow: hidden;
+      visibility: hidden;
       pointer-events: none;
-      transform: translateY(18px);
-      transition: max-height 0.32s cubic-bezier(0.22, 1, 0.36, 1),
-                  opacity 0.22s ease,
-                  transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
-                  padding 0.28s ease,
-                  margin-bottom 0.28s ease,
-                  border-color 0.22s ease,
-                  background-color 0.2s ease;
+      transform: translateY(8px);
+      transition: opacity 0.18s ease, transform 0.22s ease, visibility 0s linear 0.22s;
     }
     .composer-curtain.open {
-      max-height: 220px;
       opacity: 1;
-      padding: 10px 12px 24px;
-      margin-bottom: -14px;
-      border-color: var(--border-strong);
+      visibility: visible;
       pointer-events: auto;
       transform: translateY(0);
+      transition: opacity 0.18s ease, transform 0.22s ease;
     }
     .curtain-header {
       display: flex;
@@ -7806,37 +7803,34 @@
 
     /* Upward Curtain Drawer from behind composer-box */
     .composer-curtain {
-      width: calc(100% - 20px);
-      margin: 0 auto;
+      /* Overlay the composer instead of taking layout space: no chat jump or scroll. */
+      position: absolute;
+      z-index: 30;
+      left: 34px;
+      right: 34px;
+      bottom: 62px;
+      width: auto;
+      max-height: min(220px, calc(100vh - 150px));
+      margin: 0;
+      padding: 10px 12px 14px;
+      overflow: auto;
+      overscroll-behavior: contain;
       background: var(--bg-surface);
-      border: 1px solid transparent;
+      border: 1px solid var(--border-strong);
       border-bottom: none;
       border-radius: 11px 11px 0 0;
-      position: relative;
-      z-index: 2;
-      max-height: 0;
       opacity: 0;
-      padding: 0 12px;
-      margin-bottom: 0;
-      overflow: hidden;
+      visibility: hidden;
       pointer-events: none;
-      transform: translateY(18px);
-      transition: max-height 0.32s cubic-bezier(0.22, 1, 0.36, 1),
-                  opacity 0.22s ease,
-                  transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
-                  padding 0.28s ease,
-                  margin-bottom 0.28s ease,
-                  border-color 0.22s ease,
-                  background-color 0.2s ease;
+      transform: translateY(8px);
+      transition: opacity 0.18s ease, transform 0.22s ease, visibility 0s linear 0.22s;
     }
     .composer-curtain.open {
-      max-height: 220px;
       opacity: 1;
-      padding: 10px 12px 24px;
-      margin-bottom: -14px;
-      border-color: var(--border-strong);
+      visibility: visible;
       pointer-events: auto;
       transform: translateY(0);
+      transition: opacity 0.18s ease, transform 0.22s ease;
     }
     .curtain-header {
       display: flex;
@@ -11137,21 +11131,52 @@
             if (act === 'files') fileAttachInput.click();
             else if (act === 'image') el('imageAttachInput').click();
             else if (act === 'screen') {
-              const existing = state.attachments.find((a) => a.id === 'att-screen-live');
-              if (!existing) {
-                const screenFile = registerArtifactFile({
-                  id: 'att-screen-live',
-                  name: 'WorkspaceScreen.html',
-                  icon: '🖥️',
-                  kind: 'html',
-                  badge: 'SCREEN',
-                  meta: 'Live share • 1280×884',
-                  content: '<div style="min-height:100vh;background:#0f1013;color:#f4f4f6;font-family:Inter,sans-serif;display:grid;place-items:center;padding:20px;"><div style="padding:24px 28px;border-radius:14px;background:#191a1f;border:1px solid rgba(255,255,255,0.1);text-align:center;"><div style="font-size:13px;color:#3b82f6;font-weight:600;margin-bottom:6px;">Live Screen Capture</div><div style="font-size:15px;font-weight:600;">Codex Workspace • 1280×884</div><div style="font-size:12px;color:#8e909e;margin-top:6px;">Ready for inspection</div></div></div>'
-                });
-                state.attachments.push(screenFile);
-                renderChips();
+              if (liveScreenStream) {
+                stopLiveScreenShare();
+                showToast('اشتراک صفحه متوقف شد؛ تماس صوتی همچنان فعال است.');
+                return;
               }
-              showToast('Screen sharing attached');
+              if (!navigator.mediaDevices?.getDisplayMedia) {
+                showToast('اشتراک صفحه در این مرورگر یا اتصال امن HTTPS پشتیبانی نمی‌شود.');
+                return;
+              }
+              // Invoke the native picker directly in the user's click gesture.
+              let picker;
+              try {
+                picker = navigator.mediaDevices.getDisplayMedia({
+                  video: { frameRate: { ideal: 2, max: 5 } },
+                  audio: false
+                });
+              } catch (error) {
+                showToast(error?.message || 'انتخاب صفحه شروع نشد.');
+                return;
+              }
+              picker.then(async (stream) => {
+                const video = document.createElement('video');
+                video.autoplay = true;
+                video.muted = true;
+                video.playsInline = true;
+                video.setAttribute('aria-hidden', 'true');
+                video.style.cssText = 'position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;left:-10px;top:-10px;';
+                document.body.appendChild(video);
+                liveScreenStream = stream;
+                liveScreenVideo = video;
+                video.srcObject = stream;
+                await video.play().catch(() => {});
+                const track = stream.getVideoTracks()[0];
+                track?.addEventListener('ended', () => {
+                  if (liveScreenStream === stream) stopLiveScreenShare();
+                  showToast('اشتراک صفحه توسط مرورگر متوقف شد.');
+                }, { once: true });
+                if (liveVoiceSession) startLiveScreenFrames();
+                showToast(liveVoiceSession
+                  ? 'تصویر صفحه به Gemini Live وصل شد؛ هم‌زمان صحبت کن.'
+                  : 'صفحه انتخاب شد؛ با شروع Gemini Live تصویر زنده هم ارسال می‌شود.');
+              }).catch((error) => {
+                if (error?.name !== 'AbortError' && error?.name !== 'NotAllowedError') {
+                  showToast(error?.message || 'اشتراک صفحه شروع نشد.');
+                }
+              });
             } else if (act === 'screenshot') {
               const existing = state.attachments.find((a) => a.id === 'att-screenshot-ws');
               if (!existing) {
@@ -11606,6 +11631,55 @@
       let liveVoicePlaybackAt = 0;
       let liveVoiceSdkPromise = null;
       let liveVoiceStopping = false;
+      // Screen capture is independent of the microphone/call lifecycle.
+      let liveScreenStream = null;
+      let liveScreenVideo = null;
+      let liveScreenFrameTimer = null;
+
+      function stopLiveScreenFramePump() {
+        if (liveScreenFrameTimer) clearInterval(liveScreenFrameTimer);
+        liveScreenFrameTimer = null;
+      }
+
+      function startLiveScreenFrames() {
+        stopLiveScreenFramePump();
+        if (!liveVoiceSession || !liveScreenStream || !liveScreenVideo) return;
+        const session = liveVoiceSession;
+        liveScreenFrameTimer = setInterval(() => {
+          if (liveVoiceSession !== session || !liveScreenStream || !liveScreenVideo ||
+              liveScreenVideo.readyState < 2 || !liveScreenVideo.videoWidth || !liveScreenVideo.videoHeight) return;
+          try {
+            const video = liveScreenVideo;
+            const scale = Math.min(1, 768 / Math.max(video.videoWidth, video.videoHeight));
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.max(1, Math.round(video.videoWidth * scale));
+            canvas.height = Math.max(1, Math.round(video.videoHeight * scale));
+            const context = canvas.getContext('2d', { alpha: false });
+            if (!context) return;
+            context.drawImage(video, 0, 0, canvas.width, canvas.height);
+            const encoded = canvas.toDataURL('image/jpeg', 0.55).split(',')[1];
+            if (!encoded || encoded.length > 180000) return;
+            session.sendRealtimeInput({
+              video: { data: encoded, mimeType: 'image/jpeg' }
+            });
+          } catch (error) {
+            console.warn('[REPLIK] Gemini Live screen frame send failed:', error);
+          }
+        }, 1000);
+      }
+
+      function stopLiveScreenShare() {
+        stopLiveScreenFramePump();
+        const stream = liveScreenStream;
+        liveScreenStream = null;
+        if (liveScreenVideo) {
+          try { liveScreenVideo.pause(); } catch (_) {}
+          liveScreenVideo.srcObject = null;
+          liveScreenVideo.remove();
+          liveScreenVideo = null;
+        }
+        if (stream) stream.getTracks().forEach((track) => { try { track.stop(); } catch (_) {} });
+      }
 
       function setLiveVoiceStatus(label, mode = '') {
         const hud = el('liveVoiceHud');
@@ -11719,6 +11793,7 @@
         const sessionId = liveVoiceSessionId;
         liveVoiceSession = null;
         liveVoiceSessionId = null;
+        stopLiveScreenFramePump(); // Keep the user's selected screen share alive for a later call.
         if (liveVoiceHeartbeatTimer) {
           clearInterval(liveVoiceHeartbeatTimer);
           liveVoiceHeartbeatTimer = null;
@@ -11897,6 +11972,7 @@
             },
           });
           liveVoiceSession = session;
+          if (liveScreenStream) startLiveScreenFrames();
           if (liveVoiceStartCancelled) {
             await stopLiveVoice(false);
             return;
