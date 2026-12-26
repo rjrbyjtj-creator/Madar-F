@@ -81,12 +81,12 @@ function splitLetters(str){
 const units=[];
 for(const ch of str){
 const last=units.length-1;
-if(last>=0&&(ch==='\\u200c'||(ch==='ا'&&units[last]==='ل')))units[last]+=ch;
+if(last>=0&&(ch==='\u200c'||(ch==='ا'&&units[last]==='ل')))units[last]+=ch;
 else units.push(ch);
 }
-const arabic=/[\\u0621-\\u064A\\u067E\\u0686\\u0698\\u06A9\\u06AF\\u06CC]/;
-const joins=(a,b)=>!!a&&!!b&&!a.includes('\\u200c')&&arabic.test(a.slice(-1))&&!'ءآأؤإاةدذرزوژ'.includes(a.slice(-1))&&arabic.test(b[0]);
-return units.map((ch,i)=>(joins(units[i-1],ch)?'\\u200d':'')+ch+(joins(ch,units[i+1])?'\\u200d':''));
+const arabic=/[\u0621-\u064A\u067E\u0686\u0698\u06A9\u06AF\u06CC]/;
+const joins=(a,b)=>!!a&&!!b&&!a.includes('\u200c')&&arabic.test(a.slice(-1))&&!'ءآأؤإاةدذرزوژ'.includes(a.slice(-1))&&arabic.test(b[0]);
+return units.map((ch,i)=>(joins(units[i-1],ch)?'\u200d':'')+ch+(joins(ch,units[i+1])?'\u200d':''));
 }
 function animateTextNode(node){
 if(!node||!node.parentNode||!node.data||!node.data.trim())return;
