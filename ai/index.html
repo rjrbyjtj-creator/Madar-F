@@ -13145,15 +13145,10 @@
               if (list.children.length > 40) list.firstElementChild.remove();
               row.animate(rise, soft);
 
-              // The compact header must always mirror the newest timeline step.
-              // Previously generic-thinking filtering could leave the header on its
-              // initial label even while the timeline kept receiving newer events.
+              // Keep one rendering path for the compact header. Writing
+              // textContent after show() destroyed its animated character nodes
+              // and could race with the next status transition.
               aiCtrl.show(normalizedState, label);
-              const liveHeader = aisBtn.querySelector('[role="status"]');
-              if (liveHeader) {
-                liveHeader.setAttribute('aria-label', label);
-                liveHeader.textContent = label;
-              }
               aisBtn.dataset.activityState = normalizedState;
               aisBtn.dataset.activityLabel = label;
               list.scrollTo({ top: list.scrollHeight, behavior: 'smooth' });
