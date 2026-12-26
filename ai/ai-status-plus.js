@@ -103,11 +103,20 @@ span.style.animationDelay=Math.min(index*9,160)+'ms';frag.append(span);index++;
 node.replaceWith(frag);
 }
 function scan(node){
-if(node.nodeType===Node.TEXT_NODE){animateTextNode(node);return;}
+if(node.nodeType===Node.TEXT_NODE){
+const parent=node.parentElement;
+if(parent&&parent.closest('.msg-reply-text'))animateTextNode(node);
+return;
+}
 if(node.nodeType!==Node.ELEMENT_NODE)return;
-const walker=document.createTreeWalker(node,NodeFilter.SHOW_TEXT);
+const root=node.matches('.msg-reply-text')?node:node.closest('.msg-reply-text');
+if(!root&&!node.querySelector('.msg-reply-text'))return;
+const targets=root?[root]:Array.from(node.querySelectorAll('.msg-reply-text'));
+for(const target of targets){
+const walker=document.createTreeWalker(target,NodeFilter.SHOW_TEXT);
 const texts=[];while(walker.nextNode())texts.push(walker.currentNode);
 texts.forEach(animateTextNode);
+}
 }
 const observer=new MutationObserver(records=>{
 for(const record of records){
