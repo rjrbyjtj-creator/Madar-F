@@ -12940,13 +12940,19 @@
 
       async function stopLiveVoice(showMessage = true) {
         if (liveVoiceStopping) return;
-        if (liveVoiceStarting) liveVoiceStartCancelled = true;
         liveVoiceStopping = true;
+        if (liveVoiceStarting) liveVoiceStartCancelled = true;
         if (showMessage) playVoiceCallCue('disconnect');
+
         const session = liveVoiceSession;
         const sessionId = liveVoiceSessionId;
+        const audioContext = liveVoiceAudioContext;
         liveVoiceSession = null;
         liveVoiceSessionId = null;
+        liveVoiceAudioContext = null;
+
+        // Release the visible control immediately. Resource shutdown must never
+        // keep the call button visually pressed or block the next interaction.
         if (liveVoiceHeartbeatTimer) {
           clearInterval(liveVoiceHeartbeatTimer);
           liveVoiceHeartbeatTimer = null;
@@ -12961,15 +12967,13 @@
           liveVoiceMuteGain = null;
         }
         if (liveVoiceMicStream) {
-          liveVoiceMicStream.getTracks().forEach((track) => track.stop());
+          liveVoiceMicStream.getTracks().forEach((track) => {
+            try { track.stop(); } catch (_) {}
+          });
           liveVoiceMicStream = null;
         }
         if (session) {
           try { session.close(); } catch (_) {}
-        }
-        if (liveVoiceAudioContext) {
-          try { await liveVoiceAudioContext.close(); } catch (_) {}
-          liveVoiceAudioContext = null;
         }
         liveVoiceInputText = '';
         liveVoiceOutputText = '';
@@ -12981,15 +12985,27 @@
         }
         if (el('micBtn')) el('micBtn').classList.remove('mic-listening');
         syncVoiceCallUi(false);
+        if (typeof syncSendButtonState === 'function') syncSendButtonState();
+
         if (sessionId && MADAR_BACKEND.isConnected()) {
           MADAR_BACKEND.closeLiveVoiceSession(sessionId).catch((error) => {
             console.warn('[REPLIK] Could not close voice session cleanly:', error);
           });
         }
-        liveVoiceStopping = false;
-        if (typeof syncSendButtonState === 'function') syncSendButtonState();
-        if (showMessage) showToast('تماس صوتی پایان یافت');
-        if (state.activeNav === 'orbit') renderSubview('orbit');
+        try {
+          if (audioContext && audioContext.state !== 'closed') {
+            await Promise.race([
+              audioContext.close().catch(() => {}),
+              new Promise((resolve) => setTimeout(resolve, 1200)),
+            ]);
+          }
+        } finally {
+          liveVoiceStopping = false;
+          syncVoiceCallUi(false);
+          if (typeof syncSendButtonState === 'function') syncSendButtonState();
+          if (showMessage) showToast('تماس صوتی پایان یافت');
+          if (state.activeNav === 'orbit') renderSubview('orbit');
+        }
       }
 
       function toggleLiveVoiceMute() {
@@ -13178,6 +13194,8 @@
         } finally {
           liveVoiceStarting = false;
           liveVoiceStartCancelled = false;
+          if (typeof syncSendButtonState === 'function') syncSendButtonState();
+          syncVoiceCallUi(false);
         }
       }
 
@@ -14158,7 +14176,7 @@
         const sendBtn = el('sendBtn');
         const hasContent = composerInput.value.trim().length > 0 || state.attachments.length > 0;
         const isStop = Boolean(state.isResponding);
-        const isVoice = !isStop && !hasContent && Boolean(liveVoiceSession || liveVoiceStarting);
+        const isVoice = !isStop && !hasContent && !liveVoiceStopping && !liveVoiceStartCancelled && Boolean(liveVoiceSession || liveVoiceStarting);
         sendBtn.classList.toggle('is-stop', isStop);
         sendBtn.classList.toggle('is-send', !isStop && hasContent);
         sendBtn.classList.toggle('is-voice-active', isVoice);
