@@ -14623,7 +14623,9 @@
           const wrap = document.createElement('div');
           wrap.className = 'ai-status-wrap';
           wrap.innerHTML = `
-            <div class="ais" role="button" tabindex="0" aria-expanded="false"></div>
+            <div class="ais" role="button" tabindex="0" aria-expanded="false">
+              <svg class="ais-chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg>
+            </div>
             <div class="ais-panel"><div><div class="ais-list"></div></div></div>
           `;
           if (mountTarget) mountTarget.prepend(wrap);
@@ -14651,7 +14653,8 @@
 
           const aiCtrl = createAIStatus(aisBtn);
           const list = wrap.querySelector('.ais-list');
-          // No chevron: the status indicator is intentionally non-expandable.
+          // Keep the chevron on the tool-status indicator so its timeline can be expanded.
+          // The separate simple three-dot typing indicator remains arrow-free.
 
           const rise = [{ opacity: 0, transform: 'translateY(-7px)', filter: 'blur(5px)' }, { opacity: 1, transform: 'none', filter: 'blur(0)' }];
           const soft = { duration: 420, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' };
