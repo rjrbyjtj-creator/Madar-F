@@ -1129,9 +1129,16 @@
         }
 
         stopOrbitLiveMicrophone();
-        for (const stream of [orbitVoiceStream, orbitWakeStream, orbitScreenStream]) {
+        for (const stream of [orbitVoiceStream, orbitWakeStream, orbitScreenStream, replikScreenShareStream]) {
           if (stream) stream.getTracks().forEach(track => { try { track.stop(); } catch (_) {} });
         }
+        if (replikScreenShareVideo) {
+          try { replikScreenShareVideo.pause(); } catch (_) {}
+          replikScreenShareVideo.srcObject = null;
+          replikScreenShareVideo.remove();
+          replikScreenShareVideo = null;
+        }
+        replikScreenShareStream = null;
         orbitVoiceStream = null;
         orbitWakeStream = null;
         orbitScreenStream = null;
@@ -2346,7 +2353,8 @@
         if (button) button.textContent = 'Share full monitor';
         const pointerTest = el('orbitTestPointerBtn');
         if (pointerTest) pointerTest.disabled = true;
-        stopOrbitLiveScreenFrames();
+        if (orbitLiveCallActive && orbitLiveSetupReady && replikScreenShareStream) startOrbitLiveScreenFrames();
+        else stopOrbitLiveScreenFrames();
         if (stream) stream.getTracks().forEach(track => { try { track.stop(); } catch (_) {} });
         const api = window.REPLIK_ORBIT;
         if (api && !orbitScreenStopping) {
