@@ -11225,7 +11225,20 @@
       }
     }
   </style>
-</head>
+<style id="replik-rich-math-renderer">
+.replik-rich-content{direction:rtl;text-align:start;line-height:1.9;overflow-wrap:anywhere;max-width:100%}
+.replik-md-p{margin:0 0 11px;line-height:1.9}
+.replik-md-h{font-size:1.04em;font-weight:700;line-height:1.6;margin:18px 0 8px;color:var(--text-primary)}
+.replik-md-list{margin:5px 0 13px;padding-inline-start:1.6em}
+.replik-md-list li{padding-inline-start:3px;margin:4px 0;line-height:1.8}
+.replik-md-code{direction:ltr;text-align:left;overflow:auto;max-width:100%;padding:13px 15px;border-radius:12px;background:var(--ai-box-deep);border:1px solid var(--border-subtle);margin:12px 0;font:13px/1.65 var(--font-mono);white-space:pre}
+.replik-inline-code{direction:ltr;unicode-bidi:isolate;padding:2px 5px;border-radius:5px;background:var(--ai-box-deep);font:0.9em var(--font-mono)}
+.replik-math-block{direction:ltr;text-align:center;overflow-x:auto;max-width:100%;padding:13px 10px;margin:12px 0;border-radius:11px;background:color-mix(in srgb,var(--bg-surface) 70%,transparent)}
+.replik-math{direction:ltr;unicode-bidi:isolate;display:inline-block;max-width:100%;font-family:serif}
+.replik-math-block .katex-display{margin:0.25em 0;overflow-x:auto;overflow-y:hidden}
+.replik-rich-content .katex{font-size:1.08em}
+.replik-md-hr{border:0;border-top:1px solid var(--border-subtle);margin:14px 0}
+</style></head>
 <body>
   <canvas id="snowCanvas" class="snow-canvas" aria-hidden="true"></canvas>
   <!-- =========================================================================
@@ -14240,6 +14253,7 @@
 
       function bindRichMessageTools(container) {
         if (!container) return;
+        renderReplyMath(container);
         container.querySelectorAll('.ai-code-copy').forEach((btn) => {
           btn.addEventListener('click', () => {
             const box = btn.closest('.ai-code-box');
@@ -14920,11 +14934,128 @@
         }
 
         function formatReplyHtml(text) {
-          const safe = String(text || '').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-          return safe
-            .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
-            .replace(/`([^`]+)`/g, '<code>$1</code>')
-            .replace(/\n/g, '<br>');
+          const escapeHtml = (value) => String(value ?? '')
+            .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+          const mathToken = (tex, display) => '<span class="replik-math" data-display="' + (display ? '1' : '0') +
+            '" data-tex="' + escapeHtml(tex.trim()) + '">' + escapeHtml(tex.trim()) + '</span>';
+          const inline = (value) => {
+            let out = escapeHtml(value);
+            out = out.replace(/`([^`]+)`/g, '<code class="replik-inline-code">$1</code>');
+            out = out.replace(/\\\((.+?)\\\)/g, (_, tex) => mathToken(tex, false));
+            out = out.replace(/\$([^$\n]+)\$/g, (_, tex) => mathToken(tex, false));
+            out = out.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+            out = out.replace(/\*(.+?)\*/g, '<em>$1</em>');
+            out = out.replace(/~~(.+?)~~/g, '<del>$1</del>');
+            return out;
+          };
+          const lines = String(text || '').replace(/\r/g, '').split('\n');
+          const blocks = [];
+          let paragraph = [], list = [], listType = '', code = [], inCode = false, codeLang = '';
+          const flushParagraph = () => {
+            if (paragraph.length) {
+              blocks.push('<p class="replik-md-p">' + paragraph.map(inline).join('<br>') + '</p>');
+              paragraph = [];
+            }
+          };
+          const flushList = () => {
+            if (!list.length) return;
+            const tag = listType === 'ol' ? 'ol' : 'ul';
+            blocks.push('<' + tag + ' class="replik-md-list">' + list.map(item => '<li>' + inline(item) + '</li>').join('') + '</' + tag + '>');
+            list = []; listType = '';
+          };
+          for (let i = 0; i < lines.length; i++) {
+            const line = lines[i];
+            const fence = line.match(/^\s*```([\w+-]*)\s*$/);
+            if (fence) {
+              flushParagraph(); flushList();
+              if (!inCode) { inCode = true; codeLang = fence[1] || ''; code = []; }
+              else {
+                blocks.push('<pre class="replik-md-code"><code' + (codeLang ? ' data-language="' + escapeHtml(codeLang) + '"' : '') + '>' + escapeHtml(code.join('\n')) + '</code></pre>');
+                inCode = false; code = []; codeLang = '';
+              }
+              continue;
+            }
+            if (inCode) { code.push(line); continue; }
+            if (/^\s*\\\[/.test(line) || /^\s*\$\$/.test(line)) {
+              flushParagraph(); flushList();
+              const close = /^\s*\\\[/.test(line) ? /\\\]\s*$/ : /\$\$\s*$/;
+              const first = line.replace(/^\s*(?:\\\[|\$\$)/, '').replace(close, '').trim();
+              const math = [first];
+              let closed = close.test(line);
+              while (!closed && i + 1 < lines.length) {
+                const next = lines[++i];
+                if (close.test(next)) { math.push(next.replace(close, '').trim()); closed = true; break; }
+                math.push(next);
+              }
+              blocks.push('<div class="replik-math-block">' + mathToken(math.join('\n'), true) + '</div>');
+              continue;
+            }
+            if (!line.trim()) { flushParagraph(); flushList(); continue; }
+            if (/^\s*([-*_])\1\1+\s*$/.test(line)) { flushParagraph(); flushList(); blocks.push('<hr class="replik-md-hr">'); continue; }
+            const heading = line.match(/^\s{0,3}(#{1,4})\s+(.+)$/);
+            if (heading) {
+              flushParagraph(); flushList();
+              const level = Math.min(4, heading[1].length + 1);
+              blocks.push('<h' + level + ' class="replik-md-h">' + inline(heading[2]) + '</h' + level + '>');
+              continue;
+            }
+            const unordered = line.match(/^\s*[-*+]\s+(.+)$/);
+            const ordered = line.match(/^\s*\d+[.)]\s+(.+)$/);
+            if (unordered || ordered) {
+              flushParagraph();
+              const nextType = ordered ? 'ol' : 'ul';
+              if (list.length && listType !== nextType) flushList();
+              listType = nextType; list.push((unordered || ordered)[1]);
+              continue;
+            }
+            flushList();
+            paragraph.push(line);
+          }
+          if (inCode) blocks.push('<pre class="replik-md-code"><code>' + escapeHtml(code.join('\n')) + '</code></pre>');
+          flushParagraph(); flushList();
+          return '<div class="replik-rich-content">' + blocks.join('') + '</div>';
+        }
+
+        let replikKatexPromise = null;
+        function renderReplyMath(container) {
+          if (!container || !container.querySelector('.replik-math')) return;
+          const render = () => {
+            if (!window.katex) return;
+            container.querySelectorAll('.replik-math[data-tex]').forEach((node) => {
+              if (node.dataset.rendered === '1') return;
+              try {
+                window.katex.render(node.getAttribute('data-tex') || '', node, {
+                  displayMode: node.getAttribute('data-display') === '1',
+                  throwOnError: false,
+                  strict: 'ignore',
+                  trust: false,
+                  output: 'htmlAndMathml',
+                });
+                node.dataset.rendered = '1';
+              } catch (error) {
+                console.warn('[REPLIK] Math rendering failed:', error);
+              }
+            });
+          };
+          if (window.katex) { render(); return; }
+          if (!replikKatexPromise) {
+            const css = document.createElement('link');
+            css.rel = 'stylesheet';
+            css.href = 'https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css';
+            document.head.appendChild(css);
+            replikKatexPromise = new Promise((resolve, reject) => {
+              const script = document.createElement('script');
+              script.src = 'https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js';
+              script.onload = resolve;
+              script.onerror = reject;
+              document.head.appendChild(script);
+            }).catch((error) => {
+              replikKatexPromise = null;
+              console.warn('[REPLIK] KaTeX could not be loaded:', error);
+            });
+          }
+          replikKatexPromise.then(render);
         }
 
         function buildFilesFromResponse(data) {
