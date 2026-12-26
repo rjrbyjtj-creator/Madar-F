@@ -64,7 +64,7 @@ let icon,text;
 if(state==='search'){icon='web';text='جست‌وجوی وب';}
 else if(state==='read'){
 icon='read';
-const count=(label||'').match(/(\\d+)\\s*تا نتیجه/);
+const count=(label||'').match(/(\d+)\s*تا نتیجه/);
 text=count?'خواندن '+count[1]+' نتیجه':'خواندن نتایج وب';
 }
 else if(state==='files'){icon='files';text='خواندن فایل‌ها';}
