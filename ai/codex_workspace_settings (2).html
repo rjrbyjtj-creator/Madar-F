@@ -14254,7 +14254,7 @@
 
       function bindRichMessageTools(container) {
         if (!container) return;
-        renderReplyMath(container);
+        if (typeof window.renderReplyMath === 'function') window.renderReplyMath(container);
         container.querySelectorAll('.ai-code-copy').forEach((btn) => {
           btn.addEventListener('click', () => {
             const box = btn.closest('.ai-code-box');
@@ -15058,6 +15058,9 @@
           }
           replikKatexPromise.then(render);
         }
+
+        // Bridge the renderer to bindRichMessageTools in the outer chat scope.
+        window.renderReplyMath = renderReplyMath;
 
         function buildFilesFromResponse(data) {
           const files = [];
