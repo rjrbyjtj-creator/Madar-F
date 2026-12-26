@@ -102,6 +102,32 @@
       const skydiveBtn = el('skydiveBtn');
       const skydivePointer = el('skydivePointer');
       let curtainMode = null;
+      // Independent browser screen sharing for chat; deliberately isolated from ORBIT and voice-call state.
+      let replikScreenShareStream = null;
+      let replikScreenShareVideo = null;
+      async function stopReplikScreenShare() {
+        const stream = replikScreenShareStream;
+        replikScreenShareStream = null;
+        if (replikScreenShareVideo) {
+          try { replikScreenShareVideo.pause(); } catch (_) {}
+          replikScreenShareVideo.srcObject = null;
+          replikScreenShareVideo.remove();
+          replikScreenShareVideo = null;
+        }
+        if (stream) stream.getTracks().forEach(track => { try { track.stop(); } catch (_) {} });
+      }
+      async function captureReplikScreenFrame() {
+        const video = replikScreenShareVideo;
+        if (!replikScreenShareStream || !video || video.readyState < 2 || !video.videoWidth || !video.videoHeight) return null;
+        const scale = Math.min(1, 1280 / video.videoWidth, 720 / video.videoHeight);
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.max(1, Math.round(video.videoWidth * scale));
+        canvas.height = Math.max(1, Math.round(video.videoHeight * scale));
+        const context = canvas.getContext('2d', { alpha: false });
+        if (!context) return null;
+        context.drawImage(video, 0, 0, canvas.width, canvas.height);
+        return canvas.toDataURL('image/jpeg', 0.72);
+      }
 
       let toastTimer = null;
       function showToast(msg) {
@@ -171,34 +197,39 @@
             if (act === 'files') fileAttachInput.click();
             else if (act === 'image') el('imageAttachInput').click();
             else if (act === 'screen') {
-              if (orbitScreenStream) {
-                void stopOrbitScreenPreview();
+              if (replikScreenShareStream) {
+                void stopReplikScreenShare();
                 showToast('اشتراک صفحه متوقف شد.');
                 return;
               }
               if (!navigator.mediaDevices?.getDisplayMedia) {
-                showToast('اشتراک صفحه در این مرورگر یا اتصال امن در دسترس نیست.');
+                showToast('اشتراک صفحه به مرورگر سازگار و اتصال امن (HTTPS) نیاز دارد.');
                 return;
               }
-              // Open the native screen picker directly inside the user's click gesture.
-              const picker = navigator.mediaDevices.getDisplayMedia({ video: { frameRate: 15 }, audio: false });
+              // Must be called synchronously from this click to open the browser's native picker.
+              let picker;
+              try { picker = navigator.mediaDevices.getDisplayMedia({ video: { frameRate: { ideal: 5, max: 10 } }, audio: false }); }
+              catch (error) { showToast(error?.message || 'انتخاب صفحه شروع نشد.'); return; }
               picker.then(async (stream) => {
-                let video = el('orbitScreenPreviewVideo');
-                if (!video) {
-                  video = document.createElement('video');
-                  video.id = 'orbitScreenPreviewVideo';
-                  video.autoplay = true; video.muted = true; video.playsInline = true; video.hidden = true;
-                  video.style.cssText = 'position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;left:-10px;top:-10px;';
-                  document.body.appendChild(video);
-                }
-                orbitScreenStream = stream;
+                const video = document.createElement('video');
+                video.autoplay = true;
+                video.muted = true;
+                video.playsInline = true;
+                video.setAttribute('aria-hidden', 'true');
+                video.style.cssText = 'position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;left:-10px;top:-10px;';
+                document.body.appendChild(video);
+                replikScreenShareStream = stream;
+                replikScreenShareVideo = video;
                 video.srcObject = stream;
                 await video.play().catch(() => {});
-                stream.getVideoTracks().forEach(track => track.addEventListener('ended', () => { void stopOrbitScreenPreview(); }, { once: true }));
-                if (orbitLiveCallActive) startOrbitLiveScreenFrames();
-                showToast('اشتراک صفحه فعال شد؛ با ارسال پیام، تصویر صفحه برای Gemini فرستاده می‌شود.');
+                stream.getVideoTracks().forEach(track => track.addEventListener('ended', () => {
+                  if (replikScreenShareStream === stream) void stopReplikScreenShare();
+                  showToast('اشتراک صفحه توسط مرورگر متوقف شد.');
+                }, { once: true }));
+                showToast('اشتراک صفحه فعال شد؛ تصویر هنگام ارسال پیام برای هوش مصنوعی فرستاده می‌شود.');
               }).catch(error => {
-                showToast(error?.name === 'NotAllowedError' ? 'درخواست اشتراک صفحه لغو شد.' : (error?.message || 'اشتراک صفحه شروع نشد.'));
+                if (error?.name !== 'AbortError' && error?.name !== 'NotAllowedError') showToast(error?.message || 'اشتراک صفحه شروع نشد.');
+                else showToast('درخواست اشتراک صفحه لغو شد.');
               });
             }
           });
@@ -2827,10 +2858,10 @@
           let orbitActionMode = false;
           let orbitAppMode = false;
           let orbitBrowserMode = false;
-          if (orbitScreenStream) {
-            try { screenFrame = await captureOrbitScreenFrame(); }
-            catch (captureError) { showToast('گرفتن فریم از پیش‌نمایش صفحه ناموفق بود؛ پیام فقط متنی ارسال می‌شود.'); }
-            if (!screenFrame) showToast('فریم صفحه آماده نبود؛ پیام فقط متنی ارسال می‌شود.');
+          if (replikScreenShareStream) {
+            try { screenFrame = await captureReplikScreenFrame(); }
+            catch (captureError) { showToast('گرفتن تصویر صفحه ناموفق بود؛ پیام فقط متنی ارسال می‌شود.'); }
+            if (!screenFrame) showToast('تصویر صفحه هنوز آماده نیست؛ پیام فقط متنی ارسال می‌شود.');
           }
           if (window.REPLIK_ORBIT) {
             try {
