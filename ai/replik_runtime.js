@@ -2609,7 +2609,10 @@
         function promoteToActivity() {
           if (run) return run;
           if (!statusEngine || typeof statusEngine.createRun !== 'function') return null;
-          run = statusEngine.getActiveRun?.() || statusEngine.createRun(null);
+          // Every request owns its own status run. Reusing the global active run can
+          // attach new SSE events to an older assistant message and leave this
+          // message's compact header stuck on its initial thinking state.
+          run = statusEngine.createRun(null);
           if (simple?.parentNode) simple.replaceWith(run.element);
           simple = null;
           return run;
@@ -2644,13 +2647,13 @@
           finish() {
             if (simple?.parentNode) simple.remove();
             simple = null;
-            const active = run || statusEngine?.getActiveRun?.();
+            const active = run;
             if (active) active.finish();
           },
           fail(label = 'اجرای عملیات ناموفق بود') {
             if (simple?.parentNode) simple.remove();
             simple = null;
-            const active = run || statusEngine?.getActiveRun?.();
+            const active = run;
             if (active) {
               active.push('tool', label);
               active.finish();
