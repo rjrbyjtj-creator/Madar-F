@@ -12055,6 +12055,55 @@
   </div>
 
   <script>
+    // Global math renderer: defined before the application IIFE so every chat
+    // renderer can call it regardless of nested module/function scope.
+    (function installReplikMathRenderer() {
+      let loader = window.__replikKatexLoader || null;
+      window.renderReplyMath = function (container) {
+        if (!container || !container.querySelector || !container.querySelector('.replik-math')) return;
+        const render = function () {
+          if (!window.katex) return;
+          container.querySelectorAll('.replik-math[data-tex]').forEach(function (node) {
+            if (node.dataset.rendered === '1') return;
+            try {
+              window.katex.render(node.getAttribute('data-tex') || '', node, {
+                displayMode: node.getAttribute('data-display') === '1',
+                throwOnError: false,
+                strict: 'ignore',
+                trust: false,
+                output: 'htmlAndMathml'
+              });
+              node.dataset.rendered = '1';
+            } catch (error) {
+              console.warn('[REPLIK] Math rendering failed:', error);
+            }
+          });
+        };
+        if (window.katex) { render(); return; }
+        if (!loader) {
+          const css = document.createElement('link');
+          css.rel = 'stylesheet';
+          css.href = 'https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css';
+          document.head.appendChild(css);
+          loader = new Promise(function (resolve, reject) {
+            const script = document.createElement('script');
+            script.src = 'https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js';
+            script.onload = resolve;
+            script.onerror = reject;
+            document.head.appendChild(script);
+          }).catch(function (error) {
+            loader = null;
+            window.__replikKatexLoader = null;
+            console.warn('[REPLIK] KaTeX could not be loaded:', error);
+          });
+          window.__replikKatexLoader = loader;
+        }
+        loader.then(render);
+      };
+    })();
+  </script>
+
+  <script>
     (function () {
       const state = {
         activeNav: 'chat',
