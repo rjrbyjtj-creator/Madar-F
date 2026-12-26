@@ -12288,6 +12288,7 @@
               <span class="popover-item-sub">⇧Tab</span>
             </button>
           `;
+          refreshCurtainScreenButton();
           el('attachBtn').setAttribute('aria-expanded', 'true');
         } else if (mode === 'approval') {
           curtainTitle.textContent = 'Approval policy';
