@@ -13178,6 +13178,10 @@
               list.append(row);
               if (list.children.length > 40) list.firstElementChild.remove();
               row.animate(rise, soft);
+
+              // Keep the compact status header synchronized with the latest
+              // live activity instead of leaving it stuck on "thinking".
+              aiCtrl.show(normalizedState, label);
               list.scrollTo({ top: list.scrollHeight, behavior: 'smooth' });
             },
             finish(finalLabel) {
