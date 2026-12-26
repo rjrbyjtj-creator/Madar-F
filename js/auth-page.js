@@ -173,9 +173,9 @@
     if(name.length<2||!email||pass.length<6)return setStatus(registerForm,'نام، ایمیل معتبر و رمز حداقل ۶ کاراکتری را وارد کن.',true);
     const button=registerForm.querySelector('.cyan-submit');button.disabled=true;button.textContent='در حال ارسال کد…';
     try{
-      await request(RAILWAY_ROOT+'/auth/register/send-code',{name,email,pass,channel:'email'});
+      await request(API_ROOT+'/auth/register/send-code',{name,email,pass,channel:'email'});
       mountFlow({title:'تأیید ایمیل',description:'کد تأیید برای ایمیل ثبت‌نام ارسال شد.',identifier:email,initialStep:'code',codeTitle:'کد ثبت‌نام را وارد کن',codeDescription:'کد شش‌رقمی ارسال‌شده به '+email+' را وارد کن.',backTo:()=>animateSwap(registerPanel),
-        sendCode:async()=>({}),verifyCode:async s=>{const data=await request(RAILWAY_ROOT+'/auth/register/verify',{email,code:s.code});return data;}});
+        sendCode:async()=>({}),verifyCode:async s=>{const data=await request(API_ROOT+'/auth/register/verify',{email,code:s.code});return data;}});
     }catch(error){setStatus(registerForm,error.message,true);}
     finally{button.disabled=false;button.textContent='ثبت‌نام رایگان';}
   });
@@ -189,8 +189,8 @@
   loginPanel.querySelector('.forgot-link')?.addEventListener('click',e=>{
     e.preventDefault();
     mountFlow({title:'بازیابی رمز عبور',description:'ایمیل یا شناسه تلگرام متصل را انتخاب کن تا کد بازیابی برایت ارسال شود.',backTo:()=>animateSwap(loginPanel),
-      sendCode:async s=>{const base=s.channel==='email'?RAILWAY_ROOT:API_ROOT;await request(base+'/auth/forgot-password/send-code',{identifier:s.identifier,channel:s.channel});return {};},
-      verifyCode:Object.assign(async s=>{const base=s.channel==='email'?RAILWAY_ROOT:API_ROOT;const verified=await request(base+'/auth/forgot-password/verify-code',{identifier:s.identifier,channel:s.channel,code:s.code});return await request(base+'/auth/forgot-password/reset',{identifier:s.identifier,channel:s.channel,resetToken:verified.resetToken,newPassword:s.newPasswordInput.value});},{needsPassword:true}),
+      sendCode:async s=>{const base=API_ROOT;await request(base+'/auth/forgot-password/send-code',{identifier:s.identifier,channel:s.channel});return {};},
+      verifyCode:Object.assign(async s=>{const base=API_ROOT;const verified=await request(base+'/auth/forgot-password/verify-code',{identifier:s.identifier,channel:s.channel,code:s.code});return await request(base+'/auth/forgot-password/reset',{identifier:s.identifier,channel:s.channel,resetToken:verified.resetToken,newPassword:s.newPasswordInput.value});},{needsPassword:true}),
       codeTitle:'کد بازیابی را وارد کن',codeDescription:'کد ارسال‌شده را وارد و رمز جدیدت را تعیین کن.'});
   });
 
