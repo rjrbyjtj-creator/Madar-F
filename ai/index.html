@@ -10095,7 +10095,16 @@
       .model-btn { max-width: 88px; }
       .main-area:not(.is-empty-chat) .composer-active-footer { gap: 6px; }
     }
-  </style>
+  
+    /* Final artifact-card and side-panel overrides (after legacy responsive rules). */
+    .artifact-panel[hidden] { display: none !important; }
+    .chat-files-row { display:grid !important; grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr)); gap:10px; width:100%; margin:16px 0 8px; }
+    .chat-file-card { display:flex; align-items:center; justify-content:flex-start; gap:12px; width:100%; min-width:0; max-width:none; min-height:76px; padding:13px 14px; border-radius:14px; text-align:start; background:linear-gradient(145deg,var(--bg-surface),color-mix(in srgb,var(--bg-surface) 82%,var(--accent-blue) 18%)); box-shadow:0 4px 16px rgba(0,0,0,.08); }
+    .chat-file-icon { width:42px; height:46px; flex:0 0 42px; display:grid; place-items:center; border-radius:11px; font-size:21px; }
+    .chat-file-meta { display:flex; flex-direction:column; gap:5px; min-width:0; flex:1; }
+    .chat-file-name { display:block; font-size:13px; font-weight:650; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+    .chat-file-sub { display:block; font-size:11px; color:var(--text-muted); }
+</style>
 </head>
 <body>
   <!-- =========================================================================
