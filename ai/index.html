@@ -13050,8 +13050,8 @@
           elNode.innerHTML = '<span class="ais-ico" aria-hidden="true"></span><span role="status"></span>';
           const [ico, textEl] = elNode.children;
           const ease = 'cubic-bezier(.2,.7,.2,1)';
-          // Serialize header transitions. Rapid backend events must never
-          // overlap icon/text animations or leave multiple SVGs in the header.
+          // Latest activity wins. Rapid backend events must never queue stale
+          // transitions or leave the header showing an older task.
           let transitionToken = 0;
 
           return {
