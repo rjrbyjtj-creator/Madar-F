@@ -99,7 +99,7 @@
     actions.append(back,submit);
     root.append(head);
     wrapper.append(root);
-    let current='identity', input=null, boxes=[];
+    let current='identity', fieldInput=null, boxes=[];
     const state={identifier,channel};
     function clearStatus(){status.textContent='';status.classList.remove('success');}
     function showIdentity() {
