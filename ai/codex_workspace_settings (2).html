@@ -14556,6 +14556,9 @@
             element: wrap,
             push(stateName, customLabel) {
               if (finished) return;
+              // Only show concrete tool operations. Internal model phases such as
+              // thinking, analysis and response generation stay on the three-dot indicator.
+              if (!['search', 'read', 'files', 'code', 'run', 'tool', 'image', 'translate'].includes(stateName)) return;
 
               // Ignore repeated snapshots from the exam-job polling endpoint.
               const key = stateName + '|' + (customLabel || '');
