@@ -13207,8 +13207,9 @@
         } finally {
           liveVoiceStarting = false;
           liveVoiceStartCancelled = false;
+          // Recompute from the real session: a successful call must stay active
+          // after the startup phase ends.
           if (typeof syncSendButtonState === 'function') syncSendButtonState();
-          syncVoiceCallUi(false);
         }
       }
 
