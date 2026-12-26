@@ -115,6 +115,9 @@
           replikScreenShareVideo = null;
         }
         if (stream) stream.getTracks().forEach(track => { try { track.stop(); } catch (_) {} });
+        // Keep the live video pump running if the legacy ORBIT stream is still active.
+        if (orbitLiveCallActive && orbitLiveSetupReady && orbitScreenStream) startOrbitLiveScreenFrames();
+        else stopOrbitLiveScreenFrames();
       }
       async function captureReplikScreenFrame() {
         const video = replikScreenShareVideo;
@@ -226,7 +229,8 @@
                   if (replikScreenShareStream === stream) void stopReplikScreenShare();
                   showToast('اشتراک صفحه توسط مرورگر متوقف شد.');
                 }, { once: true }));
-                showToast('اشتراک صفحه فعال شد؛ تصویر هنگام ارسال پیام برای هوش مصنوعی فرستاده می‌شود.');
+                if (orbitLiveCallActive && orbitLiveSetupReady) startOrbitLiveScreenFrames();
+                showToast(orbitLiveCallActive ? 'اشتراک زنده صفحه به Gemini Live متصل شد.' : 'اشتراک صفحه فعال شد؛ برای ارسال زنده، تماس Gemini Live را روشن کن.');
               }).catch(error => {
                 if (error?.name !== 'AbortError' && error?.name !== 'NotAllowedError') showToast(error?.message || 'اشتراک صفحه شروع نشد.');
                 else showToast('درخواست اشتراک صفحه لغو شد.');
@@ -948,12 +952,14 @@
         if (orbitLiveScreenTimer) clearInterval(orbitLiveScreenTimer);
         orbitLiveScreenTimer = setInterval(() => {
           const socket = orbitLiveSocket;
-          const video = el('orbitScreenPreviewVideo');
-          if (!orbitLiveCallActive || !orbitLiveSetupReady || !orbitScreenStream || !socket ||
+          // Prefer the independent chat-composer screen share; retain legacy ORBIT preview support.
+          const stream = replikScreenShareStream || orbitScreenStream;
+          const video = replikScreenShareStream ? replikScreenShareVideo : el('orbitScreenPreviewVideo');
+          if (!orbitLiveCallActive || !orbitLiveSetupReady || !stream || !socket ||
               socket.readyState !== WebSocket.OPEN || socket.bufferedAmount > 160000 ||
               !video || video.readyState < 2 || !video.videoWidth || !video.videoHeight) return;
           try {
-            // Gemini Live samples visual input at 1 FPS; 768px is the recommended frame edge.
+            // Send low-bandwidth live visual samples over the already-open Gemini Live socket.
             const scale = Math.min(1, 768 / Math.max(video.videoWidth, video.videoHeight));
             const canvas = document.createElement('canvas');
             canvas.width = Math.max(1, Math.round(video.videoWidth * scale));
@@ -964,7 +970,7 @@
             const data = canvas.toDataURL('image/jpeg', 0.5).split(',')[1];
             if (!data || data.length > 180000) return;
             socket.send(JSON.stringify({ realtimeInput: { video: { mimeType: 'image/jpeg', data } } }));
-          } catch (error) { console.warn('ORBIT Gemini Live screen frame failed:', error); }
+          } catch (error) { console.warn('Gemini Live screen frame failed:', error); }
         }, 1000);
       }
       function stopOrbitLiveScreenFrames() {
