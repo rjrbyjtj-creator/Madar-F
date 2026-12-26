@@ -13052,14 +13052,15 @@
           const ease = 'cubic-bezier(.2,.7,.2,1)';
           // Serialize header transitions. Rapid backend events must never
           // overlap icon/text animations or leave multiple SVGs in the header.
-          let transition = Promise.resolve();
+          let transitionToken = 0;
 
           return {
             show(name, label) {
               const s = STATES[name];
-              if (!s) return transition;
+              if (!s) return;
+              const myToken = ++transitionToken;
 
-              transition = transition.then(async () => {
+              (async () => {
                 const oldText = [...textEl.children];
                 const oldIcons = [...ico.children];
 
@@ -13077,6 +13078,7 @@
                 );
 
                 await Promise.all([...textOut, ...iconOut]);
+                if (myToken !== transitionToken) return;
                 oldIcons.forEach((node) => node.remove());
                 textEl.replaceChildren();
 
@@ -13116,11 +13118,9 @@
                   );
                   return node;
                 }));
-              }).catch((error) => {
+              })().catch((error) => {
                 console.warn('[AI status] Header animation failed:', error);
               });
-
-              return transition;
             }
           };
         }
