@@ -2617,6 +2617,12 @@
 
         return {
           element: simple,
+          step(state, label) {
+            const text = String(label || '').trim();
+            if (!text) return;
+            const activity = promoteToActivity();
+            if (activity) activity.push(state || 'tool', text);
+          },
           update(label, detail) {
             const text = String(detail || label || '').trim();
             if (!text) return;
@@ -2653,7 +2659,7 @@
         };
       }
 
-      function openAIActivityStream(base, activityId) {
+      function openAIActivityStream(base, activityId, onActivity) {
         const controller = new AbortController();
         let resolveReady;
         const ready = new Promise((resolve) => { resolveReady = resolve; });
@@ -2690,7 +2696,8 @@
                 try {
                   const payload = JSON.parse(dataLines.join('\n'));
                   if (payload?.state && payload?.label) {
-                    window.CodexAIStatus?.emit({ state: payload.state, label: payload.label });
+                    if (typeof onActivity === 'function') onActivity(payload);
+                    else window.CodexAIStatus?.emit({ state: payload.state, label: payload.label });
                   }
                 } catch (_) {}
                 return;
@@ -2852,7 +2859,9 @@
           }
           const chatBase = base;
           if (activityId) {
-            activityStream = openAIActivityStream(chatBase, activityId);
+            activityStream = openAIActivityStream(chatBase, activityId, (step) => {
+              if (!silentVoice) activity?.step(step.state, step.label);
+            });
             await activityStream.ready;
           }
           const response = await fetch(chatBase + '/ai/chat', {
