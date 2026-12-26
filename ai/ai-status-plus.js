@@ -4,6 +4,8 @@ const style = document.createElement('style');
 style.id = 'madar-fx-style';
 style.textContent = [
 '.mfx .a{transform-box:view-box;transform-origin:center}',
+'.mfx .land{animation:mfLand 2s linear infinite}',
+'@keyframes mfLand{to{transform:translateX(-18px)}}',
 '.m-bob{animation:mfBob 1.4s ease-in-out infinite}.m-pulse{animation:mfPulse 1.5s ease-in-out infinite}.m-wig{animation:mfWig 1.6s ease-in-out infinite}.m-draw{stroke-dasharray:100;animation:mfDraw 2.2s ease-in-out infinite}',
 '@keyframes mfBob{50%{transform:translateY(-2px)}}@keyframes mfPulse{50%{transform:scale(1.14);opacity:.55}}@keyframes mfWig{25%{transform:rotate(-10deg)}75%{transform:rotate(10deg)}}@keyframes mfDraw{0%{stroke-dashoffset:100}60%,100%{stroke-dashoffset:0}}',
 '.ai-status-wrap .ais-step.past .mfx *{animation:none!important}',
@@ -15,12 +17,13 @@ style.textContent = [
 (document.head || document.documentElement).appendChild(style);
 const p = (d,m) => '<path class="a' + (m ? ' m-' + m : '') + '" d="' + d + '"/>';
 const c = (x,y,r,m) => '<circle class="a' + (m ? ' m-' + m : '') + '" cx="' + x + '" cy="' + y + '" r="' + r + '"/>';
+const land=[-18,0,18,36].map(k=>'<path d="M'+(k+8)+' 2c-1 4 4 3 3 6s-6 2-8 1M'+(k+20)+' 12c-5-1-7 2-4 4s0 4 0 7"/>').join('');
 const I = {
 think:p('M9 18h6M10 21h4')+p('M12 3a6 6 0 0 0-3 11v1h6v-1a6 6 0 0 0-3-11z','pulse'),
 server:p('M4 4h16v6H4zM4 14h16v6H4z')+p('M7 7h.1M11 7h.1M7 17h.1M11 17h.1','pulse'),
 desk:p('M3 11h18M5 11v9M19 11v9')+p('M8 8h8V4H8z','bob'),
 search:c(10.5,10.5,6)+p('M15 15l5 5'),
-web:c(12,12,9)+p('M3 12h18M12 3c-6 6-6 12 0 18 6-6 6-12 0-18','pulse'),
+web:'<clipPath id="g"><circle cx="12" cy="12" r="9"/></clipPath>'+c(12,12,9)+'<g clip-path="url(#g)"><g class="land">'+land+'</g></g>',
 read:p('M12 6C9 4 6 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1v14')+p('M6 9h3M6 13h3M15 9h3M15 13h3','draw'),
 design:p('M4 4h11M4 9h6')+p('M9 21l1-4 8-8 3 3-8 8z','wig'),
 review:p('M13 7h8M13 17h8M3 7l2 2 4-4M3 17l2 2 4-4','draw'),
@@ -52,29 +55,33 @@ const byLabel=[
 [/بازبینی علمی/,'review','دارم جواب‌ها رو دوباره بررسی می‌کنم']
 ];
 const byState={
-think:['think','بذار یه کم فکر کنم…'],analyze:['data','دارم سبک‌سنگینش می‌کنم'],
-search:['web','صبر کن، دارم تو وب سرچ می‌کنم'],read:['read','دارم می‌خونمش، یه لحظه'],
-write:['write','خب، دارم جوابت رو می‌نویسم'],tool:['tool','یه ابزار برداشتم، صبر کن'],
-files:['files','دارم فایل‌ها رو می‌گردم'],code:['code','دارم کد می‌زنم'],
-run:['tool','دارم اجراش می‌کنم'],data:['data','دارم داده‌ها رو بررسی می‌کنم'],
-image:['image','دارم عکس رو نگاه می‌کنم'],translate:['web','دارم ترجمه‌اش می‌کنم']
+search:['web','جست‌وجوی وب'],read:['read','خواندن نتایج وب'],
+files:['files','خواندن فایل‌ها'],code:['code','اجرای کد'],
+run:['tool','اجرای ابزار'],tool:['tool','استفاده از ابزار'],
+image:['image','ساخت تصویر'],translate:['web','ترجمه با ابزار']
 };
+const toolStates=new Set(['search','read','files','code','run','tool','image','translate']);
 const emojiMap={'✅':['done','#22a06b'],'✔️':['done','#22a06b'],'❌':['x','#e5484d'],'⚠️':['warn','#e8930c'],'💡':['think','#e8930c'],'📚':['read','#7c5cff'],'📖':['read','#7c5cff'],'📝':['write','#2f80ed'],'✏️':['write','#2f80ed'],'🔍':['search','#2f80ed'],'🌐':['web','#0090ff'],'📊':['data','#12a594'],'🎯':['target','#e5484d'],'🚀':['rocket','#8e4ec6'],'🔥':['fire','#f76808'],'⭐':['star','#e8930c'],'🌟':['star','#e8930c'],'❤️':['heart','#e5484d'],'📅':['calendar','#0090ff'],'🛠️':['tool','#697077']};
 const emojiRe=/(?:\p{Emoji_Presentation}|\p{Extended_Pictographic}\uFE0F)(?:\u200D\p{Extended_Pictographic}\uFE0F?|[\u{1F3FB}-\u{1F3FF}])*/gu;
 const emojiTest=/(?:\p{Emoji_Presentation}|\p{Extended_Pictographic}\uFE0F)/u;
 window.MadarFX={
 done(){},
 step(state,label){
-let pair=byState[state==='thinking'?'think':state]||byState.think;
-let icon=pair[0],text=pair[1];
-const hit=byLabel.find(x=>x[0].test(label||''));
-if(hit){icon=hit[1];text=hit[2];}
-else if(state==='search'){
-const q=(label||'').match(/«(.+)»/);
-if(q)text='دارم درباره '+q[1].slice(0,28)+' جست‌وجو می‌کنم';
-}else if(/برنامه/.test(label||'')){icon='calendar';text='دارم برنامه‌ات رو بررسی می‌کنم';}
-else if(label&&!label.startsWith('در حال'))text=label;
-return {key:'fx_'+icon+'_'+text,icon:'<g class="mfx">'+(I[icon]||I.think)+'</g>',text};
+if(!toolStates.has(state))return null;
+let icon,text;
+if(state==='search'){icon='web';text='جست‌وجوی وب';}
+else if(state==='read'){
+icon='read';
+const count=(label||'').match(/(\\d+)\\s*تا نتیجه/);
+text=count?'خواندن '+count[1]+' نتیجه':'خواندن نتایج وب';
+}
+else if(state==='files'){icon='files';text='خواندن فایل‌ها';}
+else if(state==='code'){icon='code';text='اجرای کد';}
+else if(state==='run'){icon='tool';text='اجرای ابزار';}
+else if(state==='tool'){icon='tool';text='استفاده از ابزار';}
+else if(state==='image'){icon='image';text='ساخت تصویر';}
+else {icon='web';text='ترجمه با ابزار';}
+return {key:'fx_'+icon+'_'+state,icon:'<g class="mfx">'+(I[icon]||I.web)+'</g>',text};
 }
 };
 function splitLetters(str){
