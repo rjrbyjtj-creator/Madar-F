@@ -71,18 +71,22 @@
       const composerInput = el('composerInput');
       const composerChips = el('composerChips');
       const fileAttachInput = el('fileAttachInput');
-      const sendIconWave = el('sendIconWave');
       const sendIconArrow = el('sendIconArrow');
       const sendBtn = el('sendBtn');
-      // Preserve the original animated voice/send icon morph from the page stylesheet.
+      const voiceCallBtn = el('voiceCallBtn');
       function syncComposerPrimaryAction() {
-        if (!sendBtn || !sendIconWave || !sendIconArrow) return;
-        const hasText = Boolean(composerInput?.value.trim()) || state.attachments.length > 0;
-        const voiceActive = Boolean(orbitLiveCallActive);
-        sendBtn.classList.toggle('is-send', hasText);
-        sendBtn.classList.toggle('voice-active', voiceActive);
-        sendBtn.setAttribute('aria-label', hasText ? 'Send message' : (voiceActive ? 'End voice call' : 'Start voice call'));
-        sendBtn.title = hasText ? 'Send message' : (voiceActive ? 'End Gemini Live call' : 'Start Gemini Live call');
+        if (!sendBtn || !sendIconArrow) return;
+        sendBtn.classList.add('is-send');
+        sendBtn.setAttribute('aria-label', 'Send message');
+        sendBtn.title = 'Send message';
+        if (voiceCallBtn) {
+          const active = Boolean(orbitLiveCallActive);
+          voiceCallBtn.classList.toggle('voice-active', active);
+          voiceCallBtn.classList.toggle('mic-listening', active);
+          voiceCallBtn.setAttribute('aria-pressed', active ? 'true' : 'false');
+          voiceCallBtn.setAttribute('aria-label', active ? 'End Gemini Live call' : 'Start Gemini Live call');
+          voiceCallBtn.title = active ? 'End Gemini Live call' : 'Start Gemini Live call';
+        }
       }
       const settingsModal = el('settingsModal');
       const settingsBody = el('settingsBody');
@@ -629,10 +633,10 @@
           stopping: fa ? 'در حال توقف تماس…' : 'Stopping call…',
           failed: fa ? 'اتصال ناموفق بود' : 'Live connection failed'
         };
-        if (sendBtn) {
-          sendBtn.disabled = next === 'stopping';
-          sendBtn.setAttribute('aria-pressed', orbitLiveCallActive ? 'true' : 'false');
-          sendBtn.title = labels[next]; sendBtn.setAttribute('aria-label', labels[next]);
+        if (voiceCallBtn) {
+          voiceCallBtn.disabled = next === 'stopping';
+          voiceCallBtn.setAttribute('aria-pressed', orbitLiveCallActive ? 'true' : 'false');
+          voiceCallBtn.title = labels[next]; voiceCallBtn.setAttribute('aria-label', labels[next]);
         }
         if (next === 'failed' && detail) showToast(labels[next] + ': ' + detail);
         syncComposerPrimaryAction(); return true;
@@ -1044,20 +1048,19 @@
         stopOrbitLiveMicrophone();
         orbitLiveClearPlayback();
         if (orbitLiveOutputContext) { orbitLiveOutputContext.close().catch(() => {}); orbitLiveOutputContext = null; }
-        if (sessionId && typeof API_BASE_URL !== 'undefined' && typeof Auth !== 'undefined' && Auth.get()) {
-          try {
-            await fetch(API_BASE_URL + '/ai/voice/session/close', {
-              method: 'POST', headers: { 'Content-Type': 'application/json', ...Auth.headers() },
-              body: JSON.stringify({ sessionId }), keepalive: true
-            });
-          } catch (_) {}
-        }
         if (window.speechSynthesis) window.speechSynthesis.cancel();
-        sendBtn?.classList.remove('mic-listening','voice-active');
-        if (sendBtn) sendBtn.title = 'Start Gemini Live call';
-        syncComposerPrimaryAction();
         state.micListening = false;
         setOrbitLivePhase('idle');
+        // Backend session cleanup is best-effort and must not lock the control.
+        if (sessionId && typeof API_BASE_URL !== 'undefined' && typeof Auth !== 'undefined' && Auth.get()) {
+          const controller = new AbortController();
+          const timeout = setTimeout(() => controller.abort(), 2500);
+          void fetch(API_BASE_URL + '/ai/voice/session/close', {
+            method: 'POST', headers: { 'Content-Type': 'application/json', ...Auth.headers() },
+            body: JSON.stringify({ sessionId }), keepalive: true, signal: controller.signal
+          }).catch(() => {}).finally(() => clearTimeout(timeout));
+        }
+        syncComposerPrimaryAction();
 
       }
       function shutdownOrbitPageResources() {
@@ -2945,6 +2948,7 @@
 
       window.REPLIK_RUNTIME_SEND = (options) => sendMessage(options || {});
       el('sendBtn').addEventListener('click', handleComposerPrimaryAction);
+      voiceCallBtn?.addEventListener('click', handleGeminiLiveButton);
 
       // The small microphone button is dictation; the main send button starts Gemini Live.
       const composerMicBtn = el('micBtn');
@@ -3137,36 +3141,32 @@
 
       // The composer voice call is independent from the ORBIT automation HUD and controls.
       async function handleComposerPrimaryAction() {
-        if (composerInput.value.trim() || state.attachments.length) {
-          if (orbitLiveCallActive) {
-            showToast('برای ارسال پیام، ابتدا تماس صوتی را پایان بده.');
-            return;
-          }
-          await sendMessage();
-          syncComposerPrimaryAction();
-          return;
-        }
-        if (orbitLiveCallActive) {
-          await stopGeminiLiveCall();
-          syncComposerPrimaryAction();
-          return;
-        }
         if (replikBusy) {
           showToast('ابتدا صبر کن پاسخ فعلی کامل شود.');
           return;
         }
+        await sendMessage();
+        syncComposerPrimaryAction();
+      }
+      async function handleGeminiLiveButton() {
+        if (voiceCallBtn?.disabled) return;
+        if (orbitLiveCallActive) {
+          await stopGeminiLiveCall();
+          return;
+        }
+        if (orbitLivePhase === 'stopping') return;
         const consent = state.settings.language === 'Persian'
           ? 'اجازه می‌دهی میکروفون برای تماس صوتی زنده Gemini فعال شود؟ صدایت مستقیماً به Gemini Live می‌رود و فقط در صورت روشن‌کردن اشتراک صفحه، تصویر نمایشگر هم ارسال می‌شود. هر زمان می‌توانی تماس را متوقف کنی.'
           : 'Allow microphone access for a Gemini Live call? Audio is streamed directly to Gemini Live. Your screen is only shared when you explicitly turn on screen sharing. You can stop the call at any time.';
         if (!window.confirm(consent)) return;
-        sendBtn.disabled = true;
+        if (voiceCallBtn) voiceCallBtn.disabled = true;
         try {
           await startGeminiLiveCall();
         } catch (error) {
           showToast('شروع تماس صوتی Gemini ناموفق بود: ' + (error?.message || error));
           console.warn('Gemini Live call start failed:', error);
         } finally {
-          sendBtn.disabled = false;
+          if (voiceCallBtn && orbitLivePhase !== 'stopping') voiceCallBtn.disabled = false;
           syncComposerPrimaryAction();
         }
       }
