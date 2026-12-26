@@ -13104,7 +13104,6 @@
           const rise = [{ opacity: 0, transform: 'translateY(-7px)', filter: 'blur(5px)' }, { opacity: 1, transform: 'none', filter: 'blur(0)' }];
           const soft = { duration: 420, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' };
           let finished = false;
-          let hasLiveTask = false;
 
           // The compact header starts in one stable state. Tool/activity events
           // are rendered only in the expandable timeline underneath it.
@@ -13149,7 +13148,6 @@
               // The compact header must always mirror the newest timeline step.
               // Previously generic-thinking filtering could leave the header on its
               // initial label even while the timeline kept receiving newer events.
-              hasLiveTask = true;
               aiCtrl.show(normalizedState, label);
               const liveHeader = aisBtn.querySelector('[role="status"]');
               if (liveHeader) {
