@@ -10124,6 +10124,11 @@
     .snow-toggle-btn.active svg { opacity: 0.92; }
 
 </style>
+  <style>
+    .ai-status-wrap .ais-step{height:auto;align-items:flex-start}
+    .ai-status-wrap .ais-step .tx{display:flex;flex-direction:column;min-width:0}
+    .ai-status-wrap .ais-step .d{font-size:11.5px;line-height:1.7;opacity:.65;white-space:normal}
+  </style>
 </head>
 <body>
   <canvas id="snowCanvas" class="snow-canvas" aria-hidden="true"></canvas>
@@ -13373,6 +13378,26 @@
           if (mountTarget) mountTarget.prepend(wrap);
 
           const aisBtn = wrap.querySelector('.ais');
+          const describeStep = (state, label) => {
+            const exam = [
+              [/در صف/, ['نوبتت ثبت شد؛ الان شروع می‌کنم', 'یه لحظه، دارم میز کار رو آماده می‌کنم']],
+              [/تحلیل کتاب/, ['کتاب رو ورق می‌زنم و تیپ سؤال‌ها رو درمیارم', 'ببینم طراح‌ها از این مبحث چطور سؤال می‌دن']],
+              [/طراحی سؤال/, ['از آسون تا چالشی، سؤال‌ها رو می‌چینم', 'دارم سؤال‌هایی می‌سازم که واقعاً فهم رو بسنجن']],
+              [/بازبینی علمی/, ['جواب‌ها و جمع نمره‌ها رو دوباره چک می‌کنم', 'مثل یه مصحح سخت‌گیر دنبال ایراد می‌گردم']],
+              [/صفحه‌آرایی/, ['برگه رو مرتب و آماده‌ی چاپ می‌کنم']]
+            ];
+            const byState = {
+              think: ['دارم خواسته‌ات رو سبک‌سنگین می‌کنم', 'اول خوب بفهمم چی لازم داری'],
+              analyze: ['تکه‌های اطلاعات رو کنار هم می‌ذارم', 'دنبال دقیق‌ترین برداشت می‌گردم'],
+              search: ['دنبال منبع به‌دردبخور می‌گردم'],
+              read: ['خط‌به‌خط می‌خونم تا چیزی جا نمونه'],
+              write: ['جواب رو روان و مرتب می‌نویسم', 'دارم کلمه‌ها رو می‌چینم'],
+              tool: ['یه ابزار کمکی رو به کار می‌گیرم']
+            };
+            const list = (exam.find(([re]) => re.test(label)) || [])[1] || byState[state] || [''];
+            return list[Math.floor(Math.random() * list.length)];
+          };
+
           const aiCtrl = createAIStatus(aisBtn);
           const list = wrap.querySelector('.ais-list');
           aisBtn.insertAdjacentHTML('beforeend', '<svg class="ais-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>');
@@ -13405,8 +13430,17 @@
             push(stateName, customLabel) {
               if (finished) return;
 
-              // Backend commonly sends "thinking"; the UI state key is "think".
-              const normalizedState = stateName === 'thinking' ? 'think' : stateName;
+              // Ignore repeated snapshots from the exam-job polling endpoint.
+              const key = stateName + '|' + (customLabel || '');
+              if (key === this.lastKey) return;
+              this.lastKey = key;
+
+              // Normalize backend states and exam-specific progress labels.
+              const stage = /تحلیل کتاب/.test(customLabel || '') ? 'read'
+                : /طراحی سؤال/.test(customLabel || '') ? 'write'
+                : /بازبینی علمی/.test(customLabel || '') ? 'analyze'
+                : null;
+              const normalizedState = stage || (stateName === 'thinking' ? 'think' : stateName);
               const def = STATES[normalizedState] || STATES.think;
               const label = customLabel || def[0];
               const size = def[2] || 24;
@@ -13415,9 +13449,14 @@
               list.lastElementChild?.classList.add('past');
               const row = document.createElement('div');
               row.className = 'ais-step' + (normalizedState === 'done' ? ' past' : '');
-              row.innerHTML = `<span class="ais-ico" aria-hidden="true"><svg viewBox="0 0 ${size} ${size}">${def[1].replace(/id="g"/g, `id="${id}"`).replace(/url\(#g\)/g, `url(#${id})`)}</svg></span><span class="t"></span>`;
+              row.innerHTML = `<span class="ais-ico" aria-hidden="true"><svg viewBox="0 0 ${size} ${size}">${def[1].replace(/id="g"/g, `id="${id}"`).replace(/url\(#g\)/g, `url(#${id})`)}</svg></span><span class="tx"><span class="t"></span><small class="d"></small></span>`;
               row.querySelector('.t').textContent = label;
+              row.querySelector('.d').textContent = describeStep(normalizedState, label);
               list.append(row);
+              if (normalizedState !== 'done') {
+                if (list.children.length === 1) wrap.classList.add('open');
+                aiCtrl.show(STATES[normalizedState] ? normalizedState : 'think', label);
+              }
               if (list.children.length > 40) list.firstElementChild.remove();
               row.animate(rise, soft);
               list.scrollTo({ top: list.scrollHeight, behavior: 'smooth' });
@@ -13428,6 +13467,8 @@
               run.push('done', completedLabel);
               finished = true;
               wrap.classList.add('is-done');
+              wrap.classList.remove('open');
+              aisBtn.setAttribute('aria-expanded', 'false');
               aiCtrl.show('done', completedLabel);
               if (activeRun === run) activeRun = null;
             }
