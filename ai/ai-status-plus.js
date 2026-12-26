@@ -77,6 +77,17 @@ else if(label&&!label.startsWith('در حال'))text=label;
 return {key:'fx_'+icon+'_'+text,icon:'<g class="mfx">'+(I[icon]||I.think)+'</g>',text};
 }
 };
+function splitLetters(str){
+const units=[];
+for(const ch of str){
+const last=units.length-1;
+if(last>=0&&(ch==='\\u200c'||(ch==='ا'&&units[last]==='ل')))units[last]+=ch;
+else units.push(ch);
+}
+const arabic=/[\\u0621-\\u064A\\u067E\\u0686\\u0698\\u06A9\\u06AF\\u06CC]/;
+const joins=(a,b)=>!!a&&!!b&&!a.includes('\\u200c')&&arabic.test(a.slice(-1))&&!'ءآأؤإاةدذرزوژ'.includes(a.slice(-1))&&arabic.test(b[0]);
+return units.map((ch,i)=>(joins(units[i-1],ch)?'\\u200d':'')+ch+(joins(ch,units[i+1])?'\\u200d':''));
+}
 function animateTextNode(node){
 if(!node||!node.parentNode||!node.data||!node.data.trim())return;
 const parent=node.parentElement;
@@ -93,9 +104,9 @@ const pair=emojiMap[chunk]||['spark','#8e4ec6'];
 const span=document.createElement('span');span.className='mfx-e';span.style.color=pair[1];span.setAttribute('aria-label',chunk);
 span.innerHTML='<svg viewBox="0 0 24 24"><g>'+(I[pair[0]]||I.spark)+'</g></svg>';frag.append(span);
 }else{
-for(const char of Array.from(chunk)){
+for(const char of splitLetters(chunk)){
 const span=document.createElement('span');span.className='mfx-char';span.textContent=char;
-span.style.animationDelay=Math.min(index*9,160)+'ms';frag.append(span);index++;
+span.style.animationDelay=Math.min(index*11,180)+'ms';frag.append(span);index++;
 }
 }
 }
