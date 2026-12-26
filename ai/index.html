@@ -3347,6 +3347,19 @@
     .send-circle-btn:active {
       transform: scale(0.94);
     }
+    .voice-call-btn { flex: 0 0 32px; }
+    .voice-call-btn.voice-active {
+      color: #ffffff;
+      background: rgba(217, 119, 87, 0.22);
+      box-shadow: 0 0 0 2px rgba(217, 119, 87, 0.18);
+    }
+    .voice-call-btn.mic-listening { color: #ffffff; }
+    .send-circle-btn #sendIconArrow {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      filter: blur(0);
+    }
+    .send-circle-btn #sendIconStop { display: none; }
     .send-circle-btn .send-btn-icon {
       position: absolute;
       inset: 0;
@@ -10701,18 +10714,18 @@
                 </svg>
               </button>
 
-              <!-- Primary Action Button (#sendBtn):
-                   - Empty input -> shows #sendIconWave (Voice Call mode)
-                   - Has text/attachments (.is-send) -> morphs to #sendIconArrow (Send Prompt)
-                   - Responding (.is-stop) -> morphs to #sendIconStop (Stop AI response) -->
-              <button id="sendBtn" class="send-circle-btn" type="button" title="Voice mode" aria-label="Voice mode">
-                <svg id="sendIconWave" class="send-btn-icon" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <!-- Dedicated Gemini Live control; never shares the message-send button. -->
+              <button id="voiceCallBtn" class="send-circle-btn voice-call-btn" type="button" title="Start Gemini Live call" aria-label="Start Gemini Live call" aria-pressed="false">
+                <svg id="voiceCallIcon" class="send-btn-icon" width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                   <rect x="3.5" y="10" width="2.2" height="4" rx="1.1"></rect>
                   <rect x="7.5" y="6.5" width="2.2" height="11" rx="1.1"></rect>
                   <rect x="11.5" y="3.5" width="2.2" height="17" rx="1.1"></rect>
                   <rect x="15.5" y="6.5" width="2.2" height="11" rx="1.1"></rect>
                   <rect x="19.5" y="10" width="2.2" height="4" rx="1.1"></rect>
                 </svg>
+              </button>
+              <!-- Message send button is dedicated to sending text/attachments. -->
+              <button id="sendBtn" class="send-circle-btn is-send" type="button" title="Send message" aria-label="Send message">
                 <svg id="sendIconArrow" class="send-btn-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"></path><path d="M6 11l6-6 6 6"></path></svg>
                 <svg id="sendIconStop" class="send-btn-icon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                   <rect x="5.5" y="5.5" width="13" height="13" rx="3.2"></rect>
