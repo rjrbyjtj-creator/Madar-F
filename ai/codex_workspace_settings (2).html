@@ -15837,11 +15837,107 @@
         }
       });
 
-      // Mic toggle
+      // Dictation microphone: independent from the Gemini Live voice-call button.
+      let dictationRecognition = null;
+      let dictationStopRequested = false;
+
+      function setDictationUi(active) {
+        state.micListening = Boolean(active);
+        const button = el('micBtn');
+        if (!button) return;
+        button.classList.toggle('mic-listening', state.micListening);
+        button.setAttribute('aria-pressed', state.micListening ? 'true' : 'false');
+        button.setAttribute('title', state.micListening ? 'Stop voice typing' : 'Voice typing');
+        button.setAttribute('aria-label', state.micListening ? 'Stop voice typing' : 'Start voice typing');
+      }
+
+      function appendDictatedText(text) {
+        const spoken = String(text || '').replace(/\\s+/g, ' ').trim();
+        if (!spoken) return;
+        const start = composerInput.selectionStart ?? composerInput.value.length;
+        const end = composerInput.selectionEnd ?? start;
+        const before = composerInput.value.slice(0, start);
+        const after = composerInput.value.slice(end);
+        const needsSpace = before.length > 0 && !/\\s$/.test(before);
+        const insertion = (needsSpace ? ' ' : '') + spoken;
+        composerInput.value = before + insertion + after;
+        const caret = before.length + insertion.length;
+        composerInput.focus();
+        composerInput.setSelectionRange(caret, caret);
+        composerInput.style.height = 'auto';
+        composerInput.style.height = Math.min(composerInput.scrollHeight, 140) + 'px';
+        composerInput.dispatchEvent(new Event('input', { bubbles: true }));
+      }
+
+      function stopDictation(showMessage = false) {
+        dictationStopRequested = true;
+        if (dictationRecognition) {
+          try { dictationRecognition.stop(); } catch (_) {}
+        } else {
+          setDictationUi(false);
+        }
+        if (showMessage) showToast('تبدیل گفتار به متن متوقف شد');
+      }
+
+      function startDictation() {
+        const SpeechRecognitionApi = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (!SpeechRecognitionApi) {
+          showToast('تشخیص گفتار در این مرورگر پشتیبانی نمی‌شود؛ از مرورگر دیگری استفاده کن.');
+          return;
+        }
+        if (dictationRecognition) {
+          stopDictation();
+          return;
+        }
+
+        dictationStopRequested = false;
+        const recognition = new SpeechRecognitionApi();
+        dictationRecognition = recognition;
+        recognition.lang = (navigator.language && navigator.language.trim()) || 'fa-IR';
+        recognition.continuous = true;
+        recognition.interimResults = false;
+        recognition.maxAlternatives = 1;
+
+        recognition.onstart = () => {
+          setDictationUi(true);
+          showToast('در حال تبدیل صدا به متن…');
+        };
+        recognition.onresult = (event) => {
+          let transcript = '';
+          for (let i = event.resultIndex; i < event.results.length; i++) {
+            if (event.results[i].isFinal) transcript += event.results[i][0]?.transcript || '';
+          }
+          appendDictatedText(transcript);
+        };
+        recognition.onerror = (event) => {
+          const messages = {
+            'not-allowed': 'اجازه دسترسی به میکروفون داده نشد.',
+            'service-not-allowed': 'سرویس تشخیص گفتار در دسترس نیست.',
+            'audio-capture': 'میکروفون پیدا نشد یا در دسترس نیست.',
+            'no-speech': 'صدایی تشخیص داده نشد؛ دوباره امتحان کن.',
+            'network': 'اتصال شبکه برای تشخیص گفتار برقرار نیست.'
+          };
+          if (event.error !== 'aborted') showToast(messages[event.error] || 'تبدیل صدا به متن با خطا روبه‌رو شد.');
+          if (event.error === 'not-allowed' || event.error === 'service-not-allowed') dictationStopRequested = true;
+        };
+        recognition.onend = () => {
+          if (dictationRecognition === recognition) dictationRecognition = null;
+          setDictationUi(false);
+          if (!dictationStopRequested) showToast('تبدیل گفتار به متن پایان یافت');
+        };
+
+        try {
+          recognition.start();
+        } catch (error) {
+          dictationRecognition = null;
+          setDictationUi(false);
+          showToast(error?.message || 'شروع تشخیص گفتار ممکن نشد.');
+        }
+      }
+
       el('micBtn').addEventListener('click', () => {
-        state.micListening = !state.micListening;
-        el('micBtn').classList.toggle('mic-listening', state.micListening);
-        showToast(state.micListening ? 'Listening for voice prompt...' : 'Microphone stopped');
+        if (dictationRecognition) stopDictation();
+        else startDictation();
       });
 
       // Search Command Palette (Chats, Files, Settings Tabs, Projects, Commands)
