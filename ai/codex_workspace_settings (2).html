@@ -17131,7 +17131,12 @@
   }
 
   function smoothArray(arr, len, taperEdges) {
-    for (let i = 1; i < len - 1; i++) arr[i] = arr[i - 1] * 0.14 + arr[i] * 0.72 + arr[i + 1] * 0.14;
+    // Smooth from an immutable snapshot. Updating in-place from left to right
+    // fed already-smoothed values into the next bin and made swept snow wobble.
+    const source = arr.slice(0, len);
+    for (let i = 1; i < len - 1; i++) {
+      arr[i] = source[i - 1] * 0.14 + source[i] * 0.72 + source[i + 1] * 0.14;
+    }
     if (taperEdges) {
       for (let i = 0; i < 4; i++) {
         const k = i / 4;
@@ -17347,14 +17352,8 @@
 
     const pointerActive = now < pointerActiveUntil;
     const wind = Math.sin(now * 0.00035) * 0.22;
-    if (frame % 6 === 0) {
-      if (hasBox) {
-        const ri = 3 + Math.floor(Math.random() * (BOX_BINS - 6));
-        boxPile[ri] = Math.min(MAX_BOX_PILE, boxPile[ri] + 0.16);
-      }
-      const fi = Math.floor(Math.random() * FLOOR_BINS);
-      floorPile[fi] = Math.min(MAX_FLOOR_PILE, floorPile[fi] + 0.24);
-    }
+    // Snow piles grow only when real flakes land. Avoid random background
+    // accumulation, which made areas reappear immediately after being swept.
 
     const sprites = isLight ? spritesLight : spritesDark;
     for (let i = 0; i < flakes.length; i++) {
