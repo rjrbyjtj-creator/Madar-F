@@ -13059,22 +13059,17 @@
               );
 
               textEl.setAttribute('aria-label', nextLabel);
-              textEl.replaceChildren(...letters(nextLabel).map((character, index) => {
-                const node = document.createElement('span');
-                node.className = 'ch';
-                node.textContent = character;
-                node.style.setProperty('--i', index);
-                node.setAttribute('aria-hidden', 'true');
-                textEl.appendChild(node);
-                node.animate(
-                  [
-                    { opacity: 0, transform: 'translateY(6px)', filter: 'blur(3px)' },
-                    { opacity: 1, transform: 'none', filter: 'blur(0)' }
-                  ],
-                  { duration: 260, delay: Math.min(index * 12, 180), easing: ease, fill: 'both' }
-                );
-                return node;
-              }));
+              // Update the actual status node atomically. Per-character child
+              // animations could be detached by concurrent status events, leaving
+              // stale text visible even though the timeline had advanced.
+              textEl.textContent = nextLabel;
+              textEl.animate(
+                [
+                  { opacity: 0, transform: 'translateY(5px)', filter: 'blur(2px)' },
+                  { opacity: 1, transform: 'none', filter: 'blur(0)' }
+                ],
+                { duration: 220, easing: ease, fill: 'both' }
+              );
             }
           };
         }
