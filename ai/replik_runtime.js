@@ -1878,6 +1878,24 @@
         });
       }
 
+      function registerExamPaperArtifacts(examPaper, answerKeyPaper) {
+        const files = [];
+        const addPaper = (paper, isAnswerKey) => {
+          if (!paper || typeof paper.html !== 'string' || !paper.html.trim()) return;
+          files.push(registerArtifactFile({
+            name: paper.filename || (isAnswerKey ? 'exam-answer-key.html' : 'exam-paper.html'),
+            icon: '📄',
+            kind: 'html',
+            badge: isAnswerKey ? 'ANSWER KEY' : 'EXAM',
+            meta: isAnswerKey ? 'پاسخ‌نامه آزمون' : 'برگه آزمون',
+            content: paper.html
+          }));
+        };
+        addPaper(examPaper, false);
+        addPaper(answerKeyPaper, true);
+        return files;
+      }
+
       // Composer input & send
       composerInput.addEventListener('input', () => {
         composerInput.style.height = 'auto';
@@ -1997,7 +2015,11 @@
           const body = document.createElement('div');
           body.className = 'msg-body';
           body.appendChild(content);
+          if (Array.isArray(meta.files) && meta.files.length) {
+            body.insertAdjacentHTML('beforeend', renderFileCardsHtml(meta.files));
+          }
           body.insertAdjacentHTML('beforeend', msgActionsHtml.replace('</div>', '<button class="msg-action-btn" type="button" data-msg-act="speak" title="Read aloud" aria-label="Read response aloud"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg></button></div>'));
+          bindFileCards(body);
           node.append(avatar, body);
           bindMsgActions(body, text, meta.prompt || state.messages.filter(m => m.role === 'user').at(-1)?.text || '', meta.attachments || []);
           chatThread.appendChild(node);
@@ -2251,7 +2273,10 @@
             const role = message.role === 'user' ? 'user' : 'assistant';
             const content = message.content || '';
             const displayContent = role === 'user' && message.attachment?.fileName ? content + '\\n📎 ' + message.attachment.fileName : content;
-            renderReplikMessage(role, displayContent);
+            const historyFiles = role === 'assistant'
+              ? registerExamPaperArtifacts(message.examPaper, message.answerKeyPaper)
+              : [];
+            renderReplikMessage(role, displayContent, { files: historyFiles });
             state.messages.push({ role, text: displayContent });
           });
           mainArea.classList.remove('is-empty-chat');
@@ -2874,7 +2899,8 @@
             if (attachments.length) { state.attachments = []; renderChips(); }
             if (attachmentId) replikConversationAttachmentId = attachmentId;
             activity?.finish();
-            renderReplikMessage('assistant', data.reply, { prompt, attachments });
+            const examFiles = registerExamPaperArtifacts(data.examPaper, data.answerKeyPaper);
+            renderReplikMessage('assistant', data.reply, { prompt, attachments, files: examFiles });
             if (data.orbitActionProposal) renderOrbitActionProposal(data.orbitActionProposal);
             await refreshReplikRecents();
             setTimeout(() => { void refreshReplikRecents(); }, 900);
