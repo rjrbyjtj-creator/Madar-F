@@ -72,7 +72,7 @@
     if (!data?.token) throw new Error('توکن ورود از سرور دریافت نشد.');
     Auth.save(data.token, remember());
     try { if (data.user) localStorage.setItem('replik_user', JSON.stringify(data.user)); } catch (_) {}
-    location.href = '/ai/codex_workspace_settings%20(2).html';
+    location.href = 'ai/codex_workspace_settings%20(2).html';
   }
   const icons = {
     email: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>',
