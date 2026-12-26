@@ -13580,32 +13580,60 @@
           }
         }
 
-        async function streamActivity(activityId, signal, onStep) {
-          try {
-            const res = await apiFetch('/ai/activity/' + encodeURIComponent(activityId), {
-              headers: { 'Accept': 'text/event-stream' },
-              signal,
-            });
-            if (!res.ok || !res.body) return;
-            const reader = res.body.getReader();
-            const decoder = new TextDecoder();
-            let buffer = '';
-            while (true) {
-              const { value, done } = await reader.read();
-              if (done) break;
-              buffer += decoder.decode(value, { stream: true });
-              const chunks = buffer.split('\n\n');
-              buffer = chunks.pop() || '';
-              for (const chunk of chunks) {
-                const dataLine = chunk.split('\n').find((l) => l.startsWith('data:'));
-                if (!dataLine) continue;
-                try {
-                  const payload = JSON.parse(dataLine.slice(5).trim());
-                  if (payload && payload.label && onStep) onStep(payload);
-                } catch (_) {}
+        function streamActivity(activityId, signal, onStep) {
+          let resolveReady;
+          const ready = new Promise((resolve) => { resolveReady = resolve; });
+          const task = (async () => {
+            try {
+              const res = await apiFetch('/ai/activity/' + encodeURIComponent(activityId), {
+                headers: { 'Accept': 'text/event-stream' },
+                signal,
+                cache: 'no-store',
+              });
+              if (!res.ok || !res.body) {
+                resolveReady(false);
+                return;
               }
+              const reader = res.body.getReader();
+              const decoder = new TextDecoder();
+              let buffer = '';
+              let readyResolved = false;
+              const handleEvent = (chunk) => {
+                let eventName = 'message';
+                const dataLines = [];
+                for (const line of chunk.split(/\\r?\\n/)) {
+                  if (line.startsWith('event:')) eventName = line.slice(6).trim();
+                  else if (line.startsWith('data:')) dataLines.push(line.slice(5).trim());
+                }
+                if (eventName === 'ready') {
+                  if (!readyResolved) { readyResolved = true; resolveReady(true); }
+                  return;
+                }
+                if (eventName === 'activity') {
+                  try {
+                    const payload = JSON.parse(dataLines.join('\\n'));
+                    if (payload?.state && payload?.label && onStep) onStep(payload);
+                  } catch (_) {}
+                  return;
+                }
+                if (eventName === 'done' || eventName === 'error') {
+                  if (!readyResolved) { readyResolved = true; resolveReady(eventName === 'ready'); }
+                }
+              };
+              while (!signal?.aborted) {
+                const { value, done } = await reader.read();
+                if (done) break;
+                buffer += decoder.decode(value, { stream: true });
+                const chunks = buffer.split(/\\r?\\n\\r?\\n/);
+                buffer = chunks.pop() || '';
+                for (const chunk of chunks) handleEvent(chunk);
+              }
+              if (!readyResolved) resolveReady(false);
+            } catch (_) {
+              resolveReady(false);
             }
-          } catch (_) {}
+          })();
+          return { ready, done: task };
         }
 
         async function loadCoarenaModels() {
@@ -13764,9 +13792,10 @@
 
         async function sendChat({ promptStr, signal, onStep }) {
           const activityId = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : undefined;
-          if (activityId) {
-            streamActivity(activityId, signal, onStep);
-          }
+          const activityStream = activityId ? streamActivity(activityId, signal, onStep) : null;
+          // Establish the SSE subscription before starting the model request so
+          // the first pre-tool activity cannot be missed.
+          if (activityStream) await activityStream.ready;
           const provider = state.provider || mapProvider(state.model);
           const providerGroup = document.querySelector('[data-model-group="' + provider + '"]');
           if (providerGroup && providerGroup.getAttribute('data-provider-status') === 'unconfigured') {
