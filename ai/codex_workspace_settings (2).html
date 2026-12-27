@@ -5878,8 +5878,47 @@
       .settings-tab-btn { padding-inline: 8px; }
     }
 
-    /* REPLIK uses the original model-selector positions and button styles. */
-    #modelDropdown { display: none !important; }
+    /* Compact model picker: REPLIK and the configured 9Router model. */
+    #modelDropdown {
+      width: 258px;
+      min-width: 258px;
+      max-width: calc(100vw - 24px);
+      max-height: min(360px, 62vh);
+      overflow-y: auto;
+      padding: 7px;
+      bottom: calc(100% + 8px);
+    }
+    #modelDropdown .model-group:not([data-model-group="custom"]) { display: none !important; }
+    #modelDropdown .model-group-trigger { display: none !important; }
+    #modelDropdown .model-submenu {
+      position: static;
+      display: flex;
+      min-width: 0;
+      width: 100%;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+      box-shadow: none;
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: none;
+    }
+    #modelDropdown .model-submenu-header { display: none; }
+    #modelDropdown .model-picker-heading {
+      padding: 5px 9px 8px;
+      color: var(--text-muted);
+      font-size: 11px;
+      border-bottom: 1px solid var(--border-subtle);
+      margin-bottom: 4px;
+    }
+    #modelDropdown .model-picker-divider {
+      height: 1px;
+      background: var(--border-subtle);
+      margin: 5px 4px;
+    }
 
     /* Mobile workspace layout: compact header and composer without changing desktop. */
     @media (max-width: 680px) {
@@ -12840,6 +12879,12 @@
               </button>
 
               <div id="modelDropdown" class="popover-menu right-aligned" hidden>
+                <div class="model-picker-heading">انتخاب مدل</div>
+                <button class="popover-item" type="button" data-provider="replik" data-model-id="" data-model="replik 0.1" data-effort="REPLIK">
+                  <span>REPLIK 0.1</span>
+                  <span class="popover-item-sub">مدل اصلی</span>
+                </button>
+                <div class="model-picker-divider"></div>
                 <div class="model-group" data-model-group="custom">
                   <button class="popover-item model-group-trigger" type="button" aria-haspopup="true">
                     <span class="model-group-main">
@@ -12853,8 +12898,8 @@
                   </button>
                   <div class="model-submenu" role="menu" aria-label="9Router Proxy models">
                     <div class="model-submenu-header">9Router Proxy</div>
-                    <button class="popover-item" type="button" data-provider="custom" data-model-id="local-model" data-model="9Router Proxy" data-effort="9Router Proxy">
-                      <span>9Router · مدل پیش‌فرض</span>
+                    <button class="popover-item" type="button" data-provider="custom" data-model-id="local-model" data-model="Gemini 3.1 Pro" data-effort="9Router Proxy">
+                      <span>Gemini 3.1 Pro</span>
                       <span class="popover-item-sub">مدل تجمیعی <svg class="model-check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
                     </button>
                     <button class="popover-item" type="button" data-test-custom-model>
@@ -13654,6 +13699,7 @@
       }
       toggleDropdown('brandMenuBtn', 'brandDropdown');
       toggleDropdown('notifBtn', 'notifDropdown');
+      toggleDropdown('modelBtn', 'modelDropdown');
 
       el('attachBtn').addEventListener('click', (e) => {
         e.stopPropagation();
@@ -17812,6 +17858,8 @@
                 option.providerId === state.provider && option.modelId === state.modelId
               );
             });
+            const replikChoice = document.querySelector('#modelDropdown [data-provider="replik"]');
+            if (replikChoice) replikChoice.classList.toggle('is-selected', state.provider === 'replik');
             document.querySelectorAll('.model-group').forEach((group) => {
               group.classList.toggle('has-selected', group.getAttribute('data-model-group') === state.provider);
             });
