@@ -17707,6 +17707,19 @@
               group.setAttribute('data-provider-status', String(providerInfo.status || 'unknown'));
             });
 
+            // Keep the manually configured 9Router option in the catalog even though it is not part of the built-in provider status list.
+            const customGroup = document.querySelector('[data-model-group="custom"]');
+            const customButton = customGroup?.querySelector('button[data-provider="custom"][data-model-id="local-model"]');
+            if (customButton) {
+              availableOptions.push({
+                providerInfo: { id: 'custom', name: '9Router Proxy', status: 'unknown', configured: true },
+                modelInfo: { id: 'local-model', status: 'unknown' },
+                button: customButton,
+                providerId: 'custom',
+                modelId: 'local-model'
+              });
+            }
+
             let selectedOption = availableOptions.find((option) =>
               option.providerId === state.provider &&
               option.modelId === state.modelId &&
@@ -17718,7 +17731,7 @@
             // a stale model ID to the provider and failing every chat request.
             if (!selectedOption) {
               const candidates = availableOptions.filter((option) =>
-                !option.button.disabled && option.providerInfo.configured !== false
+                option.providerId !== 'custom' && !option.button.disabled && option.providerInfo.configured !== false
               );
               const priority = { online: 0, unknown: 1, offline: 2 };
               candidates.sort((a, b) =>
