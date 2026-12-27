@@ -13841,9 +13841,9 @@
                       <div class="dir-info">
                         <div class="dir-name-line">
                           <span class="dir-name">اتصال Gemini</span>
-                          <span class="status-chip is-success">متصل به تنظیمات محلی</span>
+                          <span class="status-chip is-success">متصل به Render</span>
                         </div>
-                        <div class="dir-desc">کلید Gemini در فضای محلی همین دستگاه نگهداری می‌شود. برای تغییر یا بررسی کلید، فرم راه‌اندازی را دوباره باز کن.</div>
+                        <div class="dir-desc">کلید Gemini در سرویس Render نگهداری می‌شود و هرگز به مرورگر یا موتور محلی فرستاده نمی‌شود.</div>
                       </div>
                     </div>
                     <div class="dir-row-right">
@@ -13904,7 +13904,7 @@
                         <span style="font-size:11px;color:var(--text-muted);">${m.role === 'user' ? 'شما' : 'MARK LVIII'}</span>
                         <span style="font-size:13px;color:var(--text-primary);">${m.text}</span>
                       </div>
-                    `).join('') : '<div class="empty-muted" style="padding:6px 2px;">پس از فعال‌کردن مکالمه، پیام‌ها و پاسخ‌های صوتی اینجا نمایش داده می‌شوند.</div>'}
+                    `).join('') : '<div class="empty-muted" style="padding:6px 2px;">پس از جفت‌سازی موتور، پیام‌ها و پاسخ‌های Gemini اینجا نمایش داده می‌شوند.</div>'}
                   </div>
                   <div class="orbit-chat-form">
                     <input class="orbit-chat-input" id="orbitChatInput" type="text" placeholder="پیامی برای MARK بنویسید..." />
@@ -13949,7 +13949,7 @@
                 </div>
 
                 <div class="orbit-note-box">
-                  فعال‌کردن مجوز به‌معنای تأیید خودکار عملیات حساس نیست. ارسال پیام، کلیک‌های مهم و عملیات غیرقابل‌بازگشت همچنان تأیید جداگانه می‌خواهند. مجوز دوربین در این نسخه مسدود است.
+                  این گزینه‌ها جایگزین مجوزهای واقعی موتور نیستند. دسترسی صفحه و ماوس در موتور محلی کنترل می‌شود و عملیات حساس همچنان به تأیید جداگانه نیاز دارند. دوربین در این نسخه مسدود است.
                 </div>
 
                 <div class="orbit-footer-bar">
@@ -13968,14 +13968,14 @@
                       <span class="dir-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg></span>
                       <div class="dir-info">
                         <div class="dir-name-line">
-                          <span class="dir-name">داشبورد اتصال از دستگاه دیگر</span>
+                          <span class="dir-name">اتصال موتور دسکتاپ</span>
                           <span class="status-chip ${savedPerms.network ? 'is-success' : ''}">${savedPerms.network ? 'آماده جفت‌سازی' : 'نیازمند مجوز شبکه'}</span>
                         </div>
-                        <div class="dir-desc">پس از تأیید مجوز «داشبورد شبکه» می‌توانی کلید جفت‌سازی بسازی.</div>
+                        <div class="dir-desc">برای اتصال، موتور REPLIK را روی Windows اجرا کن و کد ۶ رقمی نمایش‌داده‌شده را وارد کن.</div>
                       </div>
                     </div>
                     <div class="dir-row-right">
-                      <button class="dir-action-btn" type="button" id="orbitCreatePairBtn">ساخت اتصال امن</button>
+                      <button class="dir-action-btn" type="button" id="orbitCreatePairBtn">اتصال به موتور</button>
                     </div>
                   </div>
                 </div>
@@ -14100,10 +14100,10 @@
           }
           if (el('orbitCreatePairBtn')) {
             el('orbitCreatePairBtn').addEventListener('click', () => {
-              if (!state.orbitPermissionsSaved.network) {
-                showToast('ابتدا مجوز «داشبورد شبکه» را فعال و ذخیره کنید');
+              if (window.REPLIKDesktop && typeof window.REPLIKDesktop.openPairDialog === 'function') {
+                window.REPLIKDesktop.openPairDialog();
               } else {
-                showToast('کلید جفت‌سازی امن ساخته شد: MRK-58-94A2');
+                showToast('اتصال موتور دسکتاپ هنوز بارگذاری نشده است.');
               }
             });
           }
@@ -14114,9 +14114,12 @@
             const sendOrbitMsg = () => {
               const txt = orbitChatInput.value.trim();
               if (!txt) return;
-              state.orbitChatMessages.push({ role: 'user', text: txt });
-              state.orbitChatMessages.push({ role: 'mark', text: 'درخواست شما دریافت شد. موتور Gemini Live در حالت آماده است.' });
-              renderSubview('orbit');
+              orbitChatInput.value = '';
+              if (window.REPLIKDesktop && typeof window.REPLIKDesktop.sendChat === 'function') {
+                void window.REPLIKDesktop.sendChat(txt);
+              } else {
+                showToast('اتصال موتور دسکتاپ هنوز بارگذاری نشده است.');
+              }
             };
             orbitChatSendBtn.addEventListener('click', sendOrbitMsg);
             orbitChatInput.addEventListener('keydown', (e) => {
@@ -18045,4 +18048,5 @@
 })();
 </script>
 
+<script src="../js/replik-desktop-engine.js"></script>
 </body></html>
