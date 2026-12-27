@@ -21,5 +21,5 @@ jobs:
         with:
           node-version: "22"
       - run: node --check js/replik-desktop-engine.js
-      - name: Verify page bridge wiring
-        run: node -e "const fs=require('fs'); const h=fs.readFileSync('ai/codex_workspace_settings (2).html','utf8'); if(!h.includes('../js/replik-desktop-engine.js') || h.includes('MRK-58-94A2')) process.exit(1)"
+      - name: Verify page bridge and enabled navigation
+        run: node -e "const fs=require('fs'); const h=fs.readFileSync('ai/codex_workspace_settings (2).html','utf8'); const n=h.match(/<button class=\"nav-item\" type=\"button\" data-nav=\"orbit\"[\\s\\S]*?<\\/button>/); if(!h.includes('../js/replik-desktop-engine.js') || h.includes('MRK-58-94A2') || !n || /\\bdisabled\\b/.test(n[0]) || !n[0].includes('موتور دسکتاپ')) process.exit(1)"
