@@ -14899,8 +14899,10 @@
                 aiCtrl.show(STATES[normalizedState] ? normalizedState : 'think', label);
               }
               if (list.children.length > 40) list.firstElementChild.remove();
+              // Keep the activity timeline responsive: avoid a new smooth-scroll animation
+              // for every server event while the assistant is working.
               row.animate(rise, soft);
-              list.scrollTo({ top: list.scrollHeight, behavior: 'smooth' });
+              list.scrollTop = list.scrollHeight;
             },
             finish(finalLabel) {
               if (finished) return;
@@ -15165,21 +15167,30 @@
           if (!container || !container.querySelector('.replik-math')) return;
           const render = () => {
             if (!window.katex) return;
-            container.querySelectorAll('.replik-math[data-tex]').forEach((node) => {
-              if (node.dataset.rendered === '1') return;
-              try {
-                window.katex.render(node.getAttribute('data-tex') || '', node, {
-                  displayMode: node.getAttribute('data-display') === '1',
-                  throwOnError: false,
-                  strict: 'ignore',
-                  trust: false,
-                  output: 'htmlAndMathml',
-                });
-                node.dataset.rendered = '1';
-              } catch (error) {
-                console.warn('[REPLIK] Math rendering failed:', error);
+            const pending = Array.from(container.querySelectorAll('.replik-math[data-tex]'))
+              .filter((node) => node.dataset.rendered !== '1');
+            let index = 0;
+            const renderBatch = () => {
+              const stopAt = Math.min(index + 4, pending.length);
+              for (; index < stopAt; index++) {
+                const node = pending[index];
+                try {
+                  window.katex.render(node.getAttribute('data-tex') || '', node, {
+                    displayMode: node.getAttribute('data-display') === '1',
+                    throwOnError: false,
+                    strict: 'ignore',
+                    trust: false,
+                    output: 'htmlAndMathml',
+                  });
+                  node.dataset.rendered = '1';
+                } catch (error) {
+                  console.warn('[REPLIK] Math rendering failed:', error);
+                }
               }
-            });
+              // Yield between small batches so long mathematical replies don't block input.
+              if (index < pending.length) requestAnimationFrame(renderBatch);
+            };
+            if (pending.length) requestAnimationFrame(renderBatch);
           };
           if (window.katex) { render(); return; }
           if (!replikKatexPromise) {
@@ -15827,11 +15838,15 @@
         const centerStage = document.querySelector('.center-stage');
 
         state.isResponding = true;
+        document.documentElement.classList.add('replik-response-active');
+        document.dispatchEvent(new Event('replik:response-state'));
         syncSendButtonState();
 
         function renderFinalReply(finalReply) {
           if (cancelled || !replySlot) return;
           state.isResponding = false;
+          document.documentElement.classList.remove('replik-response-active');
+          document.dispatchEvent(new Event('replik:response-state'));
           activeResponseStopper = null;
           syncSendButtonState();
           replySlot.dir = finalReply.dir;
@@ -15859,6 +15874,8 @@
           if (simpleEl) simpleEl.remove();
           if (statusRun) statusRun.finish('توقف پاسخ‌گویی');
           state.isResponding = false;
+          document.documentElement.classList.remove('replik-response-active');
+          document.dispatchEvent(new Event('replik:response-state'));
           activeResponseStopper = null;
           syncSendButtonState();
           if (!opts.silent && replySlot && !replySlot.innerHTML) {
@@ -15876,8 +15893,9 @@
             signal: abortCtrl.signal,
             onStep: (st) => {
               if (!cancelled && statusRun) {
+                // Status events update their own timeline; don't relayout/scroll
+                // the entire conversation for every SSE event.
                 statusRun.push(st.state || 'thinking', st.label || '');
-                if (centerStage) centerStage.scrollTop = centerStage.scrollHeight;
               }
             },
           }).then((liveReply) => {
@@ -17854,7 +17872,10 @@
   }
 
   function render(now) {
-    if (!enabled || document.hidden) { rafId = null; return; }
+    if (!enabled || document.hidden || document.documentElement.classList.contains('replik-response-active')) {
+      rafId = null;
+      return;
+    }
     if (now - lastDraw < FRAME_MS) { rafId = requestAnimationFrame(render); return; }
     lastDraw = now;
     frame++;
@@ -17952,7 +17973,7 @@
     toggleBtn.setAttribute('aria-pressed', String(enabled));
     toggleBtn.title = enabled ? 'Turn off snow' : 'Turn on snow';
     canvas.classList.toggle('is-off', !enabled);
-    if (enabled && !document.hidden) {
+    if (enabled && !document.hidden && !document.documentElement.classList.contains('replik-response-active')) {
       if (!rafId) rafId = requestAnimationFrame(render);
     } else {
       if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
@@ -17990,6 +18011,7 @@
     syncState();
   });
   document.addEventListener('visibilitychange', syncState);
+  document.addEventListener('replik:response-state', syncState);
   window.addEventListener('resize', resize);
   if (composerEl && typeof ResizeObserver !== 'undefined') new ResizeObserver(updateBoxRect).observe(composerEl);
   resize();
