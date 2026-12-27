@@ -11137,15 +11137,21 @@
       --ais-mut: #98948a;
       --ais-hi: #f3b095;
       --ais-ac: #d97757;
-      font-family: 'Vazirmatn', var(--font-sans);
-      direction: rtl;
-      text-align: right;
+      font-family: var(--font-sans);
+      direction: ltr;
+      text-align: left;
     }
     html.light .ai-status-wrap,
     html.light .ai-simple-typing {
       --ais-mut: #8f8a80;
       --ais-hi: #b8532f;
       --ais-ac: #d97757;
+    }
+    .ai-status-wrap {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
     }
     .ai-status-wrap .ais {
       position: relative;
@@ -11157,12 +11163,37 @@
       min-height: 28px;
       white-space: nowrap;
       max-width: 100%;
-      direction: rtl;
+      direction: ltr;
+      text-align: left;
     }
     .ai-status-wrap .ais > [role="status"] {
       flex: 0 1 auto;
       min-width: 0;
       line-height: 28px;
+    }
+    .ai-status-wrap .ais-chev {
+      display: inline-block !important;
+      width: 14px;
+      height: 14px;
+      flex: 0 0 14px;
+      margin-inline-start: -4px;
+      fill: none;
+      stroke: var(--ais-mut);
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      transform: rotate(0deg);
+      transition: transform .35s cubic-bezier(.2,.7,.2,1);
+      visibility: visible !important;
+      opacity: 1 !important;
+    }
+    .ai-status-wrap.open .ais-chev {
+      transform: rotate(90deg);
+    }
+    .ai-status-wrap .ais-panel {
+      width: 100%;
+      direction: ltr;
+      text-align: left;
     }
     .ai-status-wrap.is-finished .ais {
       display: inline-flex !important;
@@ -11188,8 +11219,8 @@
     .ai-simple-typing .ais-dots {
       display: none;
       position: absolute;
-      right: 2px;
-      left: auto;
+      left: 2px;
+      right: auto;
       top: 50%;
       transform: translateY(-50%);
       width: 18px;
@@ -11200,11 +11231,6 @@
     .ai-status-wrap .ais.thinking .ais-dots,
     .ai-simple-typing .ais-dots {
       display: block;
-    }
-    .ai-status-wrap[dir="ltr"] .ais .ais-dots,
-    .ai-simple-typing[dir="ltr"] .ais-dots {
-      right: auto;
-      left: 2px;
     }
     .ai-status-wrap .ais.thinking .ais-ico,
     .ai-simple-typing .ais-ico {
@@ -11257,11 +11283,13 @@
       visibility: visible !important;
     }
     .ai-simple-typing {
-      display: inline-flex !important;
+      display: flex !important;
       align-items: center !important;
+      justify-content: flex-start !important;
       gap: 11px !important;
-      direction: rtl;
-      text-align: right;
+      width: 100% !important;
+      direction: ltr !important;
+      text-align: left !important;
       white-space: nowrap;
       min-height: 28px;
       padding: 2px 0;
@@ -11269,16 +11297,18 @@
       font-size: 14px;
       line-height: 28px;
       position: relative;
+      align-self: flex-start;
     }
     .ai-simple-typing .ais-label {
       display: inline-flex !important;
       align-items: center;
+      direction: ltr !important;
       background: none !important;
       -webkit-background-clip: border-box !important;
       background-clip: border-box !important;
       -webkit-text-fill-color: currentColor !important;
       animation: none !important;
-      unicode-bidi: normal !important;
+      unicode-bidi: isolate !important;
       color: var(--ais-mut) !important;
       font-size: 14px;
       line-height: 28px;
@@ -14829,7 +14859,7 @@
                 },
               });
               simpleEl.remove();
-              if (statusRun) statusRun.finish('پاسخ جدید آماده شد');
+              if (statusRun) statusRun.finish('Done');
               bodyEl.dir = nextReply.dir || 'ltr';
               bodyEl.innerHTML =
                 '<div class="msg-reply-text">' + nextReply.text + '</div>' +
@@ -14908,28 +14938,28 @@
         };
 
         const LABELS = {
-          think: 'در حال فکر کردن',
-          search: 'جست‌وجو در وب',
-          read: 'خوندن صفحه',
-          files: 'بررسی فایل‌ها',
-          code: 'نوشتن کد',
-          run: 'اجرای کد',
-          data: 'تحلیل داده‌ها',
-          image: 'ساخت تصویر',
-          translate: 'ترجمه‌ی متن',
-          tool: 'اتصال به ابزار',
-          write: 'نوشتن جواب',
-          makeFile: 'در حال ساخت فایل',
-          file: 'نوشتن فایل',
-          analyze: 'در حال تحلیل',
-          audio: 'ساخت صدا',
-          error: 'پاسخ آماده نشد',
-          memory: 'ذخیره در حافظه',
-          link: 'باز کردن لینک',
-          settings: 'در حال تنظیم',
-          apps: 'دسته‌بندی اطلاعات',
-          lock: 'بررسی امنیت',
-          done: 'تموم شد'
+          think: 'Thinking',
+          search: 'Searching the web',
+          read: 'Reading the page',
+          files: 'Reading your files',
+          code: 'Writing code',
+          run: 'Running and testing the code',
+          data: 'Analyzing data',
+          image: 'Generating image',
+          translate: 'Translating text',
+          tool: 'Using a connected tool',
+          write: 'Writing the answer',
+          makeFile: 'Preparing your file',
+          file: 'Editing the code',
+          analyze: 'Analyzing',
+          audio: 'Generating audio',
+          error: 'Request failed',
+          memory: 'Checking memory',
+          link: 'Opening link',
+          settings: 'Updating settings',
+          apps: 'Organizing info',
+          lock: 'Checking security',
+          done: 'Done'
         };
 
         const withPathLength = (markup) => markup.replace(/<(path|circle|rect|line|polyline|ellipse) /g, '<$1 pathLength="100" ');
@@ -15032,7 +15062,7 @@
               <span class="ais-ico" aria-hidden="true"></span>
               <span role="status"></span>
               <span class="ais-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-              <span class="ais-time" aria-hidden="true">۰ ث</span>
+              <span class="ais-time" aria-hidden="true">0s</span>
               <svg class="ais-chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg>
             </div>
             <div class="ais-panel"><div><div class="ais-list"></div></div></div>
@@ -15051,7 +15081,7 @@
           const updateTimer = () => {
             if (!timeEl) return;
             const seconds = Math.max(0, Math.floor((Date.now() - startedAt) / 1000));
-            timeEl.textContent = seconds.toLocaleString('fa-IR') + ' ث';
+            timeEl.textContent = seconds + 's';
           };
           updateTimer();
           const tickTimer = setInterval(() => {
@@ -15100,7 +15130,7 @@
 
               const normalizedState = stateName;
               const def = STATES[normalizedState] || STATES.tool;
-              const label = String(customLabel).trim();
+              const label = String(customLabel || def[0]).trim();
               const size = def[2] || 24;
               const id = 'ais-c-' + (++uid);
 
@@ -15116,7 +15146,7 @@
               row.animate(rise, soft);
               list.scrollTop = list.scrollHeight;
             },
-            finish(finalLabel, successful = true) {
+            finish(finalLabel = 'Done', successful = true) {
               if (finished) return;
               clearInterval(tickTimer);
               updateTimer();
@@ -15129,7 +15159,7 @@
               wrap.classList.add('is-done', 'is-finished');
               wrap.classList.remove('open');
               aisBtn.setAttribute('aria-expanded', 'false');
-              aisBtn.setAttribute('aria-label', successful ? 'نمایش فعالیت‌های انجام‌شده' : 'نمایش فعالیت‌های درخواست ناموفق');
+              aisBtn.setAttribute('aria-label', successful ? 'Show completed steps' : 'Show failed request steps');
               if (mountTarget && mountTarget.dataset) delete mountTarget.dataset.aisStartedAt;
               if (activeRun === run) activeRun = null;
             }
@@ -15154,22 +15184,22 @@
           const el = document.createElement('div');
           el.className = 'ai-simple-typing';
           el.setAttribute('role', 'status');
-          el.setAttribute('aria-label', 'در حال فکر کردن');
+          el.setAttribute('aria-label', 'Thinking');
           el.innerHTML =
             '<span class="ais-ico" aria-hidden="true"><svg viewBox="0 0 24 24">' + STATES.think[1] + '</svg></span>' +
             '<span class="ais-label" role="status"></span>' +
             '<span class="ais-dots" aria-hidden="true"><i></i><i></i><i></i></span>' +
-            '<span class="ais-time" aria-hidden="true">۰ ث</span>';
+            '<span class="ais-time" aria-hidden="true">0s</span>';
           const labelEl = el.querySelector('.ais-label');
-          if (labelEl) renderWaveText(labelEl, 'در حال فکر کردن', false);
+          if (labelEl) renderWaveText(labelEl, 'Thinking', false);
           if (mountTarget) mountTarget.prepend(el);
 
           const updateTimer = () => {
             const seconds = Math.max(0, Math.floor((Date.now() - started) / 1000));
-            const value = seconds.toLocaleString('fa-IR') + ' ث';
+            const value = seconds + 's';
             const timeEl = el.querySelector('.ais-time');
             if (timeEl) timeEl.textContent = value;
-            el.setAttribute('aria-label', 'در حال فکر کردن، ' + value);
+            el.setAttribute('aria-label', 'Thinking, ' + value);
           };
           updateTimer();
           const timer = setInterval(() => {
@@ -15198,7 +15228,7 @@
 
           if (d.type === 'done' || d.state === 'done') {
             lastBody?.querySelector('.ai-simple-typing')?.remove();
-            if (run) run.finish(d.label || 'پاسخ آماده شد');
+            if (run) run.finish(d.label || 'Done');
           } else if (isActivityStep(d)) {
             lastBody?.querySelector('.ai-simple-typing')?.remove();
             run = run || createRun(lastBody);
@@ -16218,7 +16248,7 @@
               simpleEl.remove();
               simpleEl = null;
             }
-            if (statusRun) statusRun.finish('پاسخ آماده شد');
+            if (statusRun) statusRun.finish('Done');
             renderFinalReply(liveReply);
           }).catch((err) => {
             if (cancelled) return;
