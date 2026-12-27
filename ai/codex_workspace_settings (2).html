@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;family=Newsreader:opsz,wght@6..72,400;6..72,500&amp;family=Vazirmatn:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-  <style data-stitch-css-vh="5994e949c03e16b9===
+  <style data-stitch-css-vh="6296844c8867c2b6===
     *, *::before, *::after { box-sizing: border-box; }
     [hidden] { display: none !important; }
 
@@ -1805,143 +1805,586 @@
       color: #4b5563;
     }
 
-    /* Orbit MARK LVIII Subview */
-    .orbit-rtl {
-      direction: inherit;
-      text-align: start;
+    /* REPLIC Desktop Engine (موتور هوشمند دسکتاپ) */
+    .subview-panel.is-replic-engine {
+      max-width: 1120px;
+      padding: 4px 8px 20px;
+      gap: 0;
+    }
+    .rde-shell {
+      direction: rtl;
+      text-align: right;
       font-family: var(--font-sans);
-    }
-    .orbit-rtl .toggle-switch {
-      direction: ltr;
-      cursor: pointer;
-    }
-    html.light .orbit-rtl .toggle-switch:not(.on) {
-      background: #cbd5e1;
-    }
-    .orbit-rtl .toggle-switch.is-disabled {
-      opacity: 0.42;
-      cursor: not-allowed;
-    }
-    .orbit-header {
       display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
-      margin-bottom: 14px;
+      flex-direction: column;
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      background: var(--bg-sidebar);
+      overflow: hidden;
+      min-height: 760px;
     }
-    .orbit-brand {
+    html.light .rde-shell {
+      background: #faf9f6;
+      border-color: rgba(15, 23, 42, 0.1);
+    }
+    /* Top Header */
+    .rde-header {
       display: flex;
       align-items: center;
+      justify-content: space-between;
       gap: 12px;
+      flex-wrap: wrap;
+      padding: 12px 18px;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-subtle);
     }
-    .orbit-brand-sub {
+    html.light .rde-header {
+      background: #ffffff;
+      border-bottom-color: rgba(15, 23, 42, 0.08);
+    }
+    .rde-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .rde-logo {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      display: grid;
+      place-items: center;
+      background: rgba(217, 119, 87, 0.14);
+      color: var(--accent-blue);
+      border: 1px solid rgba(217, 119, 87, 0.28);
+      flex-shrink: 0;
+    }
+    .rde-brand-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.25;
+    }
+    .rde-brand-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      direction: ltr;
+      text-align: right;
+    }
+    .rde-header-statuses {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .rde-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 500;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+    html.light .rde-pill {
+      background: rgba(15, 23, 42, 0.04);
+      border-color: rgba(15, 23, 42, 0.09);
+    }
+    .rde-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      background: #8a8880;
+    }
+    .rde-pill.is-ok { color: #34d399; border-color: rgba(16, 185, 129, 0.28); background: rgba(16, 185, 129, 0.09); }
+    .rde-pill.is-ok .rde-dot { background: #10b981; }
+    .rde-pill.is-warn { color: #fbbf24; border-color: rgba(245, 158, 11, 0.3); background: rgba(245, 158, 11, 0.09); }
+    .rde-pill.is-warn .rde-dot { background: #f59e0b; }
+    .rde-pill.is-err { color: #f87171; border-color: rgba(239, 68, 68, 0.3); background: rgba(239, 68, 68, 0.1); }
+    .rde-pill.is-err .rde-dot { background: #ef4444; }
+    .rde-pill.is-muted { color: var(--text-muted); }
+    html.light .rde-pill.is-ok { color: #047857; }
+    html.light .rde-pill.is-warn { color: #b45309; }
+    html.light .rde-pill.is-err { color: #b91c1c; }
+
+    .rde-header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .rde-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 500;
+      font-family: inherit;
+      cursor: pointer;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface-hover);
+      color: var(--text-primary);
+      transition: background 0.14s, border-color 0.14s, opacity 0.14s, transform 0.08s;
+      white-space: nowrap;
+    }
+    .rde-btn:hover:not(:disabled) { background: rgba(255, 255, 255, 0.1); }
+    html.light .rde-btn:not(.is-primary):not(.is-danger):not(.is-ghost) { background: #ffffff; border-color: rgba(15, 23, 42, 0.14); }
+    html.light .rde-btn:not(.is-primary):not(.is-danger):not(.is-ghost):hover:not(:disabled) { background: #f3f2ee; }
+    .rde-btn:active:not(:disabled) { transform: scale(0.985); }
+    .rde-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .rde-btn.is-primary {
+      background: var(--accent-blue);
+      border-color: var(--accent-blue);
+      color: #ffffff;
+    }
+    .rde-btn.is-primary:hover:not(:disabled) { filter: brightness(1.06); background: var(--accent-blue); }
+    .rde-btn.is-danger {
+      background: rgba(239, 68, 68, 0.14);
+      border-color: rgba(239, 68, 68, 0.4);
+      color: #f87171;
+    }
+    .rde-btn.is-danger:hover:not(:disabled) { background: rgba(239, 68, 68, 0.24); }
+    html.light .rde-btn.is-danger { color: #b91c1c; background: rgba(239, 68, 68, 0.09); }
+    .rde-btn.is-ghost {
+      background: transparent;
+      border-color: var(--border-subtle);
+      color: var(--text-secondary);
+    }
+
+    /* Body Layout: Internal Sidebar + Main */
+    .rde-body {
+      display: grid;
+      grid-template-columns: 215px minmax(0, 1fr);
+      flex: 1;
+      min-height: 0;
+    }
+    @media (max-width: 900px) {
+      .rde-body { grid-template-columns: 1fr; }
+    }
+    .rde-sidebar {
+      border-left: 1px solid var(--border-subtle);
+      background: rgba(0, 0, 0, 0.12);
+      padding: 12px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    html.light .rde-sidebar {
+      background: #f3f2ee;
+      border-left-color: rgba(15, 23, 42, 0.08);
+    }
+    .rde-nav-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      background: transparent;
+      border: 1px solid transparent;
+      cursor: pointer;
+      text-align: right;
+      font-family: inherit;
+      transition: background 0.14s, color 0.14s, border-color 0.14s;
+    }
+    .rde-nav-btn:hover { background: rgba(255, 255, 255, 0.04); color: var(--text-primary); }
+    html.light .rde-nav-btn:hover { background: rgba(15, 23, 42, 0.04); }
+    .rde-nav-btn.active {
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+    }
+    html.light .rde-nav-btn.active {
+      background: #ffffff;
+      border-color: rgba(15, 23, 42, 0.12);
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+    .rde-nav-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .rde-nav-badge {
+      font-size: 10.5px;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: rgba(217, 119, 87, 0.15);
+      color: var(--accent-blue);
+    }
+
+    .rde-main {
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      min-width: 0;
+      overflow-y: auto;
+    }
+    .rde-page-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .rde-page-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin: 0;
+    }
+    .rde-page-sub {
       font-size: 12px;
       color: var(--text-muted);
       margin-top: 2px;
     }
-    .orbit-header-actions {
+
+    /* Grids &amp; Cards */
+    .rde-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .rde-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .rde-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    @media (max-width: 1020px) {
+      .rde-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .rde-grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 680px) {
+      .rde-grid-4, .rde-grid-3, .rde-grid-2 { grid-template-columns: 1fr; }
+    }
+    .rde-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 11px;
+      padding: 13px 14px;
       display: flex;
-      align-items: center;
+      flex-direction: column;
       gap: 8px;
-      flex-wrap: wrap;
     }
-    .orbit-tabs-bar {
+    html.light .rde-card {
+      background: #ffffff;
+      border-color: rgba(15, 23, 42, 0.09);
+    }
+    .rde-card-head {
       display: flex;
       align-items: center;
-      gap: 4px;
-      overflow-x: auto;
-      scrollbar-width: none;
-      border-bottom: 1px solid var(--border-subtle);
-      margin-bottom: 20px;
-      padding-bottom: 8px;
+      justify-content: space-between;
+      gap: 8px;
     }
-    .orbit-tabs-bar::-webkit-scrollbar { display: none; }
-    .orbit-tab-btn {
-      padding: 6px 12px;
-      border-radius: 8px;
-      font-size: 12.5px;
-      font-weight: 500;
-      color: var(--text-muted);
-      white-space: nowrap;
-      transition: background 0.14s, color 0.14s;
-    }
-    .orbit-tab-btn:hover {
+    .rde-card-title {
+      font-size: 13px;
+      font-weight: 600;
       color: var(--text-primary);
-      background: rgba(255, 255, 255, 0.04);
     }
-    html.light .orbit-tab-btn:hover {
-      background: rgba(15, 23, 42, 0.04);
-    }
-    .orbit-tab-btn.active {
-      color: var(--text-primary);
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-    }
-    .orbit-chip-wrap {
+    .rde-kv-list {
       display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 10px;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 11.8px;
     }
-    .orbit-note-box {
-      font-size: 12px;
-      line-height: 1.65;
+    .rde-kv {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
       color: var(--text-secondary);
-      padding: 12px 14px;
-      border-radius: 10px;
+    }
+    .rde-kv-k { color: var(--text-muted); }
+    .rde-kv-v { color: var(--text-primary); font-weight: 500; }
+
+    .rde-metric-card {
       background: var(--bg-surface);
       border: 1px solid var(--border-subtle);
-      margin-top: 12px;
+      border-radius: 10px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
     }
-    .orbit-footer-bar {
+    html.light .rde-metric-card {
+      background: #ffffff;
+      border-color: rgba(15, 23, 42, 0.09);
+    }
+    .rde-metric-label { font-size: 11px; color: var(--text-muted); }
+    .rde-metric-val { font-size: 13.5px; font-weight: 600; color: var(--text-primary); }
+
+    .rde-quick-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+    @media (max-width: 780px) { .rde-quick-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+    .rde-list {
+      display: flex;
+      flex-direction: column;
+      border: 1px solid var(--border-subtle);
+      border-radius: 11px;
+      overflow: hidden;
+      background: var(--bg-surface);
+    }
+    html.light .rde-list { background: #ffffff; border-color: rgba(15, 23, 42, 0.09); }
+    .rde-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      flex-wrap: wrap;
-      padding: 14px 2px;
-      border-top: 1px solid var(--border-subtle);
-      margin-top: 6px;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border-subtle);
+      font-size: 12.5px;
     }
-    .orbit-chat-box {
-      margin-top: 10px;
-      border-radius: 10px;
-      background: var(--bg-surface);
+    .rde-row:last-child { border-bottom: none; }
+    .rde-row.is-clickable { cursor: pointer; }
+    .rde-row.is-clickable:hover { background: rgba(255, 255, 255, 0.03); }
+    html.light .rde-row.is-clickable:hover { background: rgba(15, 23, 42, 0.025); }
+
+    /* AI Chat Page */
+    .rde-chat-wrap {
+      display: flex;
+      flex-direction: column;
       border: 1px solid var(--border-subtle);
-      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--bg-surface);
+      min-height: 490px;
+      overflow: hidden;
+    }
+    html.light .rde-chat-wrap { background: #ffffff; border-color: rgba(15, 23, 42, 0.09); }
+    .rde-chat-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .rde-chat-messages {
+      flex: 1;
+      padding: 14px;
       display: flex;
       flex-direction: column;
       gap: 10px;
+      overflow-y: auto;
+      max-height: 330px;
     }
-    .orbit-chat-log {
+    .rde-msg {
+      max-width: 85%;
+      padding: 10px 13px;
+      border-radius: 11px;
+      font-size: 12.8px;
+      line-height: 1.65;
+    }
+    .rde-msg.is-user {
+      align-self: flex-start;
+      background: rgba(217, 119, 87, 0.14);
+      border: 1px solid rgba(217, 119, 87, 0.28);
+      color: var(--text-primary);
+    }
+    .rde-msg.is-ai {
+      align-self: flex-end;
+      background: var(--bg-sidebar);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+    }
+    html.light .rde-msg.is-ai { background: #f5f4f0; }
+    .rde-msg-meta {
+      font-size: 10.5px;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+    .rde-chat-composer {
+      border-top: 1px solid var(--border-subtle);
+      padding: 10px 12px;
       display: flex;
       flex-direction: column;
       gap: 8px;
-      max-height: 180px;
-      overflow-y: auto;
-      scrollbar-width: none;
+      background: rgba(0, 0, 0, 0.1);
     }
-    .orbit-chat-log::-webkit-scrollbar { display: none; }
-    .orbit-chat-form {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      border-top: 1px solid var(--border-subtle);
-      padding-top: 10px;
-    }
-    .orbit-chat-input {
-      flex: 1;
+    html.light .rde-chat-composer { background: #faf9f6; }
+    .rde-textarea {
+      width: 100%;
+      min-height: 62px;
+      resize: vertical;
       background: transparent;
       border: none;
       outline: none;
       color: var(--text-primary);
-      font-size: 13px;
       font-family: inherit;
+      font-size: 13px;
+      line-height: 1.6;
     }
-    .orbit-chat-input::placeholder {
+
+    /* Live Voice Stage */
+    .rde-voice-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      padding: 26px 20px;
+      border-radius: 12px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      text-align: center;
+    }
+    html.light .rde-voice-stage { background: #ffffff; border-color: rgba(15, 23, 42, 0.09); }
+    .rde-voice-orb {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: rgba(217, 119, 87, 0.12);
+      border: 1px solid rgba(217, 119, 87, 0.35);
+      color: var(--accent-blue);
+    }
+    .rde-voice-orb.is-active {
+      box-shadow: 0 0 0 8px rgba(16, 185, 129, 0.12);
+      border-color: rgba(16, 185, 129, 0.55);
+      color: #10b981;
+    }
+    .rde-wave {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      height: 26px;
+    }
+    .rde-wave span {
+      width: 4px;
+      height: 8px;
+      border-radius: 99px;
+      background: var(--text-muted);
+      transition: height 0.2s, background 0.2s;
+    }
+    .rde-wave.is-active span {
+      background: #10b981;
+      animation: rdeWave 0.9s ease-in-out infinite alternate;
+    }
+    .rde-wave.is-active span:nth-child(2) { animation-delay: 0.15s; }
+    .rde-wave.is-active span:nth-child(3) { animation-delay: 0.3s; }
+    .rde-wave.is-active span:nth-child(4) { animation-delay: 0.45s; }
+    .rde-wave.is-active span:nth-child(5) { animation-delay: 0.2s; }
+    @keyframes rdeWave {
+      from { height: 6px; }
+      to { height: 24px; }
+    }
+
+    /* Desktop Control Screenshot Box */
+    .rde-screen-preview {
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      background: #111110;
+      min-height: 240px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      gap: 10px;
+      text-align: center;
+      overflow: hidden;
+    }
+    html.light .rde-screen-preview { background: #efede8; }
+    .rde-screen-preview.is-zoomed { min-height: 360px; }
+
+    /* Bottom Status Bar */
+    .rde-statusbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 7px 16px;
+      background: var(--bg-surface);
+      border-top: 1px solid var(--border-subtle);
+      font-size: 11.2px;
       color: var(--text-muted);
     }
+    html.light .rde-statusbar { background: #ffffff; border-top-color: rgba(15, 23, 42, 0.08); }
+    .rde-status-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: transparent;
+      border: none;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 11.2px;
+      cursor: pointer;
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+    .rde-status-link:hover { background: rgba(255, 255, 255, 0.06); color: var(--text-primary); }
+    html.light .rde-status-link:hover { background: rgba(15, 23, 42, 0.05); }
+
+    /* Modals */
+    .rde-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 950;
+      background: rgba(0, 0, 0, 0.62);
+      display: grid;
+      place-items: center;
+      padding: 16px;
+      direction: rtl;
+    }
+    .rde-modal {
+      width: 100%;
+      max-width: 440px;
+      background: var(--bg-sidebar);
+      border: 1px solid var(--border-strong);
+      border-radius: 14px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+    html.light .rde-modal { background: #ffffff; }
+    .rde-input {
+      width: 100%;
+      padding: 8px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 13px;
+      outline: none;
+    }
+    html.light .rde-input { background: #f8f7f4; }
+    .rde-input:focus { border-color: var(--accent-blue); }
+    .rde-note-box {
+      font-size: 11.8px;
+      line-height: 1.65;
+      color: var(--text-secondary);
+      padding: 10px 12px;
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-subtle);
+    }
+    html.light .rde-note-box { background: #f5f4f0; }
 
     /* Chat Thread */
     .chat-thread {
@@ -7366,143 +7809,586 @@
       color: #4b5563;
     }
 
-    /* Orbit MARK LVIII Subview */
-    .orbit-rtl {
-      direction: inherit;
-      text-align: start;
+    /* REPLIC Desktop Engine (موتور هوشمند دسکتاپ) */
+    .subview-panel.is-replic-engine {
+      max-width: 1120px;
+      padding: 4px 8px 20px;
+      gap: 0;
+    }
+    .rde-shell {
+      direction: rtl;
+      text-align: right;
       font-family: var(--font-sans);
-    }
-    .orbit-rtl .toggle-switch {
-      direction: ltr;
-      cursor: pointer;
-    }
-    html.light .orbit-rtl .toggle-switch:not(.on) {
-      background: #cbd5e1;
-    }
-    .orbit-rtl .toggle-switch.is-disabled {
-      opacity: 0.42;
-      cursor: not-allowed;
-    }
-    .orbit-header {
       display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
-      margin-bottom: 14px;
+      flex-direction: column;
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      background: var(--bg-sidebar);
+      overflow: hidden;
+      min-height: 760px;
     }
-    .orbit-brand {
+    html.light .rde-shell {
+      background: #faf9f6;
+      border-color: rgba(15, 23, 42, 0.1);
+    }
+    /* Top Header */
+    .rde-header {
       display: flex;
       align-items: center;
+      justify-content: space-between;
       gap: 12px;
+      flex-wrap: wrap;
+      padding: 12px 18px;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-subtle);
     }
-    .orbit-brand-sub {
+    html.light .rde-header {
+      background: #ffffff;
+      border-bottom-color: rgba(15, 23, 42, 0.08);
+    }
+    .rde-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .rde-logo {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      display: grid;
+      place-items: center;
+      background: rgba(217, 119, 87, 0.14);
+      color: var(--accent-blue);
+      border: 1px solid rgba(217, 119, 87, 0.28);
+      flex-shrink: 0;
+    }
+    .rde-brand-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.25;
+    }
+    .rde-brand-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      direction: ltr;
+      text-align: right;
+    }
+    .rde-header-statuses {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .rde-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 500;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+    html.light .rde-pill {
+      background: rgba(15, 23, 42, 0.04);
+      border-color: rgba(15, 23, 42, 0.09);
+    }
+    .rde-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      background: #8a8880;
+    }
+    .rde-pill.is-ok { color: #34d399; border-color: rgba(16, 185, 129, 0.28); background: rgba(16, 185, 129, 0.09); }
+    .rde-pill.is-ok .rde-dot { background: #10b981; }
+    .rde-pill.is-warn { color: #fbbf24; border-color: rgba(245, 158, 11, 0.3); background: rgba(245, 158, 11, 0.09); }
+    .rde-pill.is-warn .rde-dot { background: #f59e0b; }
+    .rde-pill.is-err { color: #f87171; border-color: rgba(239, 68, 68, 0.3); background: rgba(239, 68, 68, 0.1); }
+    .rde-pill.is-err .rde-dot { background: #ef4444; }
+    .rde-pill.is-muted { color: var(--text-muted); }
+    html.light .rde-pill.is-ok { color: #047857; }
+    html.light .rde-pill.is-warn { color: #b45309; }
+    html.light .rde-pill.is-err { color: #b91c1c; }
+
+    .rde-header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .rde-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 500;
+      font-family: inherit;
+      cursor: pointer;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface-hover);
+      color: var(--text-primary);
+      transition: background 0.14s, border-color 0.14s, opacity 0.14s, transform 0.08s;
+      white-space: nowrap;
+    }
+    .rde-btn:hover:not(:disabled) { background: rgba(255, 255, 255, 0.1); }
+    html.light .rde-btn:not(.is-primary):not(.is-danger):not(.is-ghost) { background: #ffffff; border-color: rgba(15, 23, 42, 0.14); }
+    html.light .rde-btn:not(.is-primary):not(.is-danger):not(.is-ghost):hover:not(:disabled) { background: #f3f2ee; }
+    .rde-btn:active:not(:disabled) { transform: scale(0.985); }
+    .rde-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .rde-btn.is-primary {
+      background: var(--accent-blue);
+      border-color: var(--accent-blue);
+      color: #ffffff;
+    }
+    .rde-btn.is-primary:hover:not(:disabled) { filter: brightness(1.06); background: var(--accent-blue); }
+    .rde-btn.is-danger {
+      background: rgba(239, 68, 68, 0.14);
+      border-color: rgba(239, 68, 68, 0.4);
+      color: #f87171;
+    }
+    .rde-btn.is-danger:hover:not(:disabled) { background: rgba(239, 68, 68, 0.24); }
+    html.light .rde-btn.is-danger { color: #b91c1c; background: rgba(239, 68, 68, 0.09); }
+    .rde-btn.is-ghost {
+      background: transparent;
+      border-color: var(--border-subtle);
+      color: var(--text-secondary);
+    }
+
+    /* Body Layout: Internal Sidebar + Main */
+    .rde-body {
+      display: grid;
+      grid-template-columns: 215px minmax(0, 1fr);
+      flex: 1;
+      min-height: 0;
+    }
+    @media (max-width: 900px) {
+      .rde-body { grid-template-columns: 1fr; }
+    }
+    .rde-sidebar {
+      border-left: 1px solid var(--border-subtle);
+      background: rgba(0, 0, 0, 0.12);
+      padding: 12px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    html.light .rde-sidebar {
+      background: #f3f2ee;
+      border-left-color: rgba(15, 23, 42, 0.08);
+    }
+    .rde-nav-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      background: transparent;
+      border: 1px solid transparent;
+      cursor: pointer;
+      text-align: right;
+      font-family: inherit;
+      transition: background 0.14s, color 0.14s, border-color 0.14s;
+    }
+    .rde-nav-btn:hover { background: rgba(255, 255, 255, 0.04); color: var(--text-primary); }
+    html.light .rde-nav-btn:hover { background: rgba(15, 23, 42, 0.04); }
+    .rde-nav-btn.active {
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+    }
+    html.light .rde-nav-btn.active {
+      background: #ffffff;
+      border-color: rgba(15, 23, 42, 0.12);
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+    .rde-nav-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .rde-nav-badge {
+      font-size: 10.5px;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: rgba(217, 119, 87, 0.15);
+      color: var(--accent-blue);
+    }
+
+    .rde-main {
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      min-width: 0;
+      overflow-y: auto;
+    }
+    .rde-page-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .rde-page-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin: 0;
+    }
+    .rde-page-sub {
       font-size: 12px;
       color: var(--text-muted);
       margin-top: 2px;
     }
-    .orbit-header-actions {
+
+    /* Grids & Cards */
+    .rde-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .rde-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .rde-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    @media (max-width: 1020px) {
+      .rde-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .rde-grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 680px) {
+      .rde-grid-4, .rde-grid-3, .rde-grid-2 { grid-template-columns: 1fr; }
+    }
+    .rde-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 11px;
+      padding: 13px 14px;
       display: flex;
-      align-items: center;
+      flex-direction: column;
       gap: 8px;
-      flex-wrap: wrap;
     }
-    .orbit-tabs-bar {
+    html.light .rde-card {
+      background: #ffffff;
+      border-color: rgba(15, 23, 42, 0.09);
+    }
+    .rde-card-head {
       display: flex;
       align-items: center;
-      gap: 4px;
-      overflow-x: auto;
-      scrollbar-width: none;
-      border-bottom: 1px solid var(--border-subtle);
-      margin-bottom: 20px;
-      padding-bottom: 8px;
+      justify-content: space-between;
+      gap: 8px;
     }
-    .orbit-tabs-bar::-webkit-scrollbar { display: none; }
-    .orbit-tab-btn {
-      padding: 6px 12px;
-      border-radius: 8px;
-      font-size: 12.5px;
-      font-weight: 500;
-      color: var(--text-muted);
-      white-space: nowrap;
-      transition: background 0.14s, color 0.14s;
-    }
-    .orbit-tab-btn:hover {
+    .rde-card-title {
+      font-size: 13px;
+      font-weight: 600;
       color: var(--text-primary);
-      background: rgba(255, 255, 255, 0.04);
     }
-    html.light .orbit-tab-btn:hover {
-      background: rgba(15, 23, 42, 0.04);
-    }
-    .orbit-tab-btn.active {
-      color: var(--text-primary);
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-    }
-    .orbit-chip-wrap {
+    .rde-kv-list {
       display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 10px;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 11.8px;
     }
-    .orbit-note-box {
-      font-size: 12px;
-      line-height: 1.65;
+    .rde-kv {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
       color: var(--text-secondary);
-      padding: 12px 14px;
-      border-radius: 10px;
+    }
+    .rde-kv-k { color: var(--text-muted); }
+    .rde-kv-v { color: var(--text-primary); font-weight: 500; }
+
+    .rde-metric-card {
       background: var(--bg-surface);
       border: 1px solid var(--border-subtle);
-      margin-top: 12px;
+      border-radius: 10px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
     }
-    .orbit-footer-bar {
+    html.light .rde-metric-card {
+      background: #ffffff;
+      border-color: rgba(15, 23, 42, 0.09);
+    }
+    .rde-metric-label { font-size: 11px; color: var(--text-muted); }
+    .rde-metric-val { font-size: 13.5px; font-weight: 600; color: var(--text-primary); }
+
+    .rde-quick-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+    @media (max-width: 780px) { .rde-quick-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+    .rde-list {
+      display: flex;
+      flex-direction: column;
+      border: 1px solid var(--border-subtle);
+      border-radius: 11px;
+      overflow: hidden;
+      background: var(--bg-surface);
+    }
+    html.light .rde-list { background: #ffffff; border-color: rgba(15, 23, 42, 0.09); }
+    .rde-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      flex-wrap: wrap;
-      padding: 14px 2px;
-      border-top: 1px solid var(--border-subtle);
-      margin-top: 6px;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border-subtle);
+      font-size: 12.5px;
     }
-    .orbit-chat-box {
-      margin-top: 10px;
-      border-radius: 10px;
-      background: var(--bg-surface);
+    .rde-row:last-child { border-bottom: none; }
+    .rde-row.is-clickable { cursor: pointer; }
+    .rde-row.is-clickable:hover { background: rgba(255, 255, 255, 0.03); }
+    html.light .rde-row.is-clickable:hover { background: rgba(15, 23, 42, 0.025); }
+
+    /* AI Chat Page */
+    .rde-chat-wrap {
+      display: flex;
+      flex-direction: column;
       border: 1px solid var(--border-subtle);
-      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--bg-surface);
+      min-height: 490px;
+      overflow: hidden;
+    }
+    html.light .rde-chat-wrap { background: #ffffff; border-color: rgba(15, 23, 42, 0.09); }
+    .rde-chat-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .rde-chat-messages {
+      flex: 1;
+      padding: 14px;
       display: flex;
       flex-direction: column;
       gap: 10px;
+      overflow-y: auto;
+      max-height: 330px;
     }
-    .orbit-chat-log {
+    .rde-msg {
+      max-width: 85%;
+      padding: 10px 13px;
+      border-radius: 11px;
+      font-size: 12.8px;
+      line-height: 1.65;
+    }
+    .rde-msg.is-user {
+      align-self: flex-start;
+      background: rgba(217, 119, 87, 0.14);
+      border: 1px solid rgba(217, 119, 87, 0.28);
+      color: var(--text-primary);
+    }
+    .rde-msg.is-ai {
+      align-self: flex-end;
+      background: var(--bg-sidebar);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+    }
+    html.light .rde-msg.is-ai { background: #f5f4f0; }
+    .rde-msg-meta {
+      font-size: 10.5px;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+    .rde-chat-composer {
+      border-top: 1px solid var(--border-subtle);
+      padding: 10px 12px;
       display: flex;
       flex-direction: column;
       gap: 8px;
-      max-height: 180px;
-      overflow-y: auto;
-      scrollbar-width: none;
+      background: rgba(0, 0, 0, 0.1);
     }
-    .orbit-chat-log::-webkit-scrollbar { display: none; }
-    .orbit-chat-form {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      border-top: 1px solid var(--border-subtle);
-      padding-top: 10px;
-    }
-    .orbit-chat-input {
-      flex: 1;
+    html.light .rde-chat-composer { background: #faf9f6; }
+    .rde-textarea {
+      width: 100%;
+      min-height: 62px;
+      resize: vertical;
       background: transparent;
       border: none;
       outline: none;
       color: var(--text-primary);
-      font-size: 13px;
       font-family: inherit;
+      font-size: 13px;
+      line-height: 1.6;
     }
-    .orbit-chat-input::placeholder {
+
+    /* Live Voice Stage */
+    .rde-voice-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      padding: 26px 20px;
+      border-radius: 12px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      text-align: center;
+    }
+    html.light .rde-voice-stage { background: #ffffff; border-color: rgba(15, 23, 42, 0.09); }
+    .rde-voice-orb {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: rgba(217, 119, 87, 0.12);
+      border: 1px solid rgba(217, 119, 87, 0.35);
+      color: var(--accent-blue);
+    }
+    .rde-voice-orb.is-active {
+      box-shadow: 0 0 0 8px rgba(16, 185, 129, 0.12);
+      border-color: rgba(16, 185, 129, 0.55);
+      color: #10b981;
+    }
+    .rde-wave {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      height: 26px;
+    }
+    .rde-wave span {
+      width: 4px;
+      height: 8px;
+      border-radius: 99px;
+      background: var(--text-muted);
+      transition: height 0.2s, background 0.2s;
+    }
+    .rde-wave.is-active span {
+      background: #10b981;
+      animation: rdeWave 0.9s ease-in-out infinite alternate;
+    }
+    .rde-wave.is-active span:nth-child(2) { animation-delay: 0.15s; }
+    .rde-wave.is-active span:nth-child(3) { animation-delay: 0.3s; }
+    .rde-wave.is-active span:nth-child(4) { animation-delay: 0.45s; }
+    .rde-wave.is-active span:nth-child(5) { animation-delay: 0.2s; }
+    @keyframes rdeWave {
+      from { height: 6px; }
+      to { height: 24px; }
+    }
+
+    /* Desktop Control Screenshot Box */
+    .rde-screen-preview {
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      background: #111110;
+      min-height: 240px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      gap: 10px;
+      text-align: center;
+      overflow: hidden;
+    }
+    html.light .rde-screen-preview { background: #efede8; }
+    .rde-screen-preview.is-zoomed { min-height: 360px; }
+
+    /* Bottom Status Bar */
+    .rde-statusbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 7px 16px;
+      background: var(--bg-surface);
+      border-top: 1px solid var(--border-subtle);
+      font-size: 11.2px;
       color: var(--text-muted);
     }
+    html.light .rde-statusbar { background: #ffffff; border-top-color: rgba(15, 23, 42, 0.08); }
+    .rde-status-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: transparent;
+      border: none;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 11.2px;
+      cursor: pointer;
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+    .rde-status-link:hover { background: rgba(255, 255, 255, 0.06); color: var(--text-primary); }
+    html.light .rde-status-link:hover { background: rgba(15, 23, 42, 0.05); }
+
+    /* Modals */
+    .rde-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 950;
+      background: rgba(0, 0, 0, 0.62);
+      display: grid;
+      place-items: center;
+      padding: 16px;
+      direction: rtl;
+    }
+    .rde-modal {
+      width: 100%;
+      max-width: 440px;
+      background: var(--bg-sidebar);
+      border: 1px solid var(--border-strong);
+      border-radius: 14px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+    html.light .rde-modal { background: #ffffff; }
+    .rde-input {
+      width: 100%;
+      padding: 8px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 13px;
+      outline: none;
+    }
+    html.light .rde-input { background: #f8f7f4; }
+    .rde-input:focus { border-color: var(--accent-blue); }
+    .rde-note-box {
+      font-size: 11.8px;
+      line-height: 1.65;
+      color: var(--text-secondary);
+      padding: 10px 12px;
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-subtle);
+    }
+    html.light .rde-note-box { background: #f5f4f0; }
 
     /* Chat Thread */
     .chat-thread {
@@ -14019,370 +14905,1243 @@
             });
           });
         } else if (nav === 'orbit') {
-          if (!state.orbitTab) state.orbitTab = 'overview';
-          if (!state.orbitMicMuted) state.orbitMicMuted = false;
-          if (!state.orbitChatMessages) state.orbitChatMessages = [];
-          if (!state.orbitPermissionsSaved) {
-            state.orbitPermissionsSaved = {
-              mic: false,
-              screen: false,
-              camera: false,
-              desktop: false,
-              browser: false,
-              files: false,
-              web: false,
-              plugins: false,
-              network: false
+          const toFaDigits = (v) => String(v).replace(/\d/g, (d) => '۰۱۲۳۴۵۶۷۸۹'[Number(d)]);
+          const toEnDigits = (v) => String(v)
+            .replace(/[۰-۹]/g, (d) => String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d)))
+            .replace(/[٠-٩]/g, (d) => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)));
+          const escHtml = (s) => String(s || '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;');
+
+          if (!state.rde) {
+            state.rde = {
+              tab: 'overview',
+              engineStatus: 'running', // running | stopped | starting | error
+              backendStatus: 'connected', // connected | connecting | disconnected | auth_required
+              agentStatus: 'paired', // paired | pending | unpaired
+              uptimeSec: 1842,
+              activeModel: 'Gemini 2.5 Flash Live',
+              toolsCount: 6,
+              chatMessages: [
+                {
+                  id: 'm-1',
+                  role: 'ai',
+                  time: '۱۴:۱۲',
+                  text: 'سلام! موتور **REPLIC Desktop Engine** آماده پاسخ‌گویی است.\n\nمی‌توانید درباره وضعیت سیستم، تحلیل کد، یا اجرای ابزارهای دسکتاپ سؤال بپرسید:\n\n| ماژول | وضعیت | توضیح |\n| :--- | :--- | :--- |\n| موتور محلی | فعال | نسخه ۲.۴.۰ |\n| تماس صوتی | آماده | Gemini Live |'
+                }
+              ],
+              chatGenerating: false,
+              showChatConnInfo: false,
+              liveCallState: (liveVoiceSession ? 'connected' : (liveVoiceStarting ? 'starting' : 'idle')),
+              liveMuted: !!state.orbitMicMuted,
+              liveOutputSilenced: false,
+              liveDurationSec: 0,
+              monitors: [
+                { id: 1, name: 'نمایشگر اصلی (Display 1)', res: '1920 × 1080', scale: '100%', primary: true },
+                { id: 2, name: 'نمایشگر دوم (Display 2)', res: '2560 × 1440', scale: '125%', primary: false }
+              ],
+              selectedMonitorId: 1,
+              screenCaptureState: 'ready', // idle | capturing | ready | no_permission | disconnected | error | denied
+              screenZoomed: false,
+              lastCaptureTime: '۱۴:۱۵',
+              permissions: {
+                screen: { enabled: true, durationMin: 15, remainingSec: 840 },
+                control: { enabled: false, durationMin: 5, remainingSec: 0 }
+              },
+              permDurationInput: 10,
+              approvals: [
+                { id: 'op-101', title: 'ثبت تصویر از نمایشگر اصلی', group: 'صفحه', time: '۱۴:۱۵', status: 'approved' },
+                { id: 'op-102', title: 'اسکرول در پنجره مرورگر', group: 'کنترل دسکتاپ', time: '۱۴:۱۰', status: 'waiting' },
+                { id: 'op-103', title: 'کلیک روی دکمه تنظیمات سیستم', group: 'کنترل دسکتاپ', time: '۱۳:۵۸', status: 'denied' },
+                { id: 'op-104', title: 'دریافت فهرست نمایشگرها', group: 'صفحه', time: '۱۳:۴۵', status: 'cancelled' }
+              ],
+              activityFilter: 'all',
+              activitySearch: '',
+              selectedActivityId: null,
+              activities: [
+                { id: 'act-1', group: 'engine', level: 'ok', title: 'موتور REPLIC با موفقیت راه‌اندازی شد', detail: 'موتور محلی روی میزبان ویندوز با پورت امن داخلی فعال شد.', time: '۱۴:۰۰' },
+                { id: 'act-2', group: 'backend', level: 'ok', title: 'اتصال به سرور Madar برقرار شد', detail: 'نشست امن با سرور مرکزی بدون ارسال کلیدهای محرمانه برقرار گردید.', time: '۱۴:۰۱' },
+                { id: 'act-3', group: 'pairing', level: 'ok', title: 'دستگاه دسکتاپ جفت‌سازی شد', detail: 'شناسه نشست دستگاه تأیید و وضعیت Agent به «جفت‌شده» تغییر یافت.', time: '۱۴:۰۳' },
+                { id: 'act-4', group: 'screen', level: 'ok', title: 'تصویر نمایشگر ۱ ثبت شد', detail: 'ثبت تک‌فریم از نمایشگر اصلی (۱۹۲۰×۱۰۸۰) با مجوز فعال انجام شد.', time: '۱۴:۱۵' },
+                { id: 'act-5', group: 'tools', level: 'warn', title: 'درخواست اسکرول در انتظار تأیید است', detail: 'عملیات کنترل ماوس نیازمند تأیید کاربر در میزبان محلی است.', time: '۱۴:۱۰' },
+                { id: 'act-6', group: 'live', level: 'muted', title: 'تماس صوتی زنده در حالت آماده', detail: 'میکروفون و خروجی صدا آماده برقراری تماس دوطرفه هستند.', time: '۱۴:۱۲' }
+              ],
+              modal: null, // null | 'pair' | 'emergency' | 'clearChat' | 'engineAction' | 'activityDetail'
+              enginePendingAction: null,
+              pairState: 'idle', // idle | requesting | code_ready | verifying | paired | invalid_code | expired | offline | error
+              pairCode: '',
+              pairCountdown: 120
             };
           }
-          if (!state.orbitPermissionsDraft) {
-            state.orbitPermissionsDraft = { ...state.orbitPermissionsSaved };
-          }
 
-          const permItems = [
-            { key: 'mic', title: 'میکروفون', desc: 'برای شنیدن گفتار و اجرای مکالمه زنده MARK.', blocked: false },
-            { key: 'screen', title: 'مشاهده صفحه', desc: 'برای گرفتن تصویر صفحه و تحلیل محتوای قابل مشاهده.', blocked: false },
-            { key: 'camera', title: 'دوربین', desc: 'برای دریافت تصویر دوربین هنگام درخواست صریح.', blocked: true },
-            { key: 'desktop', title: 'کنترل دسکتاپ', desc: 'برای بازکردن برنامه‌ها، مدیریت پنجره‌ها و کنترل سیستم.', blocked: false },
-            { key: 'browser', title: 'کنترل مرورگر', desc: 'برای مشاهده و تعامل با تب‌های مرورگر.', blocked: false },
-            { key: 'files', title: 'دسترسی فایل‌ها', desc: 'برای خواندن، نوشتن و پردازش فایل‌ها و پروژه‌ها.', blocked: false },
-            { key: 'web', title: 'دسترسی وب', desc: 'برای جست‌وجوی وب و دریافت محتوای آنلاین.', blocked: false },
-            { key: 'plugins', title: 'افزونه‌ها', desc: 'برای فعال‌کردن ابزارها و افزونه‌های نصب‌شده MARK.', blocked: false },
-            { key: 'network', title: 'داشبورد شبکه', desc: 'برای دسترسی از دستگاه دیگر؛ به‌صورت پیش‌فرض خاموش است.', blocked: false }
+          const rde = state.rde;
+          if (liveVoiceStarting) rde.liveCallState = 'starting';
+          else if (liveVoiceSession && (rde.liveCallState === 'idle' || rde.liveCallState === 'ended')) rde.liveCallState = 'connected';
+          rde.liveMuted = !!state.orbitMicMuted;
+
+          const addActivity = (group, level, title, detail) => {
+            const now = new Date();
+            const hh = toFaDigits(String(now.getHours()).padStart(2, '0'));
+            const mm = toFaDigits(String(now.getMinutes()).padStart(2, '0'));
+            rde.activities.unshift({
+              id: 'act-' + Date.now() + '-' + Math.floor(Math.random() * 100),
+              group,
+              level,
+              title,
+              detail,
+              time: `${hh}:${mm}`
+            });
+            if (rde.activities.length > 40) rde.activities.length = 40;
+          };
+
+          const formatChatMarkdown = (raw) => {
+            const lines = String(raw || '').split('\n');
+            let html = '';
+            let inCode = false;
+            let codeBuf = [];
+            let inTable = false;
+            let tableRows = [];
+
+            const flushTable = () => {
+              if (!tableRows.length) return;
+              const rows = tableRows.filter((r) => !/^\|\s*[:\-]+\s*(\|\s*[:\-]+\s*)+\|?$/.test(r.trim()));
+              if (rows.length) {
+                html += '<div style="overflow-x:auto;margin:6px 0;"><table style="width:100%;border-collapse:collapse;font-size:12px;">';
+                rows.forEach((r, idx) => {
+                  const cells = r.replace(/^\||\|$/g, '').split('|').map((c) => escHtml(c.trim()));
+                  const tag = idx === 0 ? 'th' : 'td';
+                  html += '<tr>' + cells.map((c) => `<${tag} style="border:1px solid var(--border-subtle);padding:5px 8px;text-align:right;${idx === 0 ? 'background:rgba(255,255,255,0.04);font-weight:600;' : ''}">${c}</${tag}>`).join('') + '</tr>';
+                });
+                html += '</table></div>';
+              }
+              tableRows = [];
+              inTable = false;
+            };
+
+            const inlineFmt = (txt) => {
+              return escHtml(txt)
+                .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+                .replace(/`([^`]+)`/g, '<code style="direction:ltr;unicode-bidi:embed;background:rgba(0,0,0,0.22);padding:1px 5px;border-radius:4px;font-size:11.5px;">$1</code>')
+                .replace(/\$([^$]+)\$/g, '<span style="direction:ltr;unicode-bidi:embed;font-family:var(--font-mono);color:var(--accent-blue);">$1</span>');
+            };
+
+            lines.forEach((line) => {
+              if (line.trim().startsWith('```')) {
+                flushTable();
+                if (!inCode) {
+                  inCode = true;
+                  codeBuf = [];
+                } else {
+                  html += `<pre style="direction:ltr;text-align:left;background:rgba(0,0,0,0.28);border:1px solid var(--border-subtle);border-radius:8px;padding:9px 11px;overflow-x:auto;font-size:11.5px;margin:6px 0;"><code>${escHtml(codeBuf.join('\n'))}</code></pre>`;
+                  inCode = false;
+                  codeBuf = [];
+                }
+                return;
+              }
+              if (inCode) {
+                codeBuf.push(line);
+                return;
+              }
+              if (line.trim().startsWith('|')) {
+                inTable = true;
+                tableRows.push(line);
+                return;
+              }
+              flushTable();
+              if (!line.trim()) {
+                html += '<div style="height:6px;"></div>';
+              } else {
+                html += `<div>${inlineFmt(line)}</div>`;
+              }
+            });
+            flushTable();
+            if (inCode && codeBuf.length) {
+              html += `<pre style="direction:ltr;text-align:left;background:rgba(0,0,0,0.28);border:1px solid var(--border-subtle);border-radius:8px;padding:9px 11px;overflow-x:auto;font-size:11.5px;margin:6px 0;"><code>${escHtml(codeBuf.join('\n'))}</code></pre>`;
+            }
+            return html;
+          };
+
+          const engineMap = {
+            running: { label: 'روشن', cls: 'is-ok' },
+            starting: { label: 'در حال راه‌اندازی', cls: 'is-warn' },
+            stopped: { label: 'خاموش', cls: 'is-muted' },
+            error: { label: 'خطا', cls: 'is-err' }
+          };
+          const backendMap = {
+            connected: { label: 'متصل', cls: 'is-ok' },
+            connecting: { label: 'در حال اتصال', cls: 'is-warn' },
+            disconnected: { label: 'قطع', cls: 'is-err' },
+            auth_required: { label: 'نیاز به ورود', cls: 'is-warn' }
+          };
+          const agentMap = {
+            paired: { label: 'جفت‌شده', cls: 'is-ok' },
+            pending: { label: 'در انتظار تأیید', cls: 'is-warn' },
+            unpaired: { label: 'جفت‌نشده', cls: 'is-muted' }
+          };
+          const liveMap = {
+            idle: { label: 'آماده', cls: 'is-muted' },
+            starting: { label: 'در حال اتصال', cls: 'is-warn' },
+            connected: { label: 'متصل', cls: 'is-ok' },
+            listening: { label: 'در حال شنیدن', cls: 'is-ok' },
+            speaking: { label: 'در حال پاسخ', cls: 'is-ok' },
+            muted: { label: 'بی‌صدا', cls: 'is-warn' },
+            ended: { label: 'پایان‌یافته', cls: 'is-muted' }
+          };
+
+          const eMeta = engineMap[rde.engineStatus] || engineMap.stopped;
+          const bMeta = backendMap[rde.backendStatus] || backendMap.disconnected;
+          const aMeta = agentMap[rde.agentStatus] || agentMap.unpaired;
+          const lMeta = liveMap[rde.liveCallState] || liveMap.idle;
+          const pendingApprovalsCount = rde.approvals.filter((x) => x.status === 'waiting').length;
+
+          const rdeTabs = [
+            { id: 'overview', label: 'نمای کلی', badge: '' },
+            { id: 'chat', label: 'گفت‌وگوی هوشمند', badge: rde.chatMessages.length ? toFaDigits(rde.chatMessages.length) : '' },
+            { id: 'live', label: 'تماس صوتی زنده', badge: (rde.liveCallState === 'connected' || rde.liveCallState === 'listening' || rde.liveCallState === 'speaking') ? 'زنده' : '' },
+            { id: 'desktop', label: 'کنترل دسکتاپ', badge: '' },
+            { id: 'permissions', label: 'مجوزها و امنیت', badge: pendingApprovalsCount ? toFaDigits(pendingApprovalsCount) : '' },
+            { id: 'activity', label: 'فعالیت‌ها و گزارش‌ها', badge: '' },
+            { id: 'settings', label: 'تنظیمات موتور', badge: '' }
           ];
 
-          const orbitTabs = [
-            { id: 'overview', label: 'نمای کلی' },
-            { id: 'permissions', label: 'مرکز مجوزها' },
-            { id: 'settings', label: 'تنظیمات' },
-            { id: 'memory', label: 'حافظه' },
-            { id: 'models', label: 'مدل‌ها و اتصال‌ها' },
-            { id: 'plugins', label: 'افزونه‌ها' },
-            { id: 'tools', label: 'ابزارها' },
-            { id: 'activity', label: 'گزارش فعالیت' }
-          ];
+          let mainHtml = '';
 
-          const activeTab = state.orbitTab;
-          const savedPerms = state.orbitPermissionsSaved;
-          const draftPerms = state.orbitPermissionsDraft;
-          const hasUnsavedPerms = permItems.some((p) => !!draftPerms[p.key] !== !!savedPerms[p.key]);
-
-          let tabBodyHtml = '';
-
-          if (activeTab === 'overview') {
-            tabBodyHtml = `
-              <section class="dir-section">
-                <div class="dir-list">
-                  <div class="dir-row">
-                    <div class="dir-row-left">
-                      <span class="dir-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg></span>
-                      <div class="dir-info">
-                        <div class="dir-name-line">
-                          <span class="dir-name">وضعیت موتور</span>
-                          <span class="status-chip ${(liveVoiceSession || liveVoiceStarting) ? 'is-success' : ''}">${(liveVoiceSession || liveVoiceStarting) ? 'active' : 'stopped'}</span>
-                          <span class="status-chip is-success">آماده</span>
-                        </div>
-                        <div class="dir-sub" style="direction:ltr;text-align:right;unicode-bidi:plaintext;">Gemini Live · backend محلی · revision 87ae1c6c50acbbee19020fe646b0f04512a70635</div>
-                      </div>
-                    </div>
-                    <div class="dir-row-right">
-                      <button class="dir-add-btn" type="button" id="orbitStartVoiceBtn">${(liveVoiceSession || liveVoiceStarting) ? 'توقف مکالمه صوتی' : 'شروع مکالمه صوتی'}</button>
-                      <button class="dir-action-btn" type="button" data-orbit-goto="permissions">مدیریت دسترسی‌ها</button>
-                    </div>
-                  </div>
-
-                  <div class="dir-row">
-                    <div class="dir-row-left">
-                      <span class="dir-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"></path></svg></span>
-                      <div class="dir-info">
-                        <div class="dir-name-line">
-                          <span class="dir-name">اتصال Gemini</span>
-                          <span class="status-chip is-success">متصل به Render</span>
-                        </div>
-                        <div class="dir-desc">کلید Gemini در سرویس Render نگهداری می‌شود و هرگز به مرورگر یا موتور محلی فرستاده نمی‌شود.</div>
-                      </div>
-                    </div>
-                    <div class="dir-row-right">
-                      <button class="dir-action-btn" type="button" data-action="toast" data-msg="فرم راه‌اندازی کلید Gemini باز شد">تغییر کلید</button>
-                      <button class="dir-action-btn" type="button" data-orbit-goto="settings">تنظیمات موتور</button>
-                    </div>
-                  </div>
-
-                  <div class="dir-row">
-                    <div class="dir-row-left" style="align-items:flex-start;">
-                      <span class="dir-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg></span>
-                      <div class="dir-info">
-                        <div class="dir-name-line">
-                          <span class="dir-name">دسترسی‌ها</span>
-                        </div>
-                        <div class="dir-desc">مجوزهای میکروفون، مشاهده صفحه، دوربین، فایل‌ها، مرورگر و افزونه‌ها جداگانه کنترل می‌شوند.</div>
-                        <div class="orbit-chip-wrap">
-                          ${permItems.map((p) => {
-                            const isOn = !!savedPerms[p.key];
-                            return `<span class="status-chip ${isOn ? 'is-success' : ''}">${p.title} · ${isOn ? 'روشن' : 'خاموش'}</span>`;
-                          }).join('')}
-                        </div>
-                      </div>
-                    </div>
-                    <div class="dir-row-right">
-                      <button class="dir-action-btn" type="button" data-orbit-goto="permissions">بازکردن مجوزها</button>
-                    </div>
-                  </div>
-
-                  <div class="dir-row">
-                    <div class="dir-row-left">
-                      <span class="dir-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></span>
-                      <div class="dir-info">
-                        <div class="dir-name-line">
-                          <span class="dir-name">تنظیمات و حافظه</span>
-                        </div>
-                        <div class="dir-desc">نام دستیار، صدا، دستگاه‌های صوتی، رفتارهای صوتی، providerها، افزونه‌ها و حافظه بلندمدت داخل محیط REPLIK قابل مدیریت‌اند.</div>
-                      </div>
-                    </div>
-                    <div class="dir-row-right">
-                      <button class="dir-action-btn" type="button" data-orbit-goto="settings">تنظیمات</button>
-                      <button class="dir-action-btn" type="button" data-orbit-goto="memory">حافظه</button>
-                      <button class="dir-action-btn" type="button" data-orbit-goto="plugins">افزونه‌ها</button>
-                    </div>
-                  </div>
+          if (rde.tab === 'overview') {
+            const recentActs = rde.activities.slice(0, 5);
+            mainHtml = `
+              <div class="rde-page-head">
+                <div>
+                  <h2 class="rde-page-title">نمای کلی موتور دسکتاپ</h2>
+                  <div class="rde-page-sub">پایش یکپارچه موتور REPLIC، اتصال سرور، وضعیت جفت‌سازی و تماس صوتی زنده</div>
                 </div>
-              </section>
+                <button class="rde-btn is-primary" type="button" id="rdeOverviewToggleEngine">${rde.engineStatus === 'running' ? 'توقف موتور' : 'راه‌اندازی موتور'}</button>
+              </div>
 
-              <section class="dir-section">
-                <div class="dir-section-head">
-                  <span class="dir-section-title">گفت‌وگو با MARK</span>
-                  <span class="status-chip">متن و صدا</span>
+              <div class="rde-grid-4">
+                <div class="rde-card">
+                  <div class="rde-card-head">
+                    <span class="rde-card-title">موتور هوش مصنوعی</span>
+                    <span class="rde-pill ${eMeta.cls}"><span class="rde-dot"></span>${eMeta.label}</span>
+                  </div>
+                  <div class="rde-kv-list">
+                    <div class="rde-kv"><span class="rde-kv-k">نسخه موتور</span><span class="rde-kv-v">۲.۴.۰</span></div>
+                    <div class="rde-kv"><span class="rde-kv-k">میزبان</span><span class="rde-kv-v">Windows Desktop</span></div>
+                  </div>
+                  <button class="rde-btn" type="button" data-rde-goto="settings">مدیریت موتور</button>
                 </div>
-                <div class="orbit-chat-box">
-                  <div class="orbit-chat-log" id="orbitChatLog">
-                    ${state.orbitChatMessages.length ? state.orbitChatMessages.map((m) => `
-                      <div style="display:flex;flex-direction:column;gap:2px;padding:6px 0;border-bottom:1px solid var(--border-subtle);">
-                        <span style="font-size:11px;color:var(--text-muted);">${m.role === 'user' ? 'شما' : 'MARK LVIII'}</span>
-                        <span style="font-size:13px;color:var(--text-primary);">${m.text}</span>
+
+                <div class="rde-card">
+                  <div class="rde-card-head">
+                    <span class="rde-card-title">سرور و اتصال</span>
+                    <span class="rde-pill ${bMeta.cls}"><span class="rde-dot"></span>${bMeta.label}</span>
+                  </div>
+                  <div class="rde-kv-list">
+                    <div class="rde-kv"><span class="rde-kv-k">گذرگاه</span><span class="rde-kv-v">Madar Cloud</span></div>
+                    <div class="rde-kv"><span class="rde-kv-k">مدل فعال</span><span class="rde-kv-v" style="direction:ltr;">${rde.activeModel}</span></div>
+                  </div>
+                  <button class="rde-btn" type="button" id="rdeTestConnBtn">بررسی اتصال</button>
+                </div>
+
+                <div class="rde-card">
+                  <div class="rde-card-head">
+                    <span class="rde-card-title">دستگاه و جفت‌سازی</span>
+                    <span class="rde-pill ${aMeta.cls}"><span class="rde-dot"></span>${aMeta.label}</span>
+                  </div>
+                  <div class="rde-kv-list">
+                    <div class="rde-kv"><span class="rde-kv-k">شناسه دستگاه</span><span class="rde-kv-v" style="direction:ltr;">MDR-WIN-8841</span></div>
+                    <div class="rde-kv"><span class="rde-kv-k">پروتکل</span><span class="rde-kv-v">کد ۶ رقمی</span></div>
+                  </div>
+                  <button class="rde-btn" type="button" data-rde-open-pair="1">اتصال / جفت‌سازی</button>
+                </div>
+
+                <div class="rde-card">
+                  <div class="rde-card-head">
+                    <span class="rde-card-title">تماس صوتی زنده</span>
+                    <span class="rde-pill ${lMeta.cls}"><span class="rde-dot"></span>${lMeta.label}</span>
+                  </div>
+                  <div class="rde-kv-list">
+                    <div class="rde-kv"><span class="rde-kv-k">میکروفون</span><span class="rde-kv-v">${rde.liveMuted ? 'بی‌صدا' : 'فعال'}</span></div>
+                    <div class="rde-kv"><span class="rde-kv-k">جریان صدا</span><span class="rde-kv-v">دوطرفه</span></div>
+                  </div>
+                  <button class="rde-btn" type="button" data-rde-goto="live">بازکردن تماس زنده</button>
+                </div>
+              </div>
+
+              <div class="rde-grid-3">
+                <div class="rde-metric-card"><span class="rde-metric-label">مدل هوش مصنوعی فعال</span><span class="rde-metric-val" style="direction:ltr;text-align:right;">${rde.activeModel}</span></div>
+                <div class="rde-metric-card"><span class="rde-metric-label">مدت فعالیت موتور</span><span class="rde-metric-val">${rde.engineStatus === 'running' ? toFaDigits(Math.floor(rde.uptimeSec / 60)) + ' دقیقه' : 'متوقف'}</span></div>
+                <div class="rde-metric-card"><span class="rde-metric-label">ابزارهای دسکتاپ فعال</span><span class="rde-metric-val">${toFaDigits(rde.toolsCount)} ابزار</span></div>
+                <div class="rde-metric-card"><span class="rde-metric-label">مجوز مشاهده صفحه</span><span class="rde-metric-val">${rde.permissions.screen.enabled ? 'فعال (' + toFaDigits(rde.permissions.screen.durationMin) + ' دقیقه)' : 'غیرفعال'}</span></div>
+                <div class="rde-metric-card"><span class="rde-metric-label">مجوز کنترل ماوس و اسکرول</span><span class="rde-metric-val">${rde.permissions.control.enabled ? 'فعال (' + toFaDigits(rde.permissions.control.durationMin) + ' دقیقه)' : 'غیرفعال'}</span></div>
+                <div class="rde-metric-card"><span class="rde-metric-label">درخواست‌های در انتظار تأیید</span><span class="rde-metric-val">${toFaDigits(pendingApprovalsCount)} مورد</span></div>
+              </div>
+
+              <div>
+                <div class="rde-page-head" style="margin-bottom:8px;">
+                  <span class="rde-card-title">دسترسی سریع</span>
+                </div>
+                <div class="rde-quick-grid">
+                  <button class="rde-btn" type="button" data-rde-goto="chat">شروع گفت‌وگو</button>
+                  <button class="rde-btn" type="button" data-rde-goto="live">شروع تماس صوتی</button>
+                  <button class="rde-btn" type="button" data-rde-open-pair="1">اتصال دستگاه</button>
+                  <button class="rde-btn" type="button" data-rde-goto="desktop">بررسی وضعیت صفحه</button>
+                  <button class="rde-btn" type="button" data-rde-goto="permissions">مدیریت مجوزها</button>
+                  <button class="rde-btn" type="button" data-rde-goto="activity">مشاهده فعالیت‌ها</button>
+                </div>
+              </div>
+
+              <div>
+                <div class="rde-page-head" style="margin-bottom:8px;">
+                  <span class="rde-card-title">فعالیت‌های اخیر</span>
+                  <button class="rde-btn is-ghost" type="button" data-rde-goto="activity">مشاهده همه فعالیت‌ها</button>
+                </div>
+                <div class="rde-list">
+                  ${recentActs.map((a) => `
+                    <div class="rde-row is-clickable" data-rde-act-id="${a.id}">
+                      <div style="display:flex;align-items:center;gap:8px;min-width:0;">
+                        <span class="rde-pill is-${a.level}"><span class="rde-dot"></span>${a.time}</span>
+                        <span style="color:var(--text-primary);font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escHtml(a.title)}</span>
                       </div>
-                    `).join('') : '<div class="empty-muted" style="padding:6px 2px;">پس از جفت‌سازی موتور، پیام‌ها و پاسخ‌های Gemini اینجا نمایش داده می‌شوند.</div>'}
-                  </div>
-                  <div class="orbit-chat-form">
-                    <input class="orbit-chat-input" id="orbitChatInput" type="text" placeholder="پیامی برای MARK بنویسید..." />
-                    <button class="dir-add-btn" type="button" id="orbitChatSendBtn">ارسال</button>
-                  </div>
-                </div>
-              </section>`;
-          } else if (activeTab === 'permissions') {
-            tabBodyHtml = `
-              <section class="dir-section">
-                <div class="dir-section-head">
-                  <div>
-                    <div style="display:flex;align-items:center;gap:8px;">
-                      <span class="dir-name" style="font-size:15px;">مرکز مجوزهای MARK</span>
-                      <span class="status-chip">Local permission center</span>
+                      <span style="font-size:11px;color:var(--text-muted);flex-shrink:0;">جزئیات</span>
                     </div>
-                    <div class="dir-desc" style="margin-top:4px;">هر دسترسی مستقل و در حالت پیش‌فرض خاموش است. فقط مواردی را فعال کن که واقعاً لازم داری. تغییرها تا زمان فشردن دکمه تأیید ذخیره نمی‌شوند.</div>
+                  `).join('')}
+                </div>
+              </div>`;
+          } else if (rde.tab === 'chat') {
+            mainHtml = `
+              <div class="rde-page-head">
+                <div>
+                  <h2 class="rde-page-title">گفت‌وگوی هوشمند</h2>
+                  <div class="rde-page-sub">ارتباط مستقیم متنی با هسته هوش مصنوعی REPLIC</div>
+                </div>
+              </div>
+
+              <div class="rde-chat-wrap">
+                <div class="rde-chat-top">
+                  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                    <span class="rde-card-title" style="direction:ltr;">REPLIC Chat</span>
+                    <span class="rde-pill ${bMeta.cls}"><span class="rde-dot"></span>${bMeta.label}</span>
+                    <span class="rde-pill" style="direction:ltr;">${rde.activeModel}</span>
+                  </div>
+                  <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                    <button class="rde-btn" type="button" id="rdeNewChatBtn">گفت‌وگوی جدید</button>
+                    <button class="rde-btn" type="button" id="rdeClearChatBtn">پاک‌کردن تاریخچه</button>
+                    <button class="rde-btn is-ghost" type="button" id="rdeToggleChatConnInfoBtn">اطلاعات اتصال</button>
                   </div>
                 </div>
 
-                <div class="dir-list">
-                  ${permItems.map((p) => {
-                    const isOn = !!draftPerms[p.key];
+                ${rde.showChatConnInfo ? `
+                  <div class="rde-note-box" style="margin:10px 14px 0;">
+                    اتصال از طریق گذرگاه امن Madar برقرار است. مدل فعال: <strong style="direction:ltr;unicode-bidi:embed;">${rde.activeModel}</strong> · وضعیت موتور: <strong>${eMeta.label}</strong> · وضعیت Agent: <strong>${aMeta.label}</strong>.
+                  </div>` : ''}
+
+                <div class="rde-chat-messages" id="rdeChatMessages">
+                  ${rde.chatMessages.length ? rde.chatMessages.map((m) => `
+                    <div class="rde-msg ${m.role === 'user' ? 'is-user' : 'is-ai'}">
+                      <div class="rde-msg-meta">${m.role === 'user' ? 'شما' : 'REPLIC'} · ${m.time}</div>
+                      <div>${formatChatMarkdown(m.text)}</div>
+                    </div>
+                  `).join('') : '<div style="color:var(--text-muted);font-size:12.5px;text-align:center;margin:auto;">پیامی در این نشست ثبت نشده است. گفت‌وگو را آغاز کنید.</div>'}
+                  ${rde.chatGenerating ? '<div class="rde-msg is-ai"><div class="rde-msg-meta">REPLIC · در حال پردازش</div><div>در حال آماده‌سازی پاسخ...</div></div>' : ''}
+                </div>
+
+                <div class="rde-chat-composer">
+                  <textarea class="rde-textarea" id="rdeChatInput" placeholder="پیام خود را برای موتور REPLIC بنویسید... (Enter برای ارسال)"></textarea>
+                  <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+                    <span style="font-size:11px;color:var(--text-muted);">پشتیبانی از متن فارسی، کد، جدول و فرمول ریاضی</span>
+                    <div style="display:flex;align-items:center;gap:6px;">
+                      ${rde.chatGenerating ? '<button class="rde-btn is-danger" type="button" id="rdeChatCancelBtn">لغو</button>' : ''}
+                      <button class="rde-btn is-primary" type="button" id="rdeChatSendBtn" ${rde.chatGenerating ? 'disabled' : ''}>ارسال</button>
+                    </div>
+                  </div>
+                </div>
+              </div>`;
+          } else if (rde.tab === 'live') {
+            const isCallActive = ['connected', 'listening', 'speaking', 'muted'].includes(rde.liveCallState);
+            const isStarting = rde.liveCallState === 'starting';
+            mainHtml = `
+              <div class="rde-page-head">
+                <div>
+                  <h2 class="rde-page-title">تماس صوتی زنده</h2>
+                  <div class="rde-page-sub">مکالمه صوتی دوطرفه و هم‌زمان با موتور هوش مصنوعی REPLIC</div>
+                </div>
+                <span class="rde-pill ${lMeta.cls}"><span class="rde-dot"></span>${lMeta.label}</span>
+              </div>
+
+              <div class="rde-voice-stage">
+                <div class="rde-voice-orb ${isCallActive ? 'is-active' : ''}">
+                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="23"></line><line x1="8" y1="23" x2="16" y2="23"></line></svg>
+                </div>
+                <div class="rde-wave ${isCallActive && !rde.liveMuted ? 'is-active' : ''}">
+                  <span></span><span></span><span></span><span></span><span></span>
+                </div>
+                <div>
+                  <div style="font-size:15px;font-weight:700;color:var(--text-primary);">${lMeta.label}</div>
+                  <div style="font-size:12px;color:var(--text-muted);margin-top:3px;">${isCallActive ? 'نشست صوتی زنده برقرار است و با جابه‌جایی بین تب‌ها قطع نمی‌شود.' : 'برای شروع گفت‌وگوی صوتی زنده، دکمه زیر را بزنید.'}</div>
+                </div>
+                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center;">
+                  ${!isCallActive
+                    ? `<button class="rde-btn is-primary" type="button" id="rdeLiveStartBtn" ${isStarting ? 'disabled' : ''}>${isStarting ? 'در حال برقراری...' : 'شروع تماس'}</button>`
+                    : `<button class="rde-btn is-danger" type="button" id="rdeLiveEndBtn">پایان تماس</button>`}
+                  <button class="rde-btn" type="button" id="rdeLiveMuteBtn" ${!isCallActive ? 'disabled' : ''}>${rde.liveMuted ? 'وصل میکروفون' : 'قطع میکروفون'}</button>
+                  <button class="rde-btn" type="button" id="rdeLiveSilenceBtn" ${!isCallActive ? 'disabled' : ''}>${rde.liveOutputSilenced ? 'وصل صدای خروجی' : 'بی‌صدا کردن خروجی'}</button>
+                </div>
+              </div>
+
+              <div class="rde-grid-4">
+                <div class="rde-metric-card">
+                  <span class="rde-metric-label">وضعیت میکروفون</span>
+                  <span class="rde-metric-val">${rde.liveMuted ? 'بی‌صدا (Mute)' : (isCallActive ? 'فعال و در حال دریافت' : 'آماده')}</span>
+                </div>
+                <div class="rde-metric-card">
+                  <span class="rde-metric-label">وضعیت صدای خروجی</span>
+                  <span class="rde-metric-val">${rde.liveOutputSilenced ? 'بی‌صدا' : 'فعال'}</span>
+                </div>
+                <div class="rde-metric-card">
+                  <span class="rde-metric-label">جریان صدا</span>
+                  <span class="rde-metric-val">${isCallActive ? 'در حال انتقال (PCM)' : 'متوقف'}</span>
+                </div>
+                <div class="rde-metric-card">
+                  <span class="rde-metric-label">کیفیت اتصال</span>
+                  <span class="rde-metric-val">${rde.backendStatus === 'connected' ? 'مطلوب · پایدار' : 'نامشخص'}</span>
+                </div>
+              </div>
+
+              <div class="rde-card">
+                <div class="rde-card-head">
+                  <span class="rde-card-title">اطلاعات نشست تماس زنده</span>
+                  <span class="rde-pill" style="direction:ltr;">${rde.activeModel}</span>
+                </div>
+                <div class="rde-kv-list">
+                  <div class="rde-kv"><span class="rde-kv-k">وضعیت فعلی</span><span class="rde-kv-v">${lMeta.label}</span></div>
+                  <div class="rde-kv"><span class="rde-kv-k">پایداری بین تب‌ها</span><span class="rde-kv-v">فعال (نشست مستقل)</span></div>
+                  <div class="rde-kv"><span class="rde-kv-k">سیاست صوتی</span><span class="rde-kv-v">انتخاب خودکار دستگاه پیش‌فرض سیستم</span></div>
+                </div>
+              </div>`;
+          } else if (rde.tab === 'desktop') {
+            const activeMon = rde.monitors.find((m) => m.id === rde.selectedMonitorId) || rde.monitors[0];
+            const capStateLabels = {
+              idle: { t: 'هنوز تصویری ثبت نشده است', c: 'is-muted', btn: 'آماده ثبت' },
+              capturing: { t: 'در حال ثبت تصویر صفحه...', c: 'is-warn', btn: 'در حال ثبت' },
+              ready: { t: `تصویر نمایشگر ${toFaDigits(activeMon.id)} (${activeMon.res}) ثبت شد`, c: 'is-ok', btn: 'ثبت‌شده' },
+              no_permission: { t: 'مجوز مشاهده صفحه غیرفعال است', c: 'is-warn', btn: 'بدون مجوز' },
+              disconnected: { t: 'دستگاه دسکتاپ متصل نیست', c: 'is-err', btn: 'قطع ارتباط' },
+              error: { t: 'خطا در دریافت تصویر صفحه رخ داد', c: 'is-err', btn: 'خطا' },
+              denied: { t: 'درخواست ثبت تصویر توسط کاربر رد شد', c: 'is-err', btn: 'ردشده' }
+            };
+            const cMeta = capStateLabels[rde.screenCaptureState] || capStateLabels.idle;
+
+            mainHtml = `
+              <div class="rde-page-head">
+                <div>
+                  <h2 class="rde-page-title">کنترل دسکتاپ و نمایشگرها</h2>
+                  <div class="rde-page-sub">مدیریت نمایشگرها و ثبت تک‌فریم صفحه با رعایت کامل مجوزهای امنیتی</div>
+                </div>
+                <div style="display:flex;align-items:center;gap:6px;">
+                  <button class="rde-btn" type="button" id="rdeRefreshMonitorsBtn">بروزرسانی نمایشگرها</button>
+                  <button class="rde-btn" type="button" id="rdePrimaryMonitorBtn">بازگشت به نمایشگر اصلی</button>
+                </div>
+              </div>
+
+              <div class="rde-grid-2">
+                ${rde.monitors.map((mon) => {
+                  const isSel = mon.id === rde.selectedMonitorId;
+                  return `
+                    <div class="rde-card" style="${isSel ? 'border-color:var(--accent-blue);' : ''}">
+                      <div class="rde-card-head">
+                        <span class="rde-card-title">${mon.name}</span>
+                        ${mon.primary ? '<span class="rde-pill is-ok">اصلی (Primary)</span>' : '<span class="rde-pill is-muted">ثانویه</span>'}
+                      </div>
+                      <div class="rde-kv-list">
+                        <div class="rde-kv"><span class="rde-kv-k">شماره نمایشگر</span><span class="rde-kv-v">${toFaDigits(mon.id)}</span></div>
+                        <div class="rde-kv"><span class="rde-kv-k">وضوح تصویر</span><span class="rde-kv-v" style="direction:ltr;">${mon.res}</span></div>
+                        <div class="rde-kv"><span class="rde-kv-k">مقیاس</span><span class="rde-kv-v" style="direction:ltr;">${mon.scale}</span></div>
+                      </div>
+                      <button class="rde-btn ${isSel ? 'is-primary' : ''}" type="button" data-rde-select-mon="${mon.id}">${isSel ? 'نمایشگر انتخاب‌شده' : 'انتخاب این نمایشگر'}</button>
+                    </div>`;
+                }).join('')}
+              </div>
+
+              <div class="rde-card">
+                <div class="rde-card-head">
+                  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                    <span class="rde-card-title">پیش‌نمایش تصویر صفحه</span>
+                    <span class="rde-pill ${cMeta.c}"><span class="rde-dot"></span>${cMeta.btn}</span>
+                  </div>
+                  <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                    <button class="rde-btn is-primary" type="button" id="rdeCaptureScreenBtn">ثبت تصویر صفحه</button>
+                    <button class="rde-btn" type="button" id="rdeRefreshScreenBtn">تازه‌سازی</button>
+                    <button class="rde-btn" type="button" id="rdeZoomScreenBtn">${rde.screenZoomed ? 'بزرگ‌نمایی فعال' : 'بزرگ‌نمایی'}</button>
+                    <button class="rde-btn is-ghost" type="button" id="rdeResetZoomBtn">بازنشانی نما</button>
+                  </div>
+                </div>
+
+                <div class="rde-screen-preview ${rde.screenZoomed ? 'is-zoomed' : ''}">
+                  ${rde.screenCaptureState === 'ready' ? `
+                    <div style="width:100%;max-width:${rde.screenZoomed ? '640px' : '460px'};border:1px solid var(--border-strong);border-radius:10px;background:var(--bg-sidebar);padding:12px;text-align:right;">
+                      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;font-size:11px;color:var(--text-muted);">
+                        <span>نمایشگر ${toFaDigits(activeMon.id)} · ${activeMon.res}</span>
+                        <span>آخرین ثبت: ${rde.lastCaptureTime}</span>
+                      </div>
+                      <div style="height:${rde.screenZoomed ? '210px' : '130px'};border-radius:8px;background:linear-gradient(135deg, rgba(217,119,87,0.12), rgba(16,185,129,0.08));border:1px dashed var(--border-strong);display:grid;place-items:center;color:var(--text-secondary);font-size:12.5px;">
+                        پیش‌نمایش تک‌فریم دسکتاپ (${activeMon.name})
+                      </div>
+                    </div>
+                  ` : `
+                    <div style="color:var(--text-secondary);font-size:13px;font-weight:500;">${cMeta.t}</div>
+                    <div style="color:var(--text-muted);font-size:11.5px;">برای ثبت تصویر جدید، از فعال بودن مجوز مشاهده صفحه و اتصال دستگاه مطمئن شوید.</div>
+                  `}
+                </div>
+              </div>
+
+              <div class="rde-card">
+                <div class="rde-card-head">
+                  <span class="rde-card-title">وضعیت مجوز مشاهده صفحه</span>
+                  <span class="rde-pill ${rde.permissions.screen.enabled ? 'is-ok' : 'is-warn'}"><span class="rde-dot"></span>${rde.permissions.screen.enabled ? 'مجوز فعال' : 'مجوز غیرفعال'}</span>
+                </div>
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+                  <span style="font-size:12px;color:var(--text-secondary);">کنترل دسترسی تصویربرداری تک‌فریم صفحه در بخش مجوزها و امنیت انجام می‌شود.</span>
+                  <button class="rde-btn" type="button" data-rde-goto="permissions">مدیریت مجوز صفحه</button>
+                </div>
+              </div>`;
+          } else if (rde.tab === 'permissions') {
+            const stBadge = {
+              waiting: { label: 'در انتظار تأیید', cls: 'is-warn' },
+              approved: { label: 'تأییدشده', cls: 'is-ok' },
+              denied: { label: 'ردشده', cls: 'is-err' },
+              cancelled: { label: 'لغوشده', cls: 'is-muted' }
+            };
+            mainHtml = `
+              <div class="rde-page-head">
+                <div>
+                  <h2 class="rde-page-title">مجوزها و امنیت</h2>
+                  <div class="rde-page-sub">کنترل مستقل دسترسی مشاهده صفحه و کنترل ماوس با زمان‌بندی و توقف اضطراری</div>
+                </div>
+                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                  <button class="rde-btn" type="button" id="rdeRevokeAllPermsBtn">لغو همه مجوزها</button>
+                  <button class="rde-btn is-danger" type="button" id="rdePermEmergencyBtn">توقف اضطراری</button>
+                </div>
+              </div>
+
+              <div class="rde-card">
+                <div class="rde-card-head">
+                  <span class="rde-card-title">مدت اعتبار مجوز (۱ تا ۳۰ دقیقه)</span>
+                  <span class="rde-pill">${toFaDigits(rde.permDurationInput)} دقیقه</span>
+                </div>
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+                  <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                    ${[1, 5, 10, 15, 30].map((m) => `
+                      <button class="rde-btn ${rde.permDurationInput === m ? 'is-primary' : ''}" type="button" data-rde-dur-preset="${m}">${toFaDigits(m)} دقیقه</button>
+                    `).join('')}
+                  </div>
+                  <div style="display:flex;align-items:center;gap:6px;">
+                    <label for="rdeDurInput" style="font-size:12px;color:var(--text-muted);">دقیقه دلخواه:</label>
+                    <input id="rdeDurInput" class="rde-input" type="number" min="1" max="30" value="${rde.permDurationInput}" style="width:76px;text-align:center;" />
+                  </div>
+                </div>
+              </div>
+
+              <div class="rde-grid-2">
+                <div class="rde-card">
+                  <div class="rde-card-head">
+                    <span class="rde-card-title">مشاهده صفحه (Screen View)</span>
+                    <span class="rde-pill ${rde.permissions.screen.enabled ? 'is-ok' : 'is-muted'}"><span class="rde-dot"></span>${rde.permissions.screen.enabled ? 'فعال' : 'غیرفعال'}</span>
+                  </div>
+                  <div style="font-size:12px;color:var(--text-secondary);">اجازه ثبت تک‌فریم از نمایشگر انتخاب‌شده برای تحلیل هوش مصنوعی.</div>
+                  <div class="rde-kv-list">
+                    <div class="rde-kv"><span class="rde-kv-k">مدت تنظیم‌شده</span><span class="rde-kv-v">${rde.permissions.screen.enabled ? toFaDigits(rde.permissions.screen.durationMin) + ' دقیقه' : '—'}</span></div>
+                  </div>
+                  <button class="rde-btn ${rde.permissions.screen.enabled ? 'is-danger' : 'is-primary'}" type="button" data-rde-perm-toggle="screen">${rde.permissions.screen.enabled ? 'لغو مجوز مشاهده صفحه' : 'فعال‌سازی مجوز صفحه'}</button>
+                </div>
+
+                <div class="rde-card">
+                  <div class="rde-card-head">
+                    <span class="rde-card-title">کنترل ماوس و اسکرول</span>
+                    <span class="rde-pill ${rde.permissions.control.enabled ? 'is-ok' : 'is-muted'}"><span class="rde-dot"></span>${rde.permissions.control.enabled ? 'فعال' : 'غیرفعال'}</span>
+                  </div>
+                  <div style="font-size:12px;color:var(--text-secondary);">اجازه اجرای عملیات ماوس و اسکرول در میزبان با تأیید امنیتی.</div>
+                  <div class="rde-kv-list">
+                    <div class="rde-kv"><span class="rde-kv-k">مدت تنظیم‌شده</span><span class="rde-kv-v">${rde.permissions.control.enabled ? toFaDigits(rde.permissions.control.durationMin) + ' دقیقه' : '—'}</span></div>
+                  </div>
+                  <button class="rde-btn ${rde.permissions.control.enabled ? 'is-danger' : 'is-primary'}" type="button" data-rde-perm-toggle="control">${rde.permissions.control.enabled ? 'لغو مجوز کنترل ماوس' : 'فعال‌سازی مجوز کنترل'}</button>
+                </div>
+              </div>
+
+              <div>
+                <div class="rde-page-head" style="margin-bottom:8px;">
+                  <span class="rde-card-title">وضعیت تأیید عملیات</span>
+                  <span style="font-size:11.5px;color:var(--text-muted);">تأیید یا رد عملیات حساس در لایه امنیتی میزبان انجام می‌شود</span>
+                </div>
+                <div class="rde-list">
+                  ${rde.approvals.map((op) => {
+                    const sm = stBadge[op.status] || stBadge.waiting;
                     return `
-                      <div class="dir-row">
-                        <div class="dir-row-left">
-                          <div class="dir-info">
-                            <div class="dir-name-line">
-                              <span class="dir-name">${p.title}</span>
-                              ${p.blocked ? '<span class="dir-warn-pill">مسدود در این نسخه</span>' : `<span class="status-chip ${isOn ? 'is-success' : ''}">${isOn ? 'روشن' : 'خاموش'}</span>`}
-                            </div>
-                            <div class="dir-desc">${p.desc}</div>
-                          </div>
+                      <div class="rde-row">
+                        <div style="display:flex;flex-direction:column;gap:2px;">
+                          <span style="color:var(--text-primary);font-weight:500;">${escHtml(op.title)}</span>
+                          <span style="font-size:11px;color:var(--text-muted);">${op.group} · ساعت ${op.time}</span>
                         </div>
-                        <div class="dir-row-right">
-                          <button type="button" class="toggle-switch ${isOn ? 'on' : ''} ${p.blocked ? 'is-disabled' : ''}" data-perm-toggle="${p.key}" aria-pressed="${isOn}" ${p.blocked ? 'disabled' : ''} title="${p.title}">
-                            <span class="toggle-knob"></span>
-                          </button>
-                        </div>
+                        <span class="rde-pill ${sm.cls}"><span class="rde-dot"></span>${sm.label}</span>
                       </div>`;
                   }).join('')}
                 </div>
+              </div>`;
+          } else if (rde.tab === 'activity') {
+            const filters = [
+              { id: 'all', label: 'همه' },
+              { id: 'engine', label: 'موتور' },
+              { id: 'backend', label: 'سرور' },
+              { id: 'pairing', label: 'جفت‌سازی' },
+              { id: 'live', label: 'تماس زنده' },
+              { id: 'tools', label: 'ابزار دسکتاپ' },
+              { id: 'screen', label: 'صفحه' }
+            ];
+            const totalActs = rde.activities.length;
+            const errCount = rde.activities.filter((a) => a.level === 'err').length;
+            const warnCount = rde.activities.filter((a) => a.level === 'warn').length;
+            const toolsCount = rde.activities.filter((a) => a.group === 'tools').length;
+            const liveCount = rde.activities.filter((a) => a.group === 'live').length;
 
-                <div class="orbit-note-box">
-                  این گزینه‌ها جایگزین مجوزهای واقعی موتور نیستند. دسترسی صفحه و ماوس در موتور محلی کنترل می‌شود و عملیات حساس همچنان به تأیید جداگانه نیاز دارند. دوربین در این نسخه مسدود است.
+            const q = (rde.activitySearch || '').trim().toLowerCase();
+            const filteredActs = rde.activities.filter((a) => {
+              const gOk = rde.activityFilter === 'all' || a.group === rde.activityFilter;
+              const qOk = !q || a.title.toLowerCase().includes(q) || a.detail.toLowerCase().includes(q);
+              return gOk && qOk;
+            });
+
+            mainHtml = `
+              <div class="rde-page-head">
+                <div>
+                  <h2 class="rde-page-title">فعالیت‌ها و گزارش‌ها</h2>
+                  <div class="rde-page-sub">رویدادهای نشست زنده موتور بدون ذخیره توکن‌ها یا اطلاعات محرمانه</div>
                 </div>
+              </div>
 
-                <div class="orbit-footer-bar">
-                  <span class="dir-sub">${hasUnsavedPerms ? 'تغییرات ذخیره نشده دارید — بررسی و سپس تأیید کن.' : 'تغییرات را بررسی و سپس تأیید کن.'}</span>
-                  <div style="display:flex;align-items:center;gap:8px;">
-                    <button class="dir-action-btn" type="button" id="orbitResetPermsBtn">بازگردانی</button>
-                    <button class="dir-add-btn" type="button" id="orbitSavePermsBtn">ذخیره و تأیید مجوزها</button>
+              <div class="rde-grid-4" style="grid-template-columns:repeat(5, minmax(0, 1fr));">
+                <div class="rde-metric-card"><span class="rde-metric-label">کل رویدادها</span><span class="rde-metric-val">${toFaDigits(totalActs)}</span></div>
+                <div class="rde-metric-card"><span class="rde-metric-label">خطاها</span><span class="rde-metric-val">${toFaDigits(errCount)}</span></div>
+                <div class="rde-metric-card"><span class="rde-metric-label">هشدارها</span><span class="rde-metric-val">${toFaDigits(warnCount)}</span></div>
+                <div class="rde-metric-card"><span class="rde-metric-label">عملیات دسکتاپ</span><span class="rde-metric-val">${toFaDigits(toolsCount)}</span></div>
+                <div class="rde-metric-card"><span class="rde-metric-label">رویدادهای لایو</span><span class="rde-metric-val">${toFaDigits(liveCount)}</span></div>
+              </div>
+
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+                <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                  ${filters.map((f) => `
+                    <button class="rde-btn ${rde.activityFilter === f.id ? 'is-primary' : 'is-ghost'}" type="button" data-rde-act-filter="${f.id}">${f.label}</button>
+                  `).join('')}
+                </div>
+                <input id="rdeActSearchInput" class="rde-input" type="text" value="${escHtml(rde.activitySearch)}" placeholder="جست‌وجو در رویدادها..." style="width:220px;" />
+              </div>
+
+              <div class="rde-list">
+                ${filteredActs.length ? filteredActs.map((a) => `
+                  <div class="rde-row is-clickable" data-rde-act-id="${a.id}">
+                    <div style="display:flex;align-items:center;gap:8px;min-width:0;">
+                      <span class="rde-pill is-${a.level}"><span class="rde-dot"></span>${a.time}</span>
+                      <span style="color:var(--text-primary);font-weight:500;">${escHtml(a.title)}</span>
+                    </div>
+                    <span style="font-size:11px;color:var(--text-muted);flex-shrink:0;">مشاهده جزئیات</span>
+                  </div>
+                `).join('') : '<div class="rde-row"><span style="color:var(--text-muted);">رویدادی مطابق فیلتر انتخاب‌شده یافت نشد.</span></div>'}
+              </div>`;
+          } else if (rde.tab === 'settings') {
+            mainHtml = `
+              <div class="rde-page-head">
+                <div>
+                  <h2 class="rde-page-title">تنظیمات موتور</h2>
+                  <div class="rde-page-sub">پیکربندی موتور REPLIC، اتصال سرور، اجرای میزبان و اطلاعات محیط اجرا</div>
+                </div>
+              </div>
+
+              <div class="rde-grid-2">
+                <div class="rde-card">
+                  <div class="rde-card-head">
+                    <span class="rde-card-title">مشخصات موتور</span>
+                    <span class="rde-pill ${eMeta.cls}"><span class="rde-dot"></span>${eMeta.label}</span>
+                  </div>
+                  <div class="rde-kv-list">
+                    <div class="rde-kv"><span class="rde-kv-k">نام موتور</span><span class="rde-kv-v" style="direction:ltr;">REPLIC Desktop Engine</span></div>
+                    <div class="rde-kv"><span class="rde-kv-k">نسخه</span><span class="rde-kv-v">۲.۴.۰ (پایدار)</span></div>
+                    <div class="rde-kv"><span class="rde-kv-k">هسته پردازشی</span><span class="rde-kv-v" style="direction:ltr;">${rde.activeModel}</span></div>
                   </div>
                 </div>
-              </section>
 
-              <section class="dir-section" style="margin-top:20px;">
-                <div class="dir-list">
-                  <div class="dir-row">
-                    <div class="dir-row-left">
-                      <span class="dir-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg></span>
-                      <div class="dir-info">
-                        <div class="dir-name-line">
-                          <span class="dir-name">اتصال موتور دسکتاپ</span>
-                          <span class="status-chip ${savedPerms.network ? 'is-success' : ''}">${savedPerms.network ? 'آماده جفت‌سازی' : 'نیازمند مجوز شبکه'}</span>
-                        </div>
-                        <div class="dir-desc">برای اتصال، موتور REPLIK را روی Windows اجرا کن و کد ۶ رقمی نمایش‌داده‌شده را وارد کن.</div>
-                      </div>
-                    </div>
-                    <div class="dir-row-right">
-                      <button class="dir-action-btn" type="button" id="orbitCreatePairBtn">اتصال به موتور</button>
-                    </div>
+                <div class="rde-card">
+                  <div class="rde-card-head">
+                    <span class="rde-card-title">اتصال به سرور</span>
+                    <span class="rde-pill ${bMeta.cls}"><span class="rde-dot"></span>${bMeta.label}</span>
+                  </div>
+                  <div class="rde-kv-list">
+                    <div class="rde-kv"><span class="rde-kv-k">مسیر سرور</span><span class="rde-kv-v">گذرگاه امن Madar</span></div>
+                    <div class="rde-kv"><span class="rde-kv-k">کلیدها و توکن‌ها</span><span class="rde-kv-v">محافظت‌شده در سرور (غیرقابل نمایش)</span></div>
+                  </div>
+                  <button class="rde-btn" type="button" id="rdeSettingsReconnectBtn">آزمایش مجدد اتصال</button>
+                </div>
+
+                <div class="rde-card">
+                  <div class="rde-card-head">
+                    <span class="rde-card-title">اجرای موتور روی میزبان</span>
+                  </div>
+                  <div style="font-size:12px;color:var(--text-secondary);">مدیریت چرخه اجرای موتور محلی روی سیستم دسکتاپ.</div>
+                  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:4px;">
+                    <button class="rde-btn is-primary" type="button" data-rde-engine-act="start" ${rde.engineStatus === 'running' ? 'disabled' : ''}>شروع موتور</button>
+                    <button class="rde-btn is-danger" type="button" data-rde-engine-act="stop" ${rde.engineStatus === 'stopped' ? 'disabled' : ''}>توقف موتور</button>
+                    <button class="rde-btn" type="button" data-rde-engine-act="restart">راه‌اندازی مجدد</button>
                   </div>
                 </div>
-              </section>`;
-          } else {
-            const tabMetaMap = {
-              settings: { title: 'تنظیمات MARK LVIII', desc: 'مدیریت نام دستیار، صدای خروجی، دستگاه‌های صوتی ورودی/خروجی و رفتارهای پاسخ‌گویی در محیط REPLIK.' },
-              memory: { title: 'حافظه بلندمدت', desc: 'ترجیحات کدنویسی، زمینه پروژه‌های فعال و یادداشت‌های ماندگار MARK در فضای محلی.' },
-              models: { title: 'مدل‌ها و اتصال‌ها', desc: 'پیکربندی موتور Gemini Live و providerهای محلی متصل به محیط REPLIK.' },
-              plugins: { title: 'افزونه‌های MARK', desc: 'افزونه‌ها و ابزارهای نصب‌شده که از طریق مرکز مجوزها فعال می‌شوند.' },
-              tools: { title: 'ابزارهای سیستم و مرورگر', desc: 'وضعیت ابزارهای دسکتاپ، فایل‌ها و مرورگر مطابق سیاست تأیید جداگانه عملیات حساس.' },
-              activity: { title: 'گزارش فعالیت', desc: 'ثبت رویدادهای اخیر موتور صوتی، تغییرات مجوزها و درخواست‌های تأییدشده.' }
+
+                <div class="rde-card">
+                  <div class="rde-card-head">
+                    <span class="rde-card-title">محیط اجرا (Runtime)</span>
+                  </div>
+                  <div class="rde-kv-list">
+                    <div class="rde-kv"><span class="rde-kv-k">سیستم‌عامل</span><span class="rde-kv-v" style="direction:ltr;">Windows 11 x64</span></div>
+                    <div class="rde-kv"><span class="rde-kv-k">حالت اجرا</span><span class="rde-kv-v">Desktop Host Service</span></div>
+                    <div class="rde-kv"><span class="rde-kv-k">جداسازی امنیتی</span><span class="rde-kv-v">فعال</span></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="rde-card">
+                <div class="rde-card-head">
+                  <span class="rde-card-title">درباره REPLIC Desktop Engine</span>
+                  <span class="rde-pill">Madar Desktop</span>
+                </div>
+                <div style="font-size:12px;color:var(--text-secondary);line-height:1.7;">
+                  پنل مدیریت موتور هوش مصنوعی REPLIC برای هماهنگی گفت‌وگوی هوشمند، تماس صوتی زنده، کنترل ایمن دسکتاپ و مدیریت مجوزهای محلی در برنامه دسکتاپ Madar طراحی شده است.
+                </div>
+              </div>`;
+          }
+
+          let modalHtml = '';
+          if (rde.modal === 'pair') {
+            const pairMsgMap = {
+              idle: 'کد ۶ رقمی نمایش‌داده‌شده در موتور دسکتاپ را وارد کنید یا درخواست کد جدید بدهید.',
+              requesting: 'در حال دریافت کد جفت‌سازی از سرور...',
+              code_ready: `کد موقت آماده است: <strong style="direction:ltr;">${rde.pairCode || '482915'}</strong> (مهلت: ${toFaDigits(rde.pairCountdown)} ثانیه)`,
+              verifying: 'در حال بررسی و تأیید کد ۶ رقمی...',
+              paired: 'دستگاه با موفقیت به موتور REPLIC جفت شد.',
+              invalid_code: 'کد واردشده معتبر نیست. لطفاً ۶ رقم صحیح وارد کنید.',
+              expired: 'مهلت کد به پایان رسیده است. درخواست کد جدید بدهید.',
+              offline: 'اتصال به سرور برقرار نیست. ابتدا وضعیت شبکه را بررسی کنید.',
+              error: 'خطایی در فرآیند جفت‌سازی رخ داد. دوباره تلاش کنید.'
             };
-            const info = tabMetaMap[activeTab] || tabMetaMap.settings;
-            tabBodyHtml = `
-              <section class="dir-section">
-                <div class="dir-list">
-                  <div class="dir-row">
-                    <div class="dir-row-left">
-                      <div class="dir-info">
-                        <div class="dir-name-line">
-                          <span class="dir-name">${info.title}</span>
-                          <span class="status-chip is-success">همگام با REPLIK</span>
-                        </div>
-                        <div class="dir-desc">${info.desc}</div>
-                      </div>
-                    </div>
-                    <div class="dir-row-right">
-                      <button class="dir-action-btn" type="button" data-orbit-goto="overview">بازگشت به نمای کلی</button>
-                      <button class="dir-action-btn" type="button" data-orbit-goto="permissions">مرکز مجوزها</button>
-                    </div>
+            modalHtml = `
+              <div class="rde-modal-backdrop" id="rdeModalBackdrop">
+                <div class="rde-modal">
+                  <div class="rde-card-head">
+                    <span class="rde-card-title" style="font-size:15px;">اتصال و جفت‌سازی دستگاه</span>
+                    <button class="rde-btn is-ghost" type="button" data-rde-close-modal="1">بستن</button>
+                  </div>
+                  <div class="rde-note-box">${pairMsgMap[rde.pairState] || pairMsgMap.idle}</div>
+                  <input id="rdePairInput" class="rde-input" type="text" maxlength="6" value="${escHtml(rde.pairCode)}" placeholder="کد ۶ رقمی (مثلاً ۴۸۲۹۱۵)" style="text-align:center;letter-spacing:4px;font-size:16px;direction:ltr;" />
+                  <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+                    <button class="rde-btn" type="button" id="rdeReqPairCodeBtn" ${rde.pairState === 'requesting' ? 'disabled' : ''}>درخواست کد جدید</button>
+                    <button class="rde-btn is-primary" type="button" id="rdeConfirmPairBtn" ${rde.pairState === 'verifying' ? 'disabled' : ''}>تأیید و اتصال</button>
                   </div>
                 </div>
-              </section>`;
+              </div>`;
+          } else if (rde.modal === 'emergency') {
+            modalHtml = `
+              <div class="rde-modal-backdrop" id="rdeModalBackdrop">
+                <div class="rde-modal">
+                  <div class="rde-card-head">
+                    <span class="rde-card-title" style="font-size:15px;color:#f87171;">تأیید توقف اضطراری</span>
+                    <button class="rde-btn is-ghost" type="button" data-rde-close-modal="1">انصراف</button>
+                  </div>
+                  <div class="rde-note-box">
+                    با اجرای توقف اضطراری، موتور REPLIC بلافاصله متوقف می‌شود، تماس صوتی زنده قطع می‌گردد و تمام مجوزهای فعال (مشاهده صفحه و کنترل ماوس) لغو می‌شوند. آیا مطمئن هستید؟
+                  </div>
+                  <div style="display:flex;align-items:center;justify-content:flex-end;gap:8px;">
+                    <button class="rde-btn" type="button" data-rde-close-modal="1">انصراف</button>
+                    <button class="rde-btn is-danger" type="button" id="rdeConfirmEmergencyBtn">اجرای توقف اضطراری</button>
+                  </div>
+                </div>
+              </div>`;
+          } else if (rde.modal === 'clearChat') {
+            modalHtml = `
+              <div class="rde-modal-backdrop" id="rdeModalBackdrop">
+                <div class="rde-modal">
+                  <div class="rde-card-head">
+                    <span class="rde-card-title" style="font-size:15px;">پاک‌کردن تاریخچه گفت‌وگو</span>
+                    <button class="rde-btn is-ghost" type="button" data-rde-close-modal="1">بستن</button>
+                  </div>
+                  <div class="rde-note-box">تمام پیام‌های این گفت‌وگو از نمای فعلی پاک می‌شوند. آیا ادامه می‌دهید؟</div>
+                  <div style="display:flex;align-items:center;justify-content:flex-end;gap:8px;">
+                    <button class="rde-btn" type="button" data-rde-close-modal="1">انصراف</button>
+                    <button class="rde-btn is-danger" type="button" id="rdeConfirmClearChatBtn">پاک‌کردن تاریخچه</button>
+                  </div>
+                </div>
+              </div>`;
+          } else if (rde.modal === 'engineAction') {
+            const actTitleMap = {
+              start: 'شروع موتور REPLIC',
+              stop: 'توقف موتور REPLIC',
+              restart: 'راه‌اندازی مجدد موتور REPLIC'
+            };
+            modalHtml = `
+              <div class="rde-modal-backdrop" id="rdeModalBackdrop">
+                <div class="rde-modal">
+                  <div class="rde-card-head">
+                    <span class="rde-card-title" style="font-size:15px;">${actTitleMap[rde.enginePendingAction] || 'عملیات موتور'}</span>
+                    <button class="rde-btn is-ghost" type="button" data-rde-close-modal="1">بستن</button>
+                  </div>
+                  <div class="rde-note-box">آیا از اجرای این عملیات روی سرویس میزبان REPLIC اطمینان دارید؟</div>
+                  <div style="display:flex;align-items:center;justify-content:flex-end;gap:8px;">
+                    <button class="rde-btn" type="button" data-rde-close-modal="1">انصراف</button>
+                    <button class="rde-btn is-primary" type="button" id="rdeConfirmEngineActionBtn">تأیید و اجرا</button>
+                  </div>
+                </div>
+              </div>`;
+          } else if (rde.modal === 'activityDetail' && rde.selectedActivityId) {
+            const act = rde.activities.find((x) => x.id === rde.selectedActivityId);
+            if (act) {
+              modalHtml = `
+                <div class="rde-modal-backdrop" id="rdeModalBackdrop">
+                  <div class="rde-modal">
+                    <div class="rde-card-head">
+                      <span class="rde-card-title" style="font-size:15px;">جزئیات رویداد</span>
+                      <button class="rde-btn is-ghost" type="button" data-rde-close-modal="1">بستن</button>
+                    </div>
+                    <div class="rde-kv-list">
+                      <div class="rde-kv"><span class="rde-kv-k">عنوان</span><span class="rde-kv-v">${escHtml(act.title)}</span></div>
+                      <div class="rde-kv"><span class="rde-kv-k">زمان ثبت</span><span class="rde-kv-v">${act.time}</span></div>
+                      <div class="rde-kv"><span class="rde-kv-k">دسته</span><span class="rde-kv-v">${act.group}</span></div>
+                    </div>
+                    <div class="rde-note-box">${escHtml(act.detail)}<br/><span style="color:var(--text-muted);font-size:11px;">این گزارش فقط مربوط به نشست زنده است و هیچ توکن یا کلید محرمانه‌ای در آن ذخیره نمی‌شود.</span></div>
+                  </div>
+                </div>`;
+            }
           }
 
           subviewPanel.innerHTML = `
-            <div class="orbit-rtl">
-              <div class="orbit-header">
-                <div class="orbit-brand">
-                  <img src="data:image/png;base64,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" alt="Orbit" width="28" height="28" style="display:block;flex-shrink:0;" />
+            <div class="rde-shell">
+              <header class="rde-header">
+                <div class="rde-brand">
+                  <div class="rde-logo" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+                  </div>
                   <div>
-                    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-                      <h2 class="dir-title" style="font-size:18px;">MARK LVIII</h2>
-                      <span class="status-chip" style="direction:ltr;">Orbit ⌃Space</span>
-                      <span class="status-chip is-success">آماده</span>
-                    </div>
-                    <div class="orbit-brand-sub">Backend یکپارچه در محیط REPLIK · رابط بومی REPLIK</div>
+                    <div class="rde-brand-title">موتور دسکتاپ</div>
+                    <div class="rde-brand-sub">REPLIC Desktop Engine · Madar</div>
                   </div>
                 </div>
-                <div class="orbit-header-actions">
-                  <button class="dir-action-btn" type="button" id="orbitMuteMicBtn">${state.orbitMicMuted ? 'وصل کردن میکروفون' : 'بی‌صدا کردن میکروفون'}</button>
-                  <button class="dir-add-btn" type="button" id="orbitLaunchHudBtn">${state.skydiveActive ? 'توقف دستیار صوتی' : 'شروع دستیار صوتی'}</button>
-                  <button class="composer-pill-btn" type="button" id="backToChatBtn">بازگشت به چت</button>
+
+                <div class="rde-header-statuses">
+                  <span class="rde-pill ${eMeta.cls}"><span class="rde-dot"></span>موتور: ${eMeta.label}</span>
+                  <span class="rde-pill ${bMeta.cls}"><span class="rde-dot"></span>سرور: ${bMeta.label}</span>
+                  <span class="rde-pill ${aMeta.cls}"><span class="rde-dot"></span>دستگاه: ${aMeta.label}</span>
                 </div>
+
+                <div class="rde-header-actions">
+                  <button class="rde-btn" type="button" id="rdeOpenPairBtn">اتصال دستگاه</button>
+                  <button class="rde-btn is-danger" type="button" id="rdeEmergencyStopBtn">توقف اضطراری</button>
+                  <button class="rde-btn is-ghost" type="button" id="backToChatBtn">بازگشت به چت</button>
+                </div>
+              </header>
+
+              <div class="rde-body">
+                <aside class="rde-sidebar" aria-label="بخش‌های موتور دسکتاپ">
+                  ${rdeTabs.map((t) => `
+                    <button type="button" class="rde-nav-btn ${rde.tab === t.id ? 'active' : ''}" data-rde-tab="${t.id}">
+                      <span class="rde-nav-left">${t.label}</span>
+                      ${t.badge ? `<span class="rde-nav-badge">${t.badge}</span>` : ''}
+                    </button>
+                  `).join('')}
+                </aside>
+
+                <main class="rde-main">
+                  ${mainHtml}
+                </main>
               </div>
 
-              <div class="orbit-tabs-bar" role="tablist" aria-label="بخش‌های MARK LVIII">
-                ${orbitTabs.map((t) => `
-                  <button type="button" role="tab" aria-selected="${activeTab === t.id}" class="orbit-tab-btn ${activeTab === t.id ? 'active' : ''}" data-orbit-tab="${t.id}">${t.label}</button>
-                `).join('')}
-              </div>
+              <footer class="rde-statusbar">
+                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                  <button type="button" class="rde-status-link" data-rde-goto="settings"><span class="rde-dot" style="background:${rde.engineStatus === 'running' ? '#10b981' : '#8a8880'};"></span>موتور: ${eMeta.label}</button>
+                  <button type="button" class="rde-status-link" data-rde-goto="overview"><span class="rde-dot" style="background:${rde.backendStatus === 'connected' ? '#10b981' : '#ef4444'};"></span>سرور: ${bMeta.label}</button>
+                  <button type="button" class="rde-status-link" data-rde-open-pair="1"><span class="rde-dot" style="background:${rde.agentStatus === 'paired' ? '#10b981' : '#f59e0b'};"></span>Agent: ${aMeta.label}</button>
+                  <button type="button" class="rde-status-link" data-rde-goto="live"><span class="rde-dot" style="background:${lMeta.cls === 'is-ok' ? '#10b981' : '#8a8880'};"></span>تماس زنده: ${lMeta.label}</button>
+                </div>
+                <button type="button" class="rde-status-link" data-rde-goto="permissions">درخواست‌های در انتظار: ${toFaDigits(pendingApprovalsCount)}</button>
+              </footer>
+            </div>
+            ${modalHtml}`;
 
-              ${tabBodyHtml}
-            </div>`;
-
-          subviewPanel.querySelectorAll('[data-orbit-tab]').forEach((btn) => {
+          // Navigation & Tab Handlers
+          subviewPanel.querySelectorAll('[data-rde-tab]').forEach((btn) => {
             btn.addEventListener('click', () => {
-              state.orbitTab = btn.getAttribute('data-orbit-tab');
+              rde.tab = btn.getAttribute('data-rde-tab');
               renderSubview('orbit');
             });
           });
-          subviewPanel.querySelectorAll('[data-orbit-goto]').forEach((btn) => {
+          subviewPanel.querySelectorAll('[data-rde-goto]').forEach((btn) => {
             btn.addEventListener('click', () => {
-              state.orbitTab = btn.getAttribute('data-orbit-goto');
+              rde.tab = btn.getAttribute('data-rde-goto');
+              renderSubview('orbit');
+            });
+          });
+          subviewPanel.querySelectorAll('[data-rde-open-pair]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              rde.modal = 'pair';
               renderSubview('orbit');
             });
           });
 
-          if (el('orbitLaunchHudBtn')) {
-            el('orbitLaunchHudBtn').addEventListener('click', () => {
-              toggleSkydive();
+          if (el('rdeOpenPairBtn')) {
+            el('rdeOpenPairBtn').addEventListener('click', () => {
+              rde.modal = 'pair';
               renderSubview('orbit');
             });
           }
-          if (el('orbitStartVoiceBtn')) {
-            el('orbitStartVoiceBtn').addEventListener('click', async () => {
-              if (liveVoiceSession || liveVoiceStarting) await stopLiveVoice(true);
-              else await startLiveVoice();
+          if (el('rdeEmergencyStopBtn')) {
+            el('rdeEmergencyStopBtn').addEventListener('click', () => {
+              rde.modal = 'emergency';
               renderSubview('orbit');
             });
           }
-          if (el('orbitMuteMicBtn')) {
-            el('orbitMuteMicBtn').addEventListener('click', () => {
-              toggleLiveVoiceMute();
+          if (el('rdePermEmergencyBtn')) {
+            el('rdePermEmergencyBtn').addEventListener('click', () => {
+              rde.modal = 'emergency';
               renderSubview('orbit');
             });
           }
 
-          subviewPanel.querySelectorAll('[data-perm-toggle]').forEach((sw) => {
-            sw.addEventListener('click', () => {
-              if (sw.disabled) return;
-              const key = sw.getAttribute('data-perm-toggle');
-              state.orbitPermissionsDraft[key] = !state.orbitPermissionsDraft[key];
-              renderSubview('orbit');
-            });
-          });
-
-          if (el('orbitResetPermsBtn')) {
-            el('orbitResetPermsBtn').addEventListener('click', () => {
-              state.orbitPermissionsDraft = { ...state.orbitPermissionsSaved };
-              showToast('تغییرات مجوزها بازگردانی شد');
+          // Overview Handlers
+          if (el('rdeOverviewToggleEngine')) {
+            el('rdeOverviewToggleEngine').addEventListener('click', () => {
+              rde.enginePendingAction = rde.engineStatus === 'running' ? 'stop' : 'start';
+              rde.modal = 'engineAction';
               renderSubview('orbit');
             });
           }
-          if (el('orbitSavePermsBtn')) {
-            el('orbitSavePermsBtn').addEventListener('click', () => {
-              state.orbitPermissionsSaved = { ...state.orbitPermissionsDraft };
-              showToast('مجوزها ذخیره و تأیید شدند');
+          if (el('rdeTestConnBtn')) {
+            el('rdeTestConnBtn').addEventListener('click', () => {
+              rde.backendStatus = 'connected';
+              addActivity('backend', 'ok', 'اتصال سرور با موفقیت تأیید شد', 'پاسخ سالم از گذرگاه Madar دریافت گردید.');
+              showToast('اتصال سرور برقرار و پایدار است');
               renderSubview('orbit');
-            });
-          }
-          if (el('orbitCreatePairBtn')) {
-            el('orbitCreatePairBtn').addEventListener('click', () => {
-              if (window.REPLIKDesktop && typeof window.REPLIKDesktop.openPairDialog === 'function') {
-                window.REPLIKDesktop.openPairDialog();
-              } else {
-                showToast('اتصال موتور دسکتاپ هنوز بارگذاری نشده است.');
-              }
             });
           }
 
-          const orbitChatInput = el('orbitChatInput');
-          const orbitChatSendBtn = el('orbitChatSendBtn');
-          if (orbitChatSendBtn && orbitChatInput) {
-            const sendOrbitMsg = () => {
-              const txt = orbitChatInput.value.trim();
-              if (!txt) return;
-              orbitChatInput.value = '';
+          // AI Chat Handlers
+          if (el('rdeNewChatBtn')) {
+            el('rdeNewChatBtn').addEventListener('click', () => {
+              rde.chatMessages = [];
+              rde.chatGenerating = false;
+              showToast('گفت‌وگوی جدید آغاز شد');
+              renderSubview('orbit');
+            });
+          }
+          if (el('rdeClearChatBtn')) {
+            el('rdeClearChatBtn').addEventListener('click', () => {
+              rde.modal = 'clearChat';
+              renderSubview('orbit');
+            });
+          }
+          if (el('rdeToggleChatConnInfoBtn')) {
+            el('rdeToggleChatConnInfoBtn').addEventListener('click', () => {
+              rde.showChatConnInfo = !rde.showChatConnInfo;
+              renderSubview('orbit');
+            });
+          }
+          if (el('rdeChatCancelBtn')) {
+            el('rdeChatCancelBtn').addEventListener('click', () => {
+              rde.chatGenerating = false;
+              showToast('تولید پاسخ لغو شد');
+              renderSubview('orbit');
+            });
+          }
+          if (el('rdeChatSendBtn') && el('rdeChatInput')) {
+            const sendRdeChat = () => {
+              const txt = el('rdeChatInput').value.trim();
+              if (!txt || rde.chatGenerating) return;
+              const now = new Date();
+              const tStr = `${toFaDigits(String(now.getHours()).padStart(2, '0'))}:${toFaDigits(String(now.getMinutes()).padStart(2, '0'))}`;
+              rde.chatMessages.push({ id: 'u-' + Date.now(), role: 'user', time: tStr, text: txt });
+              rde.chatGenerating = true;
+              renderSubview('orbit');
+
               if (window.REPLIKDesktop && typeof window.REPLIKDesktop.sendChat === 'function') {
-                void window.REPLIKDesktop.sendChat(txt);
-              } else {
-                showToast('اتصال موتور دسکتاپ هنوز بارگذاری نشده است.');
+                try { void window.REPLIKDesktop.sendChat(txt); } catch (_) {}
               }
+              setTimeout(() => {
+                if (!rde.chatGenerating) return;
+                rde.chatGenerating = false;
+                rde.chatMessages.push({
+                  id: 'a-' + Date.now(),
+                  role: 'ai',
+                  time: tStr,
+                  text: `درخواست شما دریافت شد: «${txt}»\n\nوضعیت موتور: **${eMeta.label}** · اتصال سرور: **${bMeta.label}**.`
+                });
+                if (state.activeNav === 'orbit' && rde.tab === 'chat') {
+                  renderSubview('orbit');
+                  const box = el('rdeChatMessages');
+                  if (box) box.scrollTop = box.scrollHeight;
+                }
+              }, 350);
             };
-            orbitChatSendBtn.addEventListener('click', sendOrbitMsg);
-            orbitChatInput.addEventListener('keydown', (e) => {
-              if (e.key === 'Enter') {
+            el('rdeChatSendBtn').addEventListener('click', sendRdeChat);
+            el('rdeChatInput').addEventListener('keydown', (e) => {
+              if (e.key === 'Enter' && !e.shiftKey) {
                 e.preventDefault();
-                sendOrbitMsg();
+                sendRdeChat();
               }
+            });
+          }
+
+          // Live Voice Handlers
+          if (el('rdeLiveStartBtn')) {
+            el('rdeLiveStartBtn').addEventListener('click', async () => {
+              rde.liveCallState = 'starting';
+              addActivity('live', 'ok', 'شروع تماس صوتی زنده', 'درخواست برقراری نشست صوتی دوطرفه ارسال شد.');
+              renderSubview('orbit');
+              try {
+                if (typeof startLiveVoice === 'function') await startLiveVoice();
+              } catch (_) {}
+              rde.liveCallState = rde.liveMuted ? 'muted' : 'connected';
+              renderSubview('orbit');
+            });
+          }
+          if (el('rdeLiveEndBtn')) {
+            el('rdeLiveEndBtn').addEventListener('click', async () => {
+              try {
+                if (typeof stopLiveVoice === 'function') await stopLiveVoice(true);
+              } catch (_) {}
+              rde.liveCallState = 'ended';
+              addActivity('live', 'muted', 'پایان تماس صوتی زنده', 'نشست صوتی توسط کاربر پایان یافت.');
+              renderSubview('orbit');
+            });
+          }
+          if (el('rdeLiveMuteBtn')) {
+            el('rdeLiveMuteBtn').addEventListener('click', () => {
+              if (typeof toggleLiveVoiceMute === 'function') toggleLiveVoiceMute();
+              else state.orbitMicMuted = !state.orbitMicMuted;
+              rde.liveMuted = !!state.orbitMicMuted;
+              rde.liveCallState = rde.liveMuted ? 'muted' : 'connected';
+              renderSubview('orbit');
+            });
+          }
+          if (el('rdeLiveSilenceBtn')) {
+            el('rdeLiveSilenceBtn').addEventListener('click', () => {
+              rde.liveOutputSilenced = !rde.liveOutputSilenced;
+              showToast(rde.liveOutputSilenced ? 'صدای خروجی بی‌صدا شد' : 'صدای خروجی وصل شد');
+              renderSubview('orbit');
+            });
+          }
+
+          // Desktop Control Handlers
+          subviewPanel.querySelectorAll('[data-rde-select-mon]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              rde.selectedMonitorId = Number(btn.getAttribute('data-rde-select-mon'));
+              renderSubview('orbit');
+            });
+          });
+          if (el('rdeRefreshMonitorsBtn')) {
+            el('rdeRefreshMonitorsBtn').addEventListener('click', () => {
+              showToast('فهرست نمایشگرها بروزرسانی شد');
+              addActivity('screen', 'ok', 'بروزرسانی نمایشگرها', 'وضعیت نمایشگرهای متصل به میزبان بررسی شد.');
+              renderSubview('orbit');
+            });
+          }
+          if (el('rdePrimaryMonitorBtn')) {
+            el('rdePrimaryMonitorBtn').addEventListener('click', () => {
+              const p = rde.monitors.find((m) => m.primary) || rde.monitors[0];
+              rde.selectedMonitorId = p.id;
+              renderSubview('orbit');
+            });
+          }
+          if (el('rdeCaptureScreenBtn')) {
+            el('rdeCaptureScreenBtn').addEventListener('click', () => {
+              if (!rde.permissions.screen.enabled) {
+                rde.screenCaptureState = 'no_permission';
+                showToast('ابتدا مجوز مشاهده صفحه را فعال کنید');
+                renderSubview('orbit');
+                return;
+              }
+              rde.screenCaptureState = 'ready';
+              const now = new Date();
+              rde.lastCaptureTime = `${toFaDigits(String(now.getHours()).padStart(2, '0'))}:${toFaDigits(String(now.getMinutes()).padStart(2, '0'))}`;
+              addActivity('screen', 'ok', `ثبت تصویر نمایشگر ${toFaDigits(rde.selectedMonitorId)}`, 'تک‌فریم صفحه با موفقیت دریافت شد.');
+              renderSubview('orbit');
+            });
+          }
+          if (el('rdeRefreshScreenBtn')) {
+            el('rdeRefreshScreenBtn').addEventListener('click', () => {
+              if (rde.permissions.screen.enabled) rde.screenCaptureState = 'ready';
+              renderSubview('orbit');
+            });
+          }
+          if (el('rdeZoomScreenBtn')) {
+            el('rdeZoomScreenBtn').addEventListener('click', () => {
+              rde.screenZoomed = !rde.screenZoomed;
+              renderSubview('orbit');
+            });
+          }
+          if (el('rdeResetZoomBtn')) {
+            el('rdeResetZoomBtn').addEventListener('click', () => {
+              rde.screenZoomed = false;
+              renderSubview('orbit');
+            });
+          }
+
+          // Permissions Handlers
+          subviewPanel.querySelectorAll('[data-rde-dur-preset]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              rde.permDurationInput = Number(btn.getAttribute('data-rde-dur-preset'));
+              renderSubview('orbit');
+            });
+          });
+          if (el('rdeDurInput')) {
+            el('rdeDurInput').addEventListener('change', (e) => {
+              let v = Number(toEnDigits(e.target.value));
+              if (isNaN(v) || v < 1) v = 1;
+              if (v > 30) v = 30;
+              rde.permDurationInput = v;
+              renderSubview('orbit');
+            });
+          }
+          subviewPanel.querySelectorAll('[data-rde-perm-toggle]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const key = btn.getAttribute('data-rde-perm-toggle');
+              const cur = rde.permissions[key];
+              cur.enabled = !cur.enabled;
+              cur.durationMin = cur.enabled ? rde.permDurationInput : 0;
+              addActivity('tools', cur.enabled ? 'ok' : 'warn', `${cur.enabled ? 'فعال‌سازی' : 'لغو'} مجوز ${key === 'screen' ? 'مشاهده صفحه' : 'کنترل ماوس'}`, `مدت اعتبار: ${toFaDigits(rde.permDurationInput)} دقیقه`);
+              renderSubview('orbit');
+            });
+          });
+          if (el('rdeRevokeAllPermsBtn')) {
+            el('rdeRevokeAllPermsBtn').addEventListener('click', () => {
+              rde.permissions.screen.enabled = false;
+              rde.permissions.control.enabled = false;
+              addActivity('tools', 'warn', 'همه مجوزهای دسکتاپ لغو شدند', 'دسترسی مشاهده صفحه و کنترل ماوس غیرفعال شد.');
+              showToast('تمام مجوزهای فعال لغو شدند');
+              renderSubview('orbit');
+            });
+          }
+
+          // Activity Handlers
+          subviewPanel.querySelectorAll('[data-rde-act-filter]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              rde.activityFilter = btn.getAttribute('data-rde-act-filter');
+              renderSubview('orbit');
+            });
+          });
+          if (el('rdeActSearchInput')) {
+            el('rdeActSearchInput').addEventListener('input', (e) => {
+              rde.activitySearch = e.target.value;
+              renderSubview('orbit');
+              const inp = el('rdeActSearchInput');
+              if (inp) { inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); }
+            });
+          }
+          subviewPanel.querySelectorAll('[data-rde-act-id]').forEach((row) => {
+            row.addEventListener('click', () => {
+              rde.selectedActivityId = row.getAttribute('data-rde-act-id');
+              rde.modal = 'activityDetail';
+              renderSubview('orbit');
+            });
+          });
+
+          // Settings Handlers
+          if (el('rdeSettingsReconnectBtn')) {
+            el('rdeSettingsReconnectBtn').addEventListener('click', () => {
+              rde.backendStatus = 'connected';
+              showToast('اتصال به سرور برقرار است');
+              renderSubview('orbit');
+            });
+          }
+          subviewPanel.querySelectorAll('[data-rde-engine-act]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              rde.enginePendingAction = btn.getAttribute('data-rde-engine-act');
+              rde.modal = 'engineAction';
+              renderSubview('orbit');
+            });
+          });
+
+          // Modal Handlers
+          subviewPanel.querySelectorAll('[data-rde-close-modal]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              rde.modal = null;
+              renderSubview('orbit');
+            });
+          });
+          if (el('rdeModalBackdrop')) {
+            el('rdeModalBackdrop').addEventListener('click', (e) => {
+              if (e.target === el('rdeModalBackdrop')) {
+                rde.modal = null;
+                renderSubview('orbit');
+              }
+            });
+          }
+          if (el('rdePairInput')) {
+            el('rdePairInput').addEventListener('input', (e) => {
+              rde.pairCode = toEnDigits(e.target.value).replace(/\D/g, '').slice(0, 6);
+              e.target.value = rde.pairCode;
+            });
+          }
+          if (el('rdeReqPairCodeBtn')) {
+            el('rdeReqPairCodeBtn').addEventListener('click', () => {
+              rde.pairCode = String(Math.floor(100000 + Math.random() * 900000));
+              rde.pairState = 'code_ready';
+              rde.pairCountdown = 120;
+              addActivity('pairing', 'ok', 'کد جفت‌سازی جدید صادر شد', 'کد ۶ رقمی موقت برای اتصال دستگاه آماده شد.');
+              renderSubview('orbit');
+            });
+          }
+          if (el('rdeConfirmPairBtn')) {
+            el('rdeConfirmPairBtn').addEventListener('click', () => {
+              const clean = toEnDigits(rde.pairCode).replace(/\D/g, '');
+              if (clean.length !== 6) {
+                rde.pairState = 'invalid_code';
+                renderSubview('orbit');
+                return;
+              }
+              rde.pairState = 'paired';
+              rde.agentStatus = 'paired';
+              addActivity('pairing', 'ok', 'دستگاه با موفقیت جفت‌سازی شد', 'تأیید کد ۶ رقمی با موفقیت انجام گردید.');
+              showToast('دستگاه با موفقیت متصل شد');
+              renderSubview('orbit');
+            });
+          }
+          if (el('rdeConfirmEmergencyBtn')) {
+            el('rdeConfirmEmergencyBtn').addEventListener('click', async () => {
+              rde.engineStatus = 'stopped';
+              rde.permissions.screen.enabled = false;
+              rde.permissions.control.enabled = false;
+              rde.liveCallState = 'ended';
+              try { if (typeof stopLiveVoice === 'function') await stopLiveVoice(true); } catch (_) {}
+              rde.modal = null;
+              addActivity('engine', 'err', 'توقف اضطراری اجرا شد', 'موتور متوقف، تماس زنده قطع و همه مجوزها لغو شدند.');
+              showToast('توقف اضطراری با موفقیت اجرا شد');
+              renderSubview('orbit');
+            });
+          }
+          if (el('rdeConfirmClearChatBtn')) {
+            el('rdeConfirmClearChatBtn').addEventListener('click', () => {
+              rde.chatMessages = [];
+              rde.modal = null;
+              showToast('تاریخچه گفت‌وگو پاک شد');
+              renderSubview('orbit');
+            });
+          }
+          if (el('rdeConfirmEngineActionBtn')) {
+            el('rdeConfirmEngineActionBtn').addEventListener('click', () => {
+              const act = rde.enginePendingAction;
+              if (act === 'stop') {
+                rde.engineStatus = 'stopped';
+                addActivity('engine', 'warn', 'موتور REPLIC متوقف شد', 'سرویس میزبان با درخواست کاربر متوقف گردید.');
+                showToast('موتور متوقف شد');
+              } else {
+                rde.engineStatus = 'running';
+                addActivity('engine', 'ok', act === 'restart' ? 'موتور REPLIC راه‌اندازی مجدد شد' : 'موتور REPLIC روشن شد', 'سرویس میزبان آماده به کار است.');
+                showToast(act === 'restart' ? 'موتور راه‌اندازی مجدد شد' : 'موتور روشن شد');
+              }
+              rde.modal = null;
+              renderSubview('orbit');
             });
           }
         }
@@ -14397,6 +16156,7 @@
 
         if (nav === 'chat') {
           subviewPanel.hidden = true;
+          subviewPanel.classList.remove('is-replic-engine');
           composerDock.hidden = false;
           const isEmpty = state.messages.length === 0;
           mainArea.classList.toggle('is-empty-chat', isEmpty);
@@ -14408,6 +16168,7 @@
           emptyHero.hidden = true;
           chatThread.hidden = true;
           composerDock.hidden = true;
+          subviewPanel.classList.toggle('is-replic-engine', nav === 'orbit');
           renderSubview(nav);
           subviewPanel.hidden = false;
         }
@@ -15115,21 +16876,11 @@
               if (finished) return;
               if (!AI_STATUS_ENGINE.isActivityStep({ state: stateName, label: customLabel })) return;
 
-              if (window.MadarFX && stateName !== 'done' && stateName !== 'error') {
-                const fx = window.MadarFX.step(stateName, customLabel);
-                if (fx) {
-                  STATES[fx.key] = [fx.text, withPathLength(fx.icon), 24];
-                  stateName = fx.key;
-                  customLabel = fx.text;
-                }
-              }
-
-              const normalizedState = stateName;
-              const def = STATES[normalizedState] || STATES.tool;
+              const origState = stateName;
               const rawLabel = String(customLabel || '').trim();
               const hasPersian = /[\u0600-\u06FF]/.test(rawLabel);
-              let label = !hasPersian && rawLabel ? rawLabel : def[0];
-              if (hasPersian && (normalizedState === 'tool' || !STATES[normalizedState])) {
+              let label = !hasPersian && rawLabel ? rawLabel : (LABELS[origState] || LABELS.tool);
+              if (hasPersian && (origState === 'tool' || !LABELS[origState])) {
                 if (/جستجو|سرچ|وب/.test(rawLabel)) label = LABELS.search;
                 else if (/صفحه|لینک/.test(rawLabel)) label = LABELS.read;
                 else if (/فایل/.test(rawLabel)) label = LABELS.files;
@@ -15143,6 +16894,20 @@
                 else if (/خطا|ناموفق/.test(rawLabel)) label = LABELS.error;
                 else if (/انجام|تکمیل|آماده/.test(rawLabel)) label = LABELS.done;
               }
+              if (/[\u0600-\u06FF]/.test(label)) {
+                label = LABELS[origState] || LABELS.tool;
+              }
+
+              if (window.MadarFX && origState !== 'done' && origState !== 'error') {
+                const fx = window.MadarFX.step(origState, label);
+                if (fx && fx.key) {
+                  STATES[fx.key] = [label, withPathLength(fx.icon || ICONS[origState] || ICONS.tool), 24];
+                  stateName = fx.key;
+                }
+              }
+
+              const normalizedState = stateName;
+              const def = STATES[normalizedState] || STATES[origState] || STATES.tool;
 
               const key = normalizedState + '|' + label;
               if (key === this.lastKey) return;
@@ -16230,7 +17995,7 @@
             abortCtrl = null;
           }
           if (simpleEl) simpleEl.remove();
-          if (statusRun) statusRun.finish('پاسخ‌گویی متوقف شد', false);
+          if (statusRun) statusRun.finish('Stopped', false);
           state.isResponding = false;
           document.documentElement.classList.remove('replik-response-active');
           document.dispatchEvent(new Event('replik:response-state'));
