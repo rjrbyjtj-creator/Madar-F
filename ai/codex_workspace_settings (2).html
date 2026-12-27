@@ -12840,6 +12840,25 @@
               </button>
 
               <div id="modelDropdown" class="popover-menu right-aligned" hidden>
+                <div class="model-group" data-model-group="custom">
+                  <button class="popover-item model-group-trigger" type="button" aria-haspopup="true">
+                    <span class="model-group-main">
+                      <span class="model-active-dot" aria-hidden="true"></span>
+                      <span>9Router Proxy</span>
+                    </span>
+                    <span class="popover-item-sub">
+                      <span>API تجمیعی</span>
+                      <svg class="model-chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                    </span>
+                  </button>
+                  <div class="model-submenu" role="menu" aria-label="9Router Proxy models">
+                    <div class="model-submenu-header">9Router Proxy</div>
+                    <button class="popover-item" type="button" data-provider="custom" data-model-id="local-model" data-model="9Router Proxy" data-effort="9Router Proxy">
+                      <span>9Router · مدل پیش‌فرض</span>
+                      <span class="popover-item-sub">مدل تجمیعی <svg class="model-check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+                    </button>
+                  </div>
+                </div>
                 <div class="model-group has-selected" data-model-group="gemini">
                   <button class="popover-item model-group-trigger" type="button" aria-haspopup="true">
                     <span class="model-group-main">
@@ -17766,8 +17785,8 @@
           if (activityId) {
             streamActivity(activityId, signal, onStep);
           }
-          // REPLIK is the single public model identity; provider routing happens server-side.
-          const provider = 'replik';
+          // Keep REPLIK's unified routing unchanged; only route explicitly selected 9Router chats to the custom OpenAI-compatible endpoint.
+          const useCustomRouter = state.provider === 'custom';
           const res = await apiFetch('/ai/chat', {
             method: 'POST',
             signal,
@@ -17775,7 +17794,8 @@
               conversationId: state.activeConversationId || null,
               ...(activityId ? { activityId } : {}),
               message: promptStr,
-              model: 'replik',
+              model: useCustomRouter ? 'custom' : 'replik',
+              ...(useCustomRouter ? { modelId: state.modelId || 'local-model' } : {}),
               timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone || 'Asia/Tehran',
               localDate: new Date().toISOString().slice(0, 10),
             }),
