@@ -2499,6 +2499,26 @@
       color: var(--text-muted);
       user-select: none;
     }
+    .ai-simple-activity-icon {
+      display: inline-flex;
+      width: 21px;
+      height: 21px;
+      flex: 0 0 21px;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent-blue);
+    }
+    .ai-simple-activity-icon svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      overflow: visible;
+    }
     .ai-simple-dots {
       display: inline-flex;
       align-items: center;
@@ -14916,8 +14936,11 @@
           el.className = 'ai-simple-typing';
           el.setAttribute('role', 'status');
           el.setAttribute('aria-label', 'در حال دریافت پاسخ');
+          const thinkingIcon = window.MadarFX?.thinking?.() ||
+            '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3 11v1h6v-1a6 6 0 0 0-3-11z"/></svg>';
           el.innerHTML =
-            '<span class="ai-simple-dots" aria-hidden="true"><span></span><span></span><span></span></span>';
+            '<span class="ai-simple-activity-icon" aria-hidden="true">' + thinkingIcon + '</span>' +
+            '<span class="ai-simple-label">در حال دریافت پاسخ</span>';
           if (mountTarget) mountTarget.prepend(el);
           return el;
         }
