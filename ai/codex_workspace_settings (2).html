@@ -14872,7 +14872,7 @@
               showToast('پاسخ مجدداً از مدل دریافت شد');
             } catch (error) {
               simpleEl.remove();
-              if (statusRun) statusRun.finish('خطا در دریافت پاسخ', false);
+              if (statusRun) statusRun.finish('Request failed', false);
               bodyEl.dir = 'rtl';
               bodyEl.innerHTML = '<div class="msg-reply-text" style="color:var(--text-muted);">' +
                 formatReplyHtml(error?.message || 'دریافت پاسخ جدید ناموفق بود.') + '</div>';
@@ -15115,10 +15115,6 @@
               if (finished) return;
               if (!AI_STATUS_ENGINE.isActivityStep({ state: stateName, label: customLabel })) return;
 
-              const key = stateName + '|' + (customLabel || '');
-              if (key === this.lastKey) return;
-              this.lastKey = key;
-
               if (window.MadarFX && stateName !== 'done' && stateName !== 'error') {
                 const fx = window.MadarFX.step(stateName, customLabel);
                 if (fx) {
@@ -15130,7 +15126,28 @@
 
               const normalizedState = stateName;
               const def = STATES[normalizedState] || STATES.tool;
-              const label = String(customLabel || def[0]).trim();
+              const rawLabel = String(customLabel || '').trim();
+              const hasPersian = /[\u0600-\u06FF]/.test(rawLabel);
+              let label = !hasPersian && rawLabel ? rawLabel : def[0];
+              if (hasPersian && (normalizedState === 'tool' || !STATES[normalizedState])) {
+                if (/جستجو|سرچ|وب/.test(rawLabel)) label = LABELS.search;
+                else if (/صفحه|لینک/.test(rawLabel)) label = LABELS.read;
+                else if (/فایل/.test(rawLabel)) label = LABELS.files;
+                else if (/کد/.test(rawLabel)) label = LABELS.code;
+                else if (/اجرا|تست/.test(rawLabel)) label = LABELS.run;
+                else if (/داده|تحلیل/.test(rawLabel)) label = LABELS.data;
+                else if (/تصویر|عکس/.test(rawLabel)) label = LABELS.image;
+                else if (/ترجمه/.test(rawLabel)) label = LABELS.translate;
+                else if (/حافظه/.test(rawLabel)) label = LABELS.memory;
+                else if (/تنظیم/.test(rawLabel)) label = LABELS.settings;
+                else if (/خطا|ناموفق/.test(rawLabel)) label = LABELS.error;
+                else if (/انجام|تکمیل|آماده/.test(rawLabel)) label = LABELS.done;
+              }
+
+              const key = normalizedState + '|' + label;
+              if (key === this.lastKey) return;
+              this.lastKey = key;
+
               const size = def[2] || 24;
               const id = 'ais-c-' + (++uid);
 
@@ -15151,7 +15168,8 @@
               clearInterval(tickTimer);
               updateTimer();
               if (list.children.length && finalLabel) {
-                this.push(successful ? 'done' : 'error', finalLabel);
+                const safeFinal = /[\u0600-\u06FF]/.test(String(finalLabel)) ? (successful ? 'Done' : 'Request failed') : finalLabel;
+                this.push(successful ? 'done' : 'error', safeFinal);
               }
               finished = true;
               aisBtn.classList.remove('thinking');
@@ -16066,7 +16084,7 @@
               if (typeof onStep === 'function') {
                 onStep({
                   state: 'thinking',
-                  label: jobData.progress || (jobData.status === 'queued' ? 'در صف ساخت آزمون...' : 'در حال تولید و بررسی سؤال‌ها...'),
+                  label: jobData.progress || (jobData.status === 'queued' ? 'Queued...' : 'Generating and reviewing...'),
                 });
               }
               pollDelay = Math.min(2000, pollDelay + 250);
@@ -16256,7 +16274,7 @@
               simpleEl.remove();
               simpleEl = null;
             }
-            if (statusRun) statusRun.finish('دریافت پاسخ ناموفق بود', false);
+            if (statusRun) statusRun.finish('Request failed', false);
             renderFinalReply({
               dir: 'rtl',
               text: '<span style="color:var(--text-muted);">' + String((err && err.message) || 'ارتباط با سرور برقرار نشد.').replace(/</g, '&lt;') + '</span>',
