@@ -1,0 +1,25 @@
+name: REPLIK Desktop Bridge
+
+on:
+  push:
+    paths:
+      - "ai/codex_workspace_settings (2).html"
+      - "js/replik-desktop-engine.js"
+      - ".github/workflows/replik-desktop-bridge.yml"
+  pull_request:
+    paths:
+      - "ai/codex_workspace_settings (2).html"
+      - "js/replik-desktop-engine.js"
+      - ".github/workflows/replik-desktop-bridge.yml"
+
+jobs:
+  syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: node --check js/replik-desktop-engine.js
+      - name: Verify page bridge wiring
+        run: node -e "const fs=require('fs'); const h=fs.readFileSync('ai/codex_workspace_settings (2).html','utf8'); if(!h.includes('../js/replik-desktop-engine.js') || h.includes('MRK-58-94A2')) process.exit(1)"
