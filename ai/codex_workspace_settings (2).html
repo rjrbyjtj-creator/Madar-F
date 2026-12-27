@@ -2487,54 +2487,76 @@
       color: #059669;
     }
 
-    /* Reference-matched idle indicator: animated Persian lettering, triangular dots and elapsed time */
-    .ai-simple-typing {
-      display:inline-flex; align-items:center; gap:10px; padding:4px 2px;
-      direction:rtl; text-align:right; font-size:14px; line-height:28px;
-      color:var(--text-muted); user-select:none; white-space:nowrap;
-      position:relative; min-height:28px;
+    /* Reference-matched, high-visibility idle status */
+    .ai-simple-typing{
+      display:flex!important;align-items:center!important;gap:11px!important;
+      direction:rtl;text-align:right;white-space:nowrap;
+      width:max-content;max-width:100%;min-height:30px;
+      padding:3px 2px;margin:0 0 7px;
+      color:var(--text-secondary);font:500 14px/28px var(--font-sans);
+      overflow:visible;visibility:visible!important;opacity:1!important;
+      position:relative;isolation:isolate;
     }
-    .ai-simple-typing .ais-ico {
-      position:relative; width:22px; height:22px; flex:0 0 22px;
-      color:var(--text-muted); display:inline-flex; align-items:center; justify-content:center;
+    .ai-simple-typing .ais-ico{
+      display:inline-flex!important;align-items:center;justify-content:center;
+      position:relative;flex:0 0 24px;width:24px;height:24px;
+      color:var(--accent-blue);visibility:visible!important;opacity:1!important;
     }
-    .ai-simple-typing .ais-ico svg {
-      width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.6;
-      stroke-linecap:round;stroke-linejoin:round;overflow:visible;
-      animation:aisIdleBreathe 1.8s ease-in-out infinite;
+    .ai-simple-typing .ais-ico svg{
+      display:block!important;position:absolute;inset:0;width:24px;height:24px;
+      overflow:visible;fill:none;stroke:currentColor;stroke-width:1.7;
+      stroke-linecap:round;stroke-linejoin:round;
+      animation:aisIdleBreathe 1.35s ease-in-out infinite;
     }
-    @keyframes aisIdleBreathe {50%{transform:translateY(-1px) scale(1.06);opacity:.72}}
-    .ai-simple-typing .ais-label {display:inline-flex;align-items:center;min-height:24px}
-    .ai-simple-typing .ch {
-      display:inline-block;white-space:pre;color:var(--text-muted);
-      animation:aisIdleWave 2.4s ease-in-out infinite;
-      animation-delay:calc(var(--i)*65ms + .5s);
+    .ai-simple-typing .ais-label{
+      display:inline-block!important;flex:0 1 auto;min-width:0;
+      white-space:nowrap;direction:rtl;unicode-bidi:plaintext;
+      color:var(--text-secondary)!important;visibility:visible!important;
+      opacity:1!important;font-size:14px;line-height:26px;
+      background:linear-gradient(90deg,var(--text-secondary) 0%,var(--text-primary) 48%,var(--text-secondary) 100%);
+      background-size:220% 100%;-webkit-background-clip:text;background-clip:text;
+      -webkit-text-fill-color:transparent;animation:aisIdleText 2.1s linear infinite;
     }
-    @keyframes aisIdleWave {
-      0%,36%,100%{color:var(--text-muted);transform:translateY(0)}
-      18%{color:var(--text-primary);transform:translateY(-1px)}
+    .ai-simple-typing .ais-idle-dots{
+      display:inline-flex!important;align-items:flex-end;justify-content:center;
+      position:relative;flex:0 0 22px;width:22px;height:18px;
+      gap:4px;margin-inline-start:-3px;direction:ltr;
+      visibility:visible!important;opacity:1!important;overflow:visible;
     }
-    .ai-simple-typing .ais-idle-dots {
-      position:relative;display:inline-block;width:18px;height:18px;
-      flex:0 0 18px;margin-inline-start:-4px;
+    .ai-simple-typing .ais-idle-dots i{
+      display:block!important;position:relative;width:5px;height:5px;flex:0 0 5px;
+      border-radius:50%;background:var(--accent-blue);opacity:.55;
+      transform-origin:bottom;animation:aisIdleHop 1.15s cubic-bezier(.45,0,.55,1) infinite;
     }
-    .ai-simple-typing .ais-idle-dots i {
-      position:absolute;width:3.5px;height:3.5px;border-radius:50%;
-      background:var(--text-muted);animation:aisIdleTriangle 1.5s cubic-bezier(.7,0,.3,1) infinite;
+    .ai-simple-typing .ais-idle-dots i::after{
+      content:"";position:absolute;inset:-1px;border:1px solid var(--accent-blue);
+      border-radius:50%;opacity:0;animation:aisIdleRipple 1.15s ease-out infinite;
     }
-    .ai-simple-typing .ais-idle-dots i:nth-child(2){animation-delay:-.5s}
-    .ai-simple-typing .ais-idle-dots i:nth-child(3){animation-delay:-1s}
-    @keyframes aisIdleTriangle {
-      0%,100%{left:2px;top:3px}
-      33.3%{left:13px;top:6px}
-      66.6%{left:6px;top:13px}
+    .ai-simple-typing .ais-idle-dots i:nth-child(2),
+    .ai-simple-typing .ais-idle-dots i:nth-child(2)::after{animation-delay:.15s}
+    .ai-simple-typing .ais-idle-dots i:nth-child(3),
+    .ai-simple-typing .ais-idle-dots i:nth-child(3)::after{animation-delay:.3s}
+    .ai-simple-typing .ais-time{
+      display:inline-block!important;flex:0 0 auto;font-size:11px;line-height:20px;
+      color:var(--text-muted);opacity:.9;white-space:nowrap;
+      font-variant-numeric:tabular-nums;visibility:visible!important;
     }
-    .ai-simple-typing .ais-time {
-      font-size:12px;line-height:20px;color:var(--text-muted);
-      opacity:.8;margin-inline-start:-3px;font-variant-numeric:tabular-nums;
+    @keyframes aisIdleBreathe{50%{transform:translateY(-1px) scale(1.1);opacity:.78}}
+    @keyframes aisIdleText{to{background-position:-220% 0}}
+    @keyframes aisIdleHop{
+      0%,60%,100%{transform:none;opacity:.45}
+      28%{transform:translateY(-7px) scale(.85,1.2);opacity:1}
+      48%{transform:scale(1.35,.7);opacity:1}
+    }
+    @keyframes aisIdleRipple{
+      0%,45%{transform:none;opacity:0}
+      50%{opacity:.55}
+      85%,100%{transform:scale(2.6);opacity:0}
     }
     @media(prefers-reduced-motion:reduce){
-      .ai-simple-typing *, .ai-simple-typing *::before {animation-duration:.01ms!important;animation-iteration-count:1!important}
+      .ai-simple-typing *, .ai-simple-typing *::before{
+        animation-duration:.01ms!important;animation-iteration-count:1!important
+      }
     }
 
     /* Live AI Activity Status Indicator */
@@ -14934,34 +14956,19 @@
           el.className = 'ai-simple-typing';
           el.setAttribute('role', 'status');
           el.setAttribute('aria-label', 'در حال فکر کردن');
-          const icon = '<span class="ais-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9.5 18c0-2-3-3-3-6.5a5.5 5.5 0 0 1 11 0c0 3.5-3 4.5-3 6.5zM10 21.5h4M13.5 9q1.4.7 1.6 2"/><path d="M12 1v1.8M3.5 5l1.4 1.2M20.5 5l-1.4 1.2" class="ais-idle-rays"/></svg></span>';
-          const dots = '<span class="ais-idle-dots" aria-hidden="true"><i></i><i></i><i></i></span>';
-          const label = '<span class="ais-label" aria-live="polite"></span>';
-          const time = '<span class="ais-time" aria-hidden="true">۰ ث</span>';
-          el.innerHTML = icon + label + dots + time;
-          const labelEl = el.querySelector('.ais-label');
-          const text = 'در حال فکر کردن';
-          const chars = [];
-          for (const ch of text) {
-            const prev = chars.length - 1;
-            if (prev >= 0 && (ch === '\u200c' || (ch === 'ا' && chars[prev] === 'ل'))) chars[prev] += ch;
-            else chars.push(ch);
-          }
-          const ar = /[\u0621-\u064A\u067E\u0686\u0698\u06A9\u06AF\u06CC]/;
-          const joins = (a,b) => !!a && !!b && !a.includes('\u200c') &&
-            ar.test(a.slice(-1)) && !'ءآأؤإاةدذرزوژ'.includes(a.slice(-1)) && ar.test(b[0]);
-          labelEl.replaceChildren(...chars.map((ch,i) => {
-            const span=document.createElement('span');
-            span.className='ch'; span.textContent=(joins(chars[i-1],ch)?'\u200d':'')+ch+(joins(ch,chars[i+1])?'\u200d':'');
-            span.style.setProperty('--i',i); span.setAttribute('aria-hidden','true'); return span;
-          }));
+          el.innerHTML =
+            '<span class="ais-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9.5 18c0-2-3-3-3-6.5a5.5 5.5 0 0 1 11 0c0 3.5-3 4.5-3 6.5zM10 21.5h4M13.5 9q1.4.7 1.6 2"/><path d="M12 1v1.8M3.5 5l1.4 1.2M20.5 5l-1.4 1.2"/></svg></span>' +
+            '<span class="ais-label">در حال فکر کردن</span>' +
+            '<span class="ais-idle-dots" aria-hidden="true"><i></i><i></i><i></i></span>' +
+            '<span class="ais-time" aria-hidden="true">۰ ث</span>';
           if (mountTarget) mountTarget.prepend(el);
           const started = Date.now();
           const timer = setInterval(() => {
             if (!el.isConnected) { clearInterval(timer); return; }
-            const seconds = Math.floor((Date.now()-started)/1000);
+            const seconds = Math.floor((Date.now() - started) / 1000);
             const value = seconds.toLocaleString('fa-IR') + ' ث';
-            el.querySelector('.ais-time').textContent = value;
+            const timeEl = el.querySelector('.ais-time');
+            if (timeEl) timeEl.textContent = value;
             el.setAttribute('aria-label', 'در حال فکر کردن، ' + value);
           }, 250);
           return el;
