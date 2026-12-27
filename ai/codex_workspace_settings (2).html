@@ -11137,6 +11137,9 @@
       --ais-mut: #98948a;
       --ais-hi: #f3b095;
       --ais-ac: #d97757;
+      font-family: 'Vazirmatn', var(--font-sans);
+      direction: rtl;
+      text-align: right;
     }
     html.light .ai-status-wrap,
     html.light .ai-simple-typing {
@@ -11151,8 +11154,15 @@
       gap: 11px;
       font-size: 14px;
       line-height: 28px;
+      min-height: 28px;
       white-space: nowrap;
       max-width: 100%;
+      direction: rtl;
+    }
+    .ai-status-wrap .ais > [role="status"] {
+      flex: 0 1 auto;
+      min-width: 0;
+      line-height: 28px;
     }
     .ai-status-wrap.is-finished .ais {
       display: inline-flex !important;
@@ -11161,7 +11171,7 @@
       position: relative;
       width: 22px;
       height: 22px;
-      flex: none;
+      flex: 0 0 22px;
     }
     .ai-status-wrap .ais-ico svg,
     .ai-status-wrap .ais-step .ais-ico svg {
@@ -11178,8 +11188,10 @@
     .ai-simple-typing .ais-dots {
       display: none;
       position: absolute;
-      right: 0;
-      top: 5px;
+      right: 2px;
+      left: auto;
+      top: 50%;
+      transform: translateY(-50%);
       width: 18px;
       height: 18px;
       margin: 0;
@@ -11190,10 +11202,9 @@
       display: block;
     }
     .ai-status-wrap[dir="ltr"] .ais .ais-dots,
-    [dir="ltr"] .ai-status-wrap .ais .ais-dots,
-    [dir="ltr"] .ai-simple-typing .ais-dots {
+    .ai-simple-typing[dir="ltr"] .ais-dots {
       right: auto;
-      left: 0;
+      left: 2px;
     }
     .ai-status-wrap .ais.thinking .ais-ico,
     .ai-simple-typing .ais-ico {
@@ -11259,10 +11270,23 @@
       line-height: 28px;
       position: relative;
     }
+    .ai-simple-typing .ais-label {
+      display: inline-flex !important;
+      align-items: center;
+      background: none !important;
+      -webkit-background-clip: border-box !important;
+      background-clip: border-box !important;
+      -webkit-text-fill-color: currentColor !important;
+      animation: none !important;
+      unicode-bidi: normal !important;
+      color: var(--ais-mut) !important;
+      font-size: 14px;
+      line-height: 28px;
+    }
     .ai-simple-typing .ais-ico {
-      width: 22px;
-      height: 22px;
-      flex: none;
+      width: 22px !important;
+      height: 22px !important;
+      flex: 0 0 22px !important;
     }
     .ai-status-wrap .ais-step { height: auto; align-items: flex-start; }
     .ai-status-wrap .ais-step .tx { display: flex; flex-direction: column; min-width: 0; }
