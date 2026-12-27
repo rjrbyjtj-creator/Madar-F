@@ -12857,6 +12857,10 @@
                       <span>9Router · مدل پیش‌فرض</span>
                       <span class="popover-item-sub">مدل تجمیعی <svg class="model-check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
                     </button>
+                    <button class="popover-item" type="button" data-test-custom-model>
+                      <span>تست اتصال 9Router</span>
+                      <span class="popover-item-sub">بررسی ارتباط با سرور</span>
+                    </button>
                   </div>
                 </div>
                 <div class="model-group has-selected" data-model-group="gemini">
@@ -13820,7 +13824,37 @@
 
       const modelDropdownEl = el('modelDropdown');
       if (modelDropdownEl) {
-        modelDropdownEl.addEventListener('click', (e) => {
+        modelDropdownEl.addEventListener('click', async (e) => {
+          const testCustomButton = e.target.closest('[data-test-custom-model]');
+          if (testCustomButton) {
+            e.preventDefault();
+            e.stopPropagation();
+            if (!isConnected()) {
+              showToast('ابتدا وارد حساب کاربری شو تا اتصال 9Router آزمایش شود.');
+              return;
+            }
+            testCustomButton.disabled = true;
+            const originalText = testCustomButton.querySelector('span');
+            const previousLabel = originalText?.textContent || '';
+            if (originalText) originalText.textContent = 'در حال آزمایش اتصال…';
+            try {
+              const response = await apiFetch('/ai/custom-model/test', {
+                method: 'POST',
+                body: JSON.stringify({ modelId: 'local-model' })
+              });
+              const result = await response.json().catch(() => ({}));
+              if (!response.ok || result.ok !== true) {
+                throw new Error(result.message || 'اتصال 9Router ناموفق بود.');
+              }
+              showToast('اتصال 9Router موفق بود · ' + String(result.model || 'مدل پیش‌فرض'));
+            } catch (error) {
+              showToast(error?.message || 'آزمایش اتصال 9Router ناموفق بود.');
+            } finally {
+              testCustomButton.disabled = false;
+              if (originalText) originalText.textContent = previousLabel;
+            }
+            return;
+          }
           const groupTrigger = e.target.closest('.model-group-trigger');
           if (groupTrigger && modelDropdownEl.contains(groupTrigger)) {
             e.preventDefault();
