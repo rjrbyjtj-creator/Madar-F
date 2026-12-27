@@ -15651,6 +15651,12 @@
           }
         }
 
+        function isExamGenerationRequest(message) {
+          const text = String(message || '');
+          const examMention = /آزمون|امتحان|\bexam\b|\btest\b/i.test(text);
+          const creationIntent = /بساز|طراحی\s*کن|ایجاد\s*کن|تولید\s*کن|ساخت(?:ن)?|تهیه\s*کن|سوال(?:ات)?\s*طرح|create|generate|design|build/i.test(text);
+          return examMention && creationIntent;
+        }
         async function sendChat({ promptStr, signal, onStep }) {
           const activityId = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : undefined;
           if (activityId) {
@@ -15679,7 +15685,7 @@
           // Exam generation is queued by the backend and returns HTTP 202 + jobId.
           // Do not mark the assistant response complete until the worker has persisted
           // the final reply and exam files and the job endpoint returns that result.
-          if (res.status === 202 && data.jobId) {
+          if (res.status === 202 && data.jobId && isExamGenerationRequest(promptStr)) {
             const jobId = String(data.jobId);
             const deadline = Date.now() + 9 * 60 * 1000 + 30 * 1000;
             let pollDelay = 1000;
