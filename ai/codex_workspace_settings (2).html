@@ -15086,12 +15086,19 @@
             '" data-tex="' + escapeHtml(tex.trim()) + '">' + escapeHtml(tex.trim()) + '</span>';
           const inline = (value) => {
             let out = escapeHtml(value);
-            out = out.replace(/`([^`]+)`/g, '<code class="replik-inline-code">$1</code>');
+            // Keep inline code opaque so math delimiters inside code aren't parsed.
+            const codeSpans = [];
+            out = out.replace(/`([^`]+)`/g, (_, code) => {
+              const token = '\\u0000CODE' + codeSpans.length + '\\u0000';
+              codeSpans.push('<code class="replik-inline-code">' + code + '</code>');
+              return token;
+            });
             out = out.replace(/\\\((.+?)\\\)/g, (_, tex) => mathToken(tex, false));
             out = out.replace(/\$([^$\n]+)\$/g, (_, tex) => mathToken(tex, false));
             out = out.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
             out = out.replace(/\*(.+?)\*/g, '<em>$1</em>');
             out = out.replace(/~~(.+?)~~/g, '<del>$1</del>');
+            out = out.replace(/\\u0000CODE(\\d+)\\u0000/g, (_, index) => codeSpans[Number(index)] || '');
             return out;
           };
           const lines = String(text || '').replace(/\r/g, '').split('\n');
@@ -15175,16 +15182,24 @@
               for (; index < stopAt; index++) {
                 const node = pending[index];
                 try {
-                  window.katex.render(node.getAttribute('data-tex') || '', node, {
+                  const tex = node.getAttribute('data-tex') || '';
+                  window.katex.render(tex, node, {
                     displayMode: node.getAttribute('data-display') === '1',
-                    throwOnError: false,
-                    strict: 'ignore',
+                    throwOnError: true,
+                    strict: 'error',
                     trust: false,
                     output: 'htmlAndMathml',
                   });
                   node.dataset.rendered = '1';
                 } catch (error) {
-                  console.warn('[REPLIK] Math rendering failed:', error);
+                  // Avoid KaTeX's red parse-error markup; keep the original formula readable.
+                  const tex = node.getAttribute('data-tex') || '';
+                  node.textContent = node.getAttribute('data-display') === '1'
+                    ? '\\[ ' + tex + ' \\]'
+                    : '\\( ' + tex + ' \\)';
+                  node.classList.add('replik-math-fallback');
+                  node.dataset.rendered = '1';
+                  console.warn('[REPLIK] Invalid math syntax shown as plain text:', error);
                 }
               }
               // Yield between small batches so long mathematical replies don't block input.
