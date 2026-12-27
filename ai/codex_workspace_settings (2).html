@@ -14855,6 +14855,17 @@
               const key = stateName + '|' + (customLabel || '');
               if (key === this.lastKey) return;
               this.lastKey = key;
+              // Reconnect the animated MadarFX icons shipped in ai-status-plus.js.
+              // Only real activity events reach this point; ordinary chat keeps its typing indicator.
+              if (window.MadarFX && stateName !== 'done' && stateName !== 'error') {
+                const fx = window.MadarFX.step(stateName, customLabel);
+                if (fx) {
+                  STATES[fx.key] = [fx.text, fx.icon];
+                  stateName = fx.key;
+                  customLabel = fx.text;
+                }
+              }
+
               const normalizedState = stateName;
               const def = STATES[normalizedState];
               const label = String(customLabel).trim();
