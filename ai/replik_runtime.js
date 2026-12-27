@@ -40,6 +40,7 @@
         cloudflare: { id: '@cf/zai-org/glm-4.7-flash', label: 'GLM 4.7 Flash', provider: 'Cloudflare' },
         huggingface: { id: 'meta-llama/Llama-3.3-70B-Instruct', label: 'Llama 3.3 70B', provider: 'Hugging Face' },
         coarena: { id: 'gemini-3-8-flash', label: 'Gemini 3.8 Flash', provider: 'CoArena' },
+        custom: { id: 'local-model', label: '9Router · مدل تجمیعی', provider: '9Router Proxy' },
       };
       const modelProviderCatalog = [
         { id: 'gemini', label: 'Google Gemini' },
@@ -47,7 +48,8 @@
         { id: 'openrouter', label: 'OpenRouter' },
         { id: 'cloudflare', label: 'Cloudflare Workers AI' },
         { id: 'huggingface', label: 'Hugging Face' },
-        { id: 'coarena', label: 'Coarena' }
+        { id: 'coarena', label: 'Coarena' },
+        { id: 'custom', label: '9Router Proxy' }
       ];
       const el = (id) => document.getElementById(id);
       function syncModelLabels() {
@@ -3086,6 +3088,24 @@
         if (!modelModelsList) return;
         const { provider, rows } = getProviderRows(definition, statusData);
         modelModelsList.replaceChildren();
+        if (definition.id === 'custom') {
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.className = 'model-model-option';
+          button.dataset.model = 'custom';
+          button.dataset.modelId = 'local-model';
+          button.dataset.modelLabel = '9Router · مدل تجمیعی';
+          button.dataset.providerLabel = '9Router Proxy';
+          button.setAttribute('aria-pressed', String(state.model === 'custom'));
+          const name = document.createElement('span');
+          name.textContent = '9Router · مدل پیش‌فرض';
+          const status = document.createElement('span');
+          status.className = 'model-model-status';
+          status.textContent = 'اتصال از طریق تنظیمات Render';
+          button.append(name, status);
+          modelModelsList.appendChild(button);
+          return;
+        }
         if (!provider || !rows.length) {
           const note = document.createElement('div');
           note.className = 'model-menu-loading';
@@ -3128,7 +3148,7 @@
           return;
         }
         const providerMap = new Map(providers.map(item => [item.id, item]));
-        modelProviderCatalog.filter(definition => providerMap.has(definition.id)).forEach(definition => {
+        modelProviderCatalog.filter(definition => definition.id === 'custom' || providerMap.has(definition.id)).forEach(definition => {
           const provider = providerMap.get(definition.id);
           const rows = Array.isArray(provider.models) ? provider.models : [];
           const button = document.createElement('button');
