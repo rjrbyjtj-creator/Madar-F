@@ -76,64 +76,8 @@ else {icon='web';text='ترجمه با ابزار';}
 return {key:'fx_'+icon+'_'+state,icon:'<g class="mfx">'+(I[icon]||I.web)+'</g>',text};
 }
 };
-function splitLetters(str){
-const units=[];
-for(const ch of str){
-const last=units.length-1;
-if(last>=0&&(ch==='\u200c'||(ch==='ا'&&units[last]==='ل')))units[last]+=ch;
-else units.push(ch);
-}
-const arabic=/[\u0621-\u064A\u067E\u0686\u0698\u06A9\u06AF\u06CC]/;
-const joins=(a,b)=>!!a&&!!b&&!a.includes('\u200c')&&arabic.test(a.slice(-1))&&!'ءآأؤإاةدذرزوژ'.includes(a.slice(-1))&&arabic.test(b[0]);
-return units.map((ch,i)=>(joins(units[i-1],ch)?'\u200d':'')+ch+(joins(ch,units[i+1])?'\u200d':''));
-}
-function animateTextNode(node){
-if(!node||!node.parentNode||!node.data||!node.data.trim())return;
-const parent=node.parentElement;
-if(!parent||parent.closest('pre,code,svg,math,.katex,textarea,.mfx-char,.mfx-e'))return;
-const tokens=node.data.split(/(\s+)/u).filter(Boolean);
-const frag=document.createDocumentFragment();
-let index=0;
-for(const token of tokens){
-if(/^\s+$/u.test(token)){const space=document.createElement('span');space.className='mfx-space';space.textContent=token;frag.append(space);continue;}
-const chunks=token.split(emojiRe).filter(Boolean);
-for(const chunk of chunks){
-if(emojiTest.test(chunk)){
-const pair=emojiMap[chunk]||['spark','#8e4ec6'];
-const span=document.createElement('span');span.className='mfx-e';span.style.color=pair[1];span.setAttribute('aria-label',chunk);
-span.innerHTML='<svg viewBox="0 0 24 24"><g>'+(I[pair[0]]||I.spark)+'</g></svg>';frag.append(span);
-}else{
-for(const char of splitLetters(chunk)){
-const span=document.createElement('span');span.className='mfx-char';span.textContent=char;
-span.style.animationDelay=Math.min(index*11,180)+'ms';frag.append(span);index++;
-}
-}
-}
-}
-node.replaceWith(frag);
-}
-function scan(node){
-if(node.nodeType===Node.TEXT_NODE){
-const parent=node.parentElement;
-if(parent&&parent.closest('.msg-reply-text'))animateTextNode(node);
-return;
-}
-if(node.nodeType!==Node.ELEMENT_NODE)return;
-const root=node.matches('.msg-reply-text')?node:node.closest('.msg-reply-text');
-if(!root&&!node.querySelector('.msg-reply-text'))return;
-const targets=root?[root]:Array.from(node.querySelectorAll('.msg-reply-text'));
-for(const target of targets){
-const walker=document.createTreeWalker(target,NodeFilter.SHOW_TEXT);
-const texts=[];while(walker.nextNode())texts.push(walker.currentNode);
-texts.forEach(animateTextNode);
-}
-}
-const observer=new MutationObserver(records=>{
-for(const record of records){
-if(record.type==='characterData')scan(record.target);
-for(const added of record.addedNodes||[])scan(added);
-}
-});
-observer.observe(document.documentElement,{childList:true,subtree:true,characterData:true});
-document.querySelectorAll('.msg-reply-text').forEach(scan);
+// Keep assistant response text as native text nodes. Per-character DOM wrapping
+// caused large replies to create thousands of animated spans, slowed the page,
+// and disrupted Persian shaping and Latin acronyms such as API.
+
 })();
