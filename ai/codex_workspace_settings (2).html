@@ -2,6 +2,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Codex — What should we build?</title>
+  <link rel="dns-prefetch" href="//madar-jmy5.onrender.com">
+  <link rel="preconnect" href="https://madar-jmy5.onrender.com" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;family=Newsreader:opsz,wght@6..72,400;6..72,500&amp;family=Vazirmatn:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
@@ -15711,7 +15713,7 @@
           if (res.status === 202 && data.jobId && isExamGenerationRequest(promptStr)) {
             const jobId = String(data.jobId);
             const deadline = Date.now() + 9 * 60 * 1000 + 30 * 1000;
-            let pollDelay = 1000;
+            let pollDelay = 500;
             let completedResult = null;
 
             while (Date.now() < deadline) {
@@ -15771,7 +15773,7 @@
                   label: jobData.progress || (jobData.status === 'queued' ? 'در صف ساخت آزمون...' : 'در حال تولید و بررسی سؤال‌ها...'),
                 });
               }
-              pollDelay = Math.min(2500, pollDelay + 350);
+              pollDelay = Math.min(2000, pollDelay + 250);
             }
 
             if (!completedResult) {
