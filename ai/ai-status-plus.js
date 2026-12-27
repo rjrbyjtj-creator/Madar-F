@@ -58,6 +58,9 @@ const emojiRe=/(?:\p{Emoji_Presentation}|\p{Extended_Pictographic}\uFE0F)(?:\u20
 const emojiTest=/(?:\p{Emoji_Presentation}|\p{Extended_Pictographic}\uFE0F)/u;
 window.MadarFX={
 done(){},
+thinking(){
+return '<svg viewBox="0 0 24 24" role="presentation" aria-hidden="true"><g class="mfx">'+I.think+'</g></svg>';
+},
 step(state,label){
 if(!toolStates.has(state))return null;
 let icon,text;
