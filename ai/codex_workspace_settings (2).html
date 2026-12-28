@@ -15125,6 +15125,7 @@
               screenCaptureState: 'no_permission',
               screenZoomed: false,
               lastCaptureTime: '',
+              lastCaptureDataUrl: '',
               permissions: {
                 screen: { enabled: false, durationMin: 0, remainingSec: 0 },
                 control: { enabled: false, durationMin: 0, remainingSec: 0 }
@@ -15487,7 +15488,7 @@
                 </div>
               </div>`;
           } else if (rde.tab === 'desktop') {
-            const activeMon = rde.monitors.find((m) => m.id === rde.selectedMonitorId) || rde.monitors[0];
+            const activeMon = rde.monitors.find((m) => m.id === rde.selectedMonitorId) || rde.monitors[0] || { id: '—', name: 'نمایشگر پیدا نشده', res: '—', scale: '—', primary: false };
             const capStateLabels = {
               idle: { t: 'هنوز تصویری ثبت نشده است', c: 'is-muted', btn: 'آماده ثبت' },
               capturing: { t: 'در حال ثبت تصویر صفحه...', c: 'is-warn', btn: 'در حال ثبت' },
@@ -15512,7 +15513,7 @@
               </div>
 
               <div class="rde-grid-2">
-                ${rde.monitors.map((mon) => {
+                ${rde.monitors.length ? rde.monitors.map((mon) => {
                   const isSel = mon.id === rde.selectedMonitorId;
                   return `
                     <div class="rde-card" style="${isSel ? 'border-color:var(--accent-blue);' : ''}">
@@ -15527,7 +15528,7 @@
                       </div>
                       <button class="rde-btn ${isSel ? 'is-primary' : ''}" type="button" data-rde-select-mon="${mon.id}">${isSel ? 'نمایشگر انتخاب‌شده' : 'انتخاب این نمایشگر'}</button>
                     </div>`;
-                }).join('')}
+                }).join('') : '<div class="rde-card" style="color:var(--text-muted);font-size:12px;">هنوز فهرست نمایشگرهای واقعی دریافت نشده است. دکمه بروزرسانی نمایشگرها را بزنید.</div>'}
               </div>
 
               <div class="rde-card">
@@ -15551,8 +15552,8 @@
                         <span>نمایشگر ${toFaDigits(activeMon.id)} · ${activeMon.res}</span>
                         <span>آخرین ثبت: ${rde.lastCaptureTime}</span>
                       </div>
-                      <div style="height:${rde.screenZoomed ? '210px' : '130px'};border-radius:8px;background:linear-gradient(135deg, rgba(217,119,87,0.12), rgba(16,185,129,0.08));border:1px dashed var(--border-strong);display:grid;place-items:center;color:var(--text-secondary);font-size:12.5px;">
-                        پیش‌نمایش تک‌فریم دسکتاپ (${activeMon.name})
+                      <div style="min-height:130px;border-radius:8px;background:var(--bg-sidebar);border:1px solid var(--border-subtle);display:grid;place-items:center;overflow:hidden;">
+                        ${rde.lastCaptureDataUrl ? '<img src="' + rde.lastCaptureDataUrl + '" alt="تصویر واقعی صفحه" style="display:block;width:100%;max-height:360px;object-fit:contain;" />' : '<span style="color:var(--text-muted);font-size:12.5px;">هنوز تصویری دریافت نشده است.</span>'}
                       </div>
                     </div>
                   ` : `
