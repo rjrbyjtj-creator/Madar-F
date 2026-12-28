@@ -16019,9 +16019,10 @@
             });
           }
           if (el('rdeChatCancelBtn')) {
-            el('rdeChatCancelBtn').addEventListener('click', () => {
+            el('rdeChatCancelBtn').addEventListener('click', async () => {
+              try { if (window.REPLIKDesktop) await window.REPLIKDesktop.cancelChat(); } catch (_) {}
               rde.chatGenerating = false;
-              showToast('تولید پاسخ لغو شد');
+              showToast('درخواست گفت‌وگو لغو شد');
               renderSubview('orbit');
             });
           }
@@ -19332,11 +19333,11 @@
             <div class="setting-desc" style="margin-bottom:14px;">دسترسی‌های موتور دسکتاپ روی همین ویندوز اعمال می‌شوند. هر مجوز زمان‌دار است و با خاموش شدن موتور لغو می‌شود.</div>
             ${!running ? '<div class="setting-card"><div class="setting-label">موتور ORBIT خاموش است</div><div class="setting-desc">ابتدا دکمه Orbit در نوار بالای صفحه را روشن کنید.</div></div>' : ''}
             <div class="setting-row">
-              <div><div class="setting-label">مشاهده صفحه‌نمایش</div><div class="setting-desc">گرفتن تصویر صفحه برای تحلیل درخواست‌های شما توسط Gemini</div></div>
+              <div class="setting-title-wrap"><span class="setting-icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"></rect><path d="M8 21h8M12 17v4"></path></svg></span><div><div class="setting-label">مشاهده صفحه‌نمایش</div><div class="setting-desc">گرفتن تصویر صفحه برای تحلیل درخواست‌های شما توسط Gemini</div></div></div>
               <button class="toggle-switch ${screenEnabled ? 'on' : ''}" type="button" data-orbit-permission="screen" ${!running ? 'disabled' : ''} aria-label="مجوز مشاهده صفحه"><span class="toggle-knob"></span></button>
             </div>
             <div class="setting-row">
-              <div><div class="setting-label">حرکت ماوس و اسکرول</div><div class="setting-desc">حرکت نشانگر و پیمایش پنجره‌ها؛ کلیک همچنان تأیید جداگانه می‌خواهد.</div></div>
+              <div class="setting-title-wrap"><span class="setting-icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="7"></rect><path d="M12 2v7"></path></svg></span><div><div class="setting-label">حرکت ماوس و اسکرول</div><div class="setting-desc">حرکت نشانگر و پیمایش پنجره‌ها؛ کلیک همچنان تأیید جداگانه می‌خواهد.</div></div></div>
               <button class="toggle-switch ${mouseEnabled ? 'on' : ''}" type="button" data-orbit-permission="mouse" ${!running ? 'disabled' : ''} aria-label="مجوز حرکت ماوس"><span class="toggle-knob"></span></button>
             </div>
             <div class="setting-row">
@@ -19349,11 +19350,11 @@
               </select>
             </div>
             <div class="setting-row">
-              <div><div class="setting-label">کلیک، تایپ، کلیدها و بازکردن لینک</div><div class="setting-desc">هر اقدام تغییردهنده نیازمند تأیید محلی در پنجره امن ویندوز است؛ این محافظت قابل خاموش‌کردن نیست.</div></div>
+              <div class="setting-title-wrap"><span class="setting-icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"></rect><path d="M6 9h1m3 0h1m3 0h1m3 0h1M6 13h12M9 17h6"></path></svg></span><div><div class="setting-label">کلیک، تایپ، کلیدها و بازکردن لینک</div><div class="setting-desc">هر اقدام تغییردهنده نیازمند تأیید محلی در پنجره امن ویندوز است؛ این محافظت قابل خاموش‌کردن نیست.</div></div></div>
               <span class="status-chip">تأیید محلی</span>
             </div>
             <div class="setting-row">
-              <div><div class="setting-label">میکروفون</div><div class="setting-desc">فقط هنگام شروع تماس زنده Gemini درخواست می‌شود.</div></div>
+              <div class="setting-title-wrap"><span class="setting-icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"></rect><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3M8 22h8"></path></svg></span><div><div class="setting-label">میکروفون</div><div class="setting-desc">فقط هنگام شروع تماس زنده Gemini درخواست می‌شود.</div></div></div>
               <span class="status-chip">${microphoneActive ? 'فعال' : 'هنگام تماس'}</span>
             </div>
             <div class="setting-row">
