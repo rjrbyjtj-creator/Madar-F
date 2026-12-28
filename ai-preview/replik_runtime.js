@@ -2648,7 +2648,7 @@
           return;
         }
         if (replikBusy) return;
-        if (/^\/orbit(?:\s|$)/i.test(text)) {
+        if (/^\/orbit(?:\s|$)/i.test(text) && !(window.REPLIKDesktop?.isDesktopApp && desktopEngineActive)) {
           replikBusy = true;
           if (!silentVoice) {
             state.messages.push({ role: 'user', text });
@@ -2694,6 +2694,58 @@
           }
           return;
         }
+        if (window.REPLIKDesktop?.isDesktopApp && desktopEngineActive) {
+          replikBusy = true;
+          const prompt = text;
+          if (!silentVoice) {
+            state.messages.push({ role: 'user', text: prompt });
+            renderReplikMessage('user', prompt);
+            composerInput.value = '';
+            composerInput.style.height = 'auto';
+            syncComposerPrimaryAction();
+            mainArea.classList.remove('is-empty-chat');
+            emptyHero.hidden = true;
+            chatThread.hidden = false;
+          }
+          const pendingDesktop = silentVoice ? null : document.createElement('div');
+          if (pendingDesktop) {
+            pendingDesktop.className = 'msg-assistant';
+            pendingDesktop.textContent = 'در حال ارسال درخواست به موتور دسکتاپ…';
+            chatThread.appendChild(pendingDesktop);
+            chatThread.scrollTop = chatThread.scrollHeight;
+          }
+          el('sendBtn').disabled = true;
+          try {
+            const result = await window.REPLIKDesktop.chat(prompt);
+            const reply = typeof result?.reply === 'string'
+              ? result.reply
+              : typeof result?.content === 'string' ? result.content : '';
+            if (!reply.trim()) throw new Error('موتور پاسخ متنی معتبری برنگرداند.');
+            if (!silentVoice) {
+              state.messages.push({ role: 'assistant', text: reply });
+              pendingDesktop?.remove();
+              renderReplikMessage('assistant', reply);
+            } else {
+              window.REPLIK_ORBIT_HUD?.('پاسخ موتور دسکتاپ آماده شد.');
+            }
+            speakOrbitReply(reply);
+          } catch (error) {
+            const message = 'درخواست موتور دسکتاپ ناموفق بود: ' + (error?.message || String(error));
+            pendingDesktop?.remove();
+            if (!silentVoice) {
+              state.messages.push({ role: 'assistant', text: message });
+              renderReplikMessage('assistant', message);
+            } else {
+              window.REPLIK_ORBIT_HUD?.('درخواست موتور دسکتاپ ناموفق بود.');
+            }
+          } finally {
+            replikBusy = false;
+            el('sendBtn').disabled = false;
+            if (!silentVoice) composerInput.focus();
+          }
+          return;
+        }
+
         let base;
         try { base = replikApi(); } catch (_) { return; }
         replikBusy = true;
