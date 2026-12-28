@@ -15984,10 +15984,14 @@
             });
           }
           if (el('rdeTestConnBtn')) {
-            el('rdeTestConnBtn').addEventListener('click', () => {
-              rde.backendStatus = 'connected';
-              addActivity('backend', 'ok', 'اتصال سرور با موفقیت تأیید شد', 'پاسخ سالم از گذرگاه Madar دریافت گردید.');
-              showToast('اتصال سرور برقرار و پایدار است');
+            el('rdeTestConnBtn').addEventListener('click', async () => {
+              try {
+                const snapshot = await window.REPLIKDesktop.getOrbitStatus();
+                applyOrbitSnapshot(snapshot);
+                const connected = !!snapshot.engine?.backend;
+                addActivity('backend', connected ? 'ok' : 'warn', connected ? 'اتصال موتور به سرور برقرار است' : 'اتصال موتور به سرور برقرار نیست', connected ? 'وضعیت واقعی WebSocket از موتور محلی دریافت شد.' : 'وضعیت سرور یا توکن اتصال را بررسی کنید.');
+                showToast(connected ? 'اتصال سرور برقرار است.' : 'هنوز به سرور متصل نشده است.');
+              } catch (error) { showToast(error?.message || 'بررسی اتصال ناموفق بود.'); }
               renderSubview('orbit');
             });
           }
@@ -16021,123 +16025,150 @@
             });
           }
           if (el('rdeChatSendBtn') && el('rdeChatInput')) {
-            const sendRdeChat = () => {
+            const sendRdeChat = async () => {
               const txt = el('rdeChatInput').value.trim();
               if (!txt || rde.chatGenerating) return;
               const now = new Date();
-              const tStr = `${toFaDigits(String(now.getHours()).padStart(2, '0'))}:${toFaDigits(String(now.getMinutes()).padStart(2, '0'))}`;
+              const tStr = toFaDigits(String(now.getHours()).padStart(2, '0')) + ':' + toFaDigits(String(now.getMinutes()).padStart(2, '0'));
               rde.chatMessages.push({ id: 'u-' + Date.now(), role: 'user', time: tStr, text: txt });
               rde.chatGenerating = true;
               renderSubview('orbit');
-
-              if (window.REPLIKDesktop && typeof window.REPLIKDesktop.sendChat === 'function') {
-                try { void window.REPLIKDesktop.sendChat(txt); } catch (_) {}
-              }
-              setTimeout(() => {
-                if (!rde.chatGenerating) return;
+              try {
+                if (!window.REPLIKDesktop) throw new Error('موتور محلی ORBIT در دسترس نیست.');
+                const response = await window.REPLIKDesktop.sendChat(txt);
+                rde.chatMessages.push({ id: 'a-' + Date.now(), role: 'ai', time: tStr, text: typeof response?.reply === 'string' ? response.reply : 'پاسخی از سرور دریافت نشد.' });
+              } catch (error) {
+                rde.chatMessages.push({ id: 'a-' + Date.now(), role: 'ai', time: tStr, text: 'خطا در ارتباط با موتور: ' + (error?.message || 'خطای نامشخص') });
+              } finally {
                 rde.chatGenerating = false;
-                rde.chatMessages.push({
-                  id: 'a-' + Date.now(),
-                  role: 'ai',
-                  time: tStr,
-                  text: `درخواست شما دریافت شد: «${txt}»\n\nوضعیت موتور: **${eMeta.label}** · اتصال سرور: **${bMeta.label}**.`
-                });
                 if (state.activeNav === 'orbit' && rde.tab === 'chat') {
                   renderSubview('orbit');
                   const box = el('rdeChatMessages');
                   if (box) box.scrollTop = box.scrollHeight;
                 }
-              }, 350);
-            };
-            el('rdeChatSendBtn').addEventListener('click', sendRdeChat);
-            el('rdeChatInput').addEventListener('keydown', (e) => {
-              if (e.key === 'Enter' && !e.shiftKey) {
-                e.preventDefault();
-                sendRdeChat();
               }
+            };
+            el('rdeChatSendBtn').addEventListener('click', () => { void sendRdeChat(); });
+            el('rdeChatInput').addEventListener('keydown', (e) => {
+              if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); void sendRdeChat(); }
             });
           }
 
-          // Live Voice Handlers
+                    // Gemini Live is created by the Render backend through the local engine.
           if (el('rdeLiveStartBtn')) {
             el('rdeLiveStartBtn').addEventListener('click', async () => {
               rde.liveCallState = 'starting';
-              addActivity('live', 'ok', 'شروع تماس صوتی زنده', 'درخواست برقراری نشست صوتی دوطرفه ارسال شد.');
               renderSubview('orbit');
               try {
-                if (typeof startLiveVoice === 'function') await startLiveVoice();
-              } catch (_) {}
-              rde.liveCallState = rde.liveMuted ? 'muted' : 'connected';
+                if (!window.REPLIKDesktop) throw new Error('موتور ORBIT در دسترس نیست.');
+                await window.REPLIKDesktop.startLive();
+                applyOrbitSnapshot(await window.REPLIKDesktop.getOrbitStatus());
+                addActivity('live', 'ok', 'تماس زنده Gemini شروع شد', 'نشست صوتی از طریق سرویس Render برقرار شد.');
+              } catch (error) {
+                rde.liveCallState = 'idle';
+                showToast(error?.message || 'شروع تماس زنده ناموفق بود.');
+              }
               renderSubview('orbit');
             });
           }
           if (el('rdeLiveEndBtn')) {
             el('rdeLiveEndBtn').addEventListener('click', async () => {
               try {
-                if (typeof stopLiveVoice === 'function') await stopLiveVoice(true);
-              } catch (_) {}
-              rde.liveCallState = 'ended';
-              addActivity('live', 'muted', 'پایان تماس صوتی زنده', 'نشست صوتی توسط کاربر پایان یافت.');
+                await window.REPLIKDesktop.stopLive();
+                applyOrbitSnapshot(await window.REPLIKDesktop.getOrbitStatus());
+                addActivity('live', 'muted', 'تماس زنده پایان یافت', 'نشست صوتی توسط کاربر متوقف شد.');
+              } catch (error) { showToast(error?.message || 'پایان تماس ناموفق بود.'); }
               renderSubview('orbit');
             });
           }
           if (el('rdeLiveMuteBtn')) {
-            el('rdeLiveMuteBtn').addEventListener('click', () => {
-              if (typeof toggleLiveVoiceMute === 'function') toggleLiveVoiceMute();
-              else state.orbitMicMuted = !state.orbitMicMuted;
-              rde.liveMuted = !!state.orbitMicMuted;
-              rde.liveCallState = rde.liveMuted ? 'muted' : 'connected';
+            el('rdeLiveMuteBtn').addEventListener('click', async () => {
+              try {
+                rde.liveMuted = !rde.liveMuted;
+                await window.REPLIKDesktop.setLiveMuted(rde.liveMuted);
+                applyOrbitSnapshot(await window.REPLIKDesktop.getOrbitStatus());
+              } catch (error) { showToast(error?.message || 'تغییر وضعیت میکروفون ناموفق بود.'); }
               renderSubview('orbit');
             });
           }
           if (el('rdeLiveSilenceBtn')) {
-            el('rdeLiveSilenceBtn').addEventListener('click', () => {
-              rde.liveOutputSilenced = !rde.liveOutputSilenced;
-              showToast(rde.liveOutputSilenced ? 'صدای خروجی بی‌صدا شد' : 'صدای خروجی وصل شد');
+            el('rdeLiveSilenceBtn').addEventListener('click', async () => {
+              try {
+                await window.REPLIKDesktop.silenceLiveOutput();
+                rde.liveOutputSilenced = !rde.liveOutputSilenced;
+                showToast(rde.liveOutputSilenced ? 'صدای خروجی بی‌صدا شد' : 'صدای خروجی وصل شد');
+              } catch (error) { showToast(error?.message || 'تغییر صدای خروجی ناموفق بود.'); }
               renderSubview('orbit');
             });
           }
 
           // Desktop Control Handlers
           subviewPanel.querySelectorAll('[data-rde-select-mon]').forEach((btn) => {
-            btn.addEventListener('click', () => {
-              rde.selectedMonitorId = Number(btn.getAttribute('data-rde-select-mon'));
-              renderSubview('orbit');
+            btn.addEventListener('click', async () => {
+              const index = Number(btn.getAttribute('data-rde-select-mon'));
+              try {
+                await window.REPLIKDesktop.selectMonitor(index);
+                rde.selectedMonitorId = index;
+                renderSubview('orbit');
+              } catch (error) { showToast(error?.message || 'انتخاب نمایشگر ناموفق بود.'); }
             });
           });
           if (el('rdeRefreshMonitorsBtn')) {
-            el('rdeRefreshMonitorsBtn').addEventListener('click', () => {
-              showToast('فهرست نمایشگرها بروزرسانی شد');
-              addActivity('screen', 'ok', 'بروزرسانی نمایشگرها', 'وضعیت نمایشگرهای متصل به میزبان بررسی شد.');
+            el('rdeRefreshMonitorsBtn').addEventListener('click', async () => {
+              try {
+                const monitors = await window.REPLIKDesktop.listMonitors();
+                rde.monitors = (Array.isArray(monitors) ? monitors : []).map((m) => ({
+                  id: m.index, name: 'نمایشگر ' + toFaDigits(m.index + 1),
+                  res: String(m.width) + ' × ' + String(m.height), scale: '—', primary: m.primary === true
+                }));
+                if (!rde.monitors.some((m) => m.id === rde.selectedMonitorId)) {
+                  const primary = rde.monitors.find((m) => m.primary) || rde.monitors[0];
+                  rde.selectedMonitorId = primary ? primary.id : null;
+                }
+                showToast(rde.monitors.length ? 'فهرست نمایشگرهای واقعی دریافت شد.' : 'نمایشگری پیدا نشد.');
+                addActivity('screen', 'ok', 'فهرست نمایشگرها بروزرسانی شد', 'تعداد نمایشگرهای شناسایی‌شده: ' + toFaDigits(rde.monitors.length));
+              } catch (error) { showToast(error?.message || 'دریافت فهرست نمایشگرها ناموفق بود.'); }
               renderSubview('orbit');
             });
           }
           if (el('rdePrimaryMonitorBtn')) {
-            el('rdePrimaryMonitorBtn').addEventListener('click', () => {
-              const p = rde.monitors.find((m) => m.primary) || rde.monitors[0];
-              rde.selectedMonitorId = p.id;
-              renderSubview('orbit');
+            el('rdePrimaryMonitorBtn').addEventListener('click', async () => {
+              const primary = rde.monitors.find((m) => m.primary) || rde.monitors[0];
+              if (!primary) { showToast('ابتدا فهرست نمایشگرها را دریافت کنید.'); return; }
+              try {
+                await window.REPLIKDesktop.selectMonitor(primary.id);
+                rde.selectedMonitorId = primary.id;
+                renderSubview('orbit');
+              } catch (error) { showToast(error?.message || 'انتخاب نمایشگر اصلی ناموفق بود.'); }
             });
           }
           if (el('rdeCaptureScreenBtn')) {
-            el('rdeCaptureScreenBtn').addEventListener('click', () => {
+            el('rdeCaptureScreenBtn').addEventListener('click', async () => {
               if (!rde.permissions.screen.enabled) {
                 rde.screenCaptureState = 'no_permission';
-                showToast('ابتدا مجوز مشاهده صفحه را فعال کنید');
+                showToast('ابتدا مجوز مشاهده صفحه را در تنظیمات فعال کنید.');
                 renderSubview('orbit');
                 return;
               }
-              rde.screenCaptureState = 'ready';
-              const now = new Date();
-              rde.lastCaptureTime = `${toFaDigits(String(now.getHours()).padStart(2, '0'))}:${toFaDigits(String(now.getMinutes()).padStart(2, '0'))}`;
-              addActivity('screen', 'ok', `ثبت تصویر نمایشگر ${toFaDigits(rde.selectedMonitorId)}`, 'تک‌فریم صفحه با موفقیت دریافت شد.');
+              rde.screenCaptureState = 'capturing';
+              renderSubview('orbit');
+              try {
+                const capture = await window.REPLIKDesktop.captureScreen();
+                rde.lastCaptureDataUrl = capture?.dataUrl || '';
+                rde.screenCaptureState = rde.lastCaptureDataUrl ? 'ready' : 'error';
+                const now = new Date();
+                rde.lastCaptureTime = toFaDigits(String(now.getHours()).padStart(2, '0')) + ':' + toFaDigits(String(now.getMinutes()).padStart(2, '0'));
+                addActivity('screen', 'ok', 'تصویر واقعی صفحه دریافت شد', 'ابعاد تصویر: ' + toFaDigits(capture.width) + ' × ' + toFaDigits(capture.height));
+              } catch (error) {
+                rde.screenCaptureState = 'denied';
+                showToast(error?.message || 'دریافت تصویر صفحه ناموفق بود.');
+              }
               renderSubview('orbit');
             });
           }
           if (el('rdeRefreshScreenBtn')) {
             el('rdeRefreshScreenBtn').addEventListener('click', () => {
-              if (rde.permissions.screen.enabled) rde.screenCaptureState = 'ready';
-              renderSubview('orbit');
+              if (el('rdeCaptureScreenBtn')) el('rdeCaptureScreenBtn').click();
             });
           }
           if (el('rdeZoomScreenBtn')) {
@@ -16170,21 +16201,33 @@
             });
           }
           subviewPanel.querySelectorAll('[data-rde-perm-toggle]').forEach((btn) => {
-            btn.addEventListener('click', () => {
+            btn.addEventListener('click', async () => {
               const key = btn.getAttribute('data-rde-perm-toggle');
               const cur = rde.permissions[key];
-              cur.enabled = !cur.enabled;
-              cur.durationMin = cur.enabled ? rde.permDurationInput : 0;
-              addActivity('tools', cur.enabled ? 'ok' : 'warn', `${cur.enabled ? 'فعال‌سازی' : 'لغو'} مجوز ${key === 'screen' ? 'مشاهده صفحه' : 'کنترل ماوس'}`, `مدت اعتبار: ${toFaDigits(rde.permDurationInput)} دقیقه`);
+              const enable = !cur.enabled;
+              try {
+                if (key === 'screen') {
+                  if (enable) await window.REPLIKDesktop.grantScreen(rde.permDurationInput);
+                  else await window.REPLIKDesktop.revokeScreen();
+                } else {
+                  if (enable) await window.REPLIKDesktop.grantMouse(rde.permDurationInput);
+                  else await window.REPLIKDesktop.revokeMouse();
+                }
+                applyOrbitSnapshot(await window.REPLIKDesktop.getOrbitStatus());
+                cur.durationMin = enable ? rde.permDurationInput : 0;
+                addActivity('tools', enable ? 'ok' : 'warn', (enable ? 'فعال‌سازی' : 'لغو') + ' مجوز ' + (key === 'screen' ? 'مشاهده صفحه' : 'کنترل ماوس'), 'مدت اعتبار: ' + toFaDigits(rde.permDurationInput) + ' دقیقه');
+              } catch (error) { showToast(error?.message || 'تغییر مجوز ناموفق بود.'); }
               renderSubview('orbit');
             });
           });
           if (el('rdeRevokeAllPermsBtn')) {
-            el('rdeRevokeAllPermsBtn').addEventListener('click', () => {
-              rde.permissions.screen.enabled = false;
-              rde.permissions.control.enabled = false;
-              addActivity('tools', 'warn', 'همه مجوزهای دسکتاپ لغو شدند', 'دسترسی مشاهده صفحه و کنترل ماوس غیرفعال شد.');
-              showToast('تمام مجوزهای فعال لغو شدند');
+            el('rdeRevokeAllPermsBtn').addEventListener('click', async () => {
+              try {
+                await window.REPLIKDesktop.revokeAllPermissions();
+                applyOrbitSnapshot(await window.REPLIKDesktop.getOrbitStatus());
+                addActivity('tools', 'warn', 'همه مجوزهای دسکتاپ لغو شدند', 'دسترسی مشاهده صفحه و کنترل ماوس غیرفعال شد.');
+                showToast('تمام مجوزهای فعال لغو شدند');
+              } catch (error) { showToast(error?.message || 'لغو مجوزها ناموفق بود.'); }
               renderSubview('orbit');
             });
           }
@@ -16214,9 +16257,13 @@
 
           // Settings Handlers
           if (el('rdeSettingsReconnectBtn')) {
-            el('rdeSettingsReconnectBtn').addEventListener('click', () => {
-              rde.backendStatus = 'connected';
-              showToast('اتصال به سرور برقرار است');
+            el('rdeSettingsReconnectBtn').addEventListener('click', async () => {
+              try {
+                const snapshot = await window.REPLIKDesktop.getOrbitStatus();
+                applyOrbitSnapshot(snapshot);
+                if (!snapshot.engine?.backend) await window.REPLIKDesktop.requestPairingCode();
+                else showToast('اتصال موتور به سرور برقرار است.');
+              } catch (error) { showToast(error?.message || 'اتصال مجدد ناموفق بود.'); }
               renderSubview('orbit');
             });
           }
@@ -16250,39 +16297,51 @@
             });
           }
           if (el('rdeReqPairCodeBtn')) {
-            el('rdeReqPairCodeBtn').addEventListener('click', () => {
-              rde.pairCode = String(Math.floor(100000 + Math.random() * 900000));
-              rde.pairState = 'code_ready';
-              rde.pairCountdown = 120;
-              addActivity('pairing', 'ok', 'کد جفت‌سازی جدید صادر شد', 'کد ۶ رقمی موقت برای اتصال دستگاه آماده شد.');
+            el('rdeReqPairCodeBtn').addEventListener('click', async () => {
+              rde.pairState = 'requesting';
+              renderSubview('orbit');
+              try {
+                await window.REPLIKDesktop.requestPairingCode();
+                showToast('درخواست کد جفت‌سازی به سرور ارسال شد.');
+              } catch (error) {
+                rde.pairState = 'error';
+                showToast(error?.message || 'دریافت کد جفت‌سازی ناموفق بود.');
+              }
               renderSubview('orbit');
             });
           }
           if (el('rdeConfirmPairBtn')) {
-            el('rdeConfirmPairBtn').addEventListener('click', () => {
+            el('rdeConfirmPairBtn').addEventListener('click', async () => {
               const clean = toEnDigits(rde.pairCode).replace(/\D/g, '');
               if (clean.length !== 6) {
                 rde.pairState = 'invalid_code';
                 renderSubview('orbit');
                 return;
               }
-              rde.pairState = 'paired';
-              rde.agentStatus = 'paired';
-              addActivity('pairing', 'ok', 'دستگاه با موفقیت جفت‌سازی شد', 'تأیید کد ۶ رقمی با موفقیت انجام گردید.');
-              showToast('دستگاه با موفقیت متصل شد');
+              rde.pairState = 'verifying';
+              renderSubview('orbit');
+              try {
+                await window.REPLIKDesktop.pair(clean);
+                applyOrbitSnapshot(await window.REPLIKDesktop.getOrbitStatus());
+                rde.pairState = 'paired';
+                addActivity('pairing', 'ok', 'دستگاه به حساب متصل شد', 'توکن نشست کوتاه‌مدت از سرور دریافت شد.');
+                showToast('دستگاه با موفقیت متصل شد.');
+              } catch (error) {
+                rde.pairState = 'error';
+                showToast(error?.message || 'جفت‌سازی دستگاه ناموفق بود.');
+              }
               renderSubview('orbit');
             });
           }
           if (el('rdeConfirmEmergencyBtn')) {
             el('rdeConfirmEmergencyBtn').addEventListener('click', async () => {
-              rde.engineStatus = 'stopped';
-              rde.permissions.screen.enabled = false;
-              rde.permissions.control.enabled = false;
-              rde.liveCallState = 'ended';
-              try { if (typeof stopLiveVoice === 'function') await stopLiveVoice(true); } catch (_) {}
-              rde.modal = null;
-              addActivity('engine', 'err', 'توقف اضطراری اجرا شد', 'موتور متوقف، تماس زنده قطع و همه مجوزها لغو شدند.');
-              showToast('توقف اضطراری با موفقیت اجرا شد');
+              try {
+                await window.REPLIKDesktop.emergencyStop();
+                applyOrbitSnapshot(await window.REPLIKDesktop.getOrbitStatus());
+                rde.modal = null;
+                addActivity('engine', 'warn', 'توقف اضطراری اجرا شد', 'عملیات جاری لغو، تماس زنده متوقف و همه مجوزها لغو شدند.');
+                showToast('توقف اضطراری اجرا شد؛ موتور آماده دریافت فرمان بعدی است.');
+              } catch (error) { showToast(error?.message || 'توقف اضطراری ناموفق بود.'); }
               renderSubview('orbit');
             });
           }
@@ -16295,17 +16354,19 @@
             });
           }
           if (el('rdeConfirmEngineActionBtn')) {
-            el('rdeConfirmEngineActionBtn').addEventListener('click', () => {
+            el('rdeConfirmEngineActionBtn').addEventListener('click', async () => {
               const act = rde.enginePendingAction;
-              if (act === 'stop') {
-                rde.engineStatus = 'stopped';
-                addActivity('engine', 'warn', 'موتور REPLIC متوقف شد', 'سرویس میزبان با درخواست کاربر متوقف گردید.');
-                showToast('موتور متوقف شد');
-              } else {
-                rde.engineStatus = 'running';
-                addActivity('engine', 'ok', act === 'restart' ? 'موتور REPLIC راه‌اندازی مجدد شد' : 'موتور REPLIC روشن شد', 'سرویس میزبان آماده به کار است.');
-                showToast(act === 'restart' ? 'موتور راه‌اندازی مجدد شد' : 'موتور روشن شد');
-              }
+              try {
+                let snapshot;
+                if (act === 'stop') snapshot = await window.REPLIKDesktop.stopOrbit();
+                else {
+                  if (act === 'restart' && orbitNativeSnapshot.running) await window.REPLIKDesktop.stopOrbit();
+                  snapshot = await window.REPLIKDesktop.startOrbit();
+                }
+                applyOrbitSnapshot(snapshot);
+                addActivity('engine', act === 'stop' ? 'warn' : 'ok', act === 'stop' ? 'موتور ORBIT متوقف شد' : 'موتور ORBIT راه‌اندازی شد', 'وضعیت از فرایند محلی ویندوز دریافت شد.');
+                showToast(act === 'stop' ? 'موتور ORBIT متوقف شد.' : 'موتور ORBIT راه‌اندازی شد.');
+              } catch (error) { showToast(error?.message || 'تغییر وضعیت موتور ناموفق بود.'); }
               rde.modal = null;
               renderSubview('orbit');
             });
