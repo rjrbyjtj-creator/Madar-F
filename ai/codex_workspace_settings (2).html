@@ -13195,6 +13195,10 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
             <span>Capabilities</span>
           </button>
+          <button class="settings-tab-btn" type="button" data-stab="orbit-permissions" data-search-terms="orbit desktop permissions screen mouse keyboard microphone مجوزهای اوربیت دسکتاپ صفحه ماوس کیبورد میکروفون">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"></rect><path d="M8 21h8M12 17v4M7 9h2m2 0h2m2 0h2M7 12h10"></path></svg>
+            <span>Orbit &amp; Permissions</span>
+          </button>
           <button class="settings-tab-btn" type="button" data-stab="notifications" data-search-terms="notifications alerts email push اعلان‌ها">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
             <span>Notifications</span>
@@ -14602,22 +14606,108 @@
       if (el('liveVoiceStopBtn')) el('liveVoiceStopBtn').addEventListener('click', () => stopLiveVoice(true));
       if (el('liveVoiceMuteBtn')) el('liveVoiceMuteBtn').addEventListener('click', toggleLiveVoiceMute);
 
-      // ChatGPT Skydive Mode (Compact Top-Center HUD)
-      function toggleSkydive(force) {
-        state.skydiveActive = typeof force === 'boolean' ? force : !state.skydiveActive;
-        skydiveHud.hidden = !state.skydiveActive;
-        skydiveBtn.classList.toggle('active', state.skydiveActive);
-        mainArea.classList.toggle('skydive-watching', state.skydiveActive && state.settings.skydiveVision);
-        if (state.skydiveActive) {
-          el('skydiveStatusText').textContent = 'Listening';
-          if (el('skydiveUsagePill')) el('skydiveUsagePill').hidden = false;
-        } else {
-          skydivePointer.hidden = true;
+      // Orbit is a real local Windows engine, not a visual-only HUD.
+      let orbitNativeSnapshot = { running: false, configured: false, engine: null };
+      let orbitTogglePending = false;
+      const orbitPermissionPrefs = { screen: false, mouse: false, duration: 10 };
+
+      function applyOrbitSnapshot(snapshot) {
+        if (snapshot && typeof snapshot === 'object') orbitNativeSnapshot = snapshot;
+        const running = orbitNativeSnapshot.running === true;
+        const engine = orbitNativeSnapshot.engine || null;
+        state.skydiveActive = running;
+        skydiveHud.hidden = !running;
+        skydiveBtn.classList.toggle('active', running);
+        if (!running) skydivePointer.hidden = true;
+        orbitPermissionPrefs.screen = !!engine?.screenGranted;
+        orbitPermissionPrefs.mouse = !!engine?.mouseGranted;
+        mainArea.classList.toggle('skydive-watching', running && !!engine?.screenGranted && !!state.settings.skydiveVision);
+
+        if (state.rde) {
+          const rde = state.rde;
+          rde.engineStatus = running ? 'running' : 'stopped';
+          rde.backendStatus = !running ? 'disconnected' : (engine?.backend ? 'connected' : 'connecting');
+          rde.agentStatus = engine?.paired ? 'paired' : (engine?.backend ? 'pending' : 'unpaired');
+          rde.permissions.screen.enabled = orbitPermissionPrefs.screen;
+          rde.permissions.control.enabled = orbitPermissionPrefs.mouse;
+          rde.screenCaptureState = orbitPermissionPrefs.screen ? 'ready' : 'no_permission';
+          rde.liveCallState = engine?.live || 'idle';
+          rde.liveMuted = !!engine && !engine.microphone && engine.live !== 'idle';
+          rde.activeModel = 'Gemini via Render';
+        }
+
+        const status = el('skydiveStatusText');
+        if (status) {
+          if (!running) status.textContent = 'ORBIT خاموش';
+          else if (!engine?.backend) status.textContent = 'در حال اتصال به سرور';
+          else if (!engine?.paired) status.textContent = 'در انتظار جفت‌سازی';
+          else if (engine.live && engine.live !== 'idle') status.textContent = 'Gemini Live فعال';
+          else status.textContent = 'ORBIT فعال';
+        }
+        if (running && el('skydiveUsagePill')) el('skydiveUsagePill').hidden = false;
+      }
+
+      async function toggleSkydive(force) {
+        if (orbitTogglePending) return;
+        if (!window.REPLIKDesktop || typeof window.REPLIKDesktop.startOrbit !== 'function') {
+          showToast('کنترل واقعی ORBIT فقط در نسخه ویندوز REPLIK در دسترس است.');
+          return;
+        }
+        const shouldStart = typeof force === 'boolean' ? force : !orbitNativeSnapshot.running;
+        orbitTogglePending = true;
+        try {
+          if (shouldStart) {
+            const status = el('skydiveStatusText');
+            if (status) status.textContent = 'در حال راه‌اندازی موتور...';
+            const snapshot = await window.REPLIKDesktop.startOrbit();
+            applyOrbitSnapshot(snapshot);
+            showToast(snapshot?.running ? 'موتور ORBIT روی ویندوز روشن شد.' : 'موتور ORBIT هنوز آماده نیست.');
+          } else {
+            const snapshot = await window.REPLIKDesktop.stopOrbit();
+            applyOrbitSnapshot(snapshot);
+            showToast('موتور ORBIT خاموش شد و مجوزهای موقت لغو شدند.');
+          }
+        } catch (error) {
+          applyOrbitSnapshot({ running: false, configured: orbitNativeSnapshot.configured, engine: null });
+          showToast(error?.message || 'راه‌اندازی موتور ORBIT ناموفق بود.');
+        } finally {
+          orbitTogglePending = false;
         }
       }
 
-      skydiveBtn.addEventListener('click', () => toggleSkydive());
-      el('skydiveStopBtn').addEventListener('click', () => toggleSkydive(false));
+      if (window.REPLIKDesktop?.onOrbitEvent) {
+        window.REPLIKDesktop.onOrbitEvent((event) => {
+          const data = event?.data || {};
+          if (event?.name === 'PAIRING_REQUIRED') {
+            if (state.rde) {
+              state.rde.pairCode = String(data.pairingCode || '');
+              state.rde.pairState = 'code_ready';
+              state.rde.agentStatus = 'pending';
+              if (state.activeNav === 'orbit') {
+                state.rde.modal = 'pair';
+                renderSubview('orbit');
+              }
+            }
+            showToast('کد جفت‌سازی ORBIT دریافت شد؛ آن را در بخش ORBIT وارد کنید.');
+          } else if (event?.name === 'SESSION_CREATED') {
+            showToast('اتصال دستگاه به حساب REPLIK تأیید شد.');
+          } else if (event?.name === 'TOOL_APPROVAL_REQUIRED') {
+            showToast('یک اقدام دسکتاپ منتظر تأیید محلی در ویندوز است.');
+          } else if (event?.name === 'ENGINE_ERROR') {
+            showToast(data.message || 'خطای موتور ORBIT');
+          }
+          window.REPLIKDesktop.getOrbitStatus()
+            .then((snapshot) => {
+              applyOrbitSnapshot(snapshot);
+              if (state.activeNav === 'orbit' && typeof renderSubview === 'function') renderSubview('orbit');
+            })
+            .catch(() => {});
+        });
+        window.REPLIKDesktop.getOrbitStatus().then(applyOrbitSnapshot).catch(() => {});
+      }
+
+      skydiveBtn.addEventListener('click', () => { void toggleSkydive(); });
+      el('skydiveStopBtn').addEventListener('click', () => { void toggleSkydive(false); });
       if (el('skydiveUsageClose')) {
         el('skydiveUsageClose').addEventListener('click', () => {
           el('skydiveUsagePill').hidden = true;
@@ -15017,56 +15107,34 @@
           if (!state.rde) {
             state.rde = {
               tab: 'overview',
-              engineStatus: 'running', // running | stopped | starting | error
-              backendStatus: 'connected', // connected | connecting | disconnected | auth_required
-              agentStatus: 'paired', // paired | pending | unpaired
-              uptimeSec: 1842,
-              activeModel: 'Gemini 2.5 Flash Live',
-              toolsCount: 6,
-              chatMessages: [
-                {
-                  id: 'm-1',
-                  role: 'ai',
-                  time: '۱۴:۱۲',
-                  text: 'سلام! موتور **REPLIC Desktop Engine** آماده پاسخ‌گویی است.\n\nمی‌توانید درباره وضعیت سیستم، تحلیل کد، یا اجرای ابزارهای دسکتاپ سؤال بپرسید:\n\n| ماژول | وضعیت | توضیح |\n| :--- | :--- | :--- |\n| موتور محلی | فعال | نسخه ۲.۴.۰ |\n| تماس صوتی | آماده | Gemini Live |'
-                }
-              ],
+              engineStatus: 'stopped', // real native process status
+              backendStatus: 'disconnected',
+              agentStatus: 'unpaired',
+              uptimeSec: 0,
+              activeModel: 'Gemini via Render',
+              toolsCount: 12,
+              chatMessages: [],
               chatGenerating: false,
               showChatConnInfo: false,
-              liveCallState: (liveVoiceSession ? 'connected' : (liveVoiceStarting ? 'starting' : 'idle')),
+              liveCallState: 'idle',
               liveMuted: !!state.orbitMicMuted,
               liveOutputSilenced: false,
               liveDurationSec: 0,
-              monitors: [
-                { id: 1, name: 'نمایشگر اصلی (Display 1)', res: '1920 × 1080', scale: '100%', primary: true },
-                { id: 2, name: 'نمایشگر دوم (Display 2)', res: '2560 × 1440', scale: '125%', primary: false }
-              ],
-              selectedMonitorId: 1,
-              screenCaptureState: 'ready', // idle | capturing | ready | no_permission | disconnected | error | denied
+              monitors: [],
+              selectedMonitorId: null,
+              screenCaptureState: 'no_permission',
               screenZoomed: false,
-              lastCaptureTime: '۱۴:۱۵',
+              lastCaptureTime: '',
               permissions: {
-                screen: { enabled: true, durationMin: 15, remainingSec: 840 },
-                control: { enabled: false, durationMin: 5, remainingSec: 0 }
+                screen: { enabled: false, durationMin: 0, remainingSec: 0 },
+                control: { enabled: false, durationMin: 0, remainingSec: 0 }
               },
               permDurationInput: 10,
-              approvals: [
-                { id: 'op-101', title: 'ثبت تصویر از نمایشگر اصلی', group: 'صفحه', time: '۱۴:۱۵', status: 'approved' },
-                { id: 'op-102', title: 'اسکرول در پنجره مرورگر', group: 'کنترل دسکتاپ', time: '۱۴:۱۰', status: 'waiting' },
-                { id: 'op-103', title: 'کلیک روی دکمه تنظیمات سیستم', group: 'کنترل دسکتاپ', time: '۱۳:۵۸', status: 'denied' },
-                { id: 'op-104', title: 'دریافت فهرست نمایشگرها', group: 'صفحه', time: '۱۳:۴۵', status: 'cancelled' }
-              ],
+              approvals: [],
               activityFilter: 'all',
               activitySearch: '',
               selectedActivityId: null,
-              activities: [
-                { id: 'act-1', group: 'engine', level: 'ok', title: 'موتور REPLIC با موفقیت راه‌اندازی شد', detail: 'موتور محلی روی میزبان ویندوز با پورت امن داخلی فعال شد.', time: '۱۴:۰۰' },
-                { id: 'act-2', group: 'backend', level: 'ok', title: 'اتصال به سرور Madar برقرار شد', detail: 'نشست امن با سرور مرکزی بدون ارسال کلیدهای محرمانه برقرار گردید.', time: '۱۴:۰۱' },
-                { id: 'act-3', group: 'pairing', level: 'ok', title: 'دستگاه دسکتاپ جفت‌سازی شد', detail: 'شناسه نشست دستگاه تأیید و وضعیت Agent به «جفت‌شده» تغییر یافت.', time: '۱۴:۰۳' },
-                { id: 'act-4', group: 'screen', level: 'ok', title: 'تصویر نمایشگر ۱ ثبت شد', detail: 'ثبت تک‌فریم از نمایشگر اصلی (۱۹۲۰×۱۰۸۰) با مجوز فعال انجام شد.', time: '۱۴:۱۵' },
-                { id: 'act-5', group: 'tools', level: 'warn', title: 'درخواست اسکرول در انتظار تأیید است', detail: 'عملیات کنترل ماوس نیازمند تأیید کاربر در میزبان محلی است.', time: '۱۴:۱۰' },
-                { id: 'act-6', group: 'live', level: 'muted', title: 'تماس صوتی زنده در حالت آماده', detail: 'میکروفون و خروجی صدا آماده برقراری تماس دوطرفه هستند.', time: '۱۴:۱۲' }
-              ],
+              activities: [],
               modal: null, // null | 'pair' | 'emergency' | 'clearChat' | 'engineAction' | 'activityDetail'
               enginePendingAction: null,
               pairState: 'idle', // idle | requesting | code_ready | verifying | paired | invalid_code | expired | offline | error
@@ -15076,8 +15144,7 @@
           }
 
           const rde = state.rde;
-          if (liveVoiceStarting) rde.liveCallState = 'starting';
-          else if (liveVoiceSession && (rde.liveCallState === 'idle' || rde.liveCallState === 'ended')) rde.liveCallState = 'connected';
+          applyOrbitSnapshot(orbitNativeSnapshot);
           rde.liveMuted = !!state.orbitMicMuted;
 
           const addActivity = (group, level, title, detail) => {
@@ -19096,7 +19163,8 @@
         privacy: 'Privacy',
         wellbeing: 'Wellbeing',
         plugins: 'Plugins',
-        code: 'Code'
+        code: 'Code',
+        'orbit-permissions': 'Orbit & Permissions'
       };
 
       function renderSettingsBody() {
@@ -19192,6 +19260,90 @@
               <div><div class="setting-label">Connected tools</div><div class="setting-desc">Manage MCP servers and workspace integrations</div></div>
               <button class="connector-btn" type="button" data-action="toast" data-msg="Plugins manager opened">Manage</button>
             </div>`;
+        } else if (tab === 'orbit-permissions') {
+          const running = !!orbitNativeSnapshot.running;
+          const screenEnabled = !!orbitPermissionPrefs.screen;
+          const mouseEnabled = !!orbitPermissionPrefs.mouse;
+          const microphoneActive = !!orbitNativeSnapshot.engine?.microphone;
+          settingsBody.innerHTML = `
+            <h3 class="settings-section-heading">مجوزهای ORBIT</h3>
+            <div class="setting-desc" style="margin-bottom:14px;">دسترسی‌های موتور دسکتاپ روی همین ویندوز اعمال می‌شوند. هر مجوز زمان‌دار است و با خاموش شدن موتور لغو می‌شود.</div>
+            ${!running ? '<div class="setting-card"><div class="setting-label">موتور ORBIT خاموش است</div><div class="setting-desc">ابتدا دکمه Orbit در نوار بالای صفحه را روشن کنید.</div></div>' : ''}
+            <div class="setting-row">
+              <div><div class="setting-label">مشاهده صفحه‌نمایش</div><div class="setting-desc">گرفتن تصویر صفحه برای تحلیل درخواست‌های شما توسط Gemini</div></div>
+              <button class="toggle-switch ${screenEnabled ? 'on' : ''}" type="button" data-orbit-permission="screen" ${!running ? 'disabled' : ''} aria-label="مجوز مشاهده صفحه"><span class="toggle-knob"></span></button>
+            </div>
+            <div class="setting-row">
+              <div><div class="setting-label">حرکت ماوس و اسکرول</div><div class="setting-desc">حرکت نشانگر و پیمایش پنجره‌ها؛ کلیک همچنان تأیید جداگانه می‌خواهد.</div></div>
+              <button class="toggle-switch ${mouseEnabled ? 'on' : ''}" type="button" data-orbit-permission="mouse" ${!running ? 'disabled' : ''} aria-label="مجوز حرکت ماوس"><span class="toggle-knob"></span></button>
+            </div>
+            <div class="setting-row">
+              <div><div class="setting-label">مدت اعتبار مجوزها</div><div class="setting-desc">پس از پایان زمان، دسترسی به‌طور خودکار غیرفعال می‌شود.</div></div>
+              <select class="setting-select" id="orbitPermissionDuration">
+                <option value="5" ${orbitPermissionPrefs.duration === 5 ? 'selected' : ''}>۵ دقیقه</option>
+                <option value="10" ${orbitPermissionPrefs.duration === 10 ? 'selected' : ''}>۱۰ دقیقه</option>
+                <option value="15" ${orbitPermissionPrefs.duration === 15 ? 'selected' : ''}>۱۵ دقیقه</option>
+                <option value="30" ${orbitPermissionPrefs.duration === 30 ? 'selected' : ''}>۳۰ دقیقه</option>
+              </select>
+            </div>
+            <div class="setting-row">
+              <div><div class="setting-label">کلیک، تایپ، کلیدها و بازکردن لینک</div><div class="setting-desc">هر اقدام تغییردهنده نیازمند تأیید محلی در پنجره امن ویندوز است؛ این محافظت قابل خاموش‌کردن نیست.</div></div>
+              <span class="status-chip">تأیید محلی</span>
+            </div>
+            <div class="setting-row">
+              <div><div class="setting-label">میکروفون</div><div class="setting-desc">فقط هنگام شروع تماس زنده Gemini درخواست می‌شود.</div></div>
+              <span class="status-chip">${microphoneActive ? 'فعال' : 'هنگام تماس'}</span>
+            </div>
+            <div class="setting-row">
+              <div><div class="setting-label">لغو همه مجوزهای فعال</div><div class="setting-desc">دسترسی صفحه و ماوس فوراً لغو می‌شوند.</div></div>
+              <button class="connector-btn" type="button" id="orbitRevokeAll" ${!running ? 'disabled' : ''}>لغو همه</button>
+            </div>
+            <div class="setting-row">
+              <div><div class="setting-label">توقف اضطراری</div><div class="setting-desc">عملیات جاری و تماس زنده متوقف و همه مجوزها لغو می‌شوند.</div></div>
+              <button class="connector-btn" type="button" id="orbitEmergencyStop" ${!running ? 'disabled' : ''}>توقف اضطراری</button>
+            </div>`;
+          const durationSelect = el('orbitPermissionDuration');
+          if (durationSelect) durationSelect.addEventListener('change', () => {
+            orbitPermissionPrefs.duration = Math.max(1, Math.min(30, Number(durationSelect.value) || 10));
+          });
+          settingsBody.querySelectorAll('[data-orbit-permission]').forEach((btn) => {
+            btn.addEventListener('click', async () => {
+              const key = btn.getAttribute('data-orbit-permission');
+              const enable = !orbitPermissionPrefs[key];
+              const minutes = orbitPermissionPrefs.duration || 10;
+              try {
+                if (!window.REPLIKDesktop || !orbitNativeSnapshot.running) throw new Error('ابتدا موتور ORBIT را در نسخه ویندوز روشن کنید.');
+                if (key === 'screen') {
+                  if (enable) await window.REPLIKDesktop.grantScreen(minutes);
+                  else await window.REPLIKDesktop.revokeScreen();
+                } else if (key === 'mouse') {
+                  if (enable) await window.REPLIKDesktop.grantMouse(minutes);
+                  else await window.REPLIKDesktop.revokeMouse();
+                }
+                applyOrbitSnapshot(await window.REPLIKDesktop.getOrbitStatus());
+                showToast(enable ? 'مجوز فعال شد.' : 'مجوز لغو شد.');
+              } catch (error) {
+                showToast(error?.message || 'تغییر مجوز ناموفق بود.');
+              }
+              renderSettingsBody();
+            });
+          });
+          if (el('orbitRevokeAll')) el('orbitRevokeAll').addEventListener('click', async () => {
+            try {
+              await window.REPLIKDesktop.revokeAllPermissions();
+              applyOrbitSnapshot(await window.REPLIKDesktop.getOrbitStatus());
+              showToast('همه مجوزها لغو شدند.');
+            } catch (error) { showToast(error?.message || 'لغو مجوزها ناموفق بود.'); }
+            renderSettingsBody();
+          });
+          if (el('orbitEmergencyStop')) el('orbitEmergencyStop').addEventListener('click', async () => {
+            try {
+              await window.REPLIKDesktop.emergencyStop();
+              applyOrbitSnapshot(await window.REPLIKDesktop.getOrbitStatus());
+              showToast('توقف اضطراری اجرا شد؛ مجوزها لغو شدند.');
+            } catch (error) { showToast(error?.message || 'توقف اضطراری ناموفق بود.'); }
+            renderSettingsBody();
+          });
         } else if (tab === 'code') {
           settingsBody.innerHTML = `
             <h3 class="settings-section-heading">Claude Code</h3>
