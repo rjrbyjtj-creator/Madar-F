@@ -5,7 +5,7 @@ import { spawnSync } from "node:child_process";
 
 const htmlPath = resolve("ai/codex_workspace_settings (2).html");
 const html = readFileSync(htmlPath, "utf8");
-const matches = [...html.matchAll(/(?:^|\\r?\\n)[ \\t]*<script\\b([^>]*)>([\\s\\S]*?)<\\/script\\s*>/gi)];
+const matches = [...html.matchAll(/(?:^|\r?\n)[ \t]*<script\b([^>]*)>([\s\S]*?)<\/script\s*>/gi)];
 const scripts = matches.filter((match) => {
   const attrs = match[1] || "";
   if (/\bsrc\s*=/i.test(attrs)) return false;
