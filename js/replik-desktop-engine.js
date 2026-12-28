@@ -5,12 +5,14 @@
   const TOKEN_KEY='replik.desktop.session.v1';
   const EXPIRY_KEY='replik.desktop.session.expiry.v1';
   const state={token:'',expiresAt:0,health:null,healthError:'',status:null,statusError:'',messages:[],busy:false,lastLog:null,poller:null};
+  const native=window.REPLIKNative||null;
 
   function clearSession(){
     try{sessionStorage.removeItem(TOKEN_KEY);sessionStorage.removeItem(EXPIRY_KEY);}catch(_){}
     state.token='';state.expiresAt=0;state.status=null;state.statusError='';
   }
   function restoreSession(){
+    if(native){clearSession();return;}
     try{
       const token=sessionStorage.getItem(TOKEN_KEY)||'';
       const expiry=Number(sessionStorage.getItem(EXPIRY_KEY)||0);
@@ -113,13 +115,14 @@
     renderPanel();
   }
   function openPairDialog(){
+    if(native){void native.requestPairingCode().catch(err=>{state.statusError=err.message||'کد جفت‌سازی دریافت نشد';renderPanel();});}
     let dialog=document.getElementById('replikDesktopPairDialog');
     if(!dialog){
       dialog=document.createElement('div');dialog.id='replikDesktopPairDialog';dialog.className='replik-engine-dialog';dialog.hidden=true;
       dialog.innerHTML=
         '<div class="replik-engine-dialog-card" role="dialog" aria-modal="true" aria-labelledby="replikPairTitle">'+
           '<div class="replik-engine-dialog-head"><div><strong id="replikPairTitle">اتصال موتور دسکتاپ</strong><p>کد شش‌رقمی را از موتور محلی ویندوز دریافت کن.</p></div><button type="button" class="replik-engine-dialog-close" aria-label="بستن">×</button></div>'+
-          '<div class="replik-engine-instructions"><p>۱. پوشه <code>desktop-engine</code> را روی همان رایانه ویندوز اجرا کن.</p><pre>npm ci\nCopy-Item .env.example .env\nnpm start</pre><p>۲. مقدار <code>AGENT_SHARED_TOKEN</code> را فقط در فایل <code>.env</code> محلی تنظیم کن؛ آن را در مرورگر یا چت وارد نکن.</p><p>۳. کد شش‌رقمی چاپ‌شده در ترمینال را اینجا وارد کن.</p></div>'+
+          '<div class="replik-engine-instructions">'+(native?'<p>۱. دکمه Orbit بالای صفحه را روشن کن.</p><p>۲. موتور محلی به سرویس Render وصل می‌شود و کد موقت را در بخش ORBIT نشان می‌دهد.</p><p>۳. کد شش‌رقمی را اینجا وارد کن.</p>':'<p>۱. موتور محلی دسکتاپ را روی همان رایانه اجرا کن.</p><pre>npm ci\nCopy-Item .env.example .env\nnpm start</pre><p>۲. مقدار <code>AGENT_SHARED_TOKEN</code> فقط باید در محیط محلی باشد؛ آن را در مرورگر یا چت وارد نکن.</p><p>۳. کد شش‌رقمی چاپ‌شده را اینجا وارد کن.</p>')+'</div>'+
           '<form id="replikDesktopPairForm"><label for="replikDesktopPairCode">کد جفت‌سازی</label><input id="replikDesktopPairCode" name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="۱۲۳۴۵۶" required/><div class="replik-engine-dialog-error" id="replikDesktopPairError" role="alert"></div><div class="replik-engine-dialog-actions"><button type="button" class="replik-engine-secondary" id="replikDesktopPairCancel">انصراف</button><button type="submit" class="replik-engine-primary" id="replikDesktopPairSubmit">اتصال امن</button></div></form>'+
           '<p class="replik-engine-security-note">کلید اصلی Gemini در Render می‌ماند. این صفحه فقط نشست کوتاه‌مدت جفت‌سازی را در session مرورگر نگه می‌دارد.</p></div>';
       document.body.appendChild(dialog);
@@ -135,11 +138,16 @@
         if(!/^[0-9]{6}$/.test(code)){error.textContent='کد باید دقیقاً شش رقم باشد.';return;}
         submit.disabled=true;submit.textContent='در حال اتصال…';
         try{
-          const data=await request('/api/pair',{method:'POST',auth:false,body:{code}});
-          const expiresIn=Number(data.expiresIn);
-          if(typeof data.token!=='string'||!data.token||!Number.isFinite(expiresIn)||expiresIn<=0)throw new Error('پاسخ جفت‌سازی از سرور معتبر نیست.');
-          state.token=data.token;state.expiresAt=Date.now()+expiresIn*1000;
-          sessionStorage.setItem(TOKEN_KEY,state.token);sessionStorage.setItem(EXPIRY_KEY,String(state.expiresAt));
+          if(native){
+            await native.pair(code);
+            state.token='native-session';state.expiresAt=Date.now()+30*60*1000;
+          }else{
+            const data=await request('/api/pair',{method:'POST',auth:false,body:{code}});
+            const expiresIn=Number(data.expiresIn);
+            if(typeof data.token!=='string'||!data.token||!Number.isFinite(expiresIn)||expiresIn<=0)throw new Error('پاسخ جفت‌سازی از سرور معتبر نیست.');
+            state.token=data.token;state.expiresAt=Date.now()+expiresIn*1000;
+            sessionStorage.setItem(TOKEN_KEY,state.token);sessionStorage.setItem(EXPIRY_KEY,String(state.expiresAt));
+          }
           state.messages=[];dialog.hidden=true;await refreshStatus();renderChatLog();
         }catch(err){error.textContent=err&&err.message?err.message:'اتصال ناموفق بود.';}
         finally{submit.disabled=false;submit.textContent='اتصال امن';}
@@ -151,6 +159,25 @@
     if(input){input.value='';setTimeout(()=>input.focus(),0);}
   }
   async function refreshStatus(){
+    if(native){
+      try{state.health=await request('/health',{auth:false});state.healthError='';}
+      catch(err){state.healthError=err.message||'Render نامشخص است';}
+      try{
+        const snapshot=await native.getOrbitStatus();
+        const engine=snapshot.engine||null;
+        state.status={connected:!!engine?.backend,ready:!!engine?.paired,agentConnected:!!engine?.backend,agentReady:!!engine?.paired};
+        state.statusError=snapshot.error||'';
+        state.token=engine?.paired?'native-session':'';
+        state.expiresAt=state.token?Date.now()+30*60*1000:0;
+        if(snapshot.running&&!state.poller)state.poller=setInterval(refreshStatus,20000);
+        if(!snapshot.running&&state.poller){clearInterval(state.poller);state.poller=null;}
+        renderPanel();
+        return snapshot;
+      }catch(err){
+        state.status=null;state.statusError=err.message||'وضعیت موتور دریافت نشد';state.token='';
+        renderPanel();throw err;
+      }
+    }
     if(state.expiresAt&&state.expiresAt<=Date.now())clearSession();
     try{state.health=await request('/health',{auth:false});state.healthError='';}
     catch(err){state.healthError=err.message||'Render نامشخص است';}
@@ -165,6 +192,28 @@
   async function sendChat(text){
     const clean=String(text||'').trim();
     if(!clean||state.busy)return;
+    if(native){
+      const snapshot=await native.getOrbitStatus();
+      if(!snapshot.running||!snapshot.engine?.paired){openPairDialog();return;}
+      state.messages.push({role:'user',content:clean});
+      if(state.messages.length>40)state.messages.splice(0,state.messages.length-40);
+      state.busy=true;renderChatLog();
+      const sendButton=document.getElementById('orbitChatSendBtn');
+      if(sendButton){sendButton.disabled=true;sendButton.textContent='در حال پاسخ…';}
+      try{
+        const data=await native.sendChat(clean);
+        const reply=typeof data?.reply==='string'?data.reply:typeof data?.message==='string'?data.message:'';
+        if(!reply.trim())throw new Error('سرور پاسخ متنی معتبری برنگرداند.');
+        state.messages.push({role:'assistant',content:reply});
+        return data;
+      }catch(err){state.messages.push({role:'assistant',content:'خطا: '+(err&&err.message?err.message:'درخواست ناموفق بود.')});throw err;}
+      finally{
+        state.busy=false;renderChatLog();
+        const button=document.getElementById('orbitChatSendBtn');
+        if(button){button.disabled=false;button.textContent='ارسال';}
+        renderPanel();
+      }
+    }
     if(!state.token){openPairDialog();return;}
     state.messages.push({role:'user',content:clean});
     if(state.messages.length>40)state.messages.splice(0,state.messages.length-40);
@@ -177,7 +226,8 @@
       const reply=typeof message==='string'?message:message&&typeof message.content==='string'?message.content:typeof data.reply==='string'?data.reply:'';
       if(!reply.trim())throw new Error('سرور پاسخ متنی معتبری برنگرداند.');
       state.messages.push({role:'assistant',content:reply});
-    }catch(err){state.messages.push({role:'assistant',content:'خطا: '+(err&&err.message?err.message:'درخواست ناموفق بود.')});}
+      return data;
+    }catch(err){state.messages.push({role:'assistant',content:'خطا: '+(err&&err.message?err.message:'درخواست ناموفق بود.')});throw err;}
     finally{
       state.busy=false;renderChatLog();
       const button=document.getElementById('orbitChatSendBtn');
@@ -185,7 +235,10 @@
       renderPanel();
     }
   }
-  function disconnect(){clearSession();state.messages=[];renderChatLog();renderPanel();}
+  function disconnect(){
+    if(native){void native.stopOrbit().then(()=>{clearSession();state.messages=[];renderChatLog();return refreshStatus();}).catch(err=>{state.statusError=err.message||'قطع موتور ناموفق بود';renderPanel();});return;}
+    clearSession();state.messages=[];renderChatLog();renderPanel();
+  }
   function injectStyles(){
     if(document.getElementById('replikDesktopEngineStyles'))return;
     const style=document.createElement('style');style.id='replikDesktopEngineStyles';
@@ -228,6 +281,7 @@
   }
   function start(){
     restoreSession();injectStyles();
+    if(native?.onOrbitEvent){native.onOrbitEvent(event=>{if(event?.name==='PAIRING_REQUIRED'){const input=document.getElementById('replikDesktopPairCode');if(input&&event.data?.pairingCode)input.value=normalizeDigits(event.data.pairingCode);void refreshStatus();}else if(event?.name==='SESSION_CREATED'||event?.name==='SESSION_EXPIRED'||event?.name==='BACKEND_CONNECTED'||event?.name==='BACKEND_DISCONNECTED'){void refreshStatus();}});}
     let queued=false;
     const observer=new MutationObserver(()=>{
       if(queued)return;queued=true;
@@ -236,6 +290,6 @@
     observer.observe(document.body,{childList:true,subtree:true});
     ensureOrbitUi();void refreshStatus();
   }
-  window.REPLIKDesktop=Object.freeze({openPairDialog,sendChat,refreshStatus,disconnect});
+  window.REPLIKDesktop=Object.freeze(native?{...native,openPairDialog,sendChat,sendEngineChat:native.sendChat,refreshStatus,disconnect}:{openPairDialog,sendChat,refreshStatus,disconnect});
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
 })();
