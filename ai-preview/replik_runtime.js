@@ -1503,7 +1503,152 @@
         window.REPLIK_ORBIT_LIVE_STATUS?.(message, state);
       }
 
-      async function toggleORBIT(force) {
+      const DESKTOP_TOOL_PREF_KEY = 'replik.desktop.disabled-tools.v1';
+      const DESKTOP_TOOL_DEFINITIONS = [
+        { name: 'view_screen', label: 'مشاهده صفحه', icon: '🖥️' },
+        { name: 'view_region', label: 'مشاهده بخشی از صفحه', icon: '🔎' },
+        { name: 'move_mouse', label: 'حرکت نشانگر ماوس', icon: '🖱️' },
+        { name: 'left_click', label: 'کلیک چپ', icon: '👆' },
+        { name: 'right_click', label: 'کلیک راست', icon: '🖱️' },
+        { name: 'double_click', label: 'دوبار کلیک', icon: '🖱️' },
+        { name: 'drag', label: 'کشیدن و جابه‌جایی', icon: '↔️' },
+        { name: 'scroll', label: 'پیمایش صفحه', icon: '↕️' },
+        { name: 'type_text', label: 'واردکردن متن', icon: '⌨️' },
+        { name: 'press_key', label: 'فشردن کلید', icon: '⌨️' },
+        { name: 'open_url', label: 'بازکردن نشانی وب', icon: '🌐' },
+        { name: 'wait', label: 'مکث و انتظار', icon: '⏱️' }
+      ];
+      let desktopEngineActive = false;
+      let desktopPairingInProgress = false;
+
+      function readDisabledDesktopTools() {
+        try {
+          const parsed = JSON.parse(localStorage.getItem(DESKTOP_TOOL_PREF_KEY) || '[]');
+          return Array.isArray(parsed)
+            ? parsed.filter(name => DESKTOP_TOOL_DEFINITIONS.some(tool => tool.name === name))
+            : [];
+        } catch (_) { return []; }
+      }
+
+      function writeDisabledDesktopTools(names) {
+        try { localStorage.setItem(DESKTOP_TOOL_PREF_KEY, JSON.stringify(names)); } catch (_) {}
+      }
+
+      function setDesktopEngineHud(message, isError = false) {
+        const line = el('replikDesktopEngineHud');
+        const label = el('replikDesktopEngineHudText');
+        if (line) line.hidden = false;
+        if (label) {
+          label.textContent = String(message || '');
+          label.style.color = isError ? '#f87171' : '';
+        }
+        const status = el('skydiveStatusText');
+        if (status) status.textContent = isError ? 'REPLIK · خطا' : 'REPLIK Desktop';
+      }
+
+      async function applyStoredDesktopToolSettings() {
+        const bridge = window.REPLIKDesktop;
+        if (!bridge?.isDesktopApp || !desktopEngineActive) return;
+        const disabled = readDisabledDesktopTools();
+        for (const tool of DESKTOP_TOOL_DEFINITIONS) {
+          await bridge.setToolEnabled(tool.name, !disabled.includes(tool.name));
+        }
+      }
+
+      async function refreshDesktopEngineStatus() {
+        const bridge = window.REPLIKDesktop;
+        if (!bridge?.isDesktopApp) return;
+        try {
+          const status = await bridge.status();
+          if (!status || status.running === false) {
+            setDesktopEngineHud('موتور دسکتاپ خاموش است.');
+          } else if (status.paired) {
+            setDesktopEngineHud('موتور روشن و به سرور متصل است.');
+          } else if (status.backend) {
+            setDesktopEngineHud('موتور روشن است؛ در انتظار جفت‌سازی امن…');
+          } else {
+            setDesktopEngineHud('موتور روشن است؛ در حال اتصال به سرور…');
+          }
+        } catch (error) {
+          setDesktopEngineHud(error?.message || 'وضعیت موتور دریافت نشد.', true);
+        }
+      }
+
+      async function toggleDesktopEngine(force) {
+        const bridge = window.REPLIKDesktop;
+        if (!bridge?.isDesktopApp) return;
+        const enable = typeof force === 'boolean' ? force : !desktopEngineActive;
+        const hud = el('skydiveHud');
+        if (hud) hud.hidden = false;
+        if (enable) {
+          if (desktopEngineActive) { await refreshDesktopEngineStatus(); return; }
+          setDesktopEngineHud('در حال روشن‌کردن موتور دسکتاپ…');
+          try {
+            const status = await bridge.start();
+            desktopEngineActive = true;
+            skydiveBtn.classList.add('active');
+            if (el('skydiveUsagePill')) el('skydiveUsagePill').hidden = true;
+            await applyStoredDesktopToolSettings();
+            if (status?.paired) setDesktopEngineHud('موتور روشن و به سرور متصل است.');
+            else {
+              setDesktopEngineHud('موتور روشن است؛ در حال اتصال امن…');
+              await bridge.requestPairingCode();
+            }
+            await refreshDesktopEngineStatus();
+          } catch (error) {
+            desktopEngineActive = false;
+            skydiveBtn.classList.remove('active');
+            setDesktopEngineHud(error?.message || 'روشن‌کردن موتور ناموفق بود.', true);
+            console.warn('REPLIK desktop engine start failed:', error);
+          }
+          return;
+        }
+
+        if (!desktopEngineActive) {
+          if (hud) hud.hidden = true;
+          skydiveBtn.classList.remove('active');
+          return;
+        }
+        setDesktopEngineHud('در حال خاموش‌کردن موتور…');
+        try {
+          await bridge.stop();
+          desktopEngineActive = false;
+          skydiveBtn.classList.remove('active');
+          if (hud) hud.hidden = true;
+        } catch (error) {
+          setDesktopEngineHud(error?.message || 'خاموش‌کردن موتور ناموفق بود.', true);
+        }
+      }
+
+      function handleDesktopEngineEvent(event) {
+        if (!event || typeof event.name !== 'string') return;
+        const data = event.data || {};
+        if (event.name === 'PAIRING_REQUIRED' && typeof data.pairingCode === 'string' && !desktopPairingInProgress) {
+          desktopPairingInProgress = true;
+          setDesktopEngineHud('در حال جفت‌سازی امن موتور…');
+          Promise.resolve(window.REPLIKDesktop?.pair(data.pairingCode))
+            .then(async () => {
+              await applyStoredDesktopToolSettings();
+              await refreshDesktopEngineStatus();
+            })
+            .catch(error => setDesktopEngineHud(error?.message || 'جفت‌سازی موتور ناموفق بود.', true))
+            .finally(() => { desktopPairingInProgress = false; });
+        } else if (event.name === 'BACKEND_CONNECTED') {
+          setDesktopEngineHud('موتور به سرویس متصل شد؛ در حال جفت‌سازی…');
+        } else if (event.name === 'ENGINE_ERROR') {
+          setDesktopEngineHud(data.message || 'خطای موتور دسکتاپ.', true);
+        } else if (event.name === 'BACKEND_DISCONNECTED') {
+          setDesktopEngineHud('ارتباط موتور با سرور قطع شد.', true);
+        } else if (event.name === 'ENGINE_STOPPED' || event.name === 'ENGINE_PROCESS_EXITED') {
+          desktopEngineActive = false;
+          skydiveBtn.classList.remove('active');
+          setDesktopEngineHud('موتور دسکتاپ خاموش است.');
+        }
+      }
+
+      window.REPLIKDesktop?.onEvent?.(handleDesktopEngineEvent);
+
+      async function toggleORBIT(force) {\n        if (window.REPLIKDesktop?.isDesktopApp) return toggleDesktopEngine(force);
         const shouldEnable = typeof force === 'boolean' ? force : !state.skydiveActive;
         if (!shouldEnable) {
           try {
