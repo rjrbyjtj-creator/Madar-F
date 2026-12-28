@@ -3139,12 +3139,81 @@
       applyLanguage(state.settings.language);
 
       // REPLIK REPLIK 8-Tab Settings Modal
+      function renderDesktopToolSettings() {
+        const host = el('desktopToolList');
+        const note = el('desktopToolNote');
+        if (!host) return;
+        host.replaceChildren();
+        const available = Boolean(window.REPLIKDesktop?.isDesktopApp);
+        if (note) note.textContent = available
+          ? (desktopEngineActive ? 'تغییرها فوراً روی موتور فعال اعمال می‌شوند.' : 'تغییرها ذخیره می‌شوند و با روشن‌شدن موتور اعمال خواهند شد.')
+          : 'این کلیدها فقط در نسخه ویندوز قابل اعمال هستند.';
+        const disabled = readDisabledDesktopTools();
+
+        DESKTOP_TOOL_DEFINITIONS.forEach(tool => {
+          const row = document.createElement('div');
+          row.className = 'setting-row';
+          row.style.padding = '10px 0';
+          row.style.gap = '14px';
+
+          const left = document.createElement('div');
+          left.style.cssText = 'display:flex;align-items:center;gap:11px;min-width:0;';
+          const icon = document.createElement('span');
+          icon.textContent = tool.icon;
+          icon.setAttribute('aria-hidden', 'true');
+          icon.style.cssText = 'width:30px;height:30px;display:grid;place-items:center;border:1px solid var(--border-subtle);border-radius:9px;background:var(--bg-surface);font-size:16px;flex-shrink:0;';
+          const label = document.createElement('span');
+          label.className = 'setting-label';
+          label.textContent = tool.label;
+          left.append(icon, label);
+
+          const toggle = document.createElement('button');
+          const enabled = !disabled.includes(tool.name);
+          toggle.type = 'button';
+          toggle.className = 'toggle-switch' + (enabled ? ' on' : '');
+          toggle.disabled = !available;
+          toggle.setAttribute('aria-label', tool.label);
+          toggle.setAttribute('aria-pressed', String(enabled));
+          toggle.title = tool.name;
+          const knob = document.createElement('span');
+          knob.className = 'toggle-knob';
+          toggle.appendChild(knob);
+          toggle.addEventListener('click', async () => {
+            const before = readDisabledDesktopTools();
+            const nextEnabled = before.includes(tool.name);
+            const next = nextEnabled ? before.filter(name => name !== tool.name) : [...before, tool.name];
+            writeDisabledDesktopTools(next);
+            toggle.classList.toggle('on', nextEnabled);
+            toggle.setAttribute('aria-pressed', String(nextEnabled));
+            if (!desktopEngineActive) {
+              if (note) note.textContent = 'تنظیم ذخیره شد و با روشن‌شدن موتور اعمال می‌شود.';
+              return;
+            }
+            toggle.disabled = true;
+            try {
+              await window.REPLIKDesktop.setToolEnabled(tool.name, nextEnabled);
+              if (note) note.textContent = 'تنظیم ابزارها به‌روزرسانی شد.';
+            } catch (error) {
+              writeDisabledDesktopTools(before);
+              toggle.classList.toggle('on', !nextEnabled);
+              toggle.setAttribute('aria-pressed', String(!nextEnabled));
+              if (note) note.textContent = error?.message || 'تغییر مجوز ابزار ناموفق بود.';
+            } finally {
+              toggle.disabled = !available;
+            }
+          });
+          row.append(left, toggle);
+          host.appendChild(row);
+        });
+      }
+
       const tabTitles = {
         general: 'General',
         appearance: 'Appearance',
         personalization: 'Personalization',
         environments: 'Local Environments',
         models: 'Models & Reasoning',
+        'desktop-permissions': 'مجوزهای موتور',
         approval: 'Approval & Sandbox',
         connectors: 'Plugins & Connectors',
         account: 'Data & Account',
@@ -3217,6 +3286,14 @@
               <div class="setting-desc">With your permission, one still frame is attached to each chat message sent while preview is active. No continuous video or audio is uploaded. Stop sharing here or use Emergency stop.</div>
               <div id="orbitControlMessage" class="setting-desc" role="status" aria-live="polite">Mouse control remains off until you enable it here.</div>
             </section>`;
+        } else if (tab === 'desktop-permissions') {
+          settingsBody.innerHTML = `
+            <div style="padding:2px 0 8px;">
+              <div class="setting-label" style="font-size:14px;">ابزارهای موتور دسکتاپ</div>
+              <div id="desktopToolNote" class="setting-desc" style="margin-top:5px;">در حال آماده‌سازی فهرست ابزارها…</div>
+            </div>
+            <div id="desktopToolList"></div>`;
+          renderDesktopToolSettings();
         } else if (tab === 'appearance') {
           settingsBody.innerHTML = `
             <div class="setting-row" style="flex-direction:column;align-items:stretch;">
