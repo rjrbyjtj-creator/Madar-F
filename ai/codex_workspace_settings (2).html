@@ -14608,6 +14608,7 @@
 
       // Orbit is a real local Windows engine, not a visual-only HUD.
       let orbitNativeSnapshot = { running: false, configured: false, engine: null };
+      let orbitPendingPairCode = '';
       let orbitTogglePending = false;
       const orbitPermissionPrefs = { screen: false, mouse: false, duration: 10 };
 
@@ -14675,12 +14676,14 @@
         }
       }
 
-      if (window.REPLIKDesktop?.onOrbitEvent) {
+      function bindOrbitNativeBridge() {
+        if (!window.REPLIKDesktop?.onOrbitEvent) return;
         window.REPLIKDesktop.onOrbitEvent((event) => {
           const data = event?.data || {};
           if (event?.name === 'PAIRING_REQUIRED') {
+            orbitPendingPairCode = String(data.pairingCode || '');
             if (state.rde) {
-              state.rde.pairCode = String(data.pairingCode || '');
+              state.rde.pairCode = orbitPendingPairCode;
               state.rde.pairState = 'code_ready';
               state.rde.agentStatus = 'pending';
               if (state.activeNav === 'orbit') {
@@ -14690,6 +14693,7 @@
             }
             showToast('کد جفت‌سازی ORBIT دریافت شد؛ آن را در بخش ORBIT وارد کنید.');
           } else if (event?.name === 'SESSION_CREATED') {
+            orbitPendingPairCode = '';
             showToast('اتصال دستگاه به حساب REPLIK تأیید شد.');
           } else if (event?.name === 'TOOL_APPROVAL_REQUIRED') {
             showToast('یک اقدام دسکتاپ منتظر تأیید محلی در ویندوز است.');
@@ -14704,6 +14708,12 @@
             .catch(() => {});
         });
         window.REPLIKDesktop.getOrbitStatus().then(applyOrbitSnapshot).catch(() => {});
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', bindOrbitNativeBridge, { once: true });
+      } else {
+        bindOrbitNativeBridge();
       }
 
       skydiveBtn.addEventListener('click', () => { void toggleSkydive(); });
@@ -15146,6 +15156,11 @@
 
           const rde = state.rde;
           applyOrbitSnapshot(orbitNativeSnapshot);
+          if (orbitPendingPairCode) {
+            rde.pairCode = orbitPendingPairCode;
+            rde.pairState = 'code_ready';
+            if (state.activeNav === 'orbit') rde.modal = 'pair';
+          }
           rde.liveMuted = !!state.orbitMicMuted;
 
           const addActivity = (group, level, title, detail) => {
