@@ -17653,6 +17653,8 @@
           if (data && data.answerKeyPaper && data.answerKeyPaper.filename) addFile({name:data.answerKeyPaper.filename,html:data.answerKeyPaper.html || '',kind:'html',meta:'Answer Key'});
           const supplied = Array.isArray(data?.files) ? data.files : Array.isArray(data?.artifacts) ? data.artifacts : Array.isArray(data?.generatedFiles) ? data.generatedFiles : [];
           supplied.forEach((file,index) => addFile(file,'generated-' + (index + 1) + '.txt'));
+          if (data?.file && typeof data.file === 'object') addFile(data.file, 'generated-file.txt');
+          if (data?.artifact && typeof data.artifact === 'object') addFile(data.artifact, 'generated-artifact.txt');
 
           const reply = typeof data?.reply === 'string' ? data.reply : '';
           const extensionByLanguage = {html:'html',htm:'html',css:'css',js:'js',javascript:'js',mjs:'mjs',ts:'ts',typescript:'ts',jsx:'jsx',tsx:'tsx',json:'json',md:'md',markdown:'md',txt:'txt',text:'txt',py:'py',python:'py',svg:'svg',xml:'xml',yaml:'yml',yml:'yml',sh:'sh',bash:'sh',sql:'sql',java:'java',go:'go',rust:'rs',rs:'rs',c:'c',cpp:'cpp',csharp:'cs',php:'php',ruby:'rb',rb:'rb'};
@@ -17682,6 +17684,12 @@
             seen.add(name.toLowerCase());
             const kind = ext === 'html' ? 'html' : ext === 'md' ? 'markdown' : 'code';
             files.push({name,icon:kind === 'html' ? '🌐' : '📄',kind,badge:ext.toUpperCase(),meta:code.split('\n').length + ' lines',content:code});
+          }
+          if (!files.some(file => /\\.html?$/i.test(file.name)) && /<!doctype\\s+html|<html[\\s>]/i.test(reply)) {
+            const start = reply.search(/<!doctype\\s+html|<html[\\s>]/i);
+            const endTag = reply.toLowerCase().lastIndexOf('</html>');
+            const html = reply.slice(start, endTag >= start ? endTag + 7 : reply.length).trim();
+            if (html) addFile({name:data?.filename || data?.fileName || 'index.html',content:html,kind:'html',meta:html.split('\\n').length + ' lines'});
           }
           return files;
         }
