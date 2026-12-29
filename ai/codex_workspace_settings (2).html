@@ -3249,6 +3249,12 @@
       z-index: 25;
       animation: artifactSlideIn 0.2s cubic-bezier(0.22, 1, 0.36, 1);
     }
+    /* Author display:flex overrides the browser's default [hidden] rule. */
+    .artifact-panel[hidden] { display: none !important; }
+    @media (max-width: 900px) and (min-width: 681px) { .artifact-panel { width: 52%; min-width: 340px; } }
+    @media (max-width: 680px) {
+      .artifact-panel { position: absolute; inset: 0 0 0 auto; width: min(100%, 560px); min-width: 0; max-width: 100%; height: 100%; box-shadow: -16px 0 42px rgba(0,0,0,.34); }
+    }
     html.light .artifact-panel {
       box-shadow: -8px 0 28px rgba(15, 23, 42, 0.08);
     }
@@ -13119,6 +13125,9 @@
           <button id="artifactCopyBtn" class="icon-btn" type="button" title="Copy content" aria-label="Copy content">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           </button>
+          <button id="artifactDownloadBtn" class="icon-btn" type="button" title="Download file" aria-label="Download file">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4"></path><path d="M4 17v3h16v-3"></path></svg>
+          </button>
           <button id="artifactCloseBtn" class="icon-btn" type="button" title="Close panel" aria-label="Close panel">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
           </button>
@@ -16440,6 +16449,7 @@
       const artifactTabPreview = el('artifactTabPreview');
       const artifactTabCode = el('artifactTabCode');
       const artifactCopyBtn = el('artifactCopyBtn');
+      const artifactDownloadBtn = el('artifactDownloadBtn');
       const artifactCloseBtn = el('artifactCloseBtn');
 
       function renderCodeShell(textContent) {
@@ -16563,21 +16573,68 @@
           showToast('Copied ' + file.name);
         });
       }
+      if (artifactDownloadBtn) {
+        artifactDownloadBtn.addEventListener('click', () => {
+          const file = fileRegistry.get(activeArtifactId);
+          if (!file) return;
+          try {
+            const mimeByExt = {html:'text/html',htm:'text/html',css:'text/css',js:'text/javascript',mjs:'text/javascript',ts:'text/plain',json:'application/json',md:'text/markdown',txt:'text/plain',svg:'image/svg+xml',xml:'application/xml',csv:'text/csv',yml:'text/yaml',yaml:'text/yaml'};
+            const ext = (file.name.split('.').pop() || '').toLowerCase();
+            let blob;
+            if (file.dataUrl) {
+              const parts = file.dataUrl.split(',');
+              const match = parts[0].match(/data:([^;]+)/);
+              const raw = atob(parts[1] || '');
+              const bytes = new Uint8Array(raw.length);
+              for (let i = 0; i < raw.length; i++) bytes[i] = raw.charCodeAt(i);
+              blob = new Blob([bytes], {type: match ? match[1] : 'application/octet-stream'});
+            } else {
+              blob = new Blob([file.content || ''], {type: mimeByExt[ext] || 'text/plain;charset=utf-8'});
+            }
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url; link.download = file.name || 'generated-file.txt';
+            document.body.appendChild(link); link.click(); link.remove();
+            setTimeout(() => URL.revokeObjectURL(url), 1500);
+          } catch (error) { showToast(error?.message || 'دانلود فایل انجام نشد.'); }
+        });
+      }
       if (artifactCloseBtn) {
         artifactCloseBtn.addEventListener('click', closeArtifactPanel);
       }
 
       function renderFileCardsHtml(files) {
-        if (!files || !files.length) return '';
-        return '<div class="chat-files-row" dir="ltr">' + files.map((f) =>
-          '<button class="chat-file-card" type="button" data-file-id="' + f.id + '">' +
-            '<span class="chat-file-icon">' + f.icon + '</span>' +
+        if (!Array.isArray(files) || !files.length) return '';
+        const escapeFileText = (value) => String(value == null ? '' : value)
+          .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+        const cards = files.map((raw) => {
+          const f = raw || {};
+          const name = String(f.name || f.filename || 'generated-file.txt');
+          const ext = (name.split('.').pop() || '').toLowerCase();
+          const content = typeof f.content === 'string' ? f.content
+            : typeof f.html === 'string' ? f.html
+            : typeof f.code === 'string' ? f.code
+            : typeof f.text === 'string' ? f.text : '';
+          const kind = f.kind || (['html','htm'].includes(ext) ? 'html'
+            : ['md','markdown'].includes(ext) ? 'markdown'
+            : f.dataUrl ? 'image' : 'code');
+          const record = registerArtifactFile({
+            id: f.id, name,
+            icon: f.icon || (kind === 'html' ? '🌐' : kind === 'image' ? '🖼️' : '📄'),
+            kind, badge: f.badge || (ext ? ext.toUpperCase() : 'FILE'),
+            meta: f.meta || f.size || (content ? (content.split('\n').length + ' lines') : 'Generated file'),
+            content, dataUrl: f.dataUrl || ''
+          });
+          return '<button class="chat-file-card" type="button" data-file-id="' + escapeFileText(record.id) + '">' +
+            '<span class="chat-file-icon">' + escapeFileText(record.icon) + '</span>' +
             '<span class="chat-file-meta">' +
-              '<span class="chat-file-name">' + f.name.replace(/</g, '&lt;') + '</span>' +
-              '<span class="chat-file-sub">' + f.badge + ' • ' + f.meta + '</span>' +
+              '<span class="chat-file-name">' + escapeFileText(record.name) + '</span>' +
+              '<span class="chat-file-sub">' + escapeFileText(record.badge) + ' • ' + escapeFileText(record.meta) + '</span>' +
             '</span>' +
-          '</button>'
-        ).join('') + '</div>';
+          '</button>';
+        });
+        return '<div class="chat-files-row" dir="ltr">' + cards.join('') + '</div>';
       }
 
       function bindFileCards(container) {
@@ -17583,11 +17640,48 @@
 
         function buildFilesFromResponse(data) {
           const files = [];
-          if (data && data.examPaper && data.examPaper.filename) {
-            files.push({ name: data.examPaper.filename, size: 'HTML Exam', kind: 'html', html: data.examPaper.html || '' });
-          }
-          if (data && data.answerKeyPaper && data.answerKeyPaper.filename) {
-            files.push({ name: data.answerKeyPaper.filename, size: 'Answer Key', kind: 'html', html: data.answerKeyPaper.html || '' });
+          const addFile = (raw, fallbackName) => {
+            if (!raw || typeof raw !== 'object') return;
+            const content = typeof raw.content === 'string' ? raw.content : typeof raw.html === 'string' ? raw.html : typeof raw.code === 'string' ? raw.code : typeof raw.text === 'string' ? raw.text : '';
+            const name = String(raw.name || raw.filename || fallbackName || 'generated-file.txt');
+            if (!content && !raw.dataUrl) return;
+            const ext = (name.split('.').pop() || '').toLowerCase();
+            const kind = raw.kind || (['html','htm'].includes(ext) ? 'html' : ['md','markdown'].includes(ext) ? 'markdown' : raw.dataUrl ? 'image' : 'code');
+            files.push({name,icon:raw.icon || (kind === 'html' ? '🌐' : kind === 'image' ? '🖼️' : '📄'),kind,badge:raw.badge || (ext ? ext.toUpperCase() : 'FILE'),meta:raw.meta || raw.size || (content ? content.split('\n').length + ' lines' : 'Generated file'),content,dataUrl:raw.dataUrl || ''});
+          };
+          if (data && data.examPaper && data.examPaper.filename) addFile({name:data.examPaper.filename,html:data.examPaper.html || '',kind:'html',meta:'HTML Exam'});
+          if (data && data.answerKeyPaper && data.answerKeyPaper.filename) addFile({name:data.answerKeyPaper.filename,html:data.answerKeyPaper.html || '',kind:'html',meta:'Answer Key'});
+          const supplied = Array.isArray(data?.files) ? data.files : Array.isArray(data?.artifacts) ? data.artifacts : Array.isArray(data?.generatedFiles) ? data.generatedFiles : [];
+          supplied.forEach((file,index) => addFile(file,'generated-' + (index + 1) + '.txt'));
+
+          const reply = typeof data?.reply === 'string' ? data.reply : '';
+          const extensionByLanguage = {html:'html',htm:'html',css:'css',js:'js',javascript:'js',mjs:'mjs',ts:'ts',typescript:'ts',jsx:'jsx',tsx:'tsx',json:'json',md:'md',markdown:'md',txt:'txt',text:'txt',py:'py',python:'py',svg:'svg',xml:'xml',yaml:'yml',yml:'yml',sh:'sh',bash:'sh',sql:'sql',java:'java',go:'go',rust:'rs',rs:'rs',c:'c',cpp:'cpp',csharp:'cs',php:'php',ruby:'rb',rb:'rb'};
+          const seen = new Set(files.map(file => file.name.toLowerCase()));
+          const fencePattern = /\x60\x60\x60([^\r\n]*)\r?\n([\s\S]*?)\r?\n\x60\x60\x60/g;
+          let match, generatedIndex = 0;
+          while ((match = fencePattern.exec(reply))) {
+            const info = (match[1] || '').trim();
+            const code = (match[2] || '').replace(/\s+$/, '');
+            if (!code.trim()) continue;
+            const langMatch = info.match(/^([a-z0-9+#.-]+)/i);
+            const language = (langMatch ? langMatch[1] : '').toLowerCase();
+            const ext = extensionByLanguage[language] || 'txt';
+            const namedMatch = info.match(/(?:filename|file|name)\s*=\s*["']?([^"'\s]+)["']?/i) || info.match(/(?:^|\s)([\w./-]+\.(?:html?|css|js|mjs|ts|tsx?|jsx|json|md|txt|py|svg|xml|ya?ml|sh|sql|java|go|rs|c|cpp|cs|php|rb))(?:\s|$)/i);
+            let name = namedMatch ? (namedMatch[1] || namedMatch[0]).replace(/^(?:filename|file|name)=/i, '') : '';
+            if (!name) {
+              generatedIndex++;
+              const base = ({html:'index',css:'styles',js:'script',ts:'index',jsx:'App',tsx:'App',json:'data',md:'README',py:'main',svg:'image',xml:'document',yml:'config',sh:'script',sql:'query'})[ext] || 'generated-' + generatedIndex;
+              name = base + '.' + ext;
+              if (generatedIndex > 1 && seen.has(name.toLowerCase())) name = base + '-' + generatedIndex + '.' + ext;
+            }
+            if (seen.has(name.toLowerCase())) {
+              generatedIndex++;
+              const dot = name.lastIndexOf('.');
+              name = (dot > 0 ? name.slice(0,dot) : name) + '-' + generatedIndex + (dot > 0 ? name.slice(dot) : '.' + ext);
+            }
+            seen.add(name.toLowerCase());
+            const kind = ext === 'html' ? 'html' : ext === 'md' ? 'markdown' : 'code';
+            files.push({name,icon:kind === 'html' ? '🌐' : '📄',kind,badge:ext.toUpperCase(),meta:code.split('\n').length + ' lines',content:code});
           }
           return files;
         }
