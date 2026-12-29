@@ -17685,11 +17685,11 @@
             const kind = ext === 'html' ? 'html' : ext === 'md' ? 'markdown' : 'code';
             files.push({name,icon:kind === 'html' ? '🌐' : '📄',kind,badge:ext.toUpperCase(),meta:code.split('\n').length + ' lines',content:code});
           }
-          if (!files.some(file => /\\.html?$/i.test(file.name)) && /<!doctype\\s+html|<html[\\s>]/i.test(reply)) {
-            const start = reply.search(/<!doctype\\s+html|<html[\\s>]/i);
+          if (!files.some(file => /\.html?$/i.test(file.name)) && /<!doctype\s+html|<html[\s>]/i.test(reply)) {
+            const start = reply.search(/<!doctype\s+html|<html[\s>]/i);
             const endTag = reply.toLowerCase().lastIndexOf('</html>');
             const html = reply.slice(start, endTag >= start ? endTag + 7 : reply.length).trim();
-            if (html) addFile({name:data?.filename || data?.fileName || 'index.html',content:html,kind:'html',meta:html.split('\\n').length + ' lines'});
+            if (html) addFile({name:data?.filename || data?.fileName || 'index.html',content:html,kind:'html',meta:html.split('\n').length + ' lines'});
           }
           return files;
         }
