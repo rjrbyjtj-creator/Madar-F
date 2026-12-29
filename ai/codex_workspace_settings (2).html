@@ -16605,11 +16605,11 @@
       }
 
       function renderFileCardsHtml(files) {
+        renderedArtifactIds = [];
         if (!Array.isArray(files) || !files.length) return '';
         const escapeFileText = (value) => String(value == null ? '' : value)
           .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
           .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
-        renderedArtifactIds = [];
         const cards = files.map((raw) => {
           const f = raw || {};
           const name = String(f.name || f.filename || 'generated-file.txt');
