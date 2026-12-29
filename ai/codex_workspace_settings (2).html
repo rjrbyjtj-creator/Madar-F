@@ -13743,6 +13743,7 @@
       let fileSeq = 1;
       let activeArtifactId = null;
       let activeArtifactTab = 'preview';
+      let renderedArtifactIds = [];
 
       function formatFileSize(bytes) {
         if (!bytes && bytes !== 0) return 'File';
@@ -16608,6 +16609,7 @@
         const escapeFileText = (value) => String(value == null ? '' : value)
           .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
           .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+        renderedArtifactIds = [];
         const cards = files.map((raw) => {
           const f = raw || {};
           const name = String(f.name || f.filename || 'generated-file.txt');
@@ -16626,6 +16628,7 @@
             meta: f.meta || f.size || (content ? (content.split('\n').length + ' lines') : 'Generated file'),
             content, dataUrl: f.dataUrl || ''
           });
+          renderedArtifactIds.push(record.id);
           return '<button class="chat-file-card" type="button" data-file-id="' + escapeFileText(record.id) + '">' +
             '<span class="chat-file-icon">' + escapeFileText(record.icon) + '</span>' +
             '<span class="chat-file-meta">' +
@@ -16928,6 +16931,7 @@
                 renderFileCardsHtml(nextReply.files || []) +
                 msgActionsHtml;
               bindFileCards(bodyEl);
+              if (renderedArtifactIds.length) openArtifactPanel(renderedArtifactIds[0]);
               bindRichMessageTools(bodyEl);
               bindMsgActions(bodyEl, nextReply.text, origPrompt, origAtts);
               if (centerStage) centerStage.scrollTop = centerStage.scrollHeight;
@@ -18344,6 +18348,7 @@
             renderFileCardsHtml(finalReply.files || []) +
             msgActionsHtml;
           bindFileCards(replySlot);
+          if (renderedArtifactIds.length) openArtifactPanel(renderedArtifactIds[0]);
           bindRichMessageTools(replySlot);
           bindMsgActions(replySlot, finalReply.text, promptStr, attachments);
           if (centerStage) centerStage.scrollTop = centerStage.scrollHeight;
