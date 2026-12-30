@@ -18155,7 +18155,7 @@
           // Exam generation is queued by the backend and returns HTTP 202 + jobId.
           // Do not mark the assistant response complete until the worker has persisted
           // the final reply and exam files and the job endpoint returns that result.
-          if (res.status === 202 && data.jobId && isExamGenerationRequest(promptStr)) {
+          if (res.status === 202 && data.jobId) {
             const jobId = String(data.jobId);
             const deadline = Date.now() + 9 * 60 * 1000 + 30 * 1000;
             let pollDelay = 500;
