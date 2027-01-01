@@ -8692,7 +8692,7 @@ html.light .topbar-mascot-wrap:hover {
         if (state.rde) {
           const rde = state.rde;
           rde.engineStatus = running ? 'running' : 'stopped';
-          rde.backendStatus = !running ? 'disconnected' : (engine?.backend ? 'connected' : 'connecting');
+          rde.backendStatus = !running ? 'disconnected' : (engine?.backend && engine?.paired ? 'connected' : 'connecting');
           rde.permissions.screen.enabled = orbitPermissionPrefs.screen;
           rde.permissions.control.enabled = orbitPermissionPrefs.mouse;
           rde.screenCaptureState = orbitPermissionPrefs.screen ? 'ready' : 'no_permission';
@@ -8705,6 +8705,7 @@ html.light .topbar-mascot-wrap:hover {
         if (status) {
           if (!running) status.textContent = 'ORBIT خاموش';
           else if (!engine?.backend) status.textContent = 'در حال اتصال به سرور';
+          else if (!engine?.paired) status.textContent = 'در حال تأیید نشست حساب...';
           else if (engine.live && engine.live !== 'idle') status.textContent = 'Gemini Live فعال';
           else status.textContent = 'ORBIT فعال';
         }
@@ -9982,8 +9983,8 @@ html.light .topbar-mascot-wrap:hover {
               try {
                 const snapshot = await window.REPLIKDesktop.getOrbitStatus();
                 applyOrbitSnapshot(snapshot);
-                const connected = !!snapshot.engine?.backend;
-                addActivity('backend', connected ? 'ok' : 'warn', connected ? 'اتصال موتور به سرور برقرار است' : 'اتصال موتور به سرور برقرار نیست', connected ? 'وضعیت واقعی WebSocket از موتور محلی دریافت شد.' : 'وضعیت سرور یا توکن اتصال را بررسی کنید.');
+                const connected = !!snapshot.engine?.backend && !!snapshot.engine?.paired;
+                addActivity('backend', connected ? 'ok' : 'warn', connected ? 'اتصال موتور و نشست حساب تأیید شد' : 'اتصال موتور یا نشست حساب کامل نیست', connected ? 'وضعیت WebSocket و نشست احرازشده از موتور محلی دریافت شد.' : 'وضعیت سرور یا نشست حساب را بررسی کنید.');
                 showToast(connected ? 'اتصال سرور برقرار است.' : 'هنوز به سرور متصل نشده است.');
               } catch (error) { showToast(error?.message || 'بررسی اتصال ناموفق بود.'); }
               renderSubview('orbit');
@@ -10256,8 +10257,8 @@ html.light .topbar-mascot-wrap:hover {
               try {
                 const snapshot = await window.REPLIKDesktop.getOrbitStatus();
                 applyOrbitSnapshot(snapshot);
-                if (!snapshot.engine?.backend) showToast('موتور روشن است؛ اتصال حساب در حال بررسی است.');
-                else showToast('اتصال موتور به سرور برقرار است.');
+                if (!snapshot.engine?.backend || !snapshot.engine?.paired) showToast('موتور روشن است؛ اتصال و تأیید نشست حساب هنوز کامل نشده است.');
+                else showToast('اتصال موتور و نشست حساب برقرار است.');
               } catch (error) { showToast(error?.message || 'اتصال مجدد ناموفق بود.'); }
               renderSubview('orbit');
             });
