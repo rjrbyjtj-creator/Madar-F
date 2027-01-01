@@ -8674,7 +8674,6 @@ html.light .topbar-mascot-wrap:hover {
 
       // Orbit is a real local Windows engine, not a visual-only HUD.
       let orbitNativeSnapshot = { running: false, configured: false, engine: null };
-      let orbitPendingPairCode = '';
       let orbitTogglePending = false;
       const orbitPermissionPrefs = { screen: false, mouse: false, duration: 10 };
 
@@ -8694,7 +8693,6 @@ html.light .topbar-mascot-wrap:hover {
           const rde = state.rde;
           rde.engineStatus = running ? 'running' : 'stopped';
           rde.backendStatus = !running ? 'disconnected' : (engine?.backend ? 'connected' : 'connecting');
-          rde.agentStatus = engine?.paired ? 'paired' : (engine?.backend ? 'pending' : 'unpaired');
           rde.permissions.screen.enabled = orbitPermissionPrefs.screen;
           rde.permissions.control.enabled = orbitPermissionPrefs.mouse;
           rde.screenCaptureState = orbitPermissionPrefs.screen ? 'ready' : 'no_permission';
@@ -8707,7 +8705,6 @@ html.light .topbar-mascot-wrap:hover {
         if (status) {
           if (!running) status.textContent = 'ORBIT خاموش';
           else if (!engine?.backend) status.textContent = 'در حال اتصال به سرور';
-          else if (!engine?.paired) status.textContent = 'در انتظار جفت‌سازی';
           else if (engine.live && engine.live !== 'idle') status.textContent = 'Gemini Live فعال';
           else status.textContent = 'ORBIT فعال';
         }
@@ -8746,21 +8743,8 @@ html.light .topbar-mascot-wrap:hover {
         if (!window.REPLIKDesktop?.onOrbitEvent) return;
         window.REPLIKDesktop.onOrbitEvent((event) => {
           const data = event?.data || {};
-          if (event?.name === 'PAIRING_REQUIRED') {
-            orbitPendingPairCode = String(data.pairingCode || '');
-            if (state.rde) {
-              state.rde.pairCode = orbitPendingPairCode;
-              state.rde.pairState = 'code_ready';
-              state.rde.agentStatus = 'pending';
-              if (state.activeNav === 'orbit') {
-                state.rde.modal = 'pair';
-                renderSubview('orbit');
-              }
-            }
-            showToast('کد جفت‌سازی ORBIT دریافت شد؛ آن را در بخش ORBIT وارد کنید.');
-          } else if (event?.name === 'SESSION_CREATED') {
-            orbitPendingPairCode = '';
-            showToast('اتصال دستگاه به حساب REPLIK تأیید شد.');
+          if (event?.name === 'SESSION_CREATED') {
+            showToast('اتصال حساب REPLIK به موتور ORBIT برقرار شد.');
           } else if (event?.name === 'TOOL_APPROVAL_REQUIRED') {
             showToast('یک اقدام دسکتاپ منتظر تأیید محلی در ویندوز است.');
           } else if (event?.name === 'ENGINE_ERROR') {
@@ -9212,21 +9196,13 @@ html.light .topbar-mascot-wrap:hover {
               activitySearch: '',
               selectedActivityId: null,
               activities: [],
-              modal: null, // null | 'pair' | 'emergency' | 'clearChat' | 'engineAction' | 'activityDetail'
-              enginePendingAction: null,
-              pairState: 'idle', // idle | requesting | code_ready | verifying | paired | invalid_code | expired | offline | error
-              pairCode: '',
-              pairCountdown: 120
+              modal: null, // null | 'emergency' | 'clearChat' | 'engineAction' | 'activityDetail'
+              enginePendingAction: null
             };
           }
 
           const rde = state.rde;
           applyOrbitSnapshot(orbitNativeSnapshot);
-          if (orbitPendingPairCode) {
-            rde.pairCode = orbitPendingPairCode;
-            rde.pairState = 'code_ready';
-            if (state.activeNav === 'orbit') rde.modal = 'pair';
-          }
           rde.liveMuted = !!state.orbitMicMuted;
 
           const addActivity = (group, level, title, detail) => {
@@ -9323,11 +9299,6 @@ html.light .topbar-mascot-wrap:hover {
             disconnected: { label: 'قطع', cls: 'is-err' },
             auth_required: { label: 'نیاز به ورود', cls: 'is-warn' }
           };
-          const agentMap = {
-            paired: { label: 'جفت‌شده', cls: 'is-ok' },
-            pending: { label: 'در انتظار تأیید', cls: 'is-warn' },
-            unpaired: { label: 'جفت‌نشده', cls: 'is-muted' }
-          };
           const liveMap = {
             idle: { label: 'آماده', cls: 'is-muted' },
             starting: { label: 'در حال اتصال', cls: 'is-warn' },
@@ -9340,7 +9311,6 @@ html.light .topbar-mascot-wrap:hover {
 
           const eMeta = engineMap[rde.engineStatus] || engineMap.stopped;
           const bMeta = backendMap[rde.backendStatus] || backendMap.disconnected;
-          const aMeta = agentMap[rde.agentStatus] || agentMap.unpaired;
           const lMeta = liveMap[rde.liveCallState] || liveMap.idle;
           const pendingApprovalsCount = rde.approvals.filter((x) => x.status === 'waiting').length;
 
@@ -9362,12 +9332,12 @@ html.light .topbar-mascot-wrap:hover {
               <div class="rde-page-head">
                 <div>
                   <h2 class="rde-page-title">نمای کلی موتور دسکتاپ</h2>
-                  <div class="rde-page-sub">پایش یکپارچه موتور REPLIC، اتصال سرور، وضعیت جفت‌سازی و تماس صوتی زنده</div>
+                  <div class="rde-page-sub">پایش یکپارچه موتور REPLIC، اتصال سرور، احراز هویت حساب و تماس صوتی زنده</div>
                 </div>
                 <button class="rde-btn is-primary" type="button" id="rdeOverviewToggleEngine">${rde.engineStatus === 'running' ? 'توقف موتور' : 'راه‌اندازی موتور'}</button>
               </div>
 
-              <div class="rde-grid-4">
+              <div class="rde-grid-3">
                 <div class="rde-card">
                   <div class="rde-card-head">
                     <span class="rde-card-title">موتور هوش مصنوعی</span>
@@ -9390,18 +9360,6 @@ html.light .topbar-mascot-wrap:hover {
                     <div class="rde-kv"><span class="rde-kv-k">مدل فعال</span><span class="rde-kv-v" style="direction:ltr;">${rde.activeModel}</span></div>
                   </div>
                   <button class="rde-btn" type="button" id="rdeTestConnBtn">بررسی اتصال</button>
-                </div>
-
-                <div class="rde-card">
-                  <div class="rde-card-head">
-                    <span class="rde-card-title">دستگاه و جفت‌سازی</span>
-                    <span class="rde-pill ${aMeta.cls}"><span class="rde-dot"></span>${aMeta.label}</span>
-                  </div>
-                  <div class="rde-kv-list">
-                    <div class="rde-kv"><span class="rde-kv-k">شناسه دستگاه</span><span class="rde-kv-v" style="direction:ltr;">MDR-WIN-8841</span></div>
-                    <div class="rde-kv"><span class="rde-kv-k">پروتکل</span><span class="rde-kv-v">کد ۶ رقمی</span></div>
-                  </div>
-                  <button class="rde-btn" type="button" data-rde-open-pair="1">اتصال / جفت‌سازی</button>
                 </div>
 
                 <div class="rde-card">
@@ -9433,7 +9391,6 @@ html.light .topbar-mascot-wrap:hover {
                 <div class="rde-quick-grid">
                   <button class="rde-btn" type="button" data-rde-goto="chat">شروع گفت‌وگو</button>
                   <button class="rde-btn" type="button" data-rde-goto="live">شروع تماس صوتی</button>
-                  <button class="rde-btn" type="button" data-rde-open-pair="1">اتصال دستگاه</button>
                   <button class="rde-btn" type="button" data-rde-goto="desktop">بررسی وضعیت صفحه</button>
                   <button class="rde-btn" type="button" data-rde-goto="permissions">مدیریت مجوزها</button>
                   <button class="rde-btn" type="button" data-rde-goto="activity">مشاهده فعالیت‌ها</button>
@@ -9741,7 +9698,6 @@ html.light .topbar-mascot-wrap:hover {
               { id: 'all', label: 'همه' },
               { id: 'engine', label: 'موتور' },
               { id: 'backend', label: 'سرور' },
-              { id: 'pairing', label: 'جفت‌سازی' },
               { id: 'live', label: 'تماس زنده' },
               { id: 'tools', label: 'ابزار دسکتاپ' },
               { id: 'screen', label: 'صفحه' }
@@ -9865,34 +9821,7 @@ html.light .topbar-mascot-wrap:hover {
           }
 
           let modalHtml = '';
-          if (rde.modal === 'pair') {
-            const pairMsgMap = {
-              idle: 'کد ۶ رقمی نمایش‌داده‌شده در موتور دسکتاپ را وارد کنید یا درخواست کد جدید بدهید.',
-              requesting: 'در حال دریافت کد جفت‌سازی از سرور...',
-              code_ready: `کد موقت آماده است: <strong style="direction:ltr;">${rde.pairCode || '482915'}</strong> (مهلت: ${toFaDigits(rde.pairCountdown)} ثانیه)`,
-              verifying: 'در حال بررسی و تأیید کد ۶ رقمی...',
-              paired: 'دستگاه با موفقیت به موتور REPLIC جفت شد.',
-              invalid_code: 'کد واردشده معتبر نیست. لطفاً ۶ رقم صحیح وارد کنید.',
-              expired: 'مهلت کد به پایان رسیده است. درخواست کد جدید بدهید.',
-              offline: 'اتصال به سرور برقرار نیست. ابتدا وضعیت شبکه را بررسی کنید.',
-              error: 'خطایی در فرآیند جفت‌سازی رخ داد. دوباره تلاش کنید.'
-            };
-            modalHtml = `
-              <div class="rde-modal-backdrop" id="rdeModalBackdrop">
-                <div class="rde-modal">
-                  <div class="rde-card-head">
-                    <span class="rde-card-title" style="font-size:15px;">اتصال و جفت‌سازی دستگاه</span>
-                    <button class="rde-btn is-ghost" type="button" data-rde-close-modal="1">بستن</button>
-                  </div>
-                  <div class="rde-note-box">${pairMsgMap[rde.pairState] || pairMsgMap.idle}</div>
-                  <input id="rdePairInput" class="rde-input" type="text" maxlength="6" value="${escHtml(rde.pairCode)}" placeholder="کد ۶ رقمی (مثلاً ۴۸۲۹۱۵)" style="text-align:center;letter-spacing:4px;font-size:16px;direction:ltr;" />
-                  <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
-                    <button class="rde-btn" type="button" id="rdeReqPairCodeBtn" ${rde.pairState === 'requesting' ? 'disabled' : ''}>درخواست کد جدید</button>
-                    <button class="rde-btn is-primary" type="button" id="rdeConfirmPairBtn" ${rde.pairState === 'verifying' ? 'disabled' : ''}>تأیید و اتصال</button>
-                  </div>
-                </div>
-              </div>`;
-          } else if (rde.modal === 'emergency') {
+          if (rde.modal === 'emergency') {
             modalHtml = `
               <div class="rde-modal-backdrop" id="rdeModalBackdrop">
                 <div class="rde-modal">
@@ -10010,8 +9939,7 @@ html.light .topbar-mascot-wrap:hover {
                 <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
                   <button type="button" class="rde-status-link" data-rde-goto="settings"><span class="rde-dot" style="background:${rde.engineStatus === 'running' ? '#10b981' : '#8a8880'};"></span>موتور: ${eMeta.label}</button>
                   <button type="button" class="rde-status-link" data-rde-goto="overview"><span class="rde-dot" style="background:${rde.backendStatus === 'connected' ? '#10b981' : '#ef4444'};"></span>سرور: ${bMeta.label}</button>
-                  <button type="button" class="rde-status-link" data-rde-open-pair="1"><span class="rde-dot" style="background:${rde.agentStatus === 'paired' ? '#10b981' : '#f59e0b'};"></span>Agent: ${aMeta.label}</button>
-                  <button type="button" class="rde-status-link" data-rde-goto="live"><span class="rde-dot" style="background:${lMeta.cls === 'is-ok' ? '#10b981' : '#8a8880'};"></span>تماس زنده: ${lMeta.label}</button>
+                                    <button type="button" class="rde-status-link" data-rde-goto="live"><span class="rde-dot" style="background:${lMeta.cls === 'is-ok' ? '#10b981' : '#8a8880'};"></span>تماس زنده: ${lMeta.label}</button>
                 </div>
                 <button type="button" class="rde-status-link" data-rde-goto="permissions">درخواست‌های در انتظار: ${toFaDigits(pendingApprovalsCount)}</button>
               </footer>
@@ -10031,19 +9959,6 @@ html.light .topbar-mascot-wrap:hover {
               renderSubview('orbit');
             });
           });
-          subviewPanel.querySelectorAll('[data-rde-open-pair]').forEach((btn) => {
-            btn.addEventListener('click', () => {
-              rde.modal = 'pair';
-              renderSubview('orbit');
-            });
-          });
-
-          if (el('rdeOpenPairBtn')) {
-            el('rdeOpenPairBtn').addEventListener('click', () => {
-              rde.modal = 'pair';
-              renderSubview('orbit');
-            });
-          }
           if (el('rdeEmergencyStopBtn')) {
             el('rdeEmergencyStopBtn').addEventListener('click', () => {
               rde.modal = 'emergency';
@@ -10344,7 +10259,7 @@ html.light .topbar-mascot-wrap:hover {
               try {
                 const snapshot = await window.REPLIKDesktop.getOrbitStatus();
                 applyOrbitSnapshot(snapshot);
-                if (!snapshot.engine?.backend) await window.REPLIKDesktop.requestPairingCode();
+                if (!snapshot.engine?.backend) showToast('موتور روشن است؛ اتصال حساب در حال بررسی است.');
                 else showToast('اتصال موتور به سرور برقرار است.');
               } catch (error) { showToast(error?.message || 'اتصال مجدد ناموفق بود.'); }
               renderSubview('orbit');
@@ -10371,49 +10286,6 @@ html.light .topbar-mascot-wrap:hover {
                 rde.modal = null;
                 renderSubview('orbit');
               }
-            });
-          }
-          if (el('rdePairInput')) {
-            el('rdePairInput').addEventListener('input', (e) => {
-              rde.pairCode = toEnDigits(e.target.value).replace(/\D/g, '').slice(0, 6);
-              e.target.value = rde.pairCode;
-            });
-          }
-          if (el('rdeReqPairCodeBtn')) {
-            el('rdeReqPairCodeBtn').addEventListener('click', async () => {
-              rde.pairState = 'requesting';
-              renderSubview('orbit');
-              try {
-                await window.REPLIKDesktop.requestPairingCode();
-                showToast('درخواست کد جفت‌سازی به سرور ارسال شد.');
-              } catch (error) {
-                rde.pairState = 'error';
-                showToast(error?.message || 'دریافت کد جفت‌سازی ناموفق بود.');
-              }
-              renderSubview('orbit');
-            });
-          }
-          if (el('rdeConfirmPairBtn')) {
-            el('rdeConfirmPairBtn').addEventListener('click', async () => {
-              const clean = toEnDigits(rde.pairCode).replace(/\D/g, '');
-              if (clean.length !== 6) {
-                rde.pairState = 'invalid_code';
-                renderSubview('orbit');
-                return;
-              }
-              rde.pairState = 'verifying';
-              renderSubview('orbit');
-              try {
-                await window.REPLIKDesktop.pair(clean);
-                applyOrbitSnapshot(await window.REPLIKDesktop.getOrbitStatus());
-                rde.pairState = 'paired';
-                addActivity('pairing', 'ok', 'دستگاه به حساب متصل شد', 'توکن نشست کوتاه‌مدت از سرور دریافت شد.');
-                showToast('دستگاه با موفقیت متصل شد.');
-              } catch (error) {
-                rde.pairState = 'error';
-                showToast(error?.message || 'جفت‌سازی دستگاه ناموفق بود.');
-              }
-              renderSubview('orbit');
             });
           }
           if (el('rdeConfirmEmergencyBtn')) {
