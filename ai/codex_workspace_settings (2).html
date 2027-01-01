@@ -9169,7 +9169,6 @@ html.light .topbar-mascot-wrap:hover {
               tab: 'overview',
               engineStatus: 'stopped', // real native process status
               backendStatus: 'disconnected',
-              agentStatus: 'unpaired',
               uptimeSec: 0,
               activeModel: 'Gemini via Render',
               toolsCount: 12,
@@ -9439,7 +9438,7 @@ html.light .topbar-mascot-wrap:hover {
 
                 ${rde.showChatConnInfo ? `
                   <div class="rde-note-box" style="margin:10px 14px 0;">
-                    اتصال از طریق گذرگاه امن Madar برقرار است. مدل فعال: <strong style="direction:ltr;unicode-bidi:embed;">${rde.activeModel}</strong> · وضعیت موتور: <strong>${eMeta.label}</strong> · وضعیت Agent: <strong>${aMeta.label}</strong>.
+                    اتصال از طریق گذرگاه امن Madar برقرار است. مدل فعال: <strong style="direction:ltr;unicode-bidi:embed;">${rde.activeModel}</strong> · وضعیت موتور: <strong>${eMeta.label}</strong> · احراز هویت: <strong>حساب REPLIK</strong>.
                   </div>` : ''}
 
                 <div class="rde-chat-messages" id="rdeChatMessages">
@@ -9910,11 +9909,9 @@ html.light .topbar-mascot-wrap:hover {
                 <div class="rde-header-statuses">
                   <span class="rde-pill ${eMeta.cls}"><span class="rde-dot"></span>موتور: ${eMeta.label}</span>
                   <span class="rde-pill ${bMeta.cls}"><span class="rde-dot"></span>سرور: ${bMeta.label}</span>
-                  <span class="rde-pill ${aMeta.cls}"><span class="rde-dot"></span>دستگاه: ${aMeta.label}</span>
                 </div>
 
                 <div class="rde-header-actions">
-                  <button class="rde-btn" type="button" id="rdeOpenPairBtn">اتصال دستگاه</button>
                   <button class="rde-btn is-danger" type="button" id="rdeEmergencyStopBtn">توقف اضطراری</button>
                   <button class="rde-btn is-ghost" type="button" id="backToChatBtn">بازگشت به چت</button>
                 </div>
